@@ -294,9 +294,10 @@
       "ideal_letter": "C",
       "v3_letter": "C",
       "status": "conditional",
-      "reasoning": "Large (>= 0.5, CI excludes 0). Inconsistency -1 (I^2 83 %). Imprecision -1 (CI crosses 0.5) -> Low -> C.",
+      "reasoning": "Large (>= 0.5, CI excludes 0). With k >= 3: inconsistency -1 (I^2 83 %), imprecision -1 (CI crosses 0.5) -> Low -> C.",
       "conditions": [
-        "number of older-adult trials (>= 2 assumed); RoB"
+        "older-adult subgroup has k >= 3 trials: Figure 3B not read; the discussion cites 2 older-adult trials without an effect (refs 25, 35), and a pooled SMD of 0.88 implies at least one more. With k = 2, I^2 is not used (certainty.inconsistency.min_k) and the letter is A",
+        "RoB not read"
       ],
       "grader_input": {
         "outcome": "memory",
@@ -307,7 +308,7 @@
           1.55
         ],
         "evidence": {
-          "k": 2,
+          "k": 3,
           "i2": 0.83,
           "form_rule": "reference",
           "population_match": "same"

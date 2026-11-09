@@ -10,6 +10,21 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 grader choices settled
+
+Signed:
+- `certainty.not_assessed_policy`: incomplete, never published, with a sensitivity letter;
+- `certainty.indirectness.cap`: −2;
+- `certainty.inconsistency.min_k`: opposite directions from 2 trials, I² from 3.
+
+14 of 18 gradable goldens are incomplete; they come from abstracts. The
+creatine memory (older adults) golden now records that its letter depends on
+the subgroup's k (Figure 3B, unread): C at k ≥ 3, A at k = 2.
+
+Gates green, 362 passed.
+
+---
+
 ## 2026-11-09 — v3 M2: the deterministic grader
 
 `v3/` modules: rules, magnitude, certainty, nodes, selection, grade (V3 §10).

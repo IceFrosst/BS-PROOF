@@ -35,12 +35,18 @@ class Evidence:
 class Rating:
     level: str
     changes: list = field(default_factory=list)          # (domain, levels, reason)
-    not_assessed: list = field(default_factory=list)     # (domain, reason)
+    not_assessed: list = field(default_factory=list)     # (domain, reason): a needed fact is unreported
+    notes: list = field(default_factory=list)            # (domain, reason): structurally not applicable
     excluded: Optional[str] = None                       # form rule (b): evidence unusable
 
+    @property
+    def complete(self) -> bool:
+        """certainty.not_assessed_policy: a grade with an unassessed domain is incomplete."""
+        return not self.not_assessed
+
     def as_dict(self):
-        return {"level": self.level, "changes": self.changes,
-                "not_assessed": self.not_assessed, "excluded": self.excluded}
+        return {"level": self.level, "changes": self.changes, "not_assessed": self.not_assessed,
+                "notes": self.notes, "excluded": self.excluded, "complete": self.complete}
 
 
 def _start(ev: Evidence, vocab_dir) -> tuple[int, list]:
@@ -68,13 +74,13 @@ def _indirectness(ev: Evidence, r: Rating, vocab_dir) -> int:
         raise ValueError(f"unknown form rule {ev.form_rule!r}")
 
     if ev.dose is None:
-        r.not_assessed.append(("indirectness: dose", "no product dose or trial dose range"))
+        r.notes.append(("indirectness: dose", "no product dose given (generic grade)"))
     else:
         p, lo = ev.dose["product"], ev.dose["trial_min"]
         if p < 0.5 * lo:
             r.changes.append(("indirectness: dose", "very_low",
                               f"product dose {p} below half the trials' minimum {lo}"))
-            down = 99  # sets the level, not a decrement (dose_below_half_min)
+            return 99  # sets the level, not a decrement (dose_below_half_min); outside the cap
         elif p < lo:
             d = rules.rule("certainty.indirectness.dose_below_min", vocab_dir)
             down += -d
@@ -86,6 +92,10 @@ def _indirectness(ev: Evidence, r: Rating, vocab_dir) -> int:
         r.changes.append(("indirectness: population", d, "evidence borrowed from a neighbouring node"))
     elif ev.population_match not in ("same", "contains"):
         raise ValueError(f"unknown population match {ev.population_match!r}")
+    cap = -rules.rule("certainty.indirectness.cap", vocab_dir)
+    if down > cap:
+        r.changes.append(("indirectness: cap", down - cap, f"indirectness capped at -{cap} in total"))
+        down = cap
     return down
 
 
@@ -130,17 +140,20 @@ def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
             down += 1
             r.changes.append(("risk of bias", -1, f"{ev.rob_high_weight_share:.0%} of the weight from high-risk trials"))
         # inconsistency
-        if ev.k < 2:
-            r.not_assessed.append(("inconsistency", "fewer than 2 trials"))
+        min_k = rules.rule("certainty.inconsistency.min_k", vocab_dir)
+        if ev.k < min_k["opposite_directions"]:
+            r.notes.append(("inconsistency", f"fewer than {min_k['opposite_directions']} trials"))
         else:
             thr = rules.rule("certainty.inconsistency.i2_threshold", vocab_dir)
+            use_i2 = ev.k >= min_k["i2"]
             reasons = []
-            if ev.i2 is not None and ev.i2 > thr:
+            if use_i2 and ev.i2 is not None and ev.i2 > thr:
                 reasons.append(f"I^2 {ev.i2:.0%} > {thr:.0%}")
             if ev.opposite_directions:
                 reasons.append("trials significant in opposite directions")
-            if ev.i2 is None and ev.opposite_directions is None:
-                r.not_assessed.append(("inconsistency", "I^2 not reported"))
+            if ev.opposite_directions is None and (not use_i2 or ev.i2 is None):
+                r.not_assessed.append(("inconsistency", "I^2 / per-trial directions not reported"
+                                       if use_i2 else "per-trial directions not reported (I^2 not used below 3 trials)"))
             if reasons:
                 down += 1
                 r.changes.append(("inconsistency", -1, "; ".join(reasons)))

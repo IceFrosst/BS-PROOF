@@ -40,6 +40,8 @@ class GradeRecord:
     total_n: Optional[int]
     flags: list
     ruleset: str
+    status: str = "complete"                # complete | incomplete (certainty.not_assessed_policy)
+    letter_if_unknowns_downgraded: Optional[str] = None
 
     def as_dict(self):
         return asdict(self)
@@ -101,9 +103,26 @@ def grade(inp: GradeInput, vocab_dir=None) -> GradeRecord:
         letter = "?"
     else:
         letter = matrix[rating.level][cat]
+    status, sens = "complete", None
+    if not rating.complete:
+        policy = rules.rule("certainty.not_assessed_policy", vocab_dir)
+        status = policy["letter_status"]
+        if cat is not None:
+            from v3.rules import LEVELS
+            i = min(len(LEVELS) - 1, LEVELS.index(rating.level)
+                    - policy["sensitivity_levels_per_unknown_domain"] * len(rating.not_assessed))
+            sens = matrix[LEVELS[i]][cat]
+        flags.append(f"incomplete: {len(rating.not_assessed)} domain(s) not assessed; not publishable")
     return GradeRecord(letter, None, cat, rating.as_dict(), est, None if sc is None else (lo, hi),
                        None if sc is None else asdict(sc), ev.k, ev.total_n, flags,
-                       rules.ruleset_hash(vocab_dir))
+                       rules.ruleset_hash(vocab_dir), status, sens)
+
+
+def publishable(rec: GradeRecord, vocab_dir=None) -> bool:
+    """The publication gate (M7 grade card, grades_live): incomplete grades never go live."""
+    if rec.status == "complete":
+        return True
+    return bool(rules.rule("certainty.not_assessed_policy", vocab_dir)["publishable"])
 
 
 def input_from_golden(e: dict) -> GradeInput:

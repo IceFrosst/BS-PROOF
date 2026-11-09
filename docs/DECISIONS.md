@@ -205,6 +205,12 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-11-09 | **v3 grader choices** (founder, M2 review; signed in `vocab/v3/rules.json`):
+- **Unknown facts.** An unreported fact (risk of bias, I², N) costs no level, but the grade is `incomplete`, can never be published, and its record shows the letter at −1 per unknown domain.
+- **Indirectness cap.** Indirectness is capped at −2 in total, as one GRADE domain; "dose below half the minimum → Very low" stays outside the cap.
+- **Inconsistency thresholds.** Opposite significant directions count from 2 trials; I² is used only from 3.
+
+Measured: 14 of the 18 gradable goldens are incomplete, so M3 must read reviews' full texts. |
 | 2026-11-09 | **v3 rule conflicts found by the M1 goldens** (founder; signed in `vocab/v3/`):
 - **D1, subgroups.** Trials whose inclusion criteria match a node (at least 2) are direct evidence for it, including a review's estimate for that subset. The interaction-test rule applies only to splits measured within trials. Letters that differ without a tested interaction are flagged "difference not confirmed".
 - **D2, single trials.** A single trial loses 2 levels only below 400 participants (D-Health stays F).

@@ -594,6 +594,47 @@
       "signed_by": "founder",
       "signed_on": "2026-11-09",
       "signed_value": "RR = OR / (1 - ACR x (1 - OR)), ACR = the review's pooled control-arm risk; the same for each CI bound"
+    },
+    "certainty.not_assessed_policy": {
+      "value": {
+        "letter_status": "incomplete",
+        "publishable": false,
+        "sensitivity_levels_per_unknown_domain": -1
+      },
+      "status": "signed",
+      "source": "Founder choice 2026-11-09 (M2 review)",
+      "note": "A domain not assessed because a needed fact is unreported (risk of bias, I^2 or opposite directions, total N) costs no level, but the grade is marked 'incomplete' and may not be published; the record also shows the letter with -1 per unknown domain. Structural gaps (one trial for inconsistency, no product dose for a generic grade) are notes, not unknowns.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "letter_status": "incomplete",
+        "publishable": false,
+        "sensitivity_levels_per_unknown_domain": -1
+      }
+    },
+    "certainty.indirectness.cap": {
+      "value": -2,
+      "status": "signed",
+      "source": "Founder choice 2026-11-09 (M2 review): GRADE treats indirectness as one domain, rated down at most two levels",
+      "note": "Form, dose and population together cost at most -2. dose_below_half_min still sets Very low (an explicit rule).",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": -2
+    },
+    "certainty.inconsistency.min_k": {
+      "value": {
+        "opposite_directions": 2,
+        "i2": 3
+      },
+      "status": "signed",
+      "source": "Founder choice 2026-11-09 (M2 review); 3 as in v2 (METHOD §12)",
+      "note": "Opposite significant results count from 2 trials; I^2 only from 3, where it starts to mean something.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "opposite_directions": 2,
+        "i2": 3
+      }
     }
   }
 }

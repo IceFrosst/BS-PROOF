@@ -66,6 +66,18 @@ class Certainty(unittest.TestCase):
         self.assertEqual(lvl(Evidence(k=5, total_n=1000, i2=0, rob_high_weight_share=0.5)), "high")
         self.assertEqual(lvl(Evidence(k=5, total_n=1000, i2=0, rob_high_weight_share=0.51)), "moderate")
 
+    def test_i2_used_from_3_trials_directions_from_2(self):
+        self.assertEqual(lvl(Evidence(k=2, total_n=1000, i2=0.9, opposite_directions=False)), "high")
+        self.assertEqual(lvl(Evidence(k=2, total_n=1000, opposite_directions=True)), "moderate")
+        self.assertEqual(lvl(Evidence(k=3, total_n=1000, i2=0.9)), "moderate")
+
+    def test_indirectness_capped_at_two(self):
+        ev = Evidence(k=5, total_n=1000, i2=0, form_rule="rule_a", population_match="disjoint",
+                      dose={"product": 2, "trial_min": 3})
+        self.assertEqual(lvl(ev), "low")          # -3 capped to -2
+        ev.dose = {"product": 1, "trial_min": 3}   # below half the minimum: Very low, outside the cap
+        self.assertEqual(lvl(ev), "very_low")
+
     def test_inconsistency_i2_or_opposite_directions_once(self):
         self.assertEqual(lvl(Evidence(k=5, total_n=1000, i2=0.60)), "high")
         self.assertEqual(lvl(Evidence(k=5, total_n=1000, i2=0.61)), "moderate")
@@ -99,6 +111,22 @@ class Certainty(unittest.TestCase):
     def test_observational_upgrade(self):
         self.assertEqual(lvl(Evidence(design="observational", k=5, total_n=1000, i2=0, observational_rr=0.4)), "moderate")
         self.assertEqual(lvl(Evidence(design="observational", k=5, total_n=1000, i2=0, observational_rr=0.6)), "low")
+
+    def test_unknown_facts_make_the_grade_incomplete_and_unpublishable(self):
+        r = grade.grade(GradeInput("lean_body_mass", "natural", 0.68, (0.26, 1.11),
+                                   evidence=Evidence(k=35, total_n=1192)))
+        self.assertEqual((r.letter, r.status), ("C", "incomplete"))
+        self.assertEqual(r.letter_if_unknowns_downgraded, "?")   # Moderate, then RoB and inconsistency unknown: -2
+        self.assertFalse(grade.publishable(r))
+        full = grade.grade(GradeInput("lean_body_mass", "natural", 0.68, (0.26, 1.11),
+                                      evidence=Evidence(k=35, total_n=1192, i2=0.2, rob_high_weight_share=0.1)))
+        self.assertEqual((full.status, full.letter), ("complete", "C"))
+        self.assertTrue(grade.publishable(full))
+
+    def test_structural_gaps_are_notes_not_unknowns(self):
+        r = certainty.rate(Evidence(k=1, total_n=1000, rob_high_weight_share=0.0), False)
+        self.assertTrue(r.complete)
+        self.assertTrue({d for d, _ in r.notes} >= {"inconsistency", "indirectness: dose"})
 
     def test_unknowns_are_listed_not_skipped(self):
         r = certainty.rate(Evidence(k=3), None)
