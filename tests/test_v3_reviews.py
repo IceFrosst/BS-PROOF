@@ -280,6 +280,60 @@ class RunEndToEnd(SignedOutcomes):
         self.assertEqual(list(out.iterdir()), [])
 
 
+class RunFailures(RunEndToEnd):
+    """The first full creatine run (2026-11-10): a usage limit mid-run made every later
+    fact call fail, and the run kept marching. It must wait; any failed call blocks the report."""
+
+    def setUp(self):
+        super().setUp()
+        from v3_extract import agents
+        agents.FAILURES.clear()
+
+    def run_with(self, call, records=None):
+        from v3_extract import retrieve, run
+        out = Path(tempfile.mkdtemp())
+        with mock.patch.object(retrieve, "discover", return_value=records or [dict(self.RECORD)]), \
+                mock.patch.object(retrieve, "text", return_value=(TEXT, "full_text")), \
+                mock.patch.object(run, "OUT", out), \
+                mock.patch("bsproof.worker_quota.QUOTA_WAIT_S", 0), mock.patch("time.sleep"):
+            code = run.main(["creatine", "--as-of", "2026-11-09"], call=call)
+        return code, out
+
+    def test_usage_limit_waits_and_retries_the_same_step(self):
+        hits = {"n": 0}
+
+        def limited(agent, payload):
+            if agent == "V3FR" and hits["n"] == 0:
+                hits["n"] += 1
+                return None, {"error": "You've hit your weekly limit · resets 6am"}
+            return self.stub_call(agent, payload)
+        code, out = self.run_with(limited)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(list(out.iterdir())), 2)
+
+    def test_a_failed_call_blocks_the_report(self):
+        def broken(agent, payload):
+            if agent == "V3F":
+                return None, {"error": "timeout after 180s (attempt 2)"}
+            return self.stub_call(agent, payload)
+        code, out = self.run_with(broken)
+        self.assertEqual(code, 1)
+        self.assertEqual(list(out.iterdir()), [])
+
+    def test_cochrane_never_reaches_a_model(self):
+        seen = []
+
+        def spy(agent, payload):
+            seen.append(json.dumps(payload))
+            return self.stub_call(agent, payload)
+        cochrane = {**self.RECORD, "doi": "10.1002/14651858.CD004760.pub4", "title": "Cochrane review X"}
+        code, out = self.run_with(spy, records=[dict(self.RECORD), cochrane])
+        self.assertEqual(code, 0)
+        self.assertFalse(any("Cochrane review X" in p for p in seen))
+        data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
+        self.assertEqual(data["cochrane_cited_not_ingested"][0]["title"], "Cochrane review X")
+
+
 class GradingBlockedUntilSigned(unittest.TestCase):
     def test_unsigned_outcomes_block_grading(self):
         from v3_extract import run

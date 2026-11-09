@@ -7,6 +7,25 @@ from v3 import vocab
 MAX_TEXT_CHARS = 150_000   # a review's sections + tables; longer text is cut and flagged
 
 
+class UsageLimit(RuntimeError):
+    """The subscription limit was hit: time-based, so the run must pause, not march on
+    recording every remaining review as failed (v2 measured this 2026-08-10: 364 of 906 calls)."""
+
+
+FAILURES: list[dict] = []   # every failed call of this process: agent, error
+
+
+def _call(call, agent: str, payload: dict):
+    res, meta = call(agent, payload)
+    if res is None:
+        err = (meta or {}).get("error") or "no result"
+        FAILURES.append({"agent": agent, "error": str(err)[:300]})
+        from bsproof.worker_quota import _quota_signal
+        if _quota_signal(err):
+            raise UsageLimit(str(err)[:300])
+    return res
+
+
 def outcome_list(ingredient: str) -> list[dict]:
     """The outcome ids the agents may map to (vocab/v3/outcomes.json, any status:
     extraction may run on proposals; grading requires them signed)."""
@@ -20,8 +39,8 @@ def screen(record: dict, ingredient: str, call) -> dict:
     """Two models; excluded only when BOTH say false (ideal method: on a tie, include)."""
     payload = {"ingredient": ingredient, "title": record.get("title"),
                "abstract": record.get("abstract_plain"), "outcomes": outcome_list(ingredient)}
-    a, _ = call("V3S", payload)
-    b, _ = call("V3SR", payload)
+    a = _call(call, "V3S", payload)
+    b = _call(call, "V3SR", payload)
     votes = [x.get("include") if x else None for x in (a, b)]
     include = not (votes[0] is False and votes[1] is False)
     return {"include": include, "votes": votes, "disagree": votes[0] != votes[1],
@@ -39,12 +58,12 @@ def _text_payload(text: str, tier: str) -> tuple[str, bool]:
 def facts(text: str, tier: str, ingredient: str, call) -> dict:
     body, cut = _text_payload(text, tier)
     payload = {"ingredient": ingredient, "outcomes": outcome_list(ingredient), "text_tier": tier, "text": body}
-    a, _ = call("V3F", payload)
-    b, _ = call("V3FR", payload)
+    a = _call(call, "V3F", payload)
+    b = _call(call, "V3FR", payload)
     return {"first": a, "second": b, "truncated": cut}
 
 
 def amstar(text: str, tier: str, call) -> dict:
     body, cut = _text_payload(text, tier)
-    a, _ = call("V3A", {"text_tier": tier, "text": body})
+    a = _call(call, "V3A", {"text_tier": tier, "text": body})
     return {"answers": (a or {}).get("items"), "failed": a is None, "truncated": cut}

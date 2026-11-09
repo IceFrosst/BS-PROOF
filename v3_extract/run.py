@@ -28,6 +28,28 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "reports" / "v3"
 
 
+def _with_quota(step):
+    """Run one step (a screen, a review); on a usage limit wait and probe, as v2 does
+    (bsproof.worker_quota: QUOTA_WAIT_S between probes, QUOTA_MAX_WAIT_S in total)."""
+    import time
+    from bsproof.worker_quota import QUOTA_MAX_WAIT_S, QUOTA_WAIT_S
+    global _WAITED
+    while True:
+        try:
+            return step()
+        except agents.UsageLimit as e:
+            if _WAITED + QUOTA_WAIT_S > QUOTA_MAX_WAIT_S:
+                raise SystemExit(f"usage limit still hit after {_WAITED // 60} min of waiting: {e}. "
+                                 f"Re-run later; every finished call is cached.")
+            print(f"  usage limit hit ({e}); waiting {QUOTA_WAIT_S // 60} min, then retrying the same step")
+            agents.FAILURES.pop()
+            time.sleep(QUOTA_WAIT_S)
+            _WAITED += QUOTA_WAIT_S
+
+
+_WAITED = 0
+
+
 def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | None, dict]:
     """Text, both fact readers and AMSTAR for one included review. Raises SourceError
     when the text could not be fetched (a failed fetch is never 'no text')."""
@@ -129,11 +151,14 @@ def main(argv=None, call=None) -> int:
     as_of = date.fromisoformat(args.as_of)
 
     records = retrieve.discover(args.ingredient, extra_terms=tuple(args.terms), max_records=args.max_records)
+    cochrane = [r for r in records if retrieve.is_cochrane(r)]
+    records = [r for r in records if not retrieve.is_cochrane(r)]
     for r in records:
         r["abstract_plain"] = retrieve.plain(r.get("abstract"))
-    print(f"found {len(records)} candidate reviews for {args.ingredient}")
+    print(f"found {len(records)} candidate reviews for {args.ingredient} "
+          f"(+{len(cochrane)} Cochrane reviews: cited, never sent to a model)")
     to_screen = records[:20] if args.demo else records
-    screened = [(r, agents.screen(r, args.ingredient, call)) for r in to_screen]
+    screened = [(r, _with_quota(lambda r=r: agents.screen(r, args.ingredient, call))) for r in to_screen]
     included = [r for r, s in screened if s["include"]]
     print(f"screened {len(screened)}: included {len(included)}, "
           f"screeners disagreed {sum(s['disagree'] for _, s in screened)}, "
@@ -146,20 +171,32 @@ def main(argv=None, call=None) -> int:
     facts, logs, fetch_failed = [], [], []
     for r in to_read:
         try:
-            rv, log = read_review(r, args.ingredient, call)
+            rv, log = _with_quota(lambda r=r: read_review(r, args.ingredient, call))
         except P.SourceError as e:
             fetch_failed.append({"id": retrieve.review_id(r), "error": str(e)})
             continue
         logs.append(log)
         if rv:
             facts.append(rv)
+        failed = log["facts_failed"] + (["V3A"] if log["amstar_failed"] else [])
         print(f"  {log['id']}: {log['text_tier']}, kept {log.get('results_kept', 0)}, "
               f"refused {len(log.get('refused_results', []))}, AMSTAR flaws "
-              f"{rv.critical_flaws if rv else 'n/a'}")
+              f"{rv.critical_flaws if rv else 'n/a'}" + (f"  FAILED CALLS: {', '.join(failed)}" if failed else ""))
+    call_failed = [l["id"] for l in logs if l["facts_failed"] or l["amstar_failed"]]
 
     blocked = grading_ready(args.ingredient)
     grades = [] if blocked else grade_all(args.ingredient, facts, as_of)
+    if agents.FAILURES:
+        errors = {}
+        for f in agents.FAILURES:
+            errors.setdefault(f["error"], []).append(f["agent"])
+        print(f"{len(agents.FAILURES)} model call(s) failed:")
+        for err, ag in errors.items():
+            print(f"   {len(ag)} x {sorted(set(ag))}: {err}")
     if args.demo:
+        if call_failed:
+            print(f"VERDICT: {len(call_failed)} review(s) had failed calls; re-run before the full run")
+            return 1
         if fetch_failed:
             print(f"VERDICT: {len(fetch_failed)} text fetch(es) failed; re-run before the full run")
         elif blocked:
@@ -174,6 +211,10 @@ def main(argv=None, call=None) -> int:
             print("VERDICT: demo complete; no report written")
         return 1 if fetch_failed else 0
 
+    if call_failed:
+        print(f"{len(call_failed)} review(s) had failed model calls; no report written. "
+              f"Re-run: every call that succeeded is cached.")
+        return 1
     if fetch_failed:
         print(f"{len(fetch_failed)} text fetch(es) failed; no report written. Re-run (fetched texts are cached).")
         for f in fetch_failed:
@@ -188,6 +229,7 @@ def main(argv=None, call=None) -> int:
                       "abstract_only": sum(l["text_tier"] == "abstract_only" for l in logs),
                       "results_kept": sum(l.get("results_kept", 0) for l in logs),
                       "results_refused": sum(len(l.get("refused_results", [])) for l in logs)},
+           "cochrane_cited_not_ingested": [{"id": retrieve.review_id(r), "title": r.get("title")} for r in cochrane],
            "screening": [{"id": retrieve.review_id(r), "title": r.get("title"), **s} for r, s in screened],
            "reviews": logs, "facts": [asdict(f) for f in facts], "grading_blocked": blocked, "grades": grades}
     OUT.mkdir(parents=True, exist_ok=True)

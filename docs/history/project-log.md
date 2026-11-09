@@ -10,6 +10,26 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-10 — v3 first full creatine run: usage limit mid-run; Cochrane excluded
+
+Founder run:
+- 114 candidates; 71 included (screeners disagreed on 22); 32 name none of the listed outcomes; 39 read.
+- From review 5 on, every fact-reader call failed; AMSTAR (Sonnet, short) mostly succeeded.
+- No report was written (one Cochrane fetch returned http 500).
+
+The cache holds review facts for only 1 new review. One diagnostic V3F call on
+a failed abstract-only review succeeded (about $0.03 API-equivalent), so the
+failures were the subscription limit, which v3's loop did not detect.
+
+Fixed:
+- a usage limit now waits and retries (`bsproof.worker_quota`);
+- any other failed call blocks the report, and errors are printed;
+- Cochrane DOIs are excluded before any model call (DECISIONS 2026-11-10).
+
+Elsevier full text is still not enabled (the key is valid).
+
+---
+
 ## 2026-11-09 — v3 second demos (founder): counts, deficiency, borrowed nulls
 
 BMJ 2025's vitamin-D-alone fracture results were refused over participant

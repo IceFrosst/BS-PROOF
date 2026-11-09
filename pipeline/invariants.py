@@ -389,7 +389,7 @@ V3_DOOR = "v3/primitives.py"
 # The model side of v3 (docs/V3.md §11): it may reach a model, but only through
 # the adapter, and v2 code only through the same door as v3/.
 V3_EXTRACT_DIR = "v3_extract"
-V3_EXTRACT_MODEL_DOOR = {"bsproof.claude_adapter"}
+V3_EXTRACT_MODEL_DOOR = {"bsproof.claude_adapter", "bsproof.worker_quota"}
 V2_ROOTS = ("pipeline", "sources", "vocab", "workers", "run_pipeline", "scripts",
             ADAPTER_PACKAGE) + MODEL_MODULES
 

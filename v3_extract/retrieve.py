@@ -27,6 +27,17 @@ def query(ingredient: str, extra_terms: tuple[str, ...] = ()) -> str:
     return f"({q}) AND {SR_FILTER} AND SRC:MED AND LANG:eng"
 
 
+# Cochrane treats text mining of its reviews as commercial reuse and warns that
+# uploading them to generative AI "may infringe copyright" (docs/Supplement grading
+# method.md, data layer; docs/V3.md §3). No model ever sees a Cochrane review's text,
+# abstract included: such reviews are listed as cited, not ingested.
+COCHRANE_DOI_PREFIX = "10.1002/14651858."
+
+
+def is_cochrane(record: dict) -> bool:
+    return (record.get("doi") or "").lower().startswith(COCHRANE_DOI_PREFIX)
+
+
 def discover(ingredient: str, *, extra_terms: tuple[str, ...] = (), max_records: int = 400) -> list[dict]:
     """Normalised records, one per publication (DOI, else PMID)."""
     seen, out = set(), []

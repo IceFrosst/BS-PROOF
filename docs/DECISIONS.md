@@ -205,6 +205,7 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-11-10 | **Cochrane reviews are cited, never ingested by v3** (Claude per founder rule; compliance; the ideal method's data layer). v3 drops DOIs `10.1002/14651858.*` before screening, so no model sees their text or abstract, and lists them in the report. Revisit only with a Wiley text-mining licence. |
 | 2026-11-09 | **v3 rules from the first demos** (founder; signed):
 - **Counts (`reconcile.counts`).** A count must appear in its reader's own quote when the quote names it; a count still in conflict becomes unknown (incomplete), instead of refusing a result whose estimate and CI both readers printed identically. Found on BMJ 2025: n 92 045 vs 92 415, both printed in the paper; one reader's 74 344 against its own quote's "72 344". This refines CLAUDE.md invariant 9.
 - **Deficient group (`match_rules.deficient_node_direct_only_from`).** Only deficient populations, or a deficient subgroup, are direct evidence for the deficient group; mixed or replete evidence is borrowed (−1).
