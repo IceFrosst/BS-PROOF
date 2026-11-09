@@ -10,6 +10,23 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 sources quoted, 55 of 56 rules signed
+
+Sources were read through NCBI E-utilities. PubMed, PMC web pages, MDPI and
+Springer blocked automated readers, and the Europe PMC full-text endpoint
+returned 500. Verbatim quotes are stored in each item's `quotes`.
+
+Findings:
+- Tripkovic 2012: D3 beats D2 overall and as a bolus, "but the effect was lost
+  with daily supplementation".
+- Argeros 2025 states no dose-response, so it qualifies as a flat-dose source.
+- A web agent's guessed DOI for Röver 2015 was wrong; Europe PMC gave
+  10.1186/s12874-015-0091-1.
+
+Open: the sleep-latency value from AASM 2017. Gates: pytest 323 passed.
+
+---
+
 ## 2026-11-09 — v3 open items decided (founder, one by one)
 
 Of the 17 open items, 16 were decided. `sleep_onset` waits for AASM 2017; the

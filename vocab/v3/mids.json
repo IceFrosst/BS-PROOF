@@ -1,6 +1,6 @@
 {
   "vocab": "v3_mids",
-  "version": "0.1-draft",
+  "version": "1.0-signed-2026-11-09",
   "doc": "docs/V3.md §4 step 7. Per outcome: a minimal important difference in natural units with its source, or 'smd_fallback' (vocab/v3/rules.json magnitude.smd_fallback). Outcome ids follow vocab/outcome.json where one exists. No value is used for grading until signed. Item format and sign-off: vocab/v3/README.md.",
   "items": {
     "lean_body_mass": {
@@ -10,9 +10,17 @@
         "direction": "higher_better",
         "label": "set by the platform, no published anchor"
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09: 1 kg, labelled 'set by the platform, no published anchor' (the ideal's proposal; no anchor-based MID found by the ideal or by v2, DECISIONS 2026-10-25)",
-      "note": "Shown to users with that label; results are also shown in kg."
+      "note": "Shown to users with that label; results are also shown in kg.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "mid": 1.0,
+        "unit": "kg",
+        "direction": "higher_better",
+        "label": "set by the platform, no published anchor"
+      }
     },
     "blood_pressure_systolic": {
       "value": {
@@ -20,9 +28,26 @@
         "unit": "mmHg",
         "direction": "lower_better"
       },
-      "status": "proposal",
-      "source": "Founder choice 2026-11-09: 5 mmHg, Blood Pressure Lowering Treatment Trialists' Collaboration, Lancet 2021 (about a 5 mmHg systolic reduction ~ 10 % fewer major cardiovascular events); quote to be opened before signing",
-      "note": "2 mmHg (population-level) rejected: v3 grades for the individual."
+      "status": "signed",
+      "source": "Founder choice 2026-11-09: 5 mmHg, Blood Pressure Lowering Treatment Trialists' Collaboration, Lancet 2021 (quoted)",
+      "note": "2 mmHg (population-level) rejected: v3 grades for the individual.",
+      "quotes": [
+        {
+          "where": "BPLTTC, Lancet 2021;397:1625-36, doi:10.1016/S0140-6736(21)00590-0, PMC8102467, Interpretation",
+          "text": "In this large-scale analysis of randomised trials, a 5 mm Hg reduction of systolic blood pressure reduced the risk of major cardiovascular events by about 10%, irrespective of previous diagnoses of cardiovascular disease, and even at normal or high–normal blood pressure values."
+        },
+        {
+          "where": "same, Results",
+          "text": "... associated with a reduction of systolic blood pressure by 5 mm Hg for major cardiovascular events at the end of follow-up were 0·89 (95% CI 0·86–0·92) in those with previous cardiovascular disease and 0·91 (0·89–0·94) among participants without previous cardiovascular disease"
+        }
+      ],
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "mid": 5.0,
+        "unit": "mmHg",
+        "direction": "lower_better"
+      }
     },
     "sleep_onset": {
       "value": {
@@ -32,22 +57,31 @@
       },
       "status": "open",
       "source": "Founder choice 2026-11-09: the clinical-significance threshold for sleep latency in the American Academy of Sleep Medicine 2017 clinical practice guideline for the pharmacologic treatment of chronic insomnia (Sateia et al., J Clin Sleep Med 2017)",
-      "note": "Decided in principle; the value is filled from the guideline once opened and quoted (recalled as about 10 min, not used until read). The ideal's 15 min had no source."
+      "note": "Decided in principle; value not yet read. The guideline's clinical-significance table could not be retrieved (2026-11-09: PMC body is an image / reCAPTCHA, the publisher page 404s). Verbatim from the text that was readable (PMC5263087): total sleep time 'significance threshold of 20 min', WASO 'significance threshold of 20 min', sleep efficiency 'threshold for objective sleep efficiency of 5%'. Sleep latency's number was NOT readable (a model summary said 10 min; not used). Needs the guideline PDF opened by hand."
     },
     "muscle_strength": {
       "value": "smd_fallback",
-      "status": "proposal",
-      "source": "ideal, Axis 2: 'We found no validated MIDs for lean mass, 1RM ...'; 'If an outcome has no MID, the SMD is used as a fallback'"
+      "status": "signed",
+      "source": "ideal, Axis 2: 'We found no validated MIDs for lean mass, 1RM ...'; 'If an outcome has no MID, the SMD is used as a fallback'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "smd_fallback"
     },
     "memory": {
       "value": "smd_fallback",
-      "status": "proposal",
-      "source": "ideal, Example 1 grades memory on SMD 0.31 as 'Small'"
+      "status": "signed",
+      "source": "ideal, Example 1 grades memory on SMD 0.31 as 'Small'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "smd_fallback"
     },
     "migraine_frequency": {
       "value": "smd_fallback",
-      "status": "proposal",
-      "source": "ideal, Axis 2: no validated MID for migraine days"
+      "status": "signed",
+      "source": "ideal, Axis 2: no validated MID for migraine days",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "smd_fallback"
     },
     "binary_outcomes": {
       "value": {
@@ -58,9 +92,25 @@
           "label": "GRADE default threshold (25 % relative risk reduction), no outcome-specific MID"
         }
       },
-      "status": "proposal",
-      "source": "Founder choice 2026-11-09 (option 1 + option 2 fallback). Fallback: GRADE imprecision guidance, Guyatt et al. J Clin Epidemiol 2011;64:1283 (25 % RRR default); quote to be opened before signing.",
-      "note": "Checked against the ideal doc's yes/no examples with rules.json magnitude.rules: vitamin D fractures RR 1.06 (0.98-1.14) null (F), mortality HR 1.04 (0.93-1.18) null (F), cramps RR 1.04 (0.84-1.29) null (F) as in the ideal; respiratory infections OR 0.94 (0.88-1.00) reads null (F) rather than the ideal's D, because its CI touches 1.00 (a rounding boundary). Per-outcome absolute MIDs are added per ingredient, as v2 sourced MCIDs."
+      "status": "signed",
+      "source": "Founder choice 2026-11-09 (absolute MID per outcome + relative fallback). Fallback: GRADE Handbook default (quoted); Guyatt 2011 (J Clin Epidemiol 64:1283) not opened (paywalled), the Handbook states the same default",
+      "note": "Checked against the ideal doc's yes/no examples with rules.json magnitude.rules: vitamin D fractures RR 1.06 (0.98-1.14) null (F), mortality HR 1.04 (0.93-1.18) null (F), cramps RR 1.04 (0.84-1.29) null (F) as in the ideal; respiratory infections OR 0.94 (0.88-1.00) reads null (F) rather than the ideal's D, because its CI touches 1.00 (a rounding boundary). Per-outcome absolute MIDs are added per ingredient, as v2 sourced MCIDs.",
+      "quotes": [
+        {
+          "where": "GRADE Handbook (updated October 2013), https://gdt.gradepro.org/app/handbook/handbook.html, 5.2.4.2 'Imprecision in systematic reviews', dichotomous outcomes",
+          "text": "If reviewers fail to find a compelling rationale for a threshold, our suggested default threshold for appreciable benefit and harm that warrants rating down is an RRR or RR increase of 25% or more."
+        }
+      ],
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "primary": "absolute risk difference MID per outcome, in events per 1,000, from the control-arm risk (RD = control risk x (1 - RR)), when a sourced value exists",
+        "fallback": {
+          "rr_benefit": 0.75,
+          "rr_harm": 1.25,
+          "label": "GRADE default threshold (25 % relative risk reduction), no outcome-specific MID"
+        }
+      }
     }
   }
 }

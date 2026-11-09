@@ -1,6 +1,6 @@
 {
   "vocab": "v3_nodes",
-  "version": "0.1-draft",
+  "version": "1.0-signed-2026-11-09",
   "doc": "docs/V3.md §4. A grade is stored per population node. A trial is never refused for its population; it is mapped to the node(s) it describes. Item format and sign-off: vocab/v3/README.md.",
   "items": {
     "axes": {
@@ -36,15 +36,52 @@
           "mixed"
         ]
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal, Population: 'deficient or not, trains or not, sex, age band'. Age cuts: 55 (EU creatine claim, Reg. (EU) 2017/672), 65 (Beaudart 2014 vitamin D strength subgroups), 1-10 (EFSA vitamin D UL for children)",
-      "note": "'health: condition' carries a condition id (e.g. hypertension); conditions are added per ingredient, as outcomes are."
+      "note": "'health: condition' carries a condition id (e.g. hypertension); conditions are added per ingredient, as outcomes are.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "sex": [
+          "male",
+          "female",
+          "mixed"
+        ],
+        "training": [
+          "resistance_trained",
+          "untrained",
+          "mixed",
+          "not_applicable"
+        ],
+        "age_band": [
+          "child_1_10",
+          "adolescent_11_17",
+          "adult_18_54",
+          "adult_55_64",
+          "older_65_plus",
+          "mixed"
+        ],
+        "nutrient_status": [
+          "deficient",
+          "replete",
+          "mixed",
+          "not_applicable"
+        ],
+        "health": [
+          "healthy",
+          "condition",
+          "mixed"
+        ]
+      }
     },
     "unknown_axis": {
       "value": "mixed",
-      "status": "proposal",
+      "status": "signed",
       "source": "CLAUDE.md invariant 5 (null is a valid answer)",
-      "note": "An axis the paper does not report maps to 'mixed', never to a guessed value."
+      "note": "An axis the paper does not report maps to 'mixed', never to a guessed value.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "mixed"
     },
     "nutrient_status_thresholds": {
       "value": {
@@ -56,9 +93,30 @@
           "deficient": "hypomagnesaemia by the trial's own definition (laboratory references differ)"
         }
       },
-      "status": "proposal",
-      "source": "Founder choice 2026-11-09; ideal, Population ('25(OH)D < 50 nmol/L'); Institute of Medicine 2011 Dietary Reference Intakes for calcium and vitamin D (50 nmol/L), to be quoted before signing",
-      "note": "Otherwise the axis is 'mixed'."
+      "status": "signed",
+      "source": "Founder choice 2026-11-09; the IOM 2011 report as summarised by its committee (Ross et al. 2011, quoted); magnesium as Argeros 2025 categorised it (by each study)",
+      "note": "Otherwise the axis is 'mixed'.",
+      "quotes": [
+        {
+          "where": "Ross AC et al. J Clin Endocrinol Metab 2011;96(1):53-58, doi:10.1210/jc.2010-2704, PMC3046611",
+          "text": "serum 25OHD levels of 16 ng/ml (40 nmol/liter) cover the requirements of approximately half the population, and levels of 20 ng/ml (50 nmol/liter) cover the requirements of at least 97.5% of the population."
+        },
+        {
+          "where": "Argeros 2025, Hypertension, doi:10.1161/HYPERTENSIONAHA.125.25129, PMC12529988, limitations",
+          "text": "Hypomagnesemia and normomagnesemia categories were determined by studies based on reported c[riteria]"
+        }
+      ],
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "vitamin_d": {
+          "deficient": "inclusion criterion or baseline mean 25(OH)D < 50 nmol/L (20 ng/mL)",
+          "replete": "baseline mean 25(OH)D >= 50 nmol/L ('mostly non-deficient')"
+        },
+        "magnesium": {
+          "deficient": "hypomagnesaemia by the trial's own definition (laboratory references differ)"
+        }
+      }
     },
     "match_rules": {
       "value": {
@@ -69,9 +127,19 @@
         "borrow_neighbour_node": -1,
         "disease_population": "never used for a healthy node or for another disease"
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09; ideal, Population ('Subgroup differences should be used only when the interaction test is significant and was pre-specified') and Axis 1 table (population differs: -1)",
-      "note": "Corrects the first draft, which gave -1 to an overall estimate applied to a subgroup (contradicting the mixed-population rule). Consequence: the ideal's creatine lean mass men A / women ? holds only if the review reports a credible sex interaction; otherwise both read the overall +0.68 kg (C). M1 checks."
+      "note": "Corrects the first draft, which gave -1 to an overall estimate applied to a subgroup (contradicting the mixed-population rule). Consequence: the ideal's creatine lean mass men A / women ? holds only if the review reports a credible sex interaction; otherwise both read the overall +0.68 kg (C). M1 checks.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "mixed_population_containing_node": 0,
+        "subgroup_estimate_used_when": "the review reports the interaction test as significant (p < 0.05) and the subgroup analysis as pre-specified",
+        "no_credible_subgroup_difference": "the overall estimate applies to every subgroup node, no downgrade",
+        "direct_evidence_sufficient_when": "the node has an index review, or at least 2 direct trials",
+        "borrow_neighbour_node": -1,
+        "disease_population": "never used for a healthy node or for another disease"
+      }
     },
     "starter_nodes": {
       "value": {
@@ -150,9 +218,87 @@
           }
         ]
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal, Examples 1-3 (the population rows of each worked example)",
-      "note": "Axes not listed on a node are 'mixed'. These are the nodes the golden grades (M1) are written for; more nodes are added per ingredient."
+      "note": "Axes not listed on a node are 'mixed'. These are the nodes the golden grades (M1) are written for; more nodes are added per ingredient.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "creatine": [
+          {
+            "id": "adult_trained_male",
+            "sex": "male",
+            "training": "resistance_trained",
+            "age_band": "adult_18_54",
+            "health": "healthy"
+          },
+          {
+            "id": "adult_trained_female",
+            "sex": "female",
+            "training": "resistance_trained",
+            "age_band": "adult_18_54",
+            "health": "healthy"
+          },
+          {
+            "id": "adult_untrained",
+            "sex": "mixed",
+            "training": "untrained",
+            "age_band": "adult_18_54",
+            "health": "healthy"
+          },
+          {
+            "id": "older_trained",
+            "sex": "mixed",
+            "training": "resistance_trained",
+            "age_band": "adult_55_64",
+            "health": "healthy"
+          }
+        ],
+        "vitamin_d": [
+          {
+            "id": "adult_replete",
+            "age_band": "adult_18_54",
+            "nutrient_status": "replete",
+            "health": "healthy"
+          },
+          {
+            "id": "adult_deficient",
+            "age_band": "adult_18_54",
+            "nutrient_status": "deficient",
+            "health": "healthy"
+          },
+          {
+            "id": "older_replete",
+            "age_band": "older_65_plus",
+            "nutrient_status": "replete",
+            "health": "healthy"
+          }
+        ],
+        "magnesium": [
+          {
+            "id": "adult_normotensive_replete",
+            "nutrient_status": "replete",
+            "health": "healthy"
+          },
+          {
+            "id": "adult_hypertensive",
+            "nutrient_status": "mixed",
+            "health": "condition",
+            "condition": "hypertension"
+          },
+          {
+            "id": "adult_hypomagnesaemic",
+            "nutrient_status": "deficient",
+            "health": "mixed"
+          },
+          {
+            "id": "older_adult",
+            "age_band": "older_65_plus",
+            "nutrient_status": "mixed",
+            "health": "healthy"
+          }
+        ]
+      }
     }
   }
 }

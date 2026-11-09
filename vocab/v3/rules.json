@@ -1,73 +1,115 @@
 {
   "vocab": "v3_rules",
-  "version": "0.1-draft",
+  "version": "1.0-signed-2026-11-09",
   "doc": "docs/V3.md §4 steps 5-8 and §8. Every threshold v3 grades with lives here and nowhere else. Item format and sign-off: vocab/v3/README.md. 'ideal' = docs/Supplement grading method.md.",
   "items": {
     "certainty.start.rct": {
       "value": "high",
-      "status": "proposal",
-      "source": "ideal, Axis 1: 'The starting point is high when there are meta-analyses or randomised trials'"
+      "status": "signed",
+      "source": "ideal, Axis 1: 'The starting point is high when there are meta-analyses or randomised trials'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "high"
     },
     "certainty.start.observational": {
       "value": "low",
-      "status": "proposal",
-      "source": "ideal, Axis 1"
+      "status": "signed",
+      "source": "ideal, Axis 1",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "low"
     },
     "certainty.start.adopt_review_grade": {
       "value": true,
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal, Axis 1: 'If a recent review with a GRADE table exists for the same outcome, its certainty is adopted as the starting point'",
-      "note": "Only from a review that passes review.quality_gate (V3 §3). The adopted rating is recorded as adopted, never as ours."
+      "note": "Only from a review that passes review.quality_gate (V3 §3). The adopted rating is recorded as adopted, never as ours.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": true
     },
     "certainty.rob.high_risk_weight_share": {
       "value": 0.5,
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal, Axis 1 table: 'More than 50% of the meta-analysis weight comes from high-risk trials (RoB 2 computed in code)' -> -1",
-      "note": "Strictly greater than. RoB 2 overall judgment 'high' only; 'some concerns' does not count."
+      "note": "Strictly greater than. RoB 2 overall judgment 'high' only; 'some concerns' does not count.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 0.5
     },
     "certainty.inconsistency.i2_threshold": {
       "value": 0.6,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: 'I^2 > 60% with no subgroup explanation' -> -1"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: 'I^2 > 60% with no subgroup explanation' -> -1",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 0.6
     },
     "certainty.inconsistency.i2_definition": {
       "value": "q_based",
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09. (Q-df)/Q as most published reviews print it (RevMan) and pipeline.meta_effects.i_squared computes; on BCG 92.12 % vs metafor's tau^2-based 92.22 % (tests/test_v3_primitives.py)",
-      "note": "Comparable with the reviews v3 builds on."
+      "note": "Comparable with the reviews v3 builds on.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "q_based"
     },
     "certainty.inconsistency.opposite_directions": {
       "value": "at least one trial CI entirely above 0 and another entirely below 0",
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09, defining the ideal's 'estimates in opposite directions' (Axis 1 table)",
-      "note": "Opposite point estimates happen by chance in any null pool, so they do not count. -1 for inconsistency either way, not stacked with I^2 > 60 %."
+      "note": "Opposite point estimates happen by chance in any null pool, so they do not count. -1 for inconsistency either way, not stacked with I^2 > 60 %.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "at least one trial CI entirely above 0 and another entirely below 0"
     },
     "certainty.imprecision.ois_participants": {
       "value": 400,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: 'Total N < 400 ... -1'"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: 'Total N < 400 ... -1'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 400
     },
     "certainty.imprecision.ci_rule": {
       "value": "ci_crosses_category_boundary",
-      "status": "proposal",
-      "source": "Founder choice 2026-11-09. GRADE imprecision guidance for threshold-based ratings (2021); citation to be opened and quoted before signing",
-      "note": "-1 when the CI crosses 0.5 M or M (it spans more than one magnitude category). Combined with the participant rules by taking the worse, never the sum: -1 (CI crossing or N < 400), -2 (N < 100 or a single trial). With the magnitude partition, 'CI holds both 0 and M' would only fire on 'uncertain', so it was rejected as redundant. May lower some of the ideal's example letters (e.g. creatine lean mass in men, if its CI dips below 1 kg); M1 checks."
+      "status": "signed",
+      "source": "Founder choice 2026-11-09. GRADE Handbook 5.2.4.1 (quoted): rate down when the CI crosses the threshold used for the decision; v3's thresholds are the magnitude category boundaries 0.5 M and M. (GRADE Guidance 34, Zeng 2022, could not be opened.)",
+      "note": "-1 when the CI crosses 0.5 M or M (it spans more than one magnitude category). Combined with the participant rules by taking the worse, never the sum: -1 (CI crossing or N < 400), -2 (N < 100 or a single trial). With the magnitude partition, 'CI holds both 0 and M' would only fire on 'uncertain', so it was rejected as redundant. May lower some of the ideal's example letters (e.g. creatine lean mass in men, if its CI dips below 1 kg); M1 checks.",
+      "quotes": [
+        {
+          "where": "GRADE Handbook (updated October 2013), https://gdt.gradepro.org/app/handbook/handbook.html, 5.2.4.1 'Imprecision in guidelines'",
+          "text": "If the answer is yes (i.e. the CI crosses the threshold), rate down for imprecision irrespective of where the point estimate and CI lie."
+        }
+      ],
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "ci_crosses_category_boundary"
     },
     "certainty.imprecision.very_serious_participants": {
       "value": 100,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: 'Total N < 100 or a single trial: -2'"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: 'Total N < 100 or a single trial: -2'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 100
     },
     "certainty.imprecision.single_trial_levels": {
       "value": -2,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: 'a single trial: -2'"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: 'a single trial: -2'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": -2
     },
     "certainty.imprecision.affects_magnitude": {
       "value": false,
-      "status": "proposal",
+      "status": "signed",
       "source": "docs/V3.md §2 P5(c)",
-      "note": "Imprecision lowers certainty only. The magnitude category reads the CI only through its own 'uncertain' rule, so a wide CI is not penalised twice."
+      "note": "Imprecision lowers certainty only. The magnitude category reads the CI only through its own 'uncertain' rule, so a wide CI is not penalised twice.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": false
     },
     "certainty.indirectness.form": {
       "value": {
@@ -76,80 +118,136 @@
         "rule_b": "excluded",
         "rule_c": -1
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal, Form: rules (a) at most one level, (b) no extrapolation, (c) dose adjustment or a downgrade",
-      "note": "Which rule applies to which form is vocab/v3/forms.json."
+      "note": "Which rule applies to which form is vocab/v3/forms.json.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "same_molecule": 0,
+        "rule_a": -1,
+        "rule_b": "excluded",
+        "rule_c": -1
+      }
     },
     "certainty.indirectness.dose_below_min": {
       "value": -1,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: 'Dose below the trials' minimum: -1'"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: 'Dose below the trials' minimum: -1'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": -1
     },
     "certainty.indirectness.dose_below_half_min": {
       "value": "very_low",
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal, Axis 1 table: 'Below 50% of the minimum: very low certainty'",
-      "note": "Sets the level, not a decrement."
+      "note": "Sets the level, not a decrement.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "very_low"
     },
     "certainty.indirectness.dose_above_max": {
       "value": "no_extra_credit_safety_lane",
-      "status": "proposal",
-      "source": "ideal, Dose: 'Above the maximum, there is no extra efficacy credit and the relevant limit becomes the safety one'"
+      "status": "signed",
+      "source": "ideal, Dose: 'Above the maximum, there is no extra efficacy credit and the relevant limit becomes the safety one'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "no_extra_credit_safety_lane"
     },
     "certainty.indirectness.dose_flat_curve": {
       "value": "dose ignored only when a published review states no dose-response (quoted); never inferred by v3",
-      "status": "proposal",
-      "source": "Founder choice 2026-11-09; ideal, Dose ('If the dose-response curve is flat, dose does not scale the grade'; e.g. Argeros 2025, magnesium and BP)",
-      "note": "'No detectable trend' across a handful of trials usually means too little data, not a flat curve."
+      "status": "signed",
+      "source": "Founder choice 2026-11-09; ideal, Dose. Example of a qualifying statement: Argeros 2025 (quoted)",
+      "note": "'No detectable trend' across a handful of trials usually means too little data, not a flat curve.",
+      "quotes": [
+        {
+          "where": "Argeros 2025, Hypertension, doi:10.1161/HYPERTENSIONAHA.125.25129, PMC12529988, abstract",
+          "text": "We found no dose-response relationship between magnesium and BP changes (all P ≥0.20)."
+        }
+      ],
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "dose ignored only when a published review states no dose-response (quoted); never inferred by v3"
     },
     "certainty.indirectness.population_mismatch": {
       "value": -1,
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal, Axis 1 table: 'User node differs from the trial population' -> -1",
-      "note": "How nodes match: vocab/v3/nodes.json match_rules."
+      "note": "How nodes match: vocab/v3/nodes.json match_rules.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": -1
     },
     "certainty.publication_bias.egger_alpha": {
       "value": 0.1,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: 'Egger p < 0.10 with k >= 10'"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: 'Egger p < 0.10 with k >= 10'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 0.1
     },
     "certainty.publication_bias.egger_min_k": {
       "value": 10,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table"
+      "status": "signed",
+      "source": "ideal, Axis 1 table",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 10
     },
     "certainty.funding_bias.maker_funded_share": {
       "value": 0.7,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: 'more than 70% of small trials funded by the manufacturer with no large independent trial' -> -1"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: 'more than 70% of small trials funded by the manufacturer with no large independent trial' -> -1",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 0.7
     },
     "certainty.funding_bias.small_trial_max_n": {
       "value": {
         "small_below": 100,
         "large_at": 400
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09: reuses certainty.imprecision.very_serious_participants (100) and ois_participants (400); no new number",
-      "note": "Small = fewer than 100 participants in total; large = 400 or more."
+      "note": "Small = fewer than 100 participants in total; large = 400 or more.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "small_below": 100,
+        "large_at": 400
+      }
     },
     "certainty.publication_bias.not_stacked": {
       "value": true,
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal lists publication and funding bias as one domain, -1",
-      "note": "Egger and funding together cost at most one level."
+      "note": "Egger and funding together cost at most one level.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": true
     },
     "certainty.upgrade.large_effect_rr": {
       "value": {
         "above": 2.0,
         "below": 0.5
       },
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: 'Observational evidence only: large effect (RR > 2 or < 0.5) or dose-response gradient' +1"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: 'Observational evidence only: large effect (RR > 2 or < 0.5) or dose-response gradient' +1",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "above": 2.0,
+        "below": 0.5
+      }
     },
     "certainty.upgrade.rct_allowed": {
       "value": false,
-      "status": "proposal",
-      "source": "ideal, Axis 1 table: upgrades for observational evidence only"
+      "status": "signed",
+      "source": "ideal, Axis 1 table: upgrades for observational evidence only",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": false
     },
     "magnitude.order": {
       "value": [
@@ -159,9 +257,18 @@
         "trivial",
         "uncertain"
       ],
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09: a clean partition checked top to bottom, first match wins (the ideal's categories overlap, docs/V3.md §3)",
-      "note": "Rules per category: magnitude.rules."
+      "note": "Rules per category: magnitude.rules.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": [
+        "large",
+        "small",
+        "null",
+        "trivial",
+        "uncertain"
+      ]
     },
     "magnitude.rules": {
       "value": {
@@ -173,18 +280,35 @@
         "harm_flag": "estimate <= -M and CI upper bound < 0: category as above (null) plus a 'harm' flag for the safety lane",
         "ratio_scale": "yes/no outcomes: the same rules on the log-RR scale, benefit-positive, M = -ln(rr_benefit)"
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09, replacing the ideal's overlapping Axis 2 definitions (docs/V3.md §3)",
-      "note": "M = the outcome's MID (vocab/v3/mids.json) on the benefit-positive scale. Checked on the ideal's continuous examples: creatine lean mass +0.68 kg small (C), men +1.46 kg large (A), magnesium BP hypertensive -2.96 mmHg small (D at Low), hypomagnesaemia -5.97 large (C at Low), memory SMD 0.31 small (C). The respiratory-infection example OR 0.94 (0.88-1.00) touches 1.00 and reads null (F at Moderate), not the ideal's D: a boundary case set by the rounding of a published CI."
+      "note": "M = the outcome's MID (vocab/v3/mids.json) on the benefit-positive scale. Checked on the ideal's continuous examples: creatine lean mass +0.68 kg small (C), men +1.46 kg large (A), magnesium BP hypertensive -2.96 mmHg small (D at Low), hypomagnesaemia -5.97 large (C at Low), memory SMD 0.31 small (C). The respiratory-infection example OR 0.94 (0.88-1.00) touches 1.00 and reads null (F at Moderate), not the ideal's D: a boundary case set by the rounding of a published CI.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "large": "estimate >= M and CI lower bound > 0",
+        "small": "0.5 M <= estimate < M and CI lower bound > 0",
+        "null": "CI lower bound <= 0 and CI upper bound < 0.5 M",
+        "trivial": "estimate < 0.5 M and CI upper bound < M",
+        "uncertain": "everything else",
+        "harm_flag": "estimate <= -M and CI upper bound < 0: category as above (null) plus a 'harm' flag for the safety lane",
+        "ratio_scale": "yes/no outcomes: the same rules on the log-RR scale, benefit-positive, M = -ln(rr_benefit)"
+      }
     },
     "magnitude.smd_fallback": {
       "value": {
         "trivial_below": 0.2,
         "large_at": 0.5
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "ideal, Axis 2 table, SMD fallback column (0.2 / 0.5)",
-      "note": "Used only when vocab/v3/mids.json gives the outcome no natural-unit MID. The table's own cut points are used (trivial below 0.2 SD, small 0.2 to 0.5, large from 0.5), not 0.5 x and 1 x a fallback MID."
+      "note": "Used only when vocab/v3/mids.json gives the outcome no natural-unit MID. The table's own cut points are used (trivial below 0.2 SD, small 0.2 to 0.5, large from 0.5), not 0.5 x and 1 x a fallback MID.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "trivial_below": 0.2,
+        "large_at": 0.5
+      }
     },
     "matrix": {
       "value": {
@@ -217,16 +341,54 @@
           "uncertain": "?"
         }
       },
-      "status": "proposal",
-      "source": "ideal, Decision matrix"
+      "status": "signed",
+      "source": "ideal, Decision matrix",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "high": {
+          "large": "A",
+          "small": "B",
+          "trivial": "D",
+          "null": "F",
+          "uncertain": "?"
+        },
+        "moderate": {
+          "large": "A",
+          "small": "C",
+          "trivial": "D",
+          "null": "F",
+          "uncertain": "?"
+        },
+        "low": {
+          "large": "C",
+          "small": "D",
+          "trivial": "D",
+          "null": "D",
+          "uncertain": "?"
+        },
+        "very_low": {
+          "large": "?",
+          "small": "?",
+          "trivial": "?",
+          "null": "?",
+          "uncertain": "?"
+        }
+      }
     },
     "labels.non_letter": {
       "value": {
         "no_clinical_evidence": "only animal or in vitro studies",
         "evidence_pending": "trials registered without results and no graded evidence"
       },
-      "status": "proposal",
-      "source": "ideal, Decision matrix: 'two more labels that are not letters'"
+      "status": "signed",
+      "source": "ideal, Decision matrix: 'two more labels that are not letters'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "no_clinical_evidence": "only animal or in vitro studies",
+        "evidence_pending": "trials registered without results and no graded evidence"
+      }
     },
     "review.quality_gate": {
       "value": {
@@ -242,18 +404,49 @@
         "max_critical_flaws_for_index": 1,
         "max_critical_flaws_to_adopt_grade": 0
       },
-      "status": "proposal",
-      "source": "Founder choice 2026-11-09. AMSTAR 2 critical domains and rating (Shea et al. BMJ 2017;358:j4008: items 2, 4, 7, 9, 11, 13, 15; 'critically low' = more than one critical flaw); item wording and rating rule to be quoted from the paper before signing",
-      "note": "0 critical flaws: may be the index review and its GRADE is adopted as the starting certainty. 1: may be the index, estimate used, certainty rated by us from High. 2 or more ('critically low'): never the index, concordance only. Only the 7 critical items are scored (one short call per review). Not stricter because many pre-2018 supplement reviews registered no protocol."
+      "status": "signed",
+      "source": "Founder choice 2026-11-09. AMSTAR 2 (Shea et al. BMJ 2017;358:j4008), critical domains and rating rule quoted from PMC5833365",
+      "note": "0 critical flaws: may be the index review and its GRADE is adopted as the starting certainty. 1: may be the index, estimate used, certainty rated by us from High. 2 or more ('critically low'): never the index, concordance only. Only the 7 critical items are scored (one short call per review). Not stricter because many pre-2018 supplement reviews registered no protocol.",
+      "quotes": [
+        {
+          "where": "Shea BJ et al. BMJ 2017;358:j4008, doi:10.1136/bmj.j4008, PMC5833365, Box 1 'AMSTAR 2 critical domains'",
+          "text": "Protocol registered before commencement of the review (item 2); Adequacy of the literature search (item 4); Justification for excluding individual studies (item 7); Risk of bias from individual studies being included in the review (item 9); Appropriateness of meta-analytical methods (item 11); Consideration of risk of bias when interpreting the results of the review (item 13); Assessment of presence and likely impact of publication bias (item 15)"
+        },
+        {
+          "where": "same, Box 2 'Rating overall confidence in the results of the review'",
+          "text": "Low: One critical flaw with or without non-critical weaknesses ... Critically low: More than one critical flaw with or without non-critical weaknesses: the review has more than one critical flaw and should not be relied on to provide an accurate and comprehensive summary of the available studies"
+        }
+      ],
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "critical_items": [
+          "protocol_registered",
+          "comprehensive_search",
+          "excluded_studies_justified",
+          "rob_assessed",
+          "meta_analysis_methods_appropriate",
+          "rob_considered_in_interpretation",
+          "publication_bias_assessed"
+        ],
+        "max_critical_flaws_for_index": 1,
+        "max_critical_flaws_to_adopt_grade": 0
+      }
     },
     "review.recent_years": {
       "value": {
         "cutoff": null,
         "label_older_than_years": 5
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09",
-      "note": "No hard cut-off: the trial layer always searches for trials after the index review's search date (update rule). The search date is shown, and a review older than 5 years is labelled as such."
+      "note": "No hard cut-off: the trial layer always searches for trials after the index review's search date (update rule). The search date is shown, and a review older than 5 years is labelled as such.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "cutoff": null,
+        "label_older_than_years": 5
+      }
     },
     "review.index_selection_order": {
       "value": [
@@ -263,30 +456,51 @@
         "largest_k",
         "lowest_doi"
       ],
-      "status": "proposal",
+      "status": "signed",
       "source": "docs/V3.md §4 step 4",
-      "note": "Reviews are never pooled with each other; all non-index reviews are shown as concordance."
+      "note": "Reviews are never pooled with each other; all non-index reviews are shown as concordance.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": [
+        "passes_quality_gate",
+        "matches_node",
+        "latest_search_date",
+        "largest_k",
+        "lowest_doi"
+      ]
     },
     "override.large_trial_share_of_review_n": {
       "value": 0.5,
-      "status": "proposal",
+      "status": "signed",
       "source": "Founder choice 2026-11-09, defining the ideal's override 1 ('a single large, low-risk-of-bias trial that contradicts a meta-analysis of small trials')",
-      "note": "A trial with RoB 2 overall 'low', at least 0.5 x the index review's total participants, whose CI excludes the review's estimate, sends the group to human review. It never changes a letter by itself, so the trigger is liberal on purpose."
+      "note": "A trial with RoB 2 overall 'low', at least 0.5 x the index review's total participants, whose CI excludes the review's estimate, sends the group to human review. It never changes a letter by itself, so the trigger is liberal on purpose.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 0.5
     },
     "override.signoff_level_change": {
       "value": 1,
-      "status": "proposal",
-      "source": "ideal, override 2: 'A grade that changes by one level or more is not published without human sign-off'"
+      "status": "signed",
+      "source": "ideal, override 2: 'A grade that changes by one level or more is not published without human sign-off'",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 1
     },
     "override.retraction_freezes": {
       "value": true,
-      "status": "proposal",
-      "source": "ideal, override 3"
+      "status": "signed",
+      "source": "ideal, override 3",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": true
     },
     "pooling.model": {
       "value": "reml",
-      "status": "proposal",
-      "source": "ideal, step 8: 'Random-effects meta-analysis in code'; REML as in v2 (METHOD §11)"
+      "status": "signed",
+      "source": "ideal, step 8: 'Random-effects meta-analysis in code'; REML as in v2 (METHOD §11)",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "reml"
     },
     "pooling.ci_method": {
       "value": {
@@ -294,24 +508,46 @@
         "k_2": "wald",
         "review_estimates": "published CI kept as printed"
       },
-      "status": "proposal",
-      "source": "Founder choice 2026-11-09. Hartung-Knapp with the ad hoc variance floor (never below the random-effects Wald variance): Roever, Knapp & Friede, BMC Med Res Methodol 2015; to be quoted before signing",
-      "note": "pipeline.meta_effects.hartung_knapp_variance already applies this floor by default (truncate=True: scale = max(1, q)); tests/test_v3_primitives.py checks it on a set where the floor binds. Only for pools v3 computes (review updates, groups without a review)."
+      "status": "signed",
+      "source": "Founder choice 2026-11-09. Hartung-Knapp with the ad hoc modification q* = max{1, q} (Röver, Knapp & Friede 2015, quoted)",
+      "note": "pipeline.meta_effects.hartung_knapp_variance already applies this floor by default (truncate=True: scale = max(1, q)); tests/test_v3_primitives.py checks it on a set where the floor binds. Only for pools v3 computes (review updates, groups without a review).",
+      "quotes": [
+        {
+          "where": "Röver C, Knapp G, Friede T. BMC Med Res Methodol 2015;15:99, doi:10.1186/s12874-015-0091-1, PMC4647507, section 'modified Knapp-Hartung (mKH) method'",
+          "text": "q may in fact also turn out arbitrarily small, and if q < z(1−α/2)/t(k−1);(1−α/2), then the modified interval will be shorter than the normal one, which may be considered counter-intuitive. A simple ad hoc modification to the procedure results from defining q⋆ = max{1, q} and using q⋆ instead of q to construct confidence intervals and tests. This will ensure a more conservative procedure."
+        }
+      ],
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "k_ge_3": "hartung_knapp_adhoc",
+        "k_2": "wald",
+        "review_estimates": "published CI kept as printed"
+      }
     },
     "validation.repool_tolerance_sd": {
       "value": 0.05,
-      "status": "proposal",
-      "source": "docs/V3.md §5 item 2"
+      "status": "signed",
+      "source": "docs/V3.md §5 item 2",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 0.05
     },
     "validation.gold_number_agreement": {
       "value": 0.9,
-      "status": "proposal",
-      "source": "docs/V3.md §5 item 1"
+      "status": "signed",
+      "source": "docs/V3.md §5 item 1",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 0.9
     },
     "validation.gold_rob_agreement": {
       "value": 0.8,
-      "status": "proposal",
-      "source": "docs/V3.md §5 item 1"
+      "status": "signed",
+      "source": "docs/V3.md §5 item 1",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": 0.8
     }
   }
 }

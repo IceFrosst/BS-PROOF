@@ -205,6 +205,17 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-11-09 | **v3 rules signed** (founder): 55 of 56 items in `vocab/v3/`; locked by `signed_value`. Items that rest on outside sources now carry verbatim quotes:
+- GRADE Handbook 25 % default and the "CI crosses the threshold" rule;
+- AMSTAR 2 Boxes 1–2;
+- BPLTTC 2021;
+- Röver 2015 q* = max{1, q};
+- Ross 2011 (IOM) 50 nmol/L;
+- Kreider 2022, with its industry ties noted;
+- Tripkovic 2012: the D3 advantage was lost with daily dosing, so −1 stands, with the nuance shown;
+- Argeros 2025: no dose-response, all P ≥ 0.20.
+
+Not opened: Guyatt 2011 and GRADE Guidance 34 (paywalled or blocked; the Handbook states the same rules). Open: `mids.json sleep_onset`. The AASM 2017 clinical-significance table could not be retrieved; the readable text gives total sleep time and WASO at 20 min and sleep efficiency at 5 %, but no number for sleep latency. |
 | 2026-11-09 | **v3 rule choices** (founder, item by item; values in `vocab/v3/`, each item's `source` and `note`).
 - **Yes/no outcomes:** an absolute MID per outcome, with RR 0.75 / 1.25 as the labelled fallback.
 - **Size categories:** a clean partition, first match wins: Large, Small, Null (CI holds 0, upper bound < 0.5 M), Trivial, Uncertain. Harm keeps F and adds a flag.

@@ -73,8 +73,14 @@ class VocabSignOff(unittest.TestCase):
         return d
 
     def test_unsigned_item_fails_closed(self):
+        def unsign(name, data):
+            if name == "rules":
+                it = data["items"]["certainty.imprecision.ois_participants"]
+                for f in ("signed_by", "signed_on", "signed_value"):
+                    it.pop(f, None)
+                it["status"] = "proposal"
         with self.assertRaises(vocab.UnsignedRule):
-            vocab.require_signed("rules", "certainty.imprecision.ois_participants")
+            vocab.require_signed("rules", "certainty.imprecision.ois_participants", self._write(unsign))
         with self.assertRaises(vocab.UnsignedRule):
             vocab.require_signed("rules", "no.such.item")
 
