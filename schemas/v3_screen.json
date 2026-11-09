@@ -1,0 +1,6 @@
+{"type":"object","required":["include","reason","outcome_ids","evidence_span"],"additionalProperties":false,
+"properties":{
+"include":{"type":["boolean","null"]},
+"reason":{"type":"string","enum":["sr_ma_of_rcts","not_systematic_review_or_meta_analysis","no_randomised_trials","not_this_ingredient_alone","not_oral_supplementation","not_humans","no_pooled_result","other"]},
+"outcome_ids":{"type":"array","items":{"type":"string"}},
+"evidence_span":{"type":["string","null"]}}}

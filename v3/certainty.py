@@ -24,7 +24,8 @@ class Evidence:
     rob_high_weight_share: Optional[float] = None
     egger_p: Optional[float] = None
     funding: Optional[dict] = None               # {"small_maker_funded_share": x, "large_independent_trial": bool}
-    form_rule: str = "reference"                 # reference | same_molecule | own | rule_a | rule_b | rule_c
+    form_rule: str = "reference"                 # reference | same_molecule | own | rule_a | rule_b | rule_c | unknown
+    review_quality_unknown: bool = False         # the index review's AMSTAR 2 domains were not assessed
     dose: Optional[dict] = None                  # {"product": x, "trial_min": y} in active units
     population_match: str = "same"               # same | contains | disjoint
     observational_rr: Optional[float] = None      # for the large-effect upgrade
@@ -64,6 +65,8 @@ def _indirectness(ev: Evidence, r: Rating, vocab_dir) -> int:
     form = rules.rule("certainty.indirectness.form", vocab_dir)
     if ev.form_rule in ("reference", "same_molecule", "own"):
         pass
+    elif ev.form_rule == "unknown":
+        r.not_assessed.append(("indirectness: form", "the review does not state the forms pooled"))
     elif ev.form_rule == "rule_b":
         r.excluded = "form rule (b): another molecule or prodrug, graded only on its own trials"
     elif ev.form_rule in ("rule_a", "rule_c"):
@@ -130,6 +133,8 @@ def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
     start, changes = _start(ev, vocab_dir)
     r = Rating(level=LEVELS[start], changes=changes)
     down = 0
+    if ev.review_quality_unknown:
+        r.not_assessed.append(("review quality (AMSTAR 2)", "critical domains not assessed"))
 
     if ev.adopted_grade is None:
         # risk of bias

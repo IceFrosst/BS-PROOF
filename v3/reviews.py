@@ -1,0 +1,307 @@
+"""
+Review layer, deterministic part (docs/V3.md §4 step 4, §11). NO MODEL.
+
+Takes what the review agents copied (V3F / V3FR results, V3A AMSTAR answers)
+and decides, in code:
+  verify      every result's quote is in the review text and holds its numbers
+  reconcile   a result is kept only when both readers printed the same numbers
+              and agree on what it is (CLAUDE.md invariant 9: never merged)
+  amstar      critical flaws counted from the seven answers
+  grades      per (outcome, node): the result each review offers the node, the
+              index review (v3.selection), and the letter (v3.grade)
+Every refusal is kept with its reason.
+"""
+from __future__ import annotations
+
+import calendar
+import re
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Optional
+
+from v3 import grade as grading
+from v3 import nodes, rules, selection
+from v3.certainty import Evidence
+
+# --------------------------------------------------------------------------- text
+
+_DASHES = dict.fromkeys(map(ord, "−–—‐‑"), "-")
+
+
+def norm(text: str) -> str:
+    """Whitespace, minus signs and the middle-dot decimal (Lancet) normalised."""
+    t = (text or "").translate(_DASHES).replace("·", ".").replace(" ", " ")
+    return re.sub(r"\s+", " ", t).strip().lower()
+
+
+def _number_in(value: float, quote: str) -> bool:
+    """The number as printed, sign included: '0.68', '−5.97', '1·04', '.94'. A hyphen
+    between two digits is a range ('0.26-1.11'), never a minus sign."""
+    q = re.sub(r"(\d)\s*-\s*(?=\d)", r"\1 to ", norm(quote))
+    for tok in re.findall(r"-?\d*\.?\d+", q):
+        try:
+            if abs(float(tok) - value) < 1e-9:
+                return True
+        except ValueError:
+            pass
+    return False
+
+
+NUMBER_FIELDS = ("estimate", "ci_low", "ci_high")
+
+
+def verify(result: dict, text: str) -> list[str]:
+    """Reasons to refuse a result; empty means its quote and numbers check out."""
+    out = []
+    quote = result.get("quote")
+    if not quote:
+        return ["no quote"]
+    if norm(quote) not in norm(text):
+        out.append("quote not found in the review text")
+    for f in NUMBER_FIELDS:
+        v = result.get(f)
+        if v is None:
+            out.append(f"{f} missing")
+        elif not _number_in(v, quote):
+            out.append(f"{f} {v} not in the quote")
+    return out
+
+
+# --------------------------------------------------------------------- reconcile
+
+IDENTITY = ("outcome_id", "effect_type", "is_subgroup")
+AGREE = ("k", "n", "i2_percent", "convention", "grade", "control_events", "control_total",
+         "interaction_p", "prespecified", "subgroup_split", "ingredient_alone")
+
+
+def _key(r: dict):
+    return (r.get("outcome_id"), r.get("effect_type"),
+            r.get("estimate"), r.get("ci_low"), r.get("ci_high"))
+
+
+def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[tuple[dict, str]]]:
+    """Keep a result only when both readers printed it identically; any disagreement
+    on a field that changes the grade refuses it (no averaging, no 'pick one')."""
+    by_key = {}
+    for r in second:
+        by_key.setdefault(_key(r), []).append(r)
+    kept, refused = [], []
+    for r in first:
+        twins = by_key.get(_key(r), [])
+        if not twins:
+            refused.append((r, "second reader did not report these numbers"))
+            continue
+        other = twins.pop(0)
+        diff = [f for f in AGREE if r.get(f) != other.get(f)]
+        pop_diff = [a for a in nodes.AXES if (r.get("population") or {}).get(a) != (other.get("population") or {}).get(a)]
+        if diff or pop_diff:
+            refused.append((r, "readers disagree on " + ", ".join(diff + [f"population.{a}" for a in pop_diff])))
+            continue
+        kept.append(r)
+    return kept, refused
+
+
+# ------------------------------------------------------------------------ AMSTAR
+
+CRITICAL = ("protocol_registered", "comprehensive_search", "excluded_studies_justified", "rob_assessed",
+            "meta_analysis_methods_appropriate", "rob_considered_in_interpretation",
+            "publication_bias_assessed")
+
+
+def amstar_flaws(items: Optional[dict]) -> Optional[int]:
+    """Critical flaws = critical domains answered 'no'. None when any is not assessed."""
+    gate = rules.rule("review.quality_gate")
+    if set(gate["critical_items"]) != set(CRITICAL):
+        raise ValueError("review.quality_gate critical items changed; update v3.reviews.CRITICAL")
+    if not items:
+        return None
+    answers = [(items.get(k) or {}).get("answer") for k in CRITICAL]
+    if any(a is None for a in answers):
+        return None
+    return sum(a == "no" for a in answers)
+
+
+# ---------------------------------------------------------------- search date
+
+_MONTHS = {m.lower(): i for i, m in enumerate(calendar.month_name) if m}
+_MONTHS.update({m.lower(): i for i, m in enumerate(calendar.month_abbr) if m})
+
+
+def search_date(text: Optional[str]) -> Optional[str]:
+    """The END of the search: the LATEST date the words name ('between May 1, 2020 and
+    April 30, 2024' -> 2024-04-30), and for a month or year alone its last day ('until
+    May 2022' -> 2022-05-31; '2021' -> 2021-12-31). None if no date is named."""
+    if not text:
+        return None
+    t = norm(text)
+    months = "|".join(sorted(_MONTHS, key=len, reverse=True))
+    found, spans = [], []
+    for m in re.finditer(rf"(\d{{1,2}})(?:st|nd|rd|th)? ({months})\.? (\d{{4}})", t):
+        found.append(date(int(m.group(3)), _MONTHS[m.group(2)], int(m.group(1)))); spans.append(m.span())
+    for m in re.finditer(rf"({months})\.? (\d{{1,2}}),? (\d{{4}})", t):
+        found.append(date(int(m.group(3)), _MONTHS[m.group(1)], int(m.group(2)))); spans.append(m.span())
+    for m in re.finditer(rf"({months})\.? (\d{{4}})", t):
+        if any(a <= m.start() < b for a, b in spans):
+            continue
+        y, mo = int(m.group(2)), _MONTHS[m.group(1)]
+        found.append(date(y, mo, calendar.monthrange(y, mo)[1])); spans.append(m.span())
+    for m in re.finditer(r"\b(19\d{2}|20\d{2})\b", t):
+        if not any(a <= m.start() < b for a, b in spans):
+            found.append(date(int(m.group(1)), 12, 31))
+    return max(found).isoformat() if found else None
+
+
+# ------------------------------------------------------------------------ grades
+
+@dataclass
+class ReviewFacts:
+    id: str                         # DOI or PMID
+    title: str
+    text_tier: str                  # full_text | abstract_only
+    search_date: Optional[str]      # ISO
+    critical_flaws: Optional[int]
+    results: list                   # reconciled, verified result dicts
+    refused: list = field(default_factory=list)
+
+
+@dataclass
+class NodeGrade:
+    outcome: str
+    node: str
+    record: Optional[dict]
+    index: Optional[str]
+    result: Optional[dict]
+    concordance: list
+    refused: list
+    notes: list
+
+
+def _subgroup_usable(r: dict) -> bool:
+    """D1: a by-trial subset is direct evidence (k >= 2); a within-trial split needs a
+    significant, pre-specified interaction."""
+    if not r.get("is_subgroup"):
+        return True
+    if r.get("subgroup_split") == "by_trial":
+        return nodes.direct_enough(r.get("k") or 0, has_index_review=False)
+    p = r.get("interaction_p")
+    return p is not None and p < 0.05 and r.get("prespecified") is True
+
+
+def _form_rule(ingredient: str, forms: list[str]) -> str:
+    fv = rules.item("forms", ingredient)
+    ref = fv["reference_form"]
+    if ref is None:
+        return "own"          # e.g. magnesium: pooled by elemental dose (forms.json)
+    if not forms:
+        return "unknown"
+    labels = {fid: set(fid.split("_")) for fid in fv["forms"]}
+    worst = "reference"
+    order = ["reference", "same_molecule", "rule_a", "rule_c", "unknown", "rule_b"]
+    for text in forms:
+        words = set(re.findall(r"[a-z0-9]+", norm(text)))
+        # One form whose words all appear in the text, or whose words cover the text.
+        hits = [fid for fid, lw in labels.items() if lw <= words or (words and words <= lw)]
+        hit = fv["forms"][hits[0]]["rule"] if len(hits) == 1 else "unknown"
+        if order.index(hit) > order.index(worst):
+            worst = hit
+    return worst
+
+
+def _offer(review: ReviewFacts, outcome: str, node: dict) -> tuple[Optional[dict], Optional[str], str]:
+    """The result this review offers the node: (result, node match, why not)."""
+    best, best_rank, why = None, None, "no result for this outcome"
+    rank = {"same": 0, "contains": 1, "disjoint": 2}
+    for r in review.results:
+        if r.get("outcome_id") != outcome:
+            continue
+        if r.get("ingredient_alone") is False:
+            why = "combination product (CLAUDE.md invariant 7)"
+            continue
+        if not _subgroup_usable(r):
+            why = "subgroup without a direct by-trial subset or a confirmed interaction (D1)"
+            continue
+        m = nodes.match({k: v for k, v in (r.get("population") or {}).items() if v}, node)
+        if m not in rank:
+            why = f"population {m} for this node"
+            continue
+        key = (rank[m], 0 if r.get("is_subgroup") else 1, -(r.get("k") or 0))
+        if best is None or key < best_rank:
+            best, best_rank = (r, m), key
+    return (best[0], best[1], "") if best else (None, None, why)
+
+
+def _grade_input(outcome: str, r: dict, ev: Evidence) -> tuple[Optional[grading.GradeInput], str]:
+    o = rules.item("outcomes", outcome)
+    et = r["effect_type"]
+    if et in ("RR", "OR", "HR"):
+        if o["kind"] != "binary":
+            return None, f"{et} for a continuous outcome"
+        cr = None
+        if r.get("control_events") is not None and r.get("control_total"):
+            cr = r["control_events"] / r["control_total"]
+        return grading.GradeInput(outcome, "ratio", r["estimate"], (r["ci_low"], r["ci_high"]),
+                                  ratio_type=et.lower(), control_risk=cr, event=o["event"], evidence=ev), ""
+    if et not in ("MD", "SMD"):
+        return None, f"effect type {et} is not graded"
+    if r.get("convention") is None:
+        return None, "direction convention not stated (which arm a positive value favours)"
+    sign = 1 if r["convention"] == "supplement_minus_control" else -1
+    est, lo, hi = sign * r["estimate"], sign * r["ci_low"], sign * r["ci_high"]
+    lo, hi = min(lo, hi), max(lo, hi)
+    if et == "SMD":
+        d = 1 if o["direction"] == "higher_better" else -1
+        a, b = d * lo, d * hi
+        return grading.GradeInput(outcome, "smd", d * est, (min(a, b), max(a, b)), evidence=ev), ""
+    from v3.vocab import UnsignedRule
+    try:
+        mid = rules.item("mids", outcome)
+    except UnsignedRule:
+        mid = None
+    if not isinstance(mid, dict) or mid.get("mid") is None:
+        return None, "mean difference without a signed natural-unit MID (needs an SMD)"
+    if norm(r.get("unit") or "").replace(" ", "") != norm(mid.get("unit") or "").replace(" ", ""):
+        return None, f"unit {r.get('unit')!r} differs from the MID's {mid.get('unit')!r}"
+    return grading.GradeInput(outcome, "natural", est, (lo, hi), evidence=ev), ""
+
+
+def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFacts],
+               as_of: date) -> NodeGrade:
+    offers, refused = {}, []
+    cands = []
+    for rv in reviews:
+        r, m, why = _offer(rv, outcome, node)
+        if r is None:
+            if why != "no result for this outcome":
+                refused.append((rv.id, why))
+            continue
+        offers[rv.id] = r
+        cands.append(selection.Review(rv.id, rv.critical_flaws, m, rv.search_date, r.get("k") or 0,
+                                      r.get("n"), r.get("grade")))
+    notes = ["trials newer than the index review not checked yet (trial layer, M4)"]
+    if not cands:
+        rec = grading.grade(grading.GradeInput(outcome, "smd"))
+        return NodeGrade(outcome, node["id"], rec.as_dict(), None, None, [], refused, notes)
+    sel = selection.select(cands, as_of)
+    refused += sel.refused
+    if sel.index is None:
+        rec = grading.grade(grading.GradeInput(outcome, "smd"))
+        return NodeGrade(outcome, node["id"], rec.as_dict(), None, None, [], refused, notes)
+    r = offers[sel.index.id]
+    rv = next(x for x in reviews if x.id == sel.index.id)
+    ev = Evidence(design="rct", adopted_grade=r.get("grade") if sel.adopt_grade else None,
+                  k=r.get("k") or 0, total_n=r.get("n"),
+                  i2=None if r.get("i2_percent") is None else r["i2_percent"] / 100,
+                  egger_p=r.get("egger_p"), form_rule=_form_rule(ingredient, r.get("forms") or []),
+                  population_match=sel.index.node_match, review_quality_unknown=sel.quality_unknown)
+    inp, why = _grade_input(outcome, r, ev)
+    if inp is None:
+        refused.append((rv.id, why))
+        rec = grading.grade(grading.GradeInput(outcome, "smd"))
+        return NodeGrade(outcome, node["id"], rec.as_dict(), rv.id, r, [], refused, notes)
+    rec = grading.grade(inp).as_dict()
+    if sel.age_label:
+        rec["flags"].append(sel.age_label)
+    conc = [{"review": c.id, "estimate": offers[c.id].get("estimate"),
+             "ci": [offers[c.id].get("ci_low"), offers[c.id].get("ci_high")],
+             "effect_type": offers[c.id].get("effect_type")} for c in sel.concordance if c.id in offers]
+    return NodeGrade(outcome, node["id"], rec, rv.id, r, conc, refused, notes)

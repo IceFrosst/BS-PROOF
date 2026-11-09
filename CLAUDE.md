@@ -224,6 +224,8 @@ v3/         evidence method v3 (docs/V3.md), deterministic; reaches v2 ONLY via
   magnitude.py certainty.py      size category; GRADE certainty with reasons
   nodes.py selection.py          population nodes; index review, override, update re-pool
   grade.py                       certainty x magnitude -> letter record (V3 §10)
+  reviews.py                     review facts -> verified, reconciled -> grades per node (V3 §11)
+v3_extract/ v3 model side: retrieve.py (reviews), agents.py (V3S/V3SR, V3F/V3FR, V3A), run.py
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
 app/        Next.js routes: /scan (product), /api/scan, /methodology, / (waitlist)
@@ -246,6 +248,7 @@ tests/                 vitest (TS) + Python tests; tests/e2e/ Playwright
 python3 -m pipeline.invariants
 python3 -m pipeline.selftest          # ~180 checks, offline, ~0.5 s
 python3 -m v3.vocab                   # v3 vocab: validate, list unsigned items
+.venv/bin/python -m v3_extract.run creatine --demo   # v3 from reviews: census + 3 reviews, no report
 .venv/bin/python -m pytest -q tests/  # Python tests
 
 # Pipeline (needs the .venv interpreter — bare python3 lacks httpx; a hook blocks it)
@@ -330,7 +333,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    synthesis-first rebuild with population nodes, on the `v3` branch. M0 and M1
    are done (V3 §8-9): rules signed in `vocab/v3/` (`python3 -m v3.vocab`),
    expected grades in `tests/v3_goldens/`; M2 (the grader, `v3/grade.py`)
-   is built; next is M3 (review extraction, the first v3 model calls). In v3, reviews become the primary source but invariant 6 still
+   is built; M3 (review extraction, `v3_extract/`) is built and awaits its
+   first run (`--demo` first) and the signing of `vocab/v3/outcomes.json`. In v3, reviews become the primary source but invariant 6 still
    holds in spirit: a review is never pooled as a trial or with another review.
 1. The 2026-10-15 simplification is complete and merged into `Jans_attempt`
    (`docs/history/project-log.md`, 2026-10-15 entries).

@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VOCAB_DIR = ROOT / "vocab" / "v3"
-FILES = ("rules", "nodes", "forms", "mids")
+FILES = ("rules", "nodes", "forms", "mids", "outcomes")
 STATUSES = ("proposal", "open", "signed")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 

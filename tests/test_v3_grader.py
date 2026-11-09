@@ -224,6 +224,13 @@ class Selection(unittest.TestCase):
         self.assertEqual(s.index.id, "10.1/new-one-flaw")       # same node beats contains; newer beats older
         self.assertFalse(s.adopt_grade)                           # one critical flaw: estimate yes, GRADE no
         self.assertEqual({i for i, _ in s.refused}, {"10.1/critically-low", "10.1/unassessed"})
+        self.assertFalse(s.quality_unknown)
+
+    def test_unassessed_review_only_as_a_fallback_never_adopted(self):
+        s = selection.select([R("10.1/abstract-only", None, "same", "2024-01-01", 9, grade="high")], date(2026, 11, 9))
+        self.assertEqual(s.index.id, "10.1/abstract-only")
+        self.assertTrue(s.quality_unknown)
+        self.assertFalse(s.adopt_grade)
         self.assertIsNone(s.age_label)
 
     def test_old_review_is_labelled_not_dropped(self):

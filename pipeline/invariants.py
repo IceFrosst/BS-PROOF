@@ -386,6 +386,10 @@ def ts_boundary_problems(root: Path | None = None) -> list[str]:
 
 V3_DIR = "v3"
 V3_DOOR = "v3/primitives.py"
+# The model side of v3 (docs/V3.md §11): it may reach a model, but only through
+# the adapter, and v2 code only through the same door as v3/.
+V3_EXTRACT_DIR = "v3_extract"
+V3_EXTRACT_MODEL_DOOR = {"bsproof.claude_adapter"}
 V2_ROOTS = ("pipeline", "sources", "vocab", "workers", "run_pipeline", "scripts",
             ADAPTER_PACKAGE) + MODEL_MODULES
 
@@ -432,7 +436,11 @@ def v3_import_problems(root: Path | None = None) -> list[str]:
 
     out: list[str] = []
     used: set[str] = set()
-    for p in sorted(base.rglob("*.py")):
+    files = sorted(base.rglob("*.py"))
+    ext = root / V3_EXTRACT_DIR
+    if ext.exists():
+        files += sorted(ext.rglob("*.py"))
+    for p in files:
         if "__pycache__" in p.parts:
             continue
         rel = p.relative_to(root).as_posix()
@@ -441,6 +449,8 @@ def v3_import_problems(root: Path | None = None) -> list[str]:
         except SyntaxError:
             continue  # already reported by import_problems
         for mod, lineno in hits:
+            if rel.startswith(V3_EXTRACT_DIR + "/") and mod in V3_EXTRACT_MODEL_DOOR:
+                continue
             if rel != V3_DOOR:
                 out.append(f"{rel}:{lineno}: imports v2 module `{mod}` -- v3 reaches v2 "
                            f"only through {V3_DOOR} (docs/V3.md §4)")

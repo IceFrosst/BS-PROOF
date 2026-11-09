@@ -35,6 +35,7 @@ class Selection:
     concordance: list = field(default_factory=list)
     refused: list = field(default_factory=list)   # (review id, reason)
     age_label: Optional[str] = None
+    quality_unknown: bool = False                 # index chosen without an AMSTAR 2 assessment
 
 
 def select(reviews: Sequence[Review], as_of: date, vocab_dir=None) -> Selection:
@@ -42,24 +43,36 @@ def select(reviews: Sequence[Review], as_of: date, vocab_dir=None) -> Selection:
     order = rules.rule("review.index_selection_order", vocab_dir)
     if order != ["passes_quality_gate", "matches_node", "latest_search_date", "largest_k", "lowest_doi"]:
         raise ValueError("review.index_selection_order changed; update v3.selection.select")
-    ok, refused = [], []
+    ok, unassessed, refused = [], [], []
     for r in reviews:
         if r.critical_flaws is None:
-            refused.append((r.id, "AMSTAR 2 critical domains not assessed"))
+            if r.node_match in NODE_RANK:
+                unassessed.append(r)
+            else:
+                refused.append((r.id, f"population {r.node_match} for this node"))
         elif r.critical_flaws > gate["max_critical_flaws_for_index"]:
             refused.append((r.id, f"{r.critical_flaws} critical flaws (critically low)"))
         elif r.node_match not in NODE_RANK:
             refused.append((r.id, f"population {r.node_match} for this node"))
         else:
             ok.append(r)
+    quality_unknown = False
+    if not ok and unassessed:
+        # Founder 2026-11-09 (unknown facts -> incomplete): a review whose AMSTAR 2
+        # domains could not be assessed may be the index only when no assessed
+        # review qualifies; its GRADE is never adopted and the grade is incomplete.
+        ok, quality_unknown = unassessed, True
+    elif unassessed:
+        refused.extend((r.id, "AMSTAR 2 not assessed; an assessed review qualifies") for r in unassessed)
     if not ok:
         return Selection(None, False, [r for r in reviews], refused)
     ok.sort(key=lambda r: (NODE_RANK[r.node_match],
                            -(date.fromisoformat(r.search_date).toordinal() if r.search_date else 0),
                            -r.k, r.id))
     idx = ok[0]
-    adopt = (idx.grade is not None and idx.critical_flaws <= gate["max_critical_flaws_to_adopt_grade"])
-    sel = Selection(idx, adopt, [r for r in reviews if r is not idx], refused)
+    adopt = (not quality_unknown and idx.grade is not None
+             and idx.critical_flaws <= gate["max_critical_flaws_to_adopt_grade"])
+    sel = Selection(idx, adopt, [r for r in reviews if r is not idx], refused, quality_unknown=quality_unknown)
     label_years = rules.rule("review.recent_years", vocab_dir)["label_older_than_years"]
     if idx.search_date:
         years = (as_of - date.fromisoformat(idx.search_date)).days / 365.25

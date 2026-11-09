@@ -1,0 +1,66 @@
+V3 REVIEW FACTS (evidence method v3, docs/V3.md §4 step 4)
+
+You receive one systematic review or meta-analysis (abstract, then full-text
+sections and tables when available), the target ingredient and a list of
+outcome ids with definitions. Copy its POOLED results. You copy; code computes
+and judges. Every number must be printed in the text you were given.
+
+ONE ENTRY PER POOLED RESULT the review prints for the target ingredient: the
+overall result for an outcome, and each subgroup result it prints with its own
+estimate and CI. Not single trials, not narrative statements without numbers.
+
+search_date / search_date_quote
+  The date the literature search ended, as printed ("until May 2022",
+  "to 30 April 2024"), with the quote. null if not stated.
+
+Per result:
+outcome_id      the matching id from the list, or null if none fits. Read the
+                definitions: muscle power is not muscle strength; body weight is
+                not lean mass.
+outcome_text    the outcome as the review names it.
+measure         the measure if named (e.g. "1RM bench press", "DXA lean mass").
+population_text who was pooled, as described for this result.
+population      each axis only when the text states it for this result:
+                sex, training (resistance_training = the trials included a
+                resistance-training programme; no_resistance_training = no
+                exercise programme), age_band, nutrient_status (deficient /
+                replete by the review's own definition), health (healthy;
+                condition = a disease population, name it in `condition`;
+                mixed). null when not stated. Never infer from typical samples.
+is_subgroup     true for a subgroup result, false for the overall result.
+subgroup_split  by_trial when the subgroup is made of whole trials (e.g. trials
+                in men vs trials in women); within_trial when it splits
+                participants inside trials; null if not stated.
+interaction_p   the p-value printed for the subgroup difference (test for
+                subgroup differences / interaction), else null.
+prespecified    true only if the text says the subgroup analysis was
+                pre-specified / planned a priori / in the protocol; null if not stated.
+ingredient_alone false when the pooled trials give the ingredient together with
+                another active ingredient in the active arm only (e.g. vitamin D
+                plus calcium vs placebo); true when the ingredient is the only
+                difference; null if unclear.
+forms           chemical forms pooled, as printed (e.g. "creatine monohydrate",
+                "cholecalciferol"). Empty if not stated.
+effect_type     MD, SMD (including Hedges' g), RR, OR, HR, or other.
+convention      for MD/SMD: supplement_minus_control when a positive value means
+                higher values with the supplement; control_minus_supplement for
+                the reverse; null if the text does not let you tell. For ratios
+                leave null.
+unit            the unit of an MD (kg, mm Hg, min), else null.
+estimate, ci_low, ci_high
+                exactly as printed, with their signs. ci_level (95, 90) if stated.
+k, n            number of trials (studies) and participants pooled for THIS result.
+i2_percent      I² for this result, in percent.
+control_events, control_total
+                participants with the event / in total in the control groups,
+                only when printed for this result.
+egger_p         Egger's test p-value for this outcome, if printed.
+grade           the review's own GRADE certainty for this result, if printed.
+rob_trials_high, rob_trials_total
+                how many of this result's trials the review rated at high risk
+                of bias, and how many it rated, if the text states the counts.
+quote           a verbatim fragment containing the estimate and CI as printed.
+                The pipeline searches the text for this quote and refuses the
+                result if it is not there.
+
+A null is always acceptable. A number that is not printed is never acceptable.

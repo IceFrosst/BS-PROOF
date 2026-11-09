@@ -10,6 +10,28 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 M3 built: reading published reviews (not run yet)
+
+New agents in `bsproof/claude_adapter.py`, each at v3.0:
+- V3S / V3SR: screening, Sonnet + Opus;
+- V3F / V3FR: review facts, two readers;
+- V3A: AMSTAR 2, with item questions quoted from Shea 2017.
+
+New code: `v3/reviews.py` (deterministic), `v3_extract/` (retrieval, agents,
+run script) and `vocab/v3/outcomes.json` (to sign). Retrieval measured with no
+model: creatine 114 candidate reviews; vitamin D with outcome terms 410.
+
+Found and fixed:
+- wanted vs unwanted events;
+- sign check;
+- form substring matching;
+- the OR-ed outcome terms;
+- the search-date start-vs-end bug, which a test had been written to match.
+
+Gates green, pytest 379 passed.
+
+---
+
 ## 2026-11-09 — v3 grader choices settled
 
 Signed:

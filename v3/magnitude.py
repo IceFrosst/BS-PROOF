@@ -56,8 +56,15 @@ def or_to_rr(odds_ratio: float, acr: float) -> float:
     return odds_ratio / (1 - acr * (1 - odds_ratio))
 
 
-def benefit_positive_ratio(ratio: float, lo: float, hi: float) -> tuple[float, float, float]:
-    """An unwanted event: benefit = -ln(ratio). The CI bounds swap."""
+def benefit_positive_ratio(ratio: float, lo: float, hi: float,
+                           event: str = "unwanted") -> tuple[float, float, float]:
+    """Log scale, benefit-positive. An unwanted event (fracture, death): benefit =
+    -ln(ratio), the CI bounds swap. A wanted event (responders with fewer cramps,
+    outcomes.json 'event': 'wanted'): benefit = +ln(ratio)."""
+    if event == "wanted":
+        return math.log(ratio), math.log(lo), math.log(hi)
+    if event != "unwanted":
+        raise ValueError(f"event must be 'wanted' or 'unwanted', got {event!r}")
     return -math.log(ratio), -math.log(hi), -math.log(lo)
 
 

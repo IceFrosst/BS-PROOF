@@ -526,11 +526,11 @@
       "ideal_letter": "F",
       "v3_letter": "D",
       "status": "conditional",
-      "reasoning": "Measure order (D4): responders first. Adopted High (D3). Benefit-positive -0.039 [-0.255, 0.174]: upper 0.174 >= 0.5 M = 0.144, so not null; trivial (estimate < 0.144, upper < 0.288) -> D.",
+      "reasoning": "Measure order (D4): responders with a 25 % or better reduction, a WANTED event (outcomes.json), so benefit = +ln(RR). Adopted High (D3). Benefit-positive 0.039 [-0.174, 0.255]: CI holds 0 and its upper bound 0.255 >= 0.5 M = 0.144, so not null; trivial (estimate < 0.144, upper < M = 0.288) -> D.",
       "conditions": [
         "the review passes the AMSTAR 2 gate with 0 critical flaws (else rated from High: N 177 < 400 -> -1; still D)"
       ],
-      "discrepancy": "Ideal F; the CI still allows a 16 % reduction, more than half the 25 % threshold, so v3 reads Trivial (D).",
+      "discrepancy": "Ideal F; the CI still allows RR 1.29 (29 % more responders), more than half the 25 % threshold, so v3 reads Trivial (D).",
       "grader_input": {
         "outcome": "muscle_cramps",
         "scale": "ratio",
@@ -546,7 +546,8 @@
           "total_n": 177,
           "form_rule": "own",
           "population_match": "same"
-        }
+        },
+        "event": "wanted"
       }
     },
     {

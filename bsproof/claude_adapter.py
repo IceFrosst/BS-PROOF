@@ -417,7 +417,11 @@ PROMPT_VERSION = "v1.39"
 #   an event per arm, for the yes/no route (pipeline/effect_size._event_effect).
 AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1.41", "S5N": "v1.42", "S5R": "v1.42",
                                         # the figure reader (pilot 2026-10-26; route 2026-10-28)
-                                        "S5F": "v1.0", "S5FR": "v1.0"}
+                                        "S5F": "v1.0", "S5FR": "v1.0",
+                                        # evidence method v3 (docs/V3.md §11): review screening,
+                                        # review facts (two readers), AMSTAR 2 critical domains
+                                        "V3S": "v3.0", "V3SR": "v3.0", "V3F": "v3.0", "V3FR": "v3.0",
+                                        "V3A": "v3.0"}
 
 
 def prompt_version(agent: str) -> str:
@@ -570,6 +574,17 @@ AGENTS = {
     # effect and whose figure the caption identifies.
     "S5F": ("B", "s5_figure.json",    "s5_figure.md"),
     "S5FR": ("R", "s5_figure.json",   "s5_figure.md"),
+    # EVIDENCE METHOD v3 (docs/V3.md §11; v3_extract/). Reviews, not trials.
+    # Screening by two models (founder 2026-11-09: two Claude models until a
+    # second vendor is added); included if either includes (ideal method).
+    "V3S": ("B", "v3_screen.json",    "v3_screen.md"),
+    "V3SR": ("R", "v3_screen.json",   "v3_screen.md"),
+    # Pooled results of one review, read twice on two models; a result is kept
+    # only when both readers print the same numbers (CLAUDE.md invariant 9).
+    "V3F": ("B", "v3_review_facts.json", "v3_review_facts.md"),
+    "V3FR": ("R", "v3_review_facts.json", "v3_review_facts.md"),
+    # AMSTAR 2 critical domains (Shea 2017), item questions quoted in the prompt.
+    "V3A": ("B", "v3_amstar.json",    "v3_amstar.md"),
 }
 
 

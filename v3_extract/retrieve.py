@@ -1,0 +1,75 @@
+"""Find systematic reviews / meta-analyses of one ingredient and read their text."""
+from __future__ import annotations
+
+import re
+
+from v3 import primitives as P
+
+SR_FILTER = ('(PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Systematic Review" OR TITLE:"meta-analysis" '
+             'OR TITLE:"meta analysis" OR TITLE:"systematic review")')
+REVIEW_SECTIONS = ("methods", "results", "discussion", "limitations")
+
+
+# Marker mentions that share the ingredient's word (v2 measured the same trap in its
+# relevance gate: "creatine kinase", "creatine clearance" are lab markers, not the supplement).
+MARKER_TITLES = {"creatine": ("creatine kinase", "creatine clearance")}
+
+
+def query(ingredient: str, extra_terms: tuple[str, ...] = ()) -> str:
+    """The ingredient in the TITLE (a review that pools it names it there), AND any
+    outcome terms in title or abstract, AND a review/meta-analysis filter."""
+    term = P.search_term(ingredient)
+    q = f'TITLE:"{term}"'
+    for marker in MARKER_TITLES.get(ingredient, ()):
+        q += f' NOT TITLE:"{marker}"'
+    if extra_terms:
+        q += " AND (" + " OR ".join(f'TITLE:"{t}" OR ABSTRACT:"{t}"' for t in extra_terms) + ")"
+    return f"({q}) AND {SR_FILTER} AND SRC:MED AND LANG:eng"
+
+
+def discover(ingredient: str, *, extra_terms: tuple[str, ...] = (), max_records: int = 400) -> list[dict]:
+    """Normalised records, one per publication (DOI, else PMID)."""
+    seen, out = set(), []
+    for rec in P.search(query(ingredient, extra_terms), max_records=max_records):
+        r = P.normalise(rec)
+        key = (r.get("doi") or "").lower() or r.get("pmid")
+        if key and key not in seen:
+            seen.add(key)
+            out.append(r)
+    return out
+
+
+def plain(html_text) -> str:
+    """Europe PMC abstracts carry HTML (<h4>Background</h4>); quotes are checked against plain text."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_text or "")).strip()
+
+
+def review_id(record: dict) -> str:
+    return (record.get("doi") and f"doi:{record['doi'].lower()}") or f"pmid:{record.get('pmid')}"
+
+
+def _tables_text(tables: list[dict]) -> str:
+    parts = []
+    for t in tables:
+        head = " ".join(x for x in (t.get("label"), t.get("caption")) if x)
+        rows = "\n".join(" | ".join(r) for r in t["rows"])
+        parts.append(f"[TABLE] {head}\n{rows}")
+    return "\n\n".join(parts)
+
+
+def text(record: dict) -> tuple[str, str]:
+    """(text, tier): abstract + review sections + tables when open; else the ladder;
+    else the abstract alone. A failed fetch raises SourceError (never 'no text')."""
+    abs_text = plain(record.get("abstract"))
+    xml = P.fetch_xml(record.get("pmcid")) if record.get("pmcid") else None
+    if xml:
+        sec = P.sections(xml)
+        body = [f"[{k.upper()}]\n{sec[k]}" for k in REVIEW_SECTIONS if k in sec]
+        if body:
+            tables = _tables_text(P.extract_tables(xml))
+            parts = [f"[ABSTRACT]\n{P.abstract(xml) or abs_text}", *body] + ([tables] if tables else [])
+            return "\n\n".join(parts), "full_text"
+    body, tier = P.best_text(record, prefer=REVIEW_SECTIONS)
+    if tier == "full_text":
+        return f"[ABSTRACT]\n{abs_text}\n\n{body}", "full_text"
+    return f"[ABSTRACT]\n{abs_text}", "abstract_only"

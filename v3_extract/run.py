@@ -1,0 +1,192 @@
+"""
+Evidence method v3, one ingredient end to end from published reviews (docs/V3.md §11).
+
+    .venv/bin/python -m v3_extract.run creatine --demo        # census + 3 reviews, no report
+    .venv/bin/python -m v3_extract.run creatine               # the run; writes reports/v3/
+    .venv/bin/python -m v3_extract.run vitamin_d --terms fracture mortality "respiratory infection"
+
+Steps: discover reviews (Europe PMC) -> screen (V3S + V3SR) -> read text -> facts
+(V3F + V3FR) and AMSTAR 2 (V3A) -> verify quotes, reconcile readers (v3.reviews)
+-> grade every (outcome, starter node) (v3.grade). Model calls go through
+bsproof.claude_adapter only; everything that judges is in v3/.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import asdict
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+from v3 import primitives as P
+from v3 import reviews as RV
+from v3 import rules, vocab
+from v3_extract import agents, retrieve
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "reports" / "v3"
+
+
+def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | None, dict]:
+    """Text, both fact readers and AMSTAR for one included review. Raises SourceError
+    when the text could not be fetched (a failed fetch is never 'no text')."""
+    text, tier = retrieve.text(record)
+    f = agents.facts(text, tier, ingredient, call)
+    a = agents.amstar(text, tier, call)
+    log = {"id": retrieve.review_id(record), "title": record.get("title"), "text_tier": tier,
+           "text_chars": len(text), "truncated": f["truncated"], "amstar": a["answers"],
+           "facts_failed": [n for n, x in (("V3F", f["first"]), ("V3FR", f["second"])) if x is None],
+           "amstar_failed": a["failed"]}
+    if f["first"] is None or f["second"] is None:
+        log["refused_review"] = "a fact reader failed; re-run"
+        return None, log
+    refused = []
+    verified = {}
+    for side in ("first", "second"):
+        ok = []
+        for r in f[side].get("results", []):
+            why = RV.verify(r, text)
+            (refused.append((side, r, "; ".join(why))) if why else ok.append(r))
+        verified[side] = ok
+    kept, conflicts = RV.reconcile(verified["first"], verified["second"])
+    refused += [("reconcile", r, why) for r, why in conflicts]
+    log["results_kept"] = len(kept)
+    log["refused_results"] = [{"stage": s, "outcome": r.get("outcome_id"), "estimate": r.get("estimate"),
+                               "why": w} for s, r, w in refused]
+    log["search_date_text"] = f["first"].get("search_date")
+    rv = RV.ReviewFacts(id=log["id"], title=record.get("title") or "", text_tier=tier,
+                        search_date=RV.search_date(f["first"].get("search_date")),
+                        critical_flaws=None if a["failed"] else RV.amstar_flaws(a["answers"]),
+                        results=kept, refused=log["refused_results"])
+    return rv, log
+
+
+def grading_ready(ingredient: str) -> list[str]:
+    """Unsigned items the grader would need; empty means grading can run."""
+    missing = []
+    for o in agents.outcome_list(ingredient):
+        try:
+            rules.item("outcomes", o["id"])
+        except vocab.UnsignedRule:
+            missing.append(f"outcomes.json {o['id']}")
+    return missing
+
+
+def grade_all(ingredient: str, reviews: list[RV.ReviewFacts], as_of: date) -> list[dict]:
+    starter = rules.item("nodes", "starter_nodes").get(ingredient, [])
+    out = []
+    for o in agents.outcome_list(ingredient):
+        for node in starter:
+            g = RV.grade_node(ingredient, o["id"], node, reviews, as_of)
+            out.append(asdict(g))
+    return out
+
+
+def summary_md(run: dict) -> str:
+    lines = [f"# v3 run {run['run_id']}: {run['ingredient']}", "",
+             f"Evidence method v3 (`docs/V3.md`), status **draft**; ruleset `{run['ruleset']}`.", "",
+             f"- Reviews found: {run['census']['found']}; screened in: {run['census']['included']} "
+             f"(screeners disagreed on {run['census']['screen_disagree']}); read: {run['census']['read']} "
+             f"(full text {run['census']['full_text']}, abstract only {run['census']['abstract_only']})",
+             f"- Results kept (both readers, quotes verified): {run['census']['results_kept']}; "
+             f"refused: {run['census']['results_refused']}", ""]
+    if run.get("grading_blocked"):
+        lines += ["**Grading blocked**: unsigned vocabulary items: " + ", ".join(run["grading_blocked"]), ""]
+        return "\n".join(lines) + "\n"
+    lines += ["| Outcome | Node | Letter | Status | Certainty | Category | Estimate [CI] | k | N | Index review |",
+              "|---|---|---|---|---|---|---|--:|--:|---|"]
+    for g in run["grades"]:
+        rec = g["record"] or {}
+        cert = (rec.get("certainty") or {}).get("level") or ""
+        ci = rec.get("ci_benefit_positive")
+        est = rec.get("estimate_benefit_positive")
+        est_s = "" if est is None else f"{est:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}]" if ci else f"{est:+.3f}"
+        letter = rec.get("letter") or ""
+        label = rec.get("label") or ""
+        lines.append(f"| {g['outcome']} | {g['node']} | **{letter}** {label} | {rec.get('status', '')} | {cert} | "
+                     f"{rec.get('category') or ''} | {est_s} | {rec.get('k', '')} | {rec.get('total_n') or ''} | "
+                     f"{g['index'] or ''} |")
+    lines += ["", "Estimates are on the benefit-positive scale of each record (natural units, SMD, or log ratio).",
+              "Every grade is `incomplete` until its unassessed domains are read; incomplete grades are never published."]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None, call=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("ingredient")
+    ap.add_argument("--terms", nargs="*", default=[], help="extra search terms (outcomes) to narrow discovery")
+    ap.add_argument("--demo", action="store_true", help="census + 3 included reviews; no report")
+    ap.add_argument("--max-records", type=int, default=400)
+    ap.add_argument("--as-of", default=date.today().isoformat())
+    args = ap.parse_args(argv)
+    if call is None:
+        from bsproof.claude_adapter import call  # the only model door (pipeline.invariants)
+    as_of = date.fromisoformat(args.as_of)
+
+    records = retrieve.discover(args.ingredient, extra_terms=tuple(args.terms), max_records=args.max_records)
+    for r in records:
+        r["abstract_plain"] = retrieve.plain(r.get("abstract"))
+    print(f"found {len(records)} candidate reviews for {args.ingredient}")
+    to_screen = records[:20] if args.demo else records
+    screened = [(r, agents.screen(r, args.ingredient, call)) for r in to_screen]
+    included = [r for r, s in screened if s["include"]]
+    print(f"screened {len(screened)}: included {len(included)}, "
+          f"screeners disagreed {sum(s['disagree'] for _, s in screened)}, "
+          f"failed calls {sum(s['failed'] for _, s in screened)}")
+
+    to_read = included[:3] if args.demo else included
+    facts, logs, fetch_failed = [], [], []
+    for r in to_read:
+        try:
+            rv, log = read_review(r, args.ingredient, call)
+        except P.SourceError as e:
+            fetch_failed.append({"id": retrieve.review_id(r), "error": str(e)})
+            continue
+        logs.append(log)
+        if rv:
+            facts.append(rv)
+        print(f"  {log['id']}: {log['text_tier']}, kept {log.get('results_kept', 0)}, "
+              f"refused {len(log.get('refused_results', []))}, AMSTAR flaws "
+              f"{rv.critical_flaws if rv else 'n/a'}")
+
+    blocked = grading_ready(args.ingredient)
+    grades = [] if blocked else grade_all(args.ingredient, facts, as_of)
+    if args.demo:
+        if fetch_failed:
+            print(f"VERDICT: {len(fetch_failed)} text fetch(es) failed; re-run before the full run")
+        elif blocked:
+            print("VERDICT: extraction works; grading blocked until signed: " + ", ".join(blocked))
+        else:
+            for g in grades:
+                rec = g["record"] or {}
+                print(f"  {g['outcome']:24s} {g['node']:28s} {rec.get('letter')} {rec.get('status')}")
+            print("VERDICT: demo complete; no report written")
+        return 1 if fetch_failed else 0
+
+    if fetch_failed:
+        print(f"{len(fetch_failed)} text fetch(es) failed; no report written. Re-run (fetched texts are cached).")
+        for f in fetch_failed:
+            print("  ", f["id"], f["error"])
+        return 1
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    run = {"run_id": run_id, "ingredient": args.ingredient, "as_of": args.as_of,
+           "method": "evidence-v3", "status": "draft", "ruleset": rules.ruleset_hash(),
+           "census": {"found": len(records), "included": len(included),
+                      "screen_disagree": sum(s["disagree"] for _, s in screened),
+                      "read": len(logs), "full_text": sum(l["text_tier"] == "full_text" for l in logs),
+                      "abstract_only": sum(l["text_tier"] == "abstract_only" for l in logs),
+                      "results_kept": sum(l.get("results_kept", 0) for l in logs),
+                      "results_refused": sum(len(l.get("refused_results", [])) for l in logs)},
+           "screening": [{"id": retrieve.review_id(r), "title": r.get("title"), **s} for r, s in screened],
+           "reviews": logs, "facts": [asdict(f) for f in facts], "grading_blocked": blocked, "grades": grades}
+    OUT.mkdir(parents=True, exist_ok=True)
+    base = OUT / f"{run_id}_{args.ingredient}"
+    base.with_suffix(".json").write_text(json.dumps(run, indent=1, ensure_ascii=False, default=str))
+    base.with_name(base.name + "_summary.md").write_text(summary_md(run))
+    print(f"wrote {base}.json and {base.name}_summary.md")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

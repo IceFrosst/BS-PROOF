@@ -22,6 +22,7 @@ class GradeInput:
     ci: Optional[tuple] = None
     ratio_type: Optional[str] = None        # rr | hr | or (ratio scale)
     control_risk: Optional[float] = None    # for OR -> RR (measures.or_to_rr)
+    event: str = "unwanted"                 # ratio scale: unwanted | wanted (outcomes.json)
     evidence: Evidence = field(default_factory=Evidence)
     only_preclinical: bool = False          # labels.non_letter: no_clinical_evidence
     registered_without_results: bool = False  # labels.non_letter: evidence_pending
@@ -62,7 +63,7 @@ def _oriented(inp: GradeInput, flags: list, vocab_dir):
                 flags.append(f"odds ratio converted to risk ratio at control risk {inp.control_risk:.3f}")
             else:
                 flags.append("odds ratio sized as printed (no control-arm risk)")
-        return magnitude.benefit_positive_ratio(r, rlo, rhi)
+        return magnitude.benefit_positive_ratio(r, rlo, rhi, inp.event)
     if inp.scale == "natural":
         d = magnitude.natural_direction(inp.outcome, vocab_dir)
         a, b = d * lo, d * hi
