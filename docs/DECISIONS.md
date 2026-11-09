@@ -205,6 +205,13 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-11-09 | **v3 rule conflicts found by the M1 goldens** (founder; signed in `vocab/v3/`):
+- **D1, subgroups.** Trials whose inclusion criteria match a node (at least 2) are direct evidence for it, including a review's estimate for that subset. The interaction-test rule applies only to splits measured within trials. Letters that differ without a tested interaction are flagged "difference not confirmed".
+- **D2, single trials.** A single trial loses 2 levels only below 400 participants (D-Health stays F).
+- **D3, adopted reviews.** After adopting a review's GRADE, only our form, dose and population downgrades apply.
+- **D4, measures.** Each outcome has a measure order (the first measure with a usable MID wins; cramps: responders). An OR is converted to RR with the control-arm risk (Cochrane Handbook 15.4.4).
+
+Also, Claude per founder rule: the nodes' "training" axis means resistance training during the trial, not prior training status. |
 | 2026-11-09 | **v3 rules signed** (founder): 55 of 56 items in `vocab/v3/`; locked by `signed_value`. Items that rest on outside sources now carry verbatim quotes:
 - GRADE Handbook 25 % default and the "CI crosses the threshold" rule;
 - AMSTAR 2 Boxes 1–2;

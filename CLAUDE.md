@@ -324,9 +324,9 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
 ## Next
 
 0. **Evidence method v3** (`docs/V3.md`, founder 2026-11-09): a clean-room,
-   synthesis-first rebuild with population nodes, on the `v3` branch. M0 is
-   done (V3 §8): drafts in `vocab/v3/` await sign-off (`python3 -m v3.vocab`),
-   then M1 (goldens first). In v3, reviews become the primary source but invariant 6 still
+   synthesis-first rebuild with population nodes, on the `v3` branch. M0 and M1
+   are done (V3 §8-9): rules signed in `vocab/v3/` (`python3 -m v3.vocab`),
+   expected grades in `tests/v3_goldens/`; next is M2, the deterministic grader. In v3, reviews become the primary source but invariant 6 still
    holds in spirit: a review is never pooled as a trial or with another review.
 1. The 2026-10-15 simplification is complete and merged into `Jans_attempt`
    (`docs/history/project-log.md`, 2026-10-15 entries).

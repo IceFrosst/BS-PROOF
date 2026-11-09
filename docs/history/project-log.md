@@ -10,6 +10,27 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 M1: expected grades written before the grader
+
+19 expected grades for the ideal doc's examples are in
+`tests/v3_goldens/examples.json`, each re-read in its primary source through
+Europe PMC and NCBI E-utilities. Of 18 graded examples, 6 differ from the ideal
+doc under v3's rules, each with its reason. Several of the ideal doc's numbers
+were misattributed (Delpino 2022 creatine rows; Xu 2024 mixes patients in;
+ethyl ester rests on a biomarker).
+
+Four rule conflicts were decided by the founder (D1–D4). The test file caught
+one bug of mine (quote and PMC id swapped in 3 entries); fixed, and a guard was
+added.
+
+Not done: gold per-trial tables. Supplements are behind PMC's reCAPTCHA, and
+none of 167 open-access meta-analyses prints clean per-trial outcome tables.
+Moved to M4; needs a manual download.
+
+Gates green.
+
+---
+
 ## 2026-11-09 — v3 sources quoted, 55 of 56 rules signed
 
 Sources were read through NCBI E-utilities. PubMed, PMC web pages, MDPI and

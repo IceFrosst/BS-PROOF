@@ -111,6 +111,29 @@
           "label": "GRADE default threshold (25 % relative risk reduction), no outcome-specific MID"
         }
       }
+    },
+    "muscle_cramps": {
+      "value": {
+        "measure_order": [
+          "participants with a 25% or better reduction in cramp rate (yes/no)",
+          "cramps per week (mean difference)",
+          "% change from baseline in cramps per week"
+        ],
+        "mid": "binary_outcomes fallback for the first measure; none for the others"
+      },
+      "status": "signed",
+      "source": "D4 (founder 2026-11-09); measures as reported by Cochrane CD009402 (Garrison 2020, abstract)",
+      "note": "The responder measure is first because it is the only one with a usable MID.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "measure_order": [
+          "participants with a 25% or better reduction in cramp rate (yes/no)",
+          "cramps per week (mean difference)",
+          "% change from baseline in cramps per week"
+        ],
+        "mid": "binary_outcomes fallback for the first measure; none for the others"
+      }
     }
   }
 }

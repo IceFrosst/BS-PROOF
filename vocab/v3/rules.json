@@ -20,13 +20,29 @@
       "signed_value": "low"
     },
     "certainty.start.adopt_review_grade": {
-      "value": true,
+      "value": {
+        "adopt": true,
+        "then_apply_only": [
+          "certainty.indirectness.form",
+          "certainty.indirectness.dose_below_min",
+          "certainty.indirectness.dose_below_half_min",
+          "certainty.indirectness.population_mismatch"
+        ]
+      },
       "status": "signed",
       "source": "ideal, Axis 1: 'If a recent review with a GRADE table exists for the same outcome, its certainty is adopted as the starting point'",
-      "note": "Only from a review that passes review.quality_gate (V3 §3). The adopted rating is recorded as adopted, never as ours.",
+      "note": "Only from a review that passes review.quality_gate with 0 critical flaws. D3 (founder 2026-11-09): after adoption only our indirectness downgrades apply; the review's own risk-of-bias, inconsistency, imprecision and publication-bias judgements stand (no double counting).",
       "signed_by": "founder",
       "signed_on": "2026-11-09",
-      "signed_value": true
+      "signed_value": {
+        "adopt": true,
+        "then_apply_only": [
+          "certainty.indirectness.form",
+          "certainty.indirectness.dose_below_min",
+          "certainty.indirectness.dose_below_half_min",
+          "certainty.indirectness.population_mismatch"
+        ]
+      }
     },
     "certainty.rob.high_risk_weight_share": {
       "value": 0.5,
@@ -95,12 +111,18 @@
       "signed_value": 100
     },
     "certainty.imprecision.single_trial_levels": {
-      "value": -2,
+      "value": {
+        "levels": -2,
+        "applies_when_total_n_below": 400
+      },
       "status": "signed",
-      "source": "ideal, Axis 1 table: 'a single trial: -2'",
+      "source": "ideal, Axis 1 table: 'a single trial: -2'. D2 (founder 2026-11-09): -2 only for a single trial below the optimal information size; a single trial of 400 or more is judged by its CI like any pool (D-Health, n = 21,315, would otherwise read D instead of F)",
       "signed_by": "founder",
       "signed_on": "2026-11-09",
-      "signed_value": -2
+      "signed_value": {
+        "levels": -2,
+        "applies_when_total_n_below": 400
+      }
     },
     "certainty.imprecision.affects_magnitude": {
       "value": false,
@@ -548,6 +570,30 @@
       "signed_by": "founder",
       "signed_on": "2026-11-09",
       "signed_value": 0.8
+    },
+    "measures.selection": {
+      "value": "the first measure in the outcome's signed measure order (vocab/v3/mids.json measure_order) that the review reports with a usable MID",
+      "status": "signed",
+      "source": "D4 (founder 2026-11-09); found on Cochrane CD009402 (cramps), which reports a primary % change (moderate certainty, no MID) and a responder RR (high certainty)",
+      "note": "An outcome without a measure_order uses the review's primary measure.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "the first measure in the outcome's signed measure order (vocab/v3/mids.json measure_order) that the review reports with a usable MID"
+    },
+    "measures.or_to_rr": {
+      "value": "RR = OR / (1 - ACR x (1 - OR)), ACR = the review's pooled control-arm risk; the same for each CI bound",
+      "status": "signed",
+      "source": "D4 (founder 2026-11-09). Cochrane Handbook v6, ch. 15.4.4.4 'Computing risk ratio from an odds ratio' ('This requires an ACR'); the formula is printed as an image, so it is pinned by the chapter's worked example in 15.4.4.3 (OR 0.73, ACR 0.3 -> 62 fewer per 1000) in tests/test_v3_goldens.py",
+      "quotes": [
+        {
+          "where": "Cochrane Handbook, ch. 15.4.4.3 (cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15)",
+          "text": "As an example, suppose the odds ratio is OR = 0.73, and a comparator risk of ACR = 0.3 is assumed. Then the effect on risk is 62 fewer per 1000"
+        }
+      ],
+      "note": "Only when the review gives the control-arm risk; otherwise the OR is sized as printed and flagged.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": "RR = OR / (1 - ACR x (1 - OR)), ACR = the review's pooled control-arm risk; the same for each CI bound"
     }
   }
 }

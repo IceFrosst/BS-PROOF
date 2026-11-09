@@ -11,8 +11,8 @@
           "mixed"
         ],
         "training": [
-          "resistance_trained",
-          "untrained",
+          "resistance_training",
+          "no_resistance_training",
           "mixed",
           "not_applicable"
         ],
@@ -38,8 +38,8 @@
       },
       "status": "signed",
       "source": "ideal, Population: 'deficient or not, trains or not, sex, age band'. Age cuts: 55 (EU creatine claim, Reg. (EU) 2017/672), 65 (Beaudart 2014 vitamin D strength subgroups), 1-10 (EFSA vitamin D UL for children)",
-      "note": "'health: condition' carries a condition id (e.g. hypertension); conditions are added per ingredient, as outcomes are.",
-      "signed_by": "founder",
+      "note": "'training' is whether participants do resistance training during the intervention period (as reviews split it, e.g. Delpino 2022 'combined with resistance training'), not their prior training status. Renamed 2026-11-09 (Claude per founder rule) from resistance_trained/untrained, which read as prior status.",
+      "signed_by": "founder (renamed by Claude per founder rule 2026-11-09)",
       "signed_on": "2026-11-09",
       "signed_value": {
         "sex": [
@@ -48,8 +48,8 @@
           "mixed"
         ],
         "training": [
-          "resistance_trained",
-          "untrained",
+          "resistance_training",
+          "no_resistance_training",
           "mixed",
           "not_applicable"
         ],
@@ -121,54 +121,58 @@
     "match_rules": {
       "value": {
         "mixed_population_containing_node": 0,
-        "subgroup_estimate_used_when": "the review reports the interaction test as significant (p < 0.05) and the subgroup analysis as pre-specified",
+        "subgroup_estimate_used_when": "for splits by a characteristic measured within trials (not by trial inclusion criteria): the review reports the interaction test as significant (p < 0.05) and the subgroup analysis as pre-specified",
         "no_credible_subgroup_difference": "the overall estimate applies to every subgroup node, no downgrade",
         "direct_evidence_sufficient_when": "the node has an index review, or at least 2 direct trials",
         "borrow_neighbour_node": -1,
-        "disease_population": "never used for a healthy node or for another disease"
+        "disease_population": "never used for a healthy node or for another disease",
+        "direct_subset": "trials whose inclusion criteria match the node (at least 2) are direct evidence for it, including a review's estimate for exactly that subset of trials",
+        "unconfirmed_difference_flag": "when two nodes' letters differ and no interaction test confirms the difference, the card says 'difference between groups not confirmed'"
       },
       "status": "signed",
-      "source": "Founder choice 2026-11-09; ideal, Population ('Subgroup differences should be used only when the interaction test is significant and was pre-specified') and Axis 1 table (population differs: -1)",
+      "source": "Founder choice 2026-11-09; ideal, Population ('Subgroup differences should be used only when the interaction test is significant and was pre-specified') and Axis 1 table (population differs: -1). D1 (founder 2026-11-09): direct trial subsets beat the interaction-test rule, which applies to within-trial splits; found on Argeros 2025, which reports hypertensive (k = 17) and normotensive (k = 8) estimates without an interaction test",
       "note": "Corrects the first draft, which gave -1 to an overall estimate applied to a subgroup (contradicting the mixed-population rule). Consequence: the ideal's creatine lean mass men A / women ? holds only if the review reports a credible sex interaction; otherwise both read the overall +0.68 kg (C). M1 checks.",
       "signed_by": "founder",
       "signed_on": "2026-11-09",
       "signed_value": {
         "mixed_population_containing_node": 0,
-        "subgroup_estimate_used_when": "the review reports the interaction test as significant (p < 0.05) and the subgroup analysis as pre-specified",
+        "subgroup_estimate_used_when": "for splits by a characteristic measured within trials (not by trial inclusion criteria): the review reports the interaction test as significant (p < 0.05) and the subgroup analysis as pre-specified",
         "no_credible_subgroup_difference": "the overall estimate applies to every subgroup node, no downgrade",
         "direct_evidence_sufficient_when": "the node has an index review, or at least 2 direct trials",
         "borrow_neighbour_node": -1,
-        "disease_population": "never used for a healthy node or for another disease"
+        "disease_population": "never used for a healthy node or for another disease",
+        "direct_subset": "trials whose inclusion criteria match the node (at least 2) are direct evidence for it, including a review's estimate for exactly that subset of trials",
+        "unconfirmed_difference_flag": "when two nodes' letters differ and no interaction test confirms the difference, the card says 'difference between groups not confirmed'"
       }
     },
     "starter_nodes": {
       "value": {
         "creatine": [
           {
-            "id": "adult_trained_male",
+            "id": "adult_rt_male",
             "sex": "male",
-            "training": "resistance_trained",
+            "training": "resistance_training",
             "age_band": "adult_18_54",
             "health": "healthy"
           },
           {
-            "id": "adult_trained_female",
+            "id": "adult_rt_female",
             "sex": "female",
-            "training": "resistance_trained",
+            "training": "resistance_training",
             "age_band": "adult_18_54",
             "health": "healthy"
           },
           {
-            "id": "adult_untrained",
+            "id": "adult_no_rt",
             "sex": "mixed",
-            "training": "untrained",
+            "training": "no_resistance_training",
             "age_band": "adult_18_54",
             "health": "healthy"
           },
           {
-            "id": "older_trained",
+            "id": "older_rt",
             "sex": "mixed",
-            "training": "resistance_trained",
+            "training": "resistance_training",
             "age_band": "adult_55_64",
             "health": "healthy"
           }
@@ -221,35 +225,35 @@
       "status": "signed",
       "source": "ideal, Examples 1-3 (the population rows of each worked example)",
       "note": "Axes not listed on a node are 'mixed'. These are the nodes the golden grades (M1) are written for; more nodes are added per ingredient.",
-      "signed_by": "founder",
+      "signed_by": "founder (renamed by Claude per founder rule 2026-11-09)",
       "signed_on": "2026-11-09",
       "signed_value": {
         "creatine": [
           {
-            "id": "adult_trained_male",
+            "id": "adult_rt_male",
             "sex": "male",
-            "training": "resistance_trained",
+            "training": "resistance_training",
             "age_band": "adult_18_54",
             "health": "healthy"
           },
           {
-            "id": "adult_trained_female",
+            "id": "adult_rt_female",
             "sex": "female",
-            "training": "resistance_trained",
+            "training": "resistance_training",
             "age_band": "adult_18_54",
             "health": "healthy"
           },
           {
-            "id": "adult_untrained",
+            "id": "adult_no_rt",
             "sex": "mixed",
-            "training": "untrained",
+            "training": "no_resistance_training",
             "age_band": "adult_18_54",
             "health": "healthy"
           },
           {
-            "id": "older_trained",
+            "id": "older_rt",
             "sex": "mixed",
-            "training": "resistance_trained",
+            "training": "resistance_training",
             "age_band": "adult_55_64",
             "health": "healthy"
           }

@@ -1,0 +1,550 @@
+{
+  "doc": "Expected v3 grades for the ideal method's worked examples (docs/Supplement grading method.md, Examples 1-3), each number re-read in its primary source on 2026-11-09 (V3 §5 item 3, milestone M1). v3_letter is computed by hand under the signed rules in vocab/v3/. status: firm = no unread fact can change it; conditional = the listed facts are assumed; pending = no letter yet. Tests: tests/test_v3_goldens.py.",
+  "rules_version": "vocab/v3 as signed 2026-11-09",
+  "examples": [
+    {
+      "id": "creatine_lbm_all_trials",
+      "ingredient": "creatine",
+      "form": "creatine_monohydrate",
+      "outcome": "lean_body_mass",
+      "node": "mixed (all trials, with and without exercise)",
+      "source": {
+        "citation": "Delpino FM et al. Nutrition 2022;102:111791 (abstract; full text paywalled)",
+        "pmid": "35986981",
+        "doi": "10.1016/j.nut.2022.111791",
+        "pmcid": null,
+        "quote": "Overall (i.e., inclusion of all studies with and without exercise training interventions) revealed that creatine increased LBM by 0.68 kg (95% confidence interval [CI], 0.26-1.11)."
+      },
+      "data": {
+        "estimate": 0.68,
+        "ci": [
+          0.26,
+          1.11
+        ],
+        "unit": "kg",
+        "k": 35,
+        "n": 1192
+      },
+      "ideal_letter": "C",
+      "ideal_label": "Lean mass, overall average with training",
+      "v3_letter": "C",
+      "status": "conditional",
+      "reasoning": "Small (0.5 M <= 0.68 < M = 1 kg, CI excludes 0). Imprecision -1 (CI crosses 0.5 M and M). Moderate if no RoB or inconsistency downgrade -> C.",
+      "conditions": [
+        "Delpino's I^2, RoB and AMSTAR 2 rating are in the paywalled full text; one more downgrade gives D"
+      ],
+      "discrepancy": "The ideal labels +0.68 kg 'with training'; Delpino's +0.68 kg is all trials, with or without exercise."
+    },
+    {
+      "id": "creatine_lbm_resistance_training",
+      "ingredient": "creatine",
+      "form": "creatine_monohydrate",
+      "outcome": "lean_body_mass",
+      "node": "resistance_training",
+      "source": {
+        "citation": "Delpino FM et al. Nutrition 2022;102:111791 (abstract; full text paywalled)",
+        "pmid": "35986981",
+        "doi": "10.1016/j.nut.2022.111791",
+        "pmcid": null,
+        "quote": "Subanalyses revealed greater gains in LBM when creatine was combined with resistance training (mean difference [MD], 1.10 kg; 95% CI, 0.56-1.65), regardless of age."
+      },
+      "data": {
+        "estimate": 1.1,
+        "ci": [
+          0.56,
+          1.65
+        ],
+        "unit": "kg"
+      },
+      "ideal_letter": "A",
+      "ideal_label": "Lean mass, adult man doing resistance training (+1.46 kg)",
+      "v3_letter": "A",
+      "status": "conditional",
+      "reasoning": "Direct trial subset (D1: trials with a resistance-training programme). Large (>= M, CI excludes 0). Imprecision -1 (CI crosses M). Moderate -> A.",
+      "conditions": [
+        "number of trials in the subset (>= 2 assumed)",
+        "subset I^2 and RoB (paywalled)"
+      ],
+      "discrepancy": "The ideal's A row uses +1.46 kg, which Delpino reports for males overall, not for men doing resistance training."
+    },
+    {
+      "id": "creatine_lbm_men",
+      "ingredient": "creatine",
+      "form": "creatine_monohydrate",
+      "outcome": "lean_body_mass",
+      "node": "sex: male",
+      "source": {
+        "citation": "Delpino FM et al. Nutrition 2022;102:111791 (abstract; full text paywalled)",
+        "pmid": "35986981",
+        "doi": "10.1016/j.nut.2022.111791",
+        "pmcid": null,
+        "quote": "males on creatine increased LBM by 1.46 kg (95% CI, 0.47-2.46), compared with a non-significant increase of 0.29 kg (95% CI, -0.43 to 1.01) for females."
+      },
+      "data": {
+        "estimate": 1.46,
+        "ci": [
+          0.47,
+          2.46
+        ],
+        "unit": "kg"
+      },
+      "ideal_letter": "A",
+      "v3_letter": "A",
+      "status": "conditional",
+      "reasoning": "If men-only trials form the subset (D1 direct subset): Large, imprecision -1 (CI crosses 0.5 M and M) -> Moderate -> A. If the split is within trials and no significant pre-specified interaction is reported, men get the overall estimate (C).",
+      "conditions": [
+        "whether the sex split is by trial or within trials; interaction test (paywalled)"
+      ]
+    },
+    {
+      "id": "creatine_lbm_women",
+      "ingredient": "creatine",
+      "form": "creatine_monohydrate",
+      "outcome": "lean_body_mass",
+      "node": "sex: female",
+      "source": {
+        "citation": "Delpino FM et al. Nutrition 2022;102:111791 (abstract; full text paywalled)",
+        "pmid": "35986981",
+        "doi": "10.1016/j.nut.2022.111791",
+        "pmcid": null,
+        "quote": "compared with a non-significant increase of 0.29 kg (95% CI, -0.43 to 1.01) for females."
+      },
+      "data": {
+        "estimate": 0.29,
+        "ci": [
+          -0.43,
+          1.01
+        ],
+        "unit": "kg"
+      },
+      "ideal_letter": "?",
+      "v3_letter": "?",
+      "status": "conditional",
+      "reasoning": "Direct subset: CI holds 0 and reaches 1.01 >= M, so neither null nor trivial -> Uncertain -> ?.",
+      "conditions": [
+        "as creatine_lbm_men"
+      ]
+    },
+    {
+      "id": "creatine_lbm_no_exercise",
+      "ingredient": "creatine",
+      "form": "creatine_monohydrate",
+      "outcome": "lean_body_mass",
+      "node": "no_resistance_training",
+      "source": {
+        "citation": "Delpino FM et al. Nutrition 2022;102:111791 (abstract; full text paywalled)",
+        "pmid": "35986981",
+        "doi": "10.1016/j.nut.2022.111791",
+        "pmcid": null,
+        "quote": "There was no statistically significant effect of creatine on LBM when combined with mixed exercise (MD, 0.74 kg; 95% CI, -3.89 to 5.36) or without exercise (MD, 0.03 kg; 95% CI, -0.65 to 0.70)."
+      },
+      "data": {
+        "estimate": 0.03,
+        "ci": [
+          -0.65,
+          0.7
+        ],
+        "unit": "kg"
+      },
+      "ideal_letter": "D",
+      "v3_letter": "D",
+      "status": "firm",
+      "reasoning": "Trivial (estimate < 0.5 M, CI upper 0.70 < M). Trivial reads D at High, Moderate and Low; only Very low (3 or more downgrades) would give ?.",
+      "conditions": []
+    },
+    {
+      "id": "creatine_memory_young",
+      "ingredient": "creatine",
+      "form": "creatine_monohydrate",
+      "outcome": "memory",
+      "node": "adult_18_54 healthy",
+      "source": {
+        "citation": "Prokopidis K et al. Nutr Rev 2023;81(4):416 (healthy individuals only)",
+        "pmid": "35984306",
+        "doi": "10.1093/nutrit/nuac064",
+        "pmcid": "PMC9999677",
+        "quote": "compared with their younger counterparts (11-31 years) (SMD = 0.03; 95%CI, -0.14 to 0.20; I2 = 0%; P = 0.72)"
+      },
+      "data": {
+        "estimate": 0.03,
+        "ci": [
+          -0.14,
+          0.2
+        ],
+        "scale": "SMD"
+      },
+      "ideal_letter": "C",
+      "ideal_label": "Memory, SMD 0.31 (Xu 2024)",
+      "v3_letter": "D",
+      "status": "conditional",
+      "reasoning": "Index review for a healthy node is the healthy-only review (Xu 2024 includes patients with diseases). SMD fallback: CI upper 0.20 is not < 0.2, so not null; trivial (estimate < 0.2, upper < 0.5) -> D.",
+      "conditions": [
+        "Prokopidis passes the AMSTAR 2 gate; the age split is by trial (direct subset)"
+      ],
+      "discrepancy": "The ideal grades memory on Xu 2024 (SMD 0.31), which mixes healthy and diseased participants."
+    },
+    {
+      "id": "creatine_memory_older",
+      "ingredient": "creatine",
+      "form": "creatine_monohydrate",
+      "outcome": "memory",
+      "node": "older_65_plus healthy",
+      "source": {
+        "citation": "Prokopidis K et al. Nutr Rev 2023",
+        "pmid": "35984306",
+        "doi": "10.1093/nutrit/nuac064",
+        "pmcid": "PMC9999677",
+        "quote": "Subgroup analyses revealed a significant improvement in memory in older adults (66-76 years) (SMD = 0.88; 95%CI, 0.22-1.55; I2 = 83%; P = 0.009)"
+      },
+      "data": {
+        "estimate": 0.88,
+        "ci": [
+          0.22,
+          1.55
+        ],
+        "scale": "SMD",
+        "i2": 0.83
+      },
+      "ideal_letter": "C",
+      "v3_letter": "C",
+      "status": "conditional",
+      "reasoning": "Large (>= 0.5, CI excludes 0). Inconsistency -1 (I^2 83 %). Imprecision -1 (CI crosses 0.5) -> Low -> C.",
+      "conditions": [
+        "number of older-adult trials (>= 2 assumed); RoB"
+      ]
+    },
+    {
+      "id": "vitd_fracture_alone",
+      "ingredient": "vitamin_d",
+      "form": "vitamin_d3_cholecalciferol",
+      "outcome": "fracture_any",
+      "node": "adults (mixed vitamin D status)",
+      "source": {
+        "citation": "Yao P et al. JAMA Netw Open 2019;2(12):e1917789",
+        "pmid": "31860103",
+        "doi": "10.1001/jamanetworkopen.2019.17789",
+        "pmcid": "PMC6991219",
+        "quote": "A meta-analysis of 11 RCTs (34 243 participants, 2843 fractures, 740 hip fractures) of vitamin D supplementation alone ... did not find a reduced risk of any fracture (RR, 1.06; 95% CI, 0.98-1.14)"
+      },
+      "data": {
+        "rr": 1.06,
+        "ci": [
+          0.98,
+          1.14
+        ],
+        "k": 11,
+        "n": 34243
+      },
+      "ideal_letter": "F",
+      "v3_letter": "F",
+      "status": "conditional",
+      "reasoning": "Log-RR, M = ln(1/0.75) = 0.288: benefit-positive estimate -0.058, CI [-0.131, 0.020] -> Null (CI holds 0, upper < 0.144). No imprecision (no boundary crossed, N >= 400). High -> F.",
+      "conditions": [
+        "Yao's I^2 and RoB not read (no downgrade assumed)"
+      ]
+    },
+    {
+      "id": "vitd_calcium_fracture",
+      "ingredient": "vitamin_d + calcium",
+      "form": "combination",
+      "outcome": "fracture_any",
+      "node": "adults",
+      "source": {
+        "citation": "Yao P et al. JAMA Netw Open 2019",
+        "pmid": "31860103",
+        "doi": "10.1001/jamanetworkopen.2019.17789",
+        "pmcid": "PMC6991219",
+        "quote": "combined supplementation with vitamin D ... and calcium ... found a 6% reduced risk of any fracture (RR, 0.94; 95% CI, 0.89-0.99)"
+      },
+      "data": {
+        "rr": 0.94,
+        "ci": [
+          0.89,
+          0.99
+        ]
+      },
+      "ideal_letter": "D",
+      "v3_letter": "D",
+      "status": "firm",
+      "reasoning": "Benefit-positive 0.062 [0.010, 0.117]: CI excludes 0 but estimate < 0.5 M and upper < M -> Trivial -> D at any certainty above Very low. Applies only to a vitamin D + calcium product (CLAUDE.md invariant 7).",
+      "conditions": []
+    },
+    {
+      "id": "vitd_mortality",
+      "ingredient": "vitamin_d",
+      "form": "vitamin_d3_cholecalciferol",
+      "outcome": "mortality_all_cause",
+      "node": "older adults, mostly replete",
+      "source": {
+        "citation": "Neale RE et al. (D-Health) Lancet Diabetes Endocrinol 2022;10(2):120",
+        "pmid": "35026158",
+        "doi": "10.1016/S2213-8587(21)00345-4",
+        "pmcid": null,
+        "quote": "The HR of vitamin D3 effect on all-cause mortality was 1.04 [95% CI 0·93 to 1·18]; p=0·47)"
+      },
+      "data": {
+        "hr": 1.04,
+        "ci": [
+          0.93,
+          1.18
+        ],
+        "k": 1,
+        "n": 21315
+      },
+      "ideal_letter": "F",
+      "v3_letter": "F",
+      "status": "firm",
+      "reasoning": "Single trial of 21,315 (>= 400, so no -2; D2). Benefit-positive -0.039 [-0.166, 0.073] -> Null; no boundary crossed. High -> F. (In production the index evidence for mortality would be a review.)",
+      "conditions": []
+    },
+    {
+      "id": "vitd_ari",
+      "ingredient": "vitamin_d",
+      "form": "vitamin_d3_cholecalciferol",
+      "outcome": "respiratory_infection",
+      "node": "all ages (no effect modification by age or status)",
+      "source": {
+        "citation": "Jolliffe DA et al. Lancet Diabetes Endocrinol 2025",
+        "pmid": "39993397",
+        "doi": "10.1016/S2213-8587(24)00348-6",
+        "pmcid": "PMC12056739",
+        "quote": "the intervention did not statistically significantly affect overall ARI risk (OR 0·94 [95% CI 0·88-1·00], p=0·057; 40 studies; 61 589 participants; I2=26·4%) ... A funnel plot showed left-sided asymmetry (p=0·0020, Egger's test)."
+      },
+      "data": {
+        "or": 0.94,
+        "ci": [
+          0.88,
+          1.0
+        ],
+        "k": 40,
+        "n": 61589,
+        "i2": 0.264,
+        "egger_p": 0.002,
+        "control_risk": "15 117/30 497 (Table 2, overall row, second column)"
+      },
+      "ideal_letter": "D",
+      "v3_letter": "F",
+      "status": "conditional",
+      "reasoning": "OR -> RR with ACR 0.496 (D4): RR 0.969 [0.936, 1.00]; benefit-positive 0.032 [0.000, 0.066] -> Null. Publication bias -1 (Egger p = 0.002, k >= 10) -> Moderate -> F.",
+      "conditions": [
+        "which Table 2 column is placebo (assumed the second); Jolliffe's own GRADE if it passes the gate (not read)"
+      ],
+      "discrepancy": "Ideal D (trivial); under the signed partition the CI touches 1.00, so the result is null -> F."
+    },
+    {
+      "id": "mg_cramps",
+      "ingredient": "magnesium",
+      "form": "any salt",
+      "outcome": "muscle_cramps",
+      "node": "older adults with idiopathic cramps",
+      "source": {
+        "citation": "Garrison SR et al. Cochrane Database Syst Rev 2020, CD009402.pub3 (abstract only; Cochrane is cited, never ingested)",
+        "pmid": "32956536",
+        "doi": "10.1002/14651858.CD009402.pub3",
+        "pmcid": null,
+        "quote": "The percentage of individuals experiencing a 25% or better reduction in cramp rate from baseline was also no different (RR 1.04, 95% CI 0.84 to 1.29; 3 studies, 177 participants; high-certainty evidence)."
+      },
+      "data": {
+        "rr": 1.04,
+        "ci": [
+          0.84,
+          1.29
+        ],
+        "k": 3,
+        "n": 177,
+        "review_grade": "high"
+      },
+      "ideal_letter": "F",
+      "v3_letter": "D",
+      "status": "conditional",
+      "reasoning": "Measure order (D4): responders first. Adopted High (D3). Benefit-positive -0.039 [-0.255, 0.174]: upper 0.174 >= 0.5 M = 0.144, so not null; trivial (estimate < 0.144, upper < 0.288) -> D.",
+      "conditions": [
+        "the review passes the AMSTAR 2 gate with 0 critical flaws (else rated from High: N 177 < 400 -> -1; still D)"
+      ],
+      "discrepancy": "Ideal F; the CI still allows a 16 % reduction, more than half the 25 % threshold, so v3 reads Trivial (D)."
+    },
+    {
+      "id": "mg_sleep_latency_glycinate",
+      "ingredient": "magnesium",
+      "form": "magnesium_bisglycinate",
+      "outcome": "sleep_onset",
+      "node": "older adults with insomnia",
+      "source": {
+        "citation": "Mah J, Pitre T. BMC Complement Med Ther 2021;21:125",
+        "pmid": "33865376",
+        "doi": "10.1186/s12906-021-03297-z",
+        "pmcid": "PMC8053283",
+        "quote": "post-intervention sleep onset latency time was 17.36 min less after magnesium supplementation compared to placebo (95% CI - 27.27 to - 7.44, p = 0.0006). ... All trials were at moderate-to-high risk of bias and outcomes were supported by low to very low quality of evidence."
+      },
+      "data": {
+        "estimate": -17.36,
+        "ci": [
+          -27.27,
+          -7.44
+        ],
+        "unit": "min",
+        "k": 3,
+        "n": 151
+      },
+      "ideal_letter": "?",
+      "v3_letter": "?",
+      "status": "firm",
+      "reasoning": "Low to very low certainty, then -1 for form (glycinate, rule a) -> Very low -> ? whatever the MID.",
+      "conditions": []
+    },
+    {
+      "id": "mg_bp_hypertensive",
+      "ingredient": "magnesium",
+      "form": "studied salts",
+      "outcome": "blood_pressure_systolic",
+      "node": "adult_hypertensive",
+      "source": {
+        "citation": "Argeros Z et al. Hypertension 2025",
+        "pmid": "41000008",
+        "doi": "10.1161/HYPERTENSIONAHA.125.25129",
+        "pmcid": "PMC12529988",
+        "quote": "In participants with hypertension, magnesium resulted in a SBP and DBP lowering of −2.96 mm Hg (95% CI, −5.53 to −0.38; P =0.02)"
+      },
+      "data": {
+        "estimate": -2.96,
+        "ci": [
+          -5.53,
+          -0.38
+        ],
+        "unit": "mmHg",
+        "k": 17
+      },
+      "ideal_letter": "D",
+      "ideal_label": "(glycinate)",
+      "v3_letter": "D",
+      "status": "conditional",
+      "reasoning": "Direct subset (D1). Small (0.59 M, CI excludes 0). Imprecision -1 (CI crosses 0.5 M and M); inconsistency -1 (overall I^2 78 %) -> Low -> D for the studied salts; for glycinate -1 more -> Very low -> ?.",
+      "conditions": [
+        "subset I^2 is in a figure (overall 78 % used)"
+      ],
+      "discrepancy": "Ideal D for glycinate; v3 gives glycinate ? (the extra CI-crossing downgrade)."
+    },
+    {
+      "id": "mg_bp_hypomagnesaemic",
+      "ingredient": "magnesium",
+      "form": "any salt",
+      "outcome": "blood_pressure_systolic",
+      "node": "adult_hypomagnesaemic",
+      "source": {
+        "citation": "Argeros Z et al. Hypertension 2025",
+        "pmid": "41000008",
+        "doi": "10.1161/HYPERTENSIONAHA.125.25129",
+        "pmcid": "PMC12529988",
+        "quote": "Among participants with hypomagnesemia, magnesium intervention reduced SBP by −5.97 mm Hg (95% CI, −8.52 to −3.41; P <0.001)."
+      },
+      "data": {
+        "estimate": -5.97,
+        "ci": [
+          -8.52,
+          -3.41
+        ],
+        "unit": "mmHg"
+      },
+      "ideal_letter": "C",
+      "v3_letter": "A",
+      "status": "conditional",
+      "reasoning": "Direct subset (D1). Large (>= 5 mmHg, CI excludes 0). Imprecision -1 (CI crosses M) -> Moderate -> A for any salt; for glycinate -1 -> Low -> C.",
+      "conditions": [
+        "number of trials and participants (ideal says 8 trials; if N < 400 the -1 is the same, not added)",
+        "subset I^2 and RoB (figure only)"
+      ],
+      "discrepancy": "Ideal C ('small subgroup, confounded with chloride'); v3 has no rule for that confound beyond the node, so it reads A for any salt unless RoB or inconsistency apply."
+    },
+    {
+      "id": "mg_bp_normotensive",
+      "ingredient": "magnesium",
+      "form": "any salt",
+      "outcome": "blood_pressure_systolic",
+      "node": "adult_normotensive_replete",
+      "source": {
+        "citation": "Argeros Z et al. Hypertension 2025",
+        "pmid": "41000008",
+        "doi": "10.1161/HYPERTENSIONAHA.125.25129",
+        "pmcid": "PMC12529988",
+        "quote": "Magnesium intervention did not produce significant reductions in SBP and DBP among participants with normotension."
+      },
+      "data": {
+        "estimate": null,
+        "ci": null,
+        "k": 8
+      },
+      "ideal_letter": "F",
+      "v3_letter": null,
+      "status": "pending",
+      "reasoning": "The normotensive estimate is printed only in a figure (Figure 4); no letter until it is read from the figure or a source states it.",
+      "conditions": [
+        "numbers from Figure 4"
+      ]
+    },
+    {
+      "id": "vitd_deficient_any",
+      "ingredient": "vitamin_d",
+      "form": "vitamin_d3_cholecalciferol",
+      "outcome": "any",
+      "node": "adult_deficient",
+      "source": {
+        "citation": "Neale RE et al. (D-Health) 2022, as the ideal cites: mega-trials enrolled mostly non-deficient adults",
+        "pmid": "35026158",
+        "doi": "10.1016/S2213-8587(21)00345-4",
+        "pmcid": null,
+        "quote": "mean serum 25-hydroxy-vitamin D concentrations were 77 (SD 25) in the placebo group"
+      },
+      "data": {},
+      "ideal_letter": "?",
+      "v3_letter": "?",
+      "status": "firm",
+      "reasoning": "No direct evidence for the deficient node in the cited trials (placebo-group mean 77 nmol/L) -> ? (not 'does not work').",
+      "conditions": []
+    },
+    {
+      "id": "creatine_hcl_any",
+      "ingredient": "creatine",
+      "form": "creatine_hcl",
+      "outcome": "any",
+      "node": "any",
+      "source": {
+        "citation": "Kreider RB et al. Nutrients 2022;14(5):1035",
+        "pmid": "35268011",
+        "doi": "10.3390/nu14051035",
+        "pmcid": "PMC8912867",
+        "quote": "there is no evidence that Cr-HCl is absorbed more effectively than CrM in humans"
+      },
+      "data": {},
+      "ideal_letter": "?",
+      "v3_letter": "?",
+      "status": "conditional",
+      "reasoning": "Rule (b): own trials only; graded ? until HCl trials against placebo are found.",
+      "conditions": [
+        "no placebo-controlled HCl trial on a clinical outcome exists (to check at M3)"
+      ]
+    },
+    {
+      "id": "creatine_ethyl_ester_any",
+      "ingredient": "creatine",
+      "form": "creatine_ethyl_ester",
+      "outcome": "any",
+      "node": "any",
+      "source": {
+        "citation": "Kreider RB et al. Nutrients 2022",
+        "pmid": "35268011",
+        "doi": "10.3390/nu14051035",
+        "pmcid": "PMC8912867",
+        "quote": "some of the creatine in CEE converts to creatinine during digestion and therefore it is less bioavailable than CrM."
+      },
+      "data": {},
+      "ideal_letter": "D",
+      "v3_letter": "?",
+      "status": "conditional",
+      "reasoning": "Rule (b): own clinical trials only. Serum creatine is a biomarker, which the ideal itself says cannot be graded as efficacy.",
+      "conditions": [
+        "placebo-controlled CEE trials on clinical outcomes (to find at M3)"
+      ],
+      "discrepancy": "The ideal's D rests on a biomarker."
+    }
+  ]
+}
