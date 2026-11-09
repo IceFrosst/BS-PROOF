@@ -1,0 +1,175 @@
+"""
+Certainty axis: simplified GRADE with the signed rules (docs/V3.md §4 step 6;
+vocab/v3/rules.json certainty.*). Every change of level carries its reason; a
+domain that cannot be assessed is listed as not assessed, never skipped.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Optional
+
+from v3 import rules
+from v3.rules import LEVELS
+
+
+@dataclass
+class Evidence:
+    """Facts the certainty rules read. None = not known (never guessed)."""
+    design: str = "rct"                          # rct | observational
+    adopted_grade: Optional[str] = None          # a review's GRADE, adopted (D3)
+    k: int = 0
+    total_n: Optional[int] = None
+    i2: Optional[float] = None                   # fraction, (Q - df)/Q
+    opposite_directions: Optional[bool] = None
+    rob_high_weight_share: Optional[float] = None
+    egger_p: Optional[float] = None
+    funding: Optional[dict] = None               # {"small_maker_funded_share": x, "large_independent_trial": bool}
+    form_rule: str = "reference"                 # reference | same_molecule | own | rule_a | rule_b | rule_c
+    dose: Optional[dict] = None                  # {"product": x, "trial_min": y} in active units
+    population_match: str = "same"               # same | contains | disjoint
+    observational_rr: Optional[float] = None      # for the large-effect upgrade
+    observational_dose_response: bool = False
+
+
+@dataclass
+class Rating:
+    level: str
+    changes: list = field(default_factory=list)          # (domain, levels, reason)
+    not_assessed: list = field(default_factory=list)     # (domain, reason)
+    excluded: Optional[str] = None                       # form rule (b): evidence unusable
+
+    def as_dict(self):
+        return {"level": self.level, "changes": self.changes,
+                "not_assessed": self.not_assessed, "excluded": self.excluded}
+
+
+def _start(ev: Evidence, vocab_dir) -> tuple[int, list]:
+    if ev.adopted_grade is not None:
+        adopt = rules.rule("certainty.start.adopt_review_grade", vocab_dir)
+        if not adopt["adopt"]:
+            raise ValueError("adopting a review's GRADE is switched off")
+        return LEVELS.index(ev.adopted_grade), [("start", 0, f"adopted the review's GRADE ({ev.adopted_grade})")]
+    key = "certainty.start.rct" if ev.design == "rct" else "certainty.start.observational"
+    return LEVELS.index(rules.rule(key, vocab_dir)), [("start", 0, f"{ev.design}")]
+
+
+def _indirectness(ev: Evidence, r: Rating, vocab_dir) -> int:
+    down = 0
+    form = rules.rule("certainty.indirectness.form", vocab_dir)
+    if ev.form_rule in ("reference", "same_molecule", "own"):
+        pass
+    elif ev.form_rule == "rule_b":
+        r.excluded = "form rule (b): another molecule or prodrug, graded only on its own trials"
+    elif ev.form_rule in ("rule_a", "rule_c"):
+        d = form[ev.form_rule]
+        down += -d
+        r.changes.append(("indirectness: form", d, f"evidence from another form, {ev.form_rule}"))
+    else:
+        raise ValueError(f"unknown form rule {ev.form_rule!r}")
+
+    if ev.dose is None:
+        r.not_assessed.append(("indirectness: dose", "no product dose or trial dose range"))
+    else:
+        p, lo = ev.dose["product"], ev.dose["trial_min"]
+        if p < 0.5 * lo:
+            r.changes.append(("indirectness: dose", "very_low",
+                              f"product dose {p} below half the trials' minimum {lo}"))
+            down = 99  # sets the level, not a decrement (dose_below_half_min)
+        elif p < lo:
+            d = rules.rule("certainty.indirectness.dose_below_min", vocab_dir)
+            down += -d
+            r.changes.append(("indirectness: dose", d, f"product dose {p} below the trials' minimum {lo}"))
+
+    if ev.population_match == "disjoint":
+        d = rules.rule("certainty.indirectness.population_mismatch", vocab_dir)
+        down += -d
+        r.changes.append(("indirectness: population", d, "evidence borrowed from a neighbouring node"))
+    elif ev.population_match not in ("same", "contains"):
+        raise ValueError(f"unknown population match {ev.population_match!r}")
+    return down
+
+
+def _imprecision(ev: Evidence, crosses: Optional[bool], r: Rating, vocab_dir) -> int:
+    ois = rules.rule("certainty.imprecision.ois_participants", vocab_dir)
+    very = rules.rule("certainty.imprecision.very_serious_participants", vocab_dir)
+    single = rules.rule("certainty.imprecision.single_trial_levels", vocab_dir)
+    penalties = []
+    if crosses is None:
+        r.not_assessed.append(("imprecision: CI", "no CI"))
+    elif crosses:
+        penalties.append((1, "CI crosses a magnitude boundary (0.5 M or M)"))
+    if ev.total_n is None:
+        r.not_assessed.append(("imprecision: participants", "total N not reported"))
+    else:
+        if ev.total_n < very:
+            penalties.append((2, f"total N {ev.total_n} < {very}"))
+        elif ev.total_n < ois:
+            penalties.append((1, f"total N {ev.total_n} < {ois}"))
+        if ev.k == 1 and ev.total_n < single["applies_when_total_n_below"]:
+            penalties.append((-single["levels"], f"single trial of {ev.total_n} participants"))
+    if not penalties:
+        return 0
+    worst = max(penalties)  # the worse applies, never the sum (ci_rule note)
+    r.changes.append(("imprecision", -worst[0], worst[1]))
+    return worst[0]
+
+
+def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
+    """GRADE level for the evidence. `crosses`: whether the CI crosses a magnitude
+    boundary (magnitude.crosses_boundary), None when there is no CI."""
+    start, changes = _start(ev, vocab_dir)
+    r = Rating(level=LEVELS[start], changes=changes)
+    down = 0
+
+    if ev.adopted_grade is None:
+        # risk of bias
+        share = rules.rule("certainty.rob.high_risk_weight_share", vocab_dir)
+        if ev.rob_high_weight_share is None:
+            r.not_assessed.append(("risk of bias", "per-trial RoB 2 not available"))
+        elif ev.rob_high_weight_share > share:
+            down += 1
+            r.changes.append(("risk of bias", -1, f"{ev.rob_high_weight_share:.0%} of the weight from high-risk trials"))
+        # inconsistency
+        if ev.k < 2:
+            r.not_assessed.append(("inconsistency", "fewer than 2 trials"))
+        else:
+            thr = rules.rule("certainty.inconsistency.i2_threshold", vocab_dir)
+            reasons = []
+            if ev.i2 is not None and ev.i2 > thr:
+                reasons.append(f"I^2 {ev.i2:.0%} > {thr:.0%}")
+            if ev.opposite_directions:
+                reasons.append("trials significant in opposite directions")
+            if ev.i2 is None and ev.opposite_directions is None:
+                r.not_assessed.append(("inconsistency", "I^2 not reported"))
+            if reasons:
+                down += 1
+                r.changes.append(("inconsistency", -1, "; ".join(reasons)))
+        # imprecision
+        down += _imprecision(ev, crosses, r, vocab_dir)
+        # publication / funding bias (not stacked)
+        pb = []
+        if ev.egger_p is not None and ev.k >= rules.rule("certainty.publication_bias.egger_min_k", vocab_dir) \
+                and ev.egger_p < rules.rule("certainty.publication_bias.egger_alpha", vocab_dir):
+            pb.append(f"Egger p = {ev.egger_p}")
+        if ev.funding is not None:
+            share = rules.rule("certainty.funding_bias.maker_funded_share", vocab_dir)
+            if ev.funding["small_maker_funded_share"] > share and not ev.funding["large_independent_trial"]:
+                pb.append("small trials mostly maker-funded, no large independent trial")
+        if pb:
+            down += 1
+            r.changes.append(("publication / funding bias", -1, "; ".join(pb)))
+        # upgrades: observational only (certainty.upgrade.rct_allowed is false)
+        if ev.design == "observational":
+            big = rules.rule("certainty.upgrade.large_effect_rr", vocab_dir)
+            large = ev.observational_rr is not None and (ev.observational_rr > big["above"]
+                                                         or ev.observational_rr < big["below"])
+            if large or ev.observational_dose_response:
+                down -= 1
+                r.changes.append(("upgrade", +1, "large effect or dose-response gradient (observational)"))
+        elif rules.rule("certainty.upgrade.rct_allowed", vocab_dir):
+            raise NotImplementedError("RCT upgrades are not part of the signed rules")
+
+    down += _indirectness(ev, r, vocab_dir)
+    idx = min(len(LEVELS) - 1, max(0, start + down))
+    r.level = LEVELS[idx]
+    return r

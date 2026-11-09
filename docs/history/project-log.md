@@ -10,6 +10,20 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 M2: the deterministic grader
+
+`v3/` modules: rules, magnitude, certainty, nodes, selection, grade (V3 §10).
+- All 18 gradable worked examples match their hand-worked letters.
+- `tests/test_v3_grader.py` covers every rule boundary and fail-closed behaviour.
+- A mutation check (3 deliberate rule breaks) showed the tests catch each one.
+
+Moved to M4: the RoB 2 algorithm. Flagged for review: indirectness summed with
+no cap; unknown facts mean "not assessed", with no downgrade.
+
+Gates green.
+
+---
+
 ## 2026-11-09 — v3 M1: expected grades written before the grader
 
 19 expected grades for the ideal doc's examples are in

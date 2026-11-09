@@ -1,5 +1,5 @@
 {
-  "doc": "Expected v3 grades for the ideal method's worked examples (docs/Supplement grading method.md, Examples 1-3), each number re-read in its primary source on 2026-11-09 (V3 §5 item 3, milestone M1). v3_letter is computed by hand under the signed rules in vocab/v3/. status: firm = no unread fact can change it; conditional = the listed facts are assumed; pending = no letter yet. Tests: tests/test_v3_goldens.py.",
+  "doc": "Expected v3 grades for the ideal method's worked examples (docs/Supplement grading method.md, Examples 1-3), each number re-read in its primary source on 2026-11-09 (V3 §5 item 3, milestone M1). v3_letter is computed by hand under the signed rules in vocab/v3/. status: firm = no unread fact can change it; conditional = the listed facts are assumed; pending = no letter yet. Tests: tests/test_v3_goldens.py. grader_input: the structured input for v3.grade (M2), built from the verified data plus the listed assumptions (unknown facts left out, i.e. not assessed).",
   "rules_version": "vocab/v3 as signed 2026-11-09",
   "examples": [
     {
@@ -33,7 +33,22 @@
       "conditions": [
         "Delpino's I^2, RoB and AMSTAR 2 rating are in the paywalled full text; one more downgrade gives D"
       ],
-      "discrepancy": "The ideal labels +0.68 kg 'with training'; Delpino's +0.68 kg is all trials, with or without exercise."
+      "discrepancy": "The ideal labels +0.68 kg 'with training'; Delpino's +0.68 kg is all trials, with or without exercise.",
+      "grader_input": {
+        "outcome": "lean_body_mass",
+        "scale": "natural",
+        "estimate": 0.68,
+        "ci": [
+          0.26,
+          1.11
+        ],
+        "evidence": {
+          "k": 35,
+          "total_n": 1192,
+          "form_rule": "reference",
+          "population_match": "contains"
+        }
+      }
     },
     {
       "id": "creatine_lbm_resistance_training",
@@ -65,7 +80,21 @@
         "number of trials in the subset (>= 2 assumed)",
         "subset I^2 and RoB (paywalled)"
       ],
-      "discrepancy": "The ideal's A row uses +1.46 kg, which Delpino reports for males overall, not for men doing resistance training."
+      "discrepancy": "The ideal's A row uses +1.46 kg, which Delpino reports for males overall, not for men doing resistance training.",
+      "grader_input": {
+        "outcome": "lean_body_mass",
+        "scale": "natural",
+        "estimate": 1.1,
+        "ci": [
+          0.56,
+          1.65
+        ],
+        "evidence": {
+          "k": 2,
+          "form_rule": "reference",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "creatine_lbm_men",
@@ -94,7 +123,21 @@
       "reasoning": "If men-only trials form the subset (D1 direct subset): Large, imprecision -1 (CI crosses 0.5 M and M) -> Moderate -> A. If the split is within trials and no significant pre-specified interaction is reported, men get the overall estimate (C).",
       "conditions": [
         "whether the sex split is by trial or within trials; interaction test (paywalled)"
-      ]
+      ],
+      "grader_input": {
+        "outcome": "lean_body_mass",
+        "scale": "natural",
+        "estimate": 1.46,
+        "ci": [
+          0.47,
+          2.46
+        ],
+        "evidence": {
+          "k": 2,
+          "form_rule": "reference",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "creatine_lbm_women",
@@ -123,7 +166,21 @@
       "reasoning": "Direct subset: CI holds 0 and reaches 1.01 >= M, so neither null nor trivial -> Uncertain -> ?.",
       "conditions": [
         "as creatine_lbm_men"
-      ]
+      ],
+      "grader_input": {
+        "outcome": "lean_body_mass",
+        "scale": "natural",
+        "estimate": 0.29,
+        "ci": [
+          -0.43,
+          1.01
+        ],
+        "evidence": {
+          "k": 2,
+          "form_rule": "reference",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "creatine_lbm_no_exercise",
@@ -150,7 +207,21 @@
       "v3_letter": "D",
       "status": "firm",
       "reasoning": "Trivial (estimate < 0.5 M, CI upper 0.70 < M). Trivial reads D at High, Moderate and Low; only Very low (3 or more downgrades) would give ?.",
-      "conditions": []
+      "conditions": [],
+      "grader_input": {
+        "outcome": "lean_body_mass",
+        "scale": "natural",
+        "estimate": 0.03,
+        "ci": [
+          -0.65,
+          0.7
+        ],
+        "evidence": {
+          "k": 2,
+          "form_rule": "reference",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "creatine_memory_young",
@@ -181,7 +252,22 @@
       "conditions": [
         "Prokopidis passes the AMSTAR 2 gate; the age split is by trial (direct subset)"
       ],
-      "discrepancy": "The ideal grades memory on Xu 2024 (SMD 0.31), which mixes healthy and diseased participants."
+      "discrepancy": "The ideal grades memory on Xu 2024 (SMD 0.31), which mixes healthy and diseased participants.",
+      "grader_input": {
+        "outcome": "memory",
+        "scale": "smd",
+        "estimate": 0.03,
+        "ci": [
+          -0.14,
+          0.2
+        ],
+        "evidence": {
+          "k": 2,
+          "i2": 0.0,
+          "form_rule": "reference",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "creatine_memory_older",
@@ -211,7 +297,22 @@
       "reasoning": "Large (>= 0.5, CI excludes 0). Inconsistency -1 (I^2 83 %). Imprecision -1 (CI crosses 0.5) -> Low -> C.",
       "conditions": [
         "number of older-adult trials (>= 2 assumed); RoB"
-      ]
+      ],
+      "grader_input": {
+        "outcome": "memory",
+        "scale": "smd",
+        "estimate": 0.88,
+        "ci": [
+          0.22,
+          1.55
+        ],
+        "evidence": {
+          "k": 2,
+          "i2": 0.83,
+          "form_rule": "reference",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "vitd_fracture_alone",
@@ -241,7 +342,23 @@
       "reasoning": "Log-RR, M = ln(1/0.75) = 0.288: benefit-positive estimate -0.058, CI [-0.131, 0.020] -> Null (CI holds 0, upper < 0.144). No imprecision (no boundary crossed, N >= 400). High -> F.",
       "conditions": [
         "Yao's I^2 and RoB not read (no downgrade assumed)"
-      ]
+      ],
+      "grader_input": {
+        "outcome": "fracture_any",
+        "scale": "ratio",
+        "ratio_type": "rr",
+        "estimate": 1.06,
+        "ci": [
+          0.98,
+          1.14
+        ],
+        "evidence": {
+          "k": 11,
+          "total_n": 34243,
+          "form_rule": "reference",
+          "population_match": "contains"
+        }
+      }
     },
     {
       "id": "vitd_calcium_fracture",
@@ -267,7 +384,23 @@
       "v3_letter": "D",
       "status": "firm",
       "reasoning": "Benefit-positive 0.062 [0.010, 0.117]: CI excludes 0 but estimate < 0.5 M and upper < M -> Trivial -> D at any certainty above Very low. Applies only to a vitamin D + calcium product (CLAUDE.md invariant 7).",
-      "conditions": []
+      "conditions": [],
+      "grader_input": {
+        "outcome": "fracture_any",
+        "scale": "ratio",
+        "ratio_type": "rr",
+        "estimate": 0.94,
+        "ci": [
+          0.89,
+          0.99
+        ],
+        "evidence": {
+          "k": 6,
+          "total_n": 49282,
+          "form_rule": "own",
+          "population_match": "contains"
+        }
+      }
     },
     {
       "id": "vitd_mortality",
@@ -295,7 +428,23 @@
       "v3_letter": "F",
       "status": "firm",
       "reasoning": "Single trial of 21,315 (>= 400, so no -2; D2). Benefit-positive -0.039 [-0.166, 0.073] -> Null; no boundary crossed. High -> F. (In production the index evidence for mortality would be a review.)",
-      "conditions": []
+      "conditions": [],
+      "grader_input": {
+        "outcome": "mortality_all_cause",
+        "scale": "ratio",
+        "ratio_type": "hr",
+        "estimate": 1.04,
+        "ci": [
+          0.93,
+          1.18
+        ],
+        "evidence": {
+          "k": 1,
+          "total_n": 21315,
+          "form_rule": "reference",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "vitd_ari",
@@ -329,7 +478,26 @@
       "conditions": [
         "which Table 2 column is placebo (assumed the second); Jolliffe's own GRADE if it passes the gate (not read)"
       ],
-      "discrepancy": "Ideal D (trivial); under the signed partition the CI touches 1.00, so the result is null -> F."
+      "discrepancy": "Ideal D (trivial); under the signed partition the CI touches 1.00, so the result is null -> F.",
+      "grader_input": {
+        "outcome": "respiratory_infection",
+        "scale": "ratio",
+        "ratio_type": "or",
+        "estimate": 0.94,
+        "ci": [
+          0.88,
+          1.0
+        ],
+        "control_risk": 0.4956881004688986,
+        "evidence": {
+          "k": 40,
+          "total_n": 61589,
+          "i2": 0.264,
+          "egger_p": 0.002,
+          "form_rule": "reference",
+          "population_match": "contains"
+        }
+      }
     },
     {
       "id": "mg_cramps",
@@ -361,7 +529,24 @@
       "conditions": [
         "the review passes the AMSTAR 2 gate with 0 critical flaws (else rated from High: N 177 < 400 -> -1; still D)"
       ],
-      "discrepancy": "Ideal F; the CI still allows a 16 % reduction, more than half the 25 % threshold, so v3 reads Trivial (D)."
+      "discrepancy": "Ideal F; the CI still allows a 16 % reduction, more than half the 25 % threshold, so v3 reads Trivial (D).",
+      "grader_input": {
+        "outcome": "muscle_cramps",
+        "scale": "ratio",
+        "ratio_type": "rr",
+        "estimate": 1.04,
+        "ci": [
+          0.84,
+          1.29
+        ],
+        "evidence": {
+          "adopted_grade": "high",
+          "k": 3,
+          "total_n": 177,
+          "form_rule": "own",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "mg_sleep_latency_glycinate",
@@ -390,7 +575,23 @@
       "v3_letter": "?",
       "status": "firm",
       "reasoning": "Low to very low certainty, then -1 for form (glycinate, rule a) -> Very low -> ? whatever the MID.",
-      "conditions": []
+      "conditions": [],
+      "grader_input": {
+        "outcome": "sleep_onset",
+        "scale": "natural",
+        "estimate": -17.36,
+        "ci": [
+          -27.27,
+          -7.44
+        ],
+        "evidence": {
+          "k": 3,
+          "total_n": 151,
+          "rob_high_weight_share": 0.6,
+          "form_rule": "rule_a",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "mg_bp_hypertensive",
@@ -422,7 +623,22 @@
       "conditions": [
         "subset I^2 is in a figure (overall 78 % used)"
       ],
-      "discrepancy": "Ideal D for glycinate; v3 gives glycinate ? (the extra CI-crossing downgrade)."
+      "discrepancy": "Ideal D for glycinate; v3 gives glycinate ? (the extra CI-crossing downgrade).",
+      "grader_input": {
+        "outcome": "blood_pressure_systolic",
+        "scale": "natural",
+        "estimate": -2.96,
+        "ci": [
+          -5.53,
+          -0.38
+        ],
+        "evidence": {
+          "k": 17,
+          "i2": 0.78,
+          "form_rule": "own",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "mg_bp_hypomagnesaemic",
@@ -453,7 +669,21 @@
         "number of trials and participants (ideal says 8 trials; if N < 400 the -1 is the same, not added)",
         "subset I^2 and RoB (figure only)"
       ],
-      "discrepancy": "Ideal C ('small subgroup, confounded with chloride'); v3 has no rule for that confound beyond the node, so it reads A for any salt unless RoB or inconsistency apply."
+      "discrepancy": "Ideal C ('small subgroup, confounded with chloride'); v3 has no rule for that confound beyond the node, so it reads A for any salt unless RoB or inconsistency apply.",
+      "grader_input": {
+        "outcome": "blood_pressure_systolic",
+        "scale": "natural",
+        "estimate": -5.97,
+        "ci": [
+          -8.52,
+          -3.41
+        ],
+        "evidence": {
+          "k": 8,
+          "form_rule": "own",
+          "population_match": "same"
+        }
+      }
     },
     {
       "id": "mg_bp_normotensive",
@@ -499,7 +729,14 @@
       "v3_letter": "?",
       "status": "firm",
       "reasoning": "No direct evidence for the deficient node in the cited trials (placebo-group mean 77 nmol/L) -> ? (not 'does not work').",
-      "conditions": []
+      "conditions": [],
+      "grader_input": {
+        "outcome": "any",
+        "scale": "ratio",
+        "evidence": {
+          "k": 0
+        }
+      }
     },
     {
       "id": "creatine_hcl_any",
@@ -521,7 +758,15 @@
       "reasoning": "Rule (b): own trials only; graded ? until HCl trials against placebo are found.",
       "conditions": [
         "no placebo-controlled HCl trial on a clinical outcome exists (to check at M3)"
-      ]
+      ],
+      "grader_input": {
+        "outcome": "any",
+        "scale": "natural",
+        "evidence": {
+          "k": 0,
+          "form_rule": "rule_b"
+        }
+      }
     },
     {
       "id": "creatine_ethyl_ester_any",
@@ -544,7 +789,15 @@
       "conditions": [
         "placebo-controlled CEE trials on clinical outcomes (to find at M3)"
       ],
-      "discrepancy": "The ideal's D rests on a biomarker."
+      "discrepancy": "The ideal's D rests on a biomarker.",
+      "grader_input": {
+        "outcome": "any",
+        "scale": "natural",
+        "evidence": {
+          "k": 0,
+          "form_rule": "rule_b"
+        }
+      }
     }
   ]
 }

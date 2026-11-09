@@ -79,12 +79,15 @@ class Arithmetic(unittest.TestCase):
 
 @unittest.skipUnless(GRADER_BUILT, "M2: v3.grade not built yet")
 class ExpectedLetters(unittest.TestCase):
-    def test_firm_goldens(self):
-        from v3 import grade  # noqa: F401  (interface defined at M2)
+    def test_every_graded_golden(self):
+        """Firm goldens, and conditional ones under the assumptions they list."""
+        from v3 import grade
         for e in EXAMPLES:
-            if e["status"] == "firm":
-                with self.subTest(e["id"]):
-                    self.assertEqual(grade.letter_for_golden(e), e["v3_letter"])
+            if e["status"] == "pending":
+                continue
+            with self.subTest(e["id"]):
+                self.assertIn("grader_input", e)
+                self.assertEqual(grade.letter_for_golden(e), e["v3_letter"])
 
 
 if __name__ == "__main__":

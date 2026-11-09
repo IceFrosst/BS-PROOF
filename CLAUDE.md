@@ -220,7 +220,10 @@ pipeline/   deterministic, NO MODEL, unit-tested
   invariants.py selftest/        the two gates (selftest is a package; run with -m)
 v3/         evidence method v3 (docs/V3.md), deterministic; reaches v2 ONLY via
             v3/primitives.py ALLOWED_V2_MODULES (pipeline.invariants enforces it)
-  vocab.py                       vocab/v3/ loader; require_signed fails closed
+  vocab.py rules.py              vocab/v3/ loader; signed-rule access, fails closed
+  magnitude.py certainty.py      size category; GRADE certainty with reasons
+  nodes.py selection.py          population nodes; index review, override, update re-pool
+  grade.py                       certainty x magnitude -> letter record (V3 §10)
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
 app/        Next.js routes: /scan (product), /api/scan, /methodology, / (waitlist)
@@ -326,7 +329,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
 0. **Evidence method v3** (`docs/V3.md`, founder 2026-11-09): a clean-room,
    synthesis-first rebuild with population nodes, on the `v3` branch. M0 and M1
    are done (V3 §8-9): rules signed in `vocab/v3/` (`python3 -m v3.vocab`),
-   expected grades in `tests/v3_goldens/`; next is M2, the deterministic grader. In v3, reviews become the primary source but invariant 6 still
+   expected grades in `tests/v3_goldens/`; M2 (the grader, `v3/grade.py`)
+   is built; next is M3 (review extraction, the first v3 model calls). In v3, reviews become the primary source but invariant 6 still
    holds in spirit: a review is never pooled as a trial or with another review.
 1. The 2026-10-15 simplification is complete and merged into `Jans_attempt`
    (`docs/history/project-log.md`, 2026-10-15 entries).

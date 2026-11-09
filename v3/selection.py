@@ -1,0 +1,125 @@
+"""
+Index-review selection, review age, the large-trial override and the update
+re-pool (docs/V3.md §4 steps 4-5; rules.json review.*, override.*, pooling.*).
+
+Reviews are never pooled with each other: one index review per (outcome,
+node), every other review is concordance.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Optional, Sequence
+
+from v3 import primitives, rules
+
+NODE_RANK = {"same": 0, "contains": 1, "disjoint": 2}
+
+
+@dataclass
+class Review:
+    id: str                              # DOI or PMID
+    critical_flaws: Optional[int]        # AMSTAR 2 critical domains failed; None = not assessed
+    node_match: str                      # v3.nodes.match against the node
+    search_date: Optional[str]           # ISO date of the last search
+    k: int
+    total_n: Optional[int] = None
+    grade: Optional[str] = None          # the review's own GRADE for this outcome, if any
+
+
+@dataclass
+class Selection:
+    index: Optional[Review]
+    adopt_grade: bool
+    concordance: list = field(default_factory=list)
+    refused: list = field(default_factory=list)   # (review id, reason)
+    age_label: Optional[str] = None
+
+
+def select(reviews: Sequence[Review], as_of: date, vocab_dir=None) -> Selection:
+    gate = rules.rule("review.quality_gate", vocab_dir)
+    order = rules.rule("review.index_selection_order", vocab_dir)
+    if order != ["passes_quality_gate", "matches_node", "latest_search_date", "largest_k", "lowest_doi"]:
+        raise ValueError("review.index_selection_order changed; update v3.selection.select")
+    ok, refused = [], []
+    for r in reviews:
+        if r.critical_flaws is None:
+            refused.append((r.id, "AMSTAR 2 critical domains not assessed"))
+        elif r.critical_flaws > gate["max_critical_flaws_for_index"]:
+            refused.append((r.id, f"{r.critical_flaws} critical flaws (critically low)"))
+        elif r.node_match not in NODE_RANK:
+            refused.append((r.id, f"population {r.node_match} for this node"))
+        else:
+            ok.append(r)
+    if not ok:
+        return Selection(None, False, [r for r in reviews], refused)
+    ok.sort(key=lambda r: (NODE_RANK[r.node_match],
+                           -(date.fromisoformat(r.search_date).toordinal() if r.search_date else 0),
+                           -r.k, r.id))
+    idx = ok[0]
+    adopt = (idx.grade is not None and idx.critical_flaws <= gate["max_critical_flaws_to_adopt_grade"])
+    sel = Selection(idx, adopt, [r for r in reviews if r is not idx], refused)
+    label_years = rules.rule("review.recent_years", vocab_dir)["label_older_than_years"]
+    if idx.search_date:
+        years = (as_of - date.fromisoformat(idx.search_date)).days / 365.25
+        if years > label_years:
+            sel.age_label = f"review searched {years:.1f} years ago (older than {label_years})"
+    else:
+        sel.age_label = "review search date not stated"
+    return sel
+
+
+@dataclass
+class Trial:
+    id: str
+    effect: float            # benefit-positive, on the review's scale
+    variance: float
+    n: int
+    rob_overall: Optional[str] = None   # RoB 2: low | some_concerns | high
+
+
+def override_needed(trial: Trial, review_estimate: float, review_total_n: Optional[int],
+                    vocab_dir=None) -> bool:
+    """override.large_trial_share_of_review_n: a low-RoB trial with at least that share of the
+    review's participants whose CI excludes the review's estimate -> human review."""
+    share = rules.rule("override.large_trial_share_of_review_n", vocab_dir)
+    if trial.rob_overall != "low" or not review_total_n or trial.n < share * review_total_n:
+        return False
+    half = 1.959963984540054 * math.sqrt(trial.variance)
+    return not (trial.effect - half <= review_estimate <= trial.effect + half)
+
+
+@dataclass
+class Pool:
+    estimate: float
+    ci: tuple
+    k: int
+    total_n: int
+    i2: Optional[float]
+    method: str
+    rob_high_weight_share: Optional[float]
+
+
+def repool(trials: Sequence[Trial], vocab_dir=None) -> Pool:
+    """pooling.ci_method: HK with the ad hoc floor (k >= 3), Wald (k = 2), the trial itself (k = 1)."""
+    if not trials:
+        raise ValueError("nothing to pool")
+    if rules.rule("pooling.model", vocab_dir) != "reml":
+        raise ValueError("pooling.model changed; update v3.selection.repool")
+    ci_method = rules.rule("pooling.ci_method", vocab_dir)
+    n = sum(t.n for t in trials)
+    if len(trials) == 1:
+        t = trials[0]
+        h = 1.959963984540054 * math.sqrt(t.variance)
+        share = None if t.rob_overall is None else float(t.rob_overall == "high")
+        return Pool(t.effect, (t.effect - h, t.effect + h), 1, n, None, "single trial", share)
+    hk = len(trials) >= 3 and ci_method["k_ge_3"] == "hartung_knapp_adhoc"
+    res = primitives.random_effects_meta_analysis([t.effect for t in trials], [t.variance for t in trials],
+                                                  confidence_level=0.95, use_hartung_knapp=hk)
+    share = None
+    if all(t.rob_overall is not None for t in trials):
+        w = [1 / (t.variance + res.tau2) for t in trials]
+        share = sum(wi for wi, t in zip(w, trials) if t.rob_overall == "high") / sum(w)
+    return Pool(res.estimate, (res.ci_lower, res.ci_upper), len(trials), n, res.i2,
+                "REML + Hartung-Knapp (ad hoc floor)" if hk else "REML + Wald", share)
