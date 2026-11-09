@@ -10,6 +10,27 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 milestone M0: drafts, clean-room gate, independent checks
+
+On branch `v3`, with no model calls. Details are in V3 §8.
+- v2 frozen as local tag `v2-final` (`ff793b5`).
+- `vocab/v3/` holds the rules, nodes, forms and MIDs drafts: 56 items, 17 open, none signed.
+- `v3/` package added. Its only door into v2 is `v3/primitives.py`
+  (meta_effects, dedup), enforced by `pipeline.invariants.v3_import_problems`.
+- New tests: `tests/test_v3_primitives.py` and `tests/test_v3_scaffold.py`
+  (22 tests).
+
+Measured:
+- v2's REML, Q, estimate, SE and CI reproduce metafor's published BCG output to 4 decimals.
+- v2's I² is the Q-based one (92.12 % vs metafor's 92.22 %). This is now an
+  open v3 rule (`certainty.inconsistency.i2_definition`).
+- The node test caught a draft inconsistency: a starter node used
+  `health: mixed`, which the axis did not declare. Fixed.
+
+Gates: invariants, selftest, pytest 322 passed.
+
+---
+
 ## 2026-11-09 — v3 planned: comparison with the target method, diagnosis, plan
 
 The founder had a deep-research report written on how an ideal grading method

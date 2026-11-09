@@ -218,6 +218,9 @@ pipeline/   deterministic, NO MODEL, unit-tested
   benchmark.py                   our pooled estimates vs published meta-analyses
   vocab.py                       vocabularies, dose conversion, form/population matching
   invariants.py selftest/        the two gates (selftest is a package; run with -m)
+v3/         evidence method v3 (docs/V3.md), deterministic; reaches v2 ONLY via
+            v3/primitives.py ALLOWED_V2_MODULES (pipeline.invariants enforces it)
+  vocab.py                       vocab/v3/ loader; require_signed fails closed
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
 app/        Next.js routes: /scan (product), /api/scan, /methodology, / (waitlist)
@@ -226,7 +229,7 @@ lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, voca
                     grade-v2.ts (built, not connected), model-written sections
 lib/scan-history/ lib/auth/   optional Supabase history + Google sign-in
 
-prompts/*.md  schemas/*.json  vocab/*.json
+prompts/*.md  schemas/*.json  vocab/*.json   vocab/v3/*.json (v3 drafts, signed per item)
 reports/runs/          immutable run archive: <id>_summary.md, _full.md, _context.json
 docs/                  METHOD, PIPELINE, APP, DECISIONS, history/ (+ the Supabase SQL)
 scripts/               report writer, benchmark, replay_from_cache, goldens, helper checks, experiments/
@@ -239,6 +242,7 @@ tests/                 vitest (TS) + Python tests; tests/e2e/ Playwright
 # Python gates — run after ANY change to pipeline/, sources/ or vocab/
 python3 -m pipeline.invariants
 python3 -m pipeline.selftest          # ~180 checks, offline, ~0.5 s
+python3 -m v3.vocab                   # v3 vocab: validate, list unsigned items
 .venv/bin/python -m pytest -q tests/  # Python tests
 
 # Pipeline (needs the .venv interpreter — bare python3 lacks httpx; a hook blocks it)
@@ -320,9 +324,9 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
 ## Next
 
 0. **Evidence method v3** (`docs/V3.md`, founder 2026-11-09): a clean-room,
-   synthesis-first rebuild with population nodes; next step is milestone M0
-   (vocab drafts for sign-off, `v3/` scaffold, import-allowlist gate) on the
-   `v3` branch. In v3, reviews become the primary source but invariant 6 still
+   synthesis-first rebuild with population nodes, on the `v3` branch. M0 is
+   done (V3 §8): drafts in `vocab/v3/` await sign-off (`python3 -m v3.vocab`),
+   then M1 (goldens first). In v3, reviews become the primary source but invariant 6 still
    holds in spirit: a review is never pooled as a trial or with another review.
 1. The 2026-10-15 simplification is complete and merged into `Jans_attempt`
    (`docs/history/project-log.md`, 2026-10-15 entries).

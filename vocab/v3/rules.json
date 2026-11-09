@@ -1,0 +1,247 @@
+{
+  "vocab": "v3_rules",
+  "version": "0.1-draft",
+  "doc": "docs/V3.md §4 steps 5-8 and §8. Every threshold v3 grades with lives here and nowhere else. Item format and sign-off: vocab/v3/README.md. 'ideal' = docs/Supplement grading method.md.",
+  "items": {
+    "certainty.start.rct": {
+      "value": "high",
+      "status": "proposal",
+      "source": "ideal, Axis 1: 'The starting point is high when there are meta-analyses or randomised trials'"
+    },
+    "certainty.start.observational": {
+      "value": "low",
+      "status": "proposal",
+      "source": "ideal, Axis 1"
+    },
+    "certainty.start.adopt_review_grade": {
+      "value": true,
+      "status": "proposal",
+      "source": "ideal, Axis 1: 'If a recent review with a GRADE table exists for the same outcome, its certainty is adopted as the starting point'",
+      "note": "Only from a review that passes review.quality_gate (V3 §3). The adopted rating is recorded as adopted, never as ours."
+    },
+    "certainty.rob.high_risk_weight_share": {
+      "value": 0.5,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'More than 50% of the meta-analysis weight comes from high-risk trials (RoB 2 computed in code)' -> -1",
+      "note": "Strictly greater than. RoB 2 overall judgment 'high' only; 'some concerns' does not count."
+    },
+    "certainty.inconsistency.i2_threshold": {
+      "value": 0.6,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'I^2 > 60% with no subgroup explanation' -> -1"
+    },
+    "certainty.inconsistency.i2_definition": {
+      "value": "q_based",
+      "status": "open",
+      "source": "tests/test_v3_primitives.py (BCG example): Higgins-Thompson (Q-df)/Q gives 92.12 %, metafor's REML tau^2-based I^2 gives 92.22 %",
+      "note": "Two textbook definitions. 'q_based' = (Q-df)/Q, as RevMan reports and pipeline.meta_effects.i_squared computes. 'tau2_based' = tau^2/(tau^2+s^2), as metafor reports. Recommendation: q_based (what most published reviews print, so our I^2 is comparable with theirs)."
+    },
+    "certainty.inconsistency.opposite_directions": {
+      "value": "one trial CI entirely above 0 and another entirely below 0",
+      "status": "open",
+      "source": "ideal, Axis 1 table: 'or estimates in opposite directions' (not defined there)",
+      "note": "Recommendation: the definition in 'value'. Point estimates of opposite sign happen by chance in any null pool, so they cannot be the rule."
+    },
+    "certainty.imprecision.ois_participants": {
+      "value": 400,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'Total N < 400 ... -1'"
+    },
+    "certainty.imprecision.ci_rule": {
+      "value": "ci_contains_both_null_and_mid",
+      "status": "open",
+      "source": "ideal, Axis 1 table: 'CI crossing the MID on both sides' (wording ambiguous)",
+      "note": "Recommendation: -1 when the CI contains both 0 and the MID (the decision would differ at either end of it), as in GRADE's minimally contextualised approach. Not stacked with the N < 400 rule (one -1 for either)."
+    },
+    "certainty.imprecision.very_serious_participants": {
+      "value": 100,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'Total N < 100 or a single trial: -2'"
+    },
+    "certainty.imprecision.single_trial_levels": {
+      "value": -2,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'a single trial: -2'"
+    },
+    "certainty.imprecision.affects_magnitude": {
+      "value": false,
+      "status": "proposal",
+      "source": "docs/V3.md §2 P5(c)",
+      "note": "Imprecision lowers certainty only. The magnitude category reads the CI only through its own 'uncertain' rule, so a wide CI is not penalised twice."
+    },
+    "certainty.indirectness.form": {
+      "value": {"same_molecule": 0, "rule_a": -1, "rule_b": "excluded", "rule_c": -1},
+      "status": "proposal",
+      "source": "ideal, Form: rules (a) at most one level, (b) no extrapolation, (c) dose adjustment or a downgrade",
+      "note": "Which rule applies to which form is vocab/v3/forms.json."
+    },
+    "certainty.indirectness.dose_below_min": {
+      "value": -1,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'Dose below the trials' minimum: -1'"
+    },
+    "certainty.indirectness.dose_below_half_min": {
+      "value": "very_low",
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'Below 50% of the minimum: very low certainty'",
+      "note": "Sets the level, not a decrement."
+    },
+    "certainty.indirectness.dose_above_max": {
+      "value": "no_extra_credit_safety_lane",
+      "status": "proposal",
+      "source": "ideal, Dose: 'Above the maximum, there is no extra efficacy credit and the relevant limit becomes the safety one'"
+    },
+    "certainty.indirectness.dose_flat_curve": {
+      "value": "dose_ignored",
+      "status": "open",
+      "source": "ideal, Dose: 'If the dose-response curve is flat, dose does not scale the grade'",
+      "note": "Open: 'flat' needs a test. Recommendation: flat only when a published review states no dose-response (quoted), never inferred by us from a handful of trials."
+    },
+    "certainty.indirectness.population_mismatch": {
+      "value": -1,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'User node differs from the trial population' -> -1",
+      "note": "How nodes match: vocab/v3/nodes.json match_rules."
+    },
+    "certainty.publication_bias.egger_alpha": {
+      "value": 0.1,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'Egger p < 0.10 with k >= 10'"
+    },
+    "certainty.publication_bias.egger_min_k": {
+      "value": 10,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table"
+    },
+    "certainty.funding_bias.maker_funded_share": {
+      "value": 0.7,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'more than 70% of small trials funded by the manufacturer with no large independent trial' -> -1"
+    },
+    "certainty.funding_bias.small_trial_max_n": {
+      "value": null,
+      "status": "open",
+      "source": "ideal does not define 'small' or 'large'",
+      "note": "Recommendation: small = fewer than 100 participants in total (the same cut as very serious imprecision); large = 400 or more (the OIS). No new number."
+    },
+    "certainty.publication_bias.not_stacked": {
+      "value": true,
+      "status": "proposal",
+      "source": "ideal lists publication and funding bias as one domain, -1",
+      "note": "Egger and funding together cost at most one level."
+    },
+    "certainty.upgrade.large_effect_rr": {
+      "value": {"above": 2.0, "below": 0.5},
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: 'Observational evidence only: large effect (RR > 2 or < 0.5) or dose-response gradient' +1"
+    },
+    "certainty.upgrade.rct_allowed": {
+      "value": false,
+      "status": "proposal",
+      "source": "ideal, Axis 1 table: upgrades for observational evidence only"
+    },
+    "magnitude.order": {
+      "value": ["uncertain", "null", "trivial", "small", "large"],
+      "status": "proposal",
+      "source": "docs/V3.md §3: the ideal's categories overlap ('null' and 'trivial'), so the first rule that matches wins",
+      "note": "Rules per category: magnitude.rules."
+    },
+    "magnitude.rules": {
+      "value": {
+        "uncertain": "CI contains both a benefit of at least 1 MID and 0 or harm",
+        "null": "CI upper bound below 1 MID (a relevant benefit is excluded)",
+        "trivial": "estimate below 0.5 MID",
+        "small": "estimate from 0.5 to below 1 MID and CI excludes 0",
+        "large": "estimate at least 1 MID and CI excludes 0"
+      },
+      "status": "open",
+      "source": "ideal, Axis 2 table",
+      "note": "Open: in the order above, 'null' catches every precise result below 1 MID, so 'trivial' would only see imprecise ones and a precise +0.7 MID result would read 'null'. Recommendation: null = CI upper bound below 0.5 MID (even the most optimistic value is less than half a relevant benefit); trivial = estimate below 0.5 MID otherwise. Decide before M2."
+    },
+    "magnitude.smd_fallback": {
+      "value": {"trivial_below": 0.2, "large_at": 0.5},
+      "status": "proposal",
+      "source": "ideal, Axis 2 table, SMD fallback column (0.2 / 0.5)",
+      "note": "Used only when vocab/v3/mids.json gives the outcome no natural-unit MID. The table's own cut points are used (trivial below 0.2 SD, small 0.2 to 0.5, large from 0.5), not 0.5 x and 1 x a fallback MID."
+    },
+    "matrix": {
+      "value": {
+        "high":     {"large": "A", "small": "B", "trivial": "D", "null": "F", "uncertain": "?"},
+        "moderate": {"large": "A", "small": "C", "trivial": "D", "null": "F", "uncertain": "?"},
+        "low":      {"large": "C", "small": "D", "trivial": "D", "null": "D", "uncertain": "?"},
+        "very_low": {"large": "?", "small": "?", "trivial": "?", "null": "?", "uncertain": "?"}
+      },
+      "status": "proposal",
+      "source": "ideal, Decision matrix"
+    },
+    "labels.non_letter": {
+      "value": {"no_clinical_evidence": "only animal or in vitro studies", "evidence_pending": "trials registered without results and no graded evidence"},
+      "status": "proposal",
+      "source": "ideal, Decision matrix: 'two more labels that are not letters'"
+    },
+    "review.quality_gate": {
+      "value": {
+        "critical_items": ["protocol_registered", "comprehensive_search", "excluded_studies_justified", "rob_assessed", "meta_analysis_methods_appropriate", "rob_considered_in_interpretation", "publication_bias_assessed"],
+        "max_critical_flaws_for_index": 1,
+        "max_critical_flaws_to_adopt_grade": 0
+      },
+      "status": "open",
+      "source": "AMSTAR 2 critical domains (Shea et al. BMJ 2017;358:j4008), items 2, 4, 7, 9, 11, 13, 15; the item list must be quoted from the paper before sign-off",
+      "note": "Recommendation: a review with 2 or more critical flaws ('critically low' in AMSTAR 2) is never an index review; with 1 it may be the index but its GRADE is not adopted (we rate from High)."
+    },
+    "review.recent_years": {
+      "value": 5,
+      "status": "open",
+      "source": "ideal says 'recent' without a number",
+      "note": "Recommendation: search date within 5 years of the run, else the review is still used but the trial layer must look for newer trials before a letter is shown."
+    },
+    "review.index_selection_order": {
+      "value": ["passes_quality_gate", "matches_node", "latest_search_date", "largest_k", "lowest_doi"],
+      "status": "proposal",
+      "source": "docs/V3.md §4 step 4",
+      "note": "Reviews are never pooled with each other; all non-index reviews are shown as concordance."
+    },
+    "override.large_trial_share_of_review_n": {
+      "value": 0.5,
+      "status": "open",
+      "source": "ideal, override 1: 'A single large, low-risk-of-bias trial that contradicts a meta-analysis of small trials' (size not defined)",
+      "note": "Recommendation: a low-RoB trial with at least half the review's total participants whose CI excludes the review's estimate sends the node to human review."
+    },
+    "override.signoff_level_change": {
+      "value": 1,
+      "status": "proposal",
+      "source": "ideal, override 2: 'A grade that changes by one level or more is not published without human sign-off'"
+    },
+    "override.retraction_freezes": {
+      "value": true,
+      "status": "proposal",
+      "source": "ideal, override 3"
+    },
+    "pooling.model": {
+      "value": "reml",
+      "status": "proposal",
+      "source": "ideal, step 8: 'Random-effects meta-analysis in code'; REML as in v2 (METHOD §11)"
+    },
+    "pooling.ci_method": {
+      "value": "hartung_knapp_k3",
+      "status": "open",
+      "source": "v2 used Hartung-Knapp from k = 3 (METHOD §11); at k = 3 it has 2 degrees of freedom (vitamin D strength: +0.08 [-0.26, +0.42])",
+      "note": "Options: 'hartung_knapp_k3' (as v2), 'wald' (normal CI; narrower, anti-conservative at small k), 'hartung_knapp_k5' (Wald below 5). With imprecision now lowering certainty only (V3 §2 P5), recommendation: keep 'hartung_knapp_k3' (the more honest interval at small k) and accept that k = 3 reads '?' more often."
+    },
+    "validation.repool_tolerance_sd": {
+      "value": 0.05,
+      "status": "proposal",
+      "source": "docs/V3.md §5 item 2"
+    },
+    "validation.gold_number_agreement": {
+      "value": 0.9,
+      "status": "proposal",
+      "source": "docs/V3.md §5 item 1"
+    },
+    "validation.gold_rob_agreement": {
+      "value": 0.8,
+      "status": "proposal",
+      "source": "docs/V3.md §5 item 1"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "vocab": "v3_forms",
+  "version": "0.1-draft",
+  "doc": "docs/V3.md §4. A different form is a different intervention until human data show equivalence. Per ingredient: the active basis, a reference form, and for every other form the extrapolation rule (ideal, Form): same_molecule (identical once dosed as active fraction), rule_a (same molecule, different salt, human PK equivalence shown: at most -1), rule_b (different molecule or prodrug without human tissue data: own trials only), rule_c (less potent vitamer: dose adjustment or -1). Molar masses are from IUPAC standard atomic weights (abridged) and are re-computed from the formula by tests/test_v3_primitives.py. Item format and sign-off: vocab/v3/README.md.",
+  "items": {
+    "creatine": {
+      "value": {
+        "active_basis": "creatine base (C4H9N3O2)",
+        "reference_form": "creatine_monohydrate",
+        "forms": {
+          "creatine_monohydrate": {
+            "rule": "reference",
+            "formula": "C4H9N3O2.H2O",
+            "molar_mass_g_mol": 149.15,
+            "active_mass_g_mol": 131.135
+          },
+          "creatine_anhydrous": {
+            "rule": "same_molecule",
+            "formula": "C4H9N3O2",
+            "molar_mass_g_mol": 131.135,
+            "active_mass_g_mol": 131.135
+          },
+          "creatine_hcl": {
+            "rule": "rule_b",
+            "formula": "C4H9N3O2.HCl",
+            "molar_mass_g_mol": 167.593,
+            "active_mass_g_mol": 131.135,
+            "why": "no human evidence it is absorbed as well as or better than monohydrate (Kreider 2022, as quoted by the ideal); a salt, so rule (a) once human PK equivalence is shown"
+          },
+          "creatine_ethyl_ester": {
+            "rule": "rule_b",
+            "formula": null,
+            "why": "prodrug that degrades to creatinine in the gut; in one trial it did not raise serum creatine vs placebo (Kreider 2022, as quoted by the ideal). Sold as the free ester or its HCl salt, so no safe molar mass"
+          },
+          "creatine_buffered": {
+            "rule": "rule_b",
+            "formula": null,
+            "why": "claims rest on a non-peer-reviewed report (Kreider 2022, as quoted by the ideal); composition not fixed"
+          }
+        }
+      },
+      "status": "proposal",
+      "source": "ideal, Form (Kreider et al. 2022, Nutrients 14(5):1035); the quotes must be re-checked in the paper itself before sign-off, as the ideal notes the authors' industry ties"
+    },
+    "vitamin_d": {
+      "value": {
+        "active_basis": "micrograms of the vitamer; 1 ug = 40 IU",
+        "reference_form": "vitamin_d3_cholecalciferol",
+        "forms": {
+          "vitamin_d3_cholecalciferol": {
+            "rule": "reference",
+            "formula": "C27H44O",
+            "molar_mass_g_mol": 384.648,
+            "active_mass_g_mol": 384.648
+          },
+          "vitamin_d2_ergocalciferol": {
+            "rule": "rule_c",
+            "formula": "C28H44O",
+            "molar_mass_g_mol": 396.659,
+            "active_mass_g_mol": 396.659,
+            "why": "raises 25(OH)D less than D3 (Tripkovic 2012, as quoted by the ideal); no fixed potency ratio is adopted, so -1 rather than a dose adjustment"
+          },
+          "calcifediol": {
+            "rule": "rule_b",
+            "formula": "C27H44O2",
+            "molar_mass_g_mol": 400.647,
+            "active_mass_g_mol": 400.647,
+            "why": "a metabolite, not the vitamin; graded on its own trials"
+          }
+        }
+      },
+      "status": "open",
+      "source": "ideal, Form ('Vitamin D3 raises 25(OH)D more than D2'); the 40 IU per ug conversion is the same as vocab/form.json",
+      "note": "Open: rule (c) allows either a dose adjustment or -1; the draft picks -1 because no conversion factor has been sourced."
+    },
+    "magnesium": {
+      "value": {
+        "active_basis": "elemental magnesium (Mg)",
+        "reference_form": null,
+        "forms": {
+          "magnesium_oxide": {
+            "rule": "rule_a",
+            "formula": "MgO",
+            "molar_mass_g_mol": 40.304,
+            "active_mass_g_mol": 24.305
+          },
+          "magnesium_hydroxide": {
+            "rule": "rule_a",
+            "formula": "Mg(OH)2",
+            "molar_mass_g_mol": 58.319,
+            "active_mass_g_mol": 24.305
+          },
+          "magnesium_bisglycinate": {
+            "rule": "rule_a",
+            "formula": "C4H8MgN2O4",
+            "molar_mass_g_mol": 172.423,
+            "active_mass_g_mol": 24.305,
+            "why": "the ideal's worked example 3 applies rule (a) with -1 to glycinate for clinical outcomes; 'better absorbed' is a PK claim, not a clinical one"
+          },
+          "magnesium_l_threonate": {
+            "rule": "rule_a",
+            "formula": "C8H14MgO10",
+            "molar_mass_g_mol": 294.495,
+            "active_mass_g_mol": 24.305
+          },
+          "magnesium_citrate": {
+            "rule": "rule_a",
+            "formula": null,
+            "why": "stoichiometry and hydration vary by product; no safe molar mass"
+          },
+          "magnesium_chloride": {
+            "rule": "rule_a",
+            "formula": null,
+            "why": "the hexahydrate is common and usually unstated (2.1x difference); in the BP meta-analysis its effect is confounded with hypomagnesaemic populations (Argeros 2025)"
+          }
+        }
+      },
+      "status": "open",
+      "source": "ideal, Form and Example 3",
+      "note": "Open: magnesium has no reference form, so every salt is rule (a) relative to 'magnesium, any readily dissociable salt'. Rule (a) requires human PK equivalence to be SHOWN; no PK source is cited yet for any salt. Until one is quoted, each salt is graded on pooled magnesium evidence with -1."
+    }
+  }
+}

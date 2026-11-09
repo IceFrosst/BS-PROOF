@@ -1,0 +1,46 @@
+{
+  "vocab": "v3_mids",
+  "version": "0.1-draft",
+  "doc": "docs/V3.md §4 step 7. Per outcome: a minimal important difference in natural units with its source, or 'smd_fallback' (vocab/v3/rules.json magnitude.smd_fallback). Outcome ids follow vocab/outcome.json where one exists. No value is used for grading until signed. Item format and sign-off: vocab/v3/README.md.",
+  "items": {
+    "lean_body_mass": {
+      "value": {"mid": 1.0, "unit": "kg", "direction": "higher_better"},
+      "status": "open",
+      "source": "ideal, Axis 2: 'The initial proposals are 1 kg of lean mass ... all pending validation with experts'",
+      "note": "The ideal itself found no validated MID for lean mass; v2 found none either (DECISIONS 2026-10-25). Options: 1 kg (the ideal's proposal) or smd_fallback. Recommendation: 1 kg, labelled 'platform-set MID, no published anchor', because it reads in units a person understands and the worked example 1 is written in it."
+    },
+    "blood_pressure_systolic": {
+      "value": {"mid": 5.0, "unit": "mmHg", "direction": "lower_better"},
+      "status": "open",
+      "source": "ideal, Axis 2: '5 mmHg systolic for the individual' (proposal)",
+      "note": "v2 approved 0.2 SD with 2 mmHg shown beside (DECISIONS 2026-11-03, no anchored source). Needs a primary source quoted before sign-off."
+    },
+    "sleep_onset": {
+      "value": {"mid": 15.0, "unit": "min", "direction": "lower_better"},
+      "status": "open",
+      "source": "ideal, Axis 2: '15 minutes of sleep latency' (proposal)",
+      "note": "Needs a primary source quoted before sign-off."
+    },
+    "muscle_strength": {
+      "value": "smd_fallback",
+      "status": "proposal",
+      "source": "ideal, Axis 2: 'We found no validated MIDs for lean mass, 1RM ...'; 'If an outcome has no MID, the SMD is used as a fallback'"
+    },
+    "memory": {
+      "value": "smd_fallback",
+      "status": "proposal",
+      "source": "ideal, Example 1 grades memory on SMD 0.31 as 'Small'"
+    },
+    "migraine_frequency": {
+      "value": "smd_fallback",
+      "status": "proposal",
+      "source": "ideal, Axis 2: no validated MID for migraine days"
+    },
+    "binary_outcomes": {
+      "value": null,
+      "status": "open",
+      "source": "ideal, Axis 2 defines categories for continuous outcomes only; its worked examples grade fractures, mortality, respiratory infections and cramps (risk ratios) without a rule",
+      "note": "Open, needed before M1 (three negative controls are yes/no outcomes). Options: (1) an absolute risk difference MID per outcome, from the control-arm risk; (2) a relative MID (e.g. RR 0.90 / 1.11) for all yes/no outcomes; (3) convert to SMD (ln OR x sqrt(3)/pi, as v2) and use the SMD fallback. Recommendation: (1), because a relative effect means nothing without the baseline risk; decide the per-outcome values with the ingredient."
+    }
+  }
+}

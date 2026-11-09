@@ -1,0 +1,52 @@
+"""
+The only door from v3 into v2 code (docs/V3.md §4, principle 3).
+
+Every other v3 module imports v2 functionality from here, never from
+`pipeline` or `sources` directly, so the allowlist below is the complete list
+of what v3 inherits. `pipeline.invariants.v3_import_problems` fails on any v3
+import of a v2 module that is not listed in ALLOWED_V2_MODULES, and on any
+import of a listed module from outside this file.
+
+Each entry is re-verified by tests that do NOT use v2's own tests:
+tests/test_v3_primitives.py (published reference outputs and an independent
+re-implementation).
+
+The meta-analysis numbers v3 inherits, as measured 2026-11-09 on metafor's BCG
+vaccine example (tests/test_v3_primitives.py):
+  * REML tau^2, Q, estimate, SE and Wald CI match metafor to 4 decimals.
+  * I^2 is the Q-based definition (Q-df)/Q = 92.12 %. metafor's REML output
+    prints the tau^2-based one, 92.22 %. Which one v3 uses is
+    vocab/v3/rules.json certainty.inconsistency.i2_definition (open).
+  * Hedges' g variance uses g in the second term (1/n1 + 1/n2 + g^2/(2N)),
+    as metafor's escalc "SMD" does, not J^2 x var(d).
+"""
+from __future__ import annotations
+
+# module -> why v3 may use it. Sources (HTTP clients) join at M3, when v3
+# first retrieves anything; they are not imported before they are needed.
+ALLOWED_V2_MODULES: dict[str, str] = {
+    "pipeline.meta_effects": "REML tau^2, Hartung-Knapp, Hedges' g, inverse-variance pooling; "
+                             "checked against metafor's BCG output and an independent REML",
+    "pipeline.dedup": "registry-id / DOI / PMID trial identity; checked by independent cases",
+}
+
+from pipeline.meta_effects import (  # noqa: E402
+    EffectEstimate,
+    MetaAnalysisResult,
+    hartung_knapp_variance,
+    hedges_g,
+    heterogeneity_q,
+    i_squared,
+    inverse_variance_pool,
+    random_effects_meta_analysis,
+    reml_tau2,
+)
+from pipeline.dedup import canonical_id, dedup, registry_id  # noqa: E402
+
+__all__ = [
+    "ALLOWED_V2_MODULES",
+    "EffectEstimate", "MetaAnalysisResult", "hartung_knapp_variance", "hedges_g",
+    "heterogeneity_q", "i_squared", "inverse_variance_pool",
+    "random_effects_meta_analysis", "reml_tau2",
+    "canonical_id", "dedup", "registry_id",
+]

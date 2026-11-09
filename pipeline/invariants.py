@@ -74,7 +74,7 @@ def _model_module(dotted: str) -> str | None:
 # are the injection layer by design (`call=` is passed down from there; workers
 # now lives at bsproof/workers.py), so
 # checking them would be all allowlist and no signal.
-CHECKED_DIRS = ("pipeline", "sources")
+CHECKED_DIRS = ("pipeline", "sources", "v3")
 
 # (posix relpath, module) -> why this one is legitimate.
 #
@@ -208,7 +208,7 @@ def exception_problems(root: Path | None = None) -> list[str]:
 
 # Anything importable without installing something. `sys.stdlib_module_names` is
 # used rather than a hand-list so this check never needs maintaining.
-LOCAL_MODULES = ("pipeline", "sources", "vocab", ADAPTER_PACKAGE) + MODEL_MODULES + ("workers",)
+LOCAL_MODULES = ("pipeline", "sources", "vocab", "v3", ADAPTER_PACKAGE) + MODEL_MODULES + ("workers",)
 
 
 def module_level_third_party(src: str, path: str = "<string>") -> list[tuple[str, int]]:
@@ -280,6 +280,9 @@ def literal_module_assign(src: str, name: str, path: str = "<string>"):
             for t in node.targets:
                 if isinstance(t, ast.Name) and t.id == name:
                     return ast.literal_eval(node.value)
+        elif (isinstance(node, ast.AnnAssign) and node.value is not None
+              and isinstance(node.target, ast.Name) and node.target.id == name):
+            return ast.literal_eval(node.value)
     return None
 
 
@@ -375,6 +378,87 @@ def ts_boundary_problems(root: Path | None = None) -> list[str]:
 
 
 # --------------------------------------------------------------------------- #
+# v3 clean room (docs/V3.md §4, principle 3)
+#
+# v3 inherits from v2 only what v3/primitives.py lists in ALLOWED_V2_MODULES,
+# and only through that one file. Anything else would let a v2 rule (a pool
+# order, a refusal, a grade constant) leak into v3 without anyone deciding it.
+
+V3_DIR = "v3"
+V3_DOOR = "v3/primitives.py"
+V2_ROOTS = ("pipeline", "sources", "vocab", "workers", "run_pipeline", "scripts",
+            ADAPTER_PACKAGE) + MODEL_MODULES
+
+
+def v2_imports(src: str, path: str = "<string>") -> list[tuple[str, int]]:
+    """Every import of a v2 module in `src`, as (dotted module, lineno).
+    `from pipeline import meta_effects` is reported as 'pipeline.meta_effects'."""
+    found: list[tuple[str, int]] = []
+    for node in ast.walk(ast.parse(src, filename=path)):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.split(".")[0] in V2_ROOTS:
+                    found.append((alias.name, node.lineno))
+        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            if node.module.split(".")[0] in V2_ROOTS:
+                if "." in node.module:
+                    found.append((node.module, node.lineno))
+                else:
+                    found.extend((f"{node.module}.{a.name}", node.lineno) for a in node.names)
+        elif isinstance(node, ast.Call):
+            if _called_name(node) in ("__import__", "import_module") and node.args:
+                arg = node.args[0]
+                if (isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+                        and arg.value.split(".")[0] in V2_ROOTS):
+                    found.append((arg.value, node.lineno))
+    return found
+
+
+def v3_import_problems(root: Path | None = None) -> list[str]:
+    root = Path(root) if root else ROOT
+    base = root / V3_DIR
+    if not base.exists():
+        return []
+    door = root / V3_DOOR
+    if not door.exists():
+        return [f"{V3_DOOR}: missing -- v3 has no declared door into v2"]
+    try:
+        allowed = literal_module_assign(door.read_text(encoding="utf-8"),
+                                        "ALLOWED_V2_MODULES", V3_DOOR)
+    except (SyntaxError, ValueError) as e:
+        return [f"{V3_DOOR}: ALLOWED_V2_MODULES is not a readable literal ({e})"]
+    if not isinstance(allowed, dict):
+        return [f"{V3_DOOR}: no module-level ALLOWED_V2_MODULES dict"]
+
+    out: list[str] = []
+    used: set[str] = set()
+    for p in sorted(base.rglob("*.py")):
+        if "__pycache__" in p.parts:
+            continue
+        rel = p.relative_to(root).as_posix()
+        try:
+            hits = v2_imports(p.read_text(encoding="utf-8"), rel)
+        except SyntaxError:
+            continue  # already reported by import_problems
+        for mod, lineno in hits:
+            if rel != V3_DOOR:
+                out.append(f"{rel}:{lineno}: imports v2 module `{mod}` -- v3 reaches v2 "
+                           f"only through {V3_DOOR} (docs/V3.md §4)")
+            elif mod not in allowed:
+                out.append(f"{rel}:{lineno}: imports `{mod}`, which is not in "
+                           f"ALLOWED_V2_MODULES -- add it with a reason and an "
+                           f"independent test, or do not inherit it")
+            else:
+                used.add(mod)
+    for mod, reason in allowed.items():
+        if not str(reason or "").strip():
+            out.append(f"{V3_DOOR}: ALLOWED_V2_MODULES[{mod!r}] has no reason")
+        elif mod not in used:
+            out.append(f"{V3_DOOR}: ALLOWED_V2_MODULES[{mod!r}] is stale -- not imported")
+    return out
+
+
+# --------------------------------------------------------------------------- #
 
 
 def problems(root: Path | None = None) -> list[str]:
@@ -382,7 +466,8 @@ def problems(root: Path | None = None) -> list[str]:
             + exception_problems(root)
             + dependency_problems(root)
             + agent_wiring_problems(root)
-            + ts_boundary_problems(root))
+            + ts_boundary_problems(root)
+            + v3_import_problems(root))
 
 
 def main() -> int:
@@ -398,6 +483,7 @@ def main() -> int:
     print("offline:     the deterministic layer imports with no third-party dependency")
     print("agent wiring: every AGENTS entry has a schema, a prompt and a tier")
     print(f"ts boundary: model-API markers appear only in {TS_MODEL_BOUNDARY}")
+    print(f"v3 clean room: v3/ reaches v2 only through {V3_DOOR}'s allowlist")
     return 0
 
 
