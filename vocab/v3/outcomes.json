@@ -1,21 +1,350 @@
 {
   "vocab": "v3_outcomes",
-  "version": "0.1-draft",
+  "version": "1.0-signed-2026-11-09",
   "doc": "docs/V3.md §4. The outcomes v3 grades, per ingredient as it is added. The review-facts agents (V3F, V3FR) map each pooled result to one of these ids or to null; the grader reads 'direction' (continuous) or 'event' (yes/no) to orient an effect so that positive is benefit. MIDs live in mids.json; an outcome without one uses the SMD fallback (continuous) or the binary fallback (yes/no). Item format and sign-off: vocab/v3/README.md.",
   "items": {
-    "lean_body_mass": {"value": {"label": "Lean / fat-free mass", "definition": "Lean body mass, fat-free mass or skeletal muscle mass measured by DXA, BIA, hydrostatic weighing, skinfolds or imaging. Not body weight, not muscle fibre size.", "kind": "continuous", "direction": "higher_better", "ingredients": ["creatine"]}, "status": "proposal", "source": "v2 vocab/outcome.json lean_body_mass, rewritten for review-level results"},
-    "muscle_strength": {"value": {"label": "Muscle strength", "definition": "Maximal voluntary force: 1RM, isometric or isokinetic peak force/torque, handgrip. Not power, not endurance repetitions.", "kind": "continuous", "direction": "higher_better", "ingredients": ["creatine", "vitamin_d"]}, "status": "proposal", "source": "v2 vocab/outcome.json muscle_strength"},
-    "muscle_power": {"value": {"label": "Muscle power", "definition": "Power output or explosive performance: jump height, Wingate or sprint peak/mean power, throws.", "kind": "continuous", "direction": "higher_better", "ingredients": ["creatine", "vitamin_d"]}, "status": "proposal", "source": "v2 vocab/outcome.json muscle_power"},
-    "memory": {"value": {"label": "Memory", "definition": "Performance on memory tests (verbal, working, short- or long-term memory).", "kind": "continuous", "direction": "higher_better", "ingredients": ["creatine"]}, "status": "proposal", "source": "v2 vocab/outcome.json memory; ideal Example 1"},
-    "fracture_any": {"value": {"label": "Any fracture", "definition": "Participants with at least one fracture of any site.", "kind": "binary", "event": "unwanted", "ingredients": ["vitamin_d"]}, "status": "proposal", "source": "ideal Example 2"},
-    "hip_fracture": {"value": {"label": "Hip fracture", "definition": "Participants with at least one hip fracture.", "kind": "binary", "event": "unwanted", "ingredients": ["vitamin_d"]}, "status": "proposal", "source": "Yao 2019 reports it beside any fracture"},
-    "falls": {"value": {"label": "Falls", "definition": "Participants with at least one fall.", "kind": "binary", "event": "unwanted", "ingredients": ["vitamin_d"]}, "status": "proposal", "source": "a frequent vitamin D review outcome (USPSTF, as the ideal cites)"},
-    "mortality_all_cause": {"value": {"label": "All-cause mortality", "definition": "Death from any cause.", "kind": "binary", "event": "unwanted", "ingredients": ["vitamin_d"]}, "status": "proposal", "source": "ideal Example 2"},
-    "respiratory_infection": {"value": {"label": "Acute respiratory infection", "definition": "Participants with at least one acute respiratory infection (upper or lower).", "kind": "binary", "event": "unwanted", "ingredients": ["vitamin_d"]}, "status": "proposal", "source": "ideal Example 2"},
-    "depressive_symptoms": {"value": {"label": "Depressive symptoms", "definition": "Score on a depression scale (lower is better).", "kind": "continuous", "direction": "lower_better", "ingredients": ["vitamin_d"]}, "status": "proposal", "source": "v2 vocab/outcome.json depressive_symptoms"},
-    "blood_pressure_systolic": {"value": {"label": "Systolic blood pressure", "definition": "Systolic blood pressure in mmHg (office or ambulatory).", "kind": "continuous", "direction": "lower_better", "ingredients": ["magnesium", "vitamin_d"]}, "status": "proposal", "source": "ideal Example 3; mids.json"},
-    "sleep_onset": {"value": {"label": "Sleep onset latency", "definition": "Time to fall asleep, measured or self-reported, in minutes.", "kind": "continuous", "direction": "lower_better", "ingredients": ["magnesium"]}, "status": "proposal", "source": "ideal Example 3; mids.json"},
-    "muscle_cramps": {"value": {"label": "Muscle cramps", "definition": "Cramp frequency or responders with a reduction in cramp rate (mids.json measure_order).", "kind": "binary", "event": "wanted", "ingredients": ["magnesium"]}, "status": "proposal", "source": "Cochrane CD009402 responder measure ('25% or better reduction'); mids.json muscle_cramps", "note": "The responder measure is a WANTED event (a reduction), so RR > 1 is benefit."},
-    "migraine_frequency": {"value": {"label": "Migraine frequency", "definition": "Migraine days or attacks per month, or responders with fewer attacks.", "kind": "continuous", "direction": "lower_better", "ingredients": ["magnesium"]}, "status": "proposal", "source": "ideal Example 3"}
+    "lean_body_mass": {
+      "value": {
+        "label": "Lean / fat-free mass",
+        "definition": "Lean body mass, fat-free mass or skeletal muscle mass measured by DXA, BIA, hydrostatic weighing, skinfolds or imaging. Not body weight, not muscle fibre size.",
+        "kind": "continuous",
+        "direction": "higher_better",
+        "ingredients": [
+          "creatine"
+        ]
+      },
+      "status": "signed",
+      "source": "v2 vocab/outcome.json lean_body_mass, rewritten for review-level results",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Lean / fat-free mass",
+        "definition": "Lean body mass, fat-free mass or skeletal muscle mass measured by DXA, BIA, hydrostatic weighing, skinfolds or imaging. Not body weight, not muscle fibre size.",
+        "kind": "continuous",
+        "direction": "higher_better",
+        "ingredients": [
+          "creatine"
+        ]
+      }
+    },
+    "muscle_strength": {
+      "value": {
+        "label": "Muscle strength",
+        "definition": "Maximal voluntary force: 1RM, isometric or isokinetic peak force/torque, handgrip. Not power, not endurance repetitions.",
+        "kind": "continuous",
+        "direction": "higher_better",
+        "ingredients": [
+          "creatine",
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "v2 vocab/outcome.json muscle_strength",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Muscle strength",
+        "definition": "Maximal voluntary force: 1RM, isometric or isokinetic peak force/torque, handgrip. Not power, not endurance repetitions.",
+        "kind": "continuous",
+        "direction": "higher_better",
+        "ingredients": [
+          "creatine",
+          "vitamin_d"
+        ]
+      }
+    },
+    "muscle_power": {
+      "value": {
+        "label": "Muscle power",
+        "definition": "Power output or explosive performance: jump height, Wingate or sprint peak/mean power, throws.",
+        "kind": "continuous",
+        "direction": "higher_better",
+        "ingredients": [
+          "creatine",
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "v2 vocab/outcome.json muscle_power",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Muscle power",
+        "definition": "Power output or explosive performance: jump height, Wingate or sprint peak/mean power, throws.",
+        "kind": "continuous",
+        "direction": "higher_better",
+        "ingredients": [
+          "creatine",
+          "vitamin_d"
+        ]
+      }
+    },
+    "memory": {
+      "value": {
+        "label": "Memory",
+        "definition": "Performance on memory tests (verbal, working, short- or long-term memory).",
+        "kind": "continuous",
+        "direction": "higher_better",
+        "ingredients": [
+          "creatine"
+        ]
+      },
+      "status": "signed",
+      "source": "v2 vocab/outcome.json memory; ideal Example 1",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Memory",
+        "definition": "Performance on memory tests (verbal, working, short- or long-term memory).",
+        "kind": "continuous",
+        "direction": "higher_better",
+        "ingredients": [
+          "creatine"
+        ]
+      }
+    },
+    "fracture_any": {
+      "value": {
+        "label": "Any fracture",
+        "definition": "Participants with at least one fracture of any site.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "ideal Example 2",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Any fracture",
+        "definition": "Participants with at least one fracture of any site.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      }
+    },
+    "hip_fracture": {
+      "value": {
+        "label": "Hip fracture",
+        "definition": "Participants with at least one hip fracture.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "Yao 2019 reports it beside any fracture",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Hip fracture",
+        "definition": "Participants with at least one hip fracture.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      }
+    },
+    "falls": {
+      "value": {
+        "label": "Falls",
+        "definition": "Participants with at least one fall.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "a frequent vitamin D review outcome (USPSTF, as the ideal cites)",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Falls",
+        "definition": "Participants with at least one fall.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      }
+    },
+    "mortality_all_cause": {
+      "value": {
+        "label": "All-cause mortality",
+        "definition": "Death from any cause.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "ideal Example 2",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "All-cause mortality",
+        "definition": "Death from any cause.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      }
+    },
+    "respiratory_infection": {
+      "value": {
+        "label": "Acute respiratory infection",
+        "definition": "Participants with at least one acute respiratory infection (upper or lower).",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "ideal Example 2",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Acute respiratory infection",
+        "definition": "Participants with at least one acute respiratory infection (upper or lower).",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      }
+    },
+    "depressive_symptoms": {
+      "value": {
+        "label": "Depressive symptoms",
+        "definition": "Score on a depression scale (lower is better).",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "v2 vocab/outcome.json depressive_symptoms",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Depressive symptoms",
+        "definition": "Score on a depression scale (lower is better).",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "vitamin_d"
+        ]
+      }
+    },
+    "blood_pressure_systolic": {
+      "value": {
+        "label": "Systolic blood pressure",
+        "definition": "Systolic blood pressure in mmHg (office or ambulatory).",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "magnesium",
+          "vitamin_d"
+        ]
+      },
+      "status": "signed",
+      "source": "ideal Example 3; mids.json",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Systolic blood pressure",
+        "definition": "Systolic blood pressure in mmHg (office or ambulatory).",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "magnesium",
+          "vitamin_d"
+        ]
+      }
+    },
+    "sleep_onset": {
+      "value": {
+        "label": "Sleep onset latency",
+        "definition": "Time to fall asleep, measured or self-reported, in minutes.",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "magnesium"
+        ]
+      },
+      "status": "signed",
+      "source": "ideal Example 3; mids.json",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Sleep onset latency",
+        "definition": "Time to fall asleep, measured or self-reported, in minutes.",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "magnesium"
+        ]
+      }
+    },
+    "muscle_cramps": {
+      "value": {
+        "label": "Muscle cramps",
+        "definition": "Cramp frequency or responders with a reduction in cramp rate (mids.json measure_order).",
+        "kind": "binary",
+        "event": "wanted",
+        "ingredients": [
+          "magnesium"
+        ]
+      },
+      "status": "signed",
+      "source": "Cochrane CD009402 responder measure ('25% or better reduction'); mids.json muscle_cramps",
+      "note": "The responder measure is a WANTED event (a reduction), so RR > 1 is benefit.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Muscle cramps",
+        "definition": "Cramp frequency or responders with a reduction in cramp rate (mids.json measure_order).",
+        "kind": "binary",
+        "event": "wanted",
+        "ingredients": [
+          "magnesium"
+        ]
+      }
+    },
+    "migraine_frequency": {
+      "value": {
+        "label": "Migraine frequency",
+        "definition": "Migraine days or attacks per month, or responders with fewer attacks.",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "magnesium"
+        ]
+      },
+      "status": "signed",
+      "source": "ideal Example 3",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "label": "Migraine frequency",
+        "definition": "Migraine days or attacks per month, or responders with fewer attacks.",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "magnesium"
+        ]
+      }
+    }
   }
 }

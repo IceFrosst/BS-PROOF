@@ -74,14 +74,23 @@ AGREE = ("k", "n", "i2_percent", "convention", "grade", "control_events", "contr
          "interaction_p", "prespecified", "subgroup_split", "ingredient_alone")
 
 
+def _blank(v):
+    """'not_applicable' and null say the same thing about a population axis."""
+    return None if v in (None, "not_applicable") else v
+
+
 def _key(r: dict):
     return (r.get("outcome_id"), r.get("effect_type"),
             r.get("estimate"), r.get("ci_low"), r.get("ci_high"))
 
 
 def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[tuple[dict, str]]]:
-    """Keep a result only when both readers printed it identically; any disagreement
-    on a field that changes the grade refuses it (no averaging, no 'pick one')."""
+    """Keep a result only when both readers printed the same numbers. A field both
+    readers fill with DIFFERENT values refuses the result (no averaging, no 'pick one').
+    A field only one reader fills becomes null: a single reading never enters a grade,
+    and the unknown makes the grade incomplete (founder 2026-11-09). Measured on the
+    first creatine demo: 5 of 5 identical results were refused because one reader left
+    nutrient_status blank and the other wrote 'not_applicable'."""
     by_key = {}
     for r in second:
         by_key.setdefault(_key(r), []).append(r)
@@ -92,12 +101,26 @@ def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[t
             refused.append((r, "second reader did not report these numbers"))
             continue
         other = twins.pop(0)
-        diff = [f for f in AGREE if r.get(f) != other.get(f)]
-        pop_diff = [a for a in nodes.AXES if (r.get("population") or {}).get(a) != (other.get("population") or {}).get(a)]
-        if diff or pop_diff:
-            refused.append((r, "readers disagree on " + ", ".join(diff + [f"population.{a}" for a in pop_diff])))
+        merged = dict(r)
+        merged["population"] = dict(r.get("population") or {})
+        conflicts = []
+        for f in AGREE:
+            x, y = r.get(f), other.get(f)
+            if x is not None and y is not None and x != y:
+                conflicts.append(f)
+            elif x is None or y is None:
+                merged[f] = None
+        p1, p2 = r.get("population") or {}, other.get("population") or {}
+        for a in nodes.AXES + ("condition",):
+            x, y = _blank(p1.get(a)), _blank(p2.get(a))
+            if x is not None and y is not None and x != y:
+                conflicts.append(f"population.{a}")
+            elif x is None or y is None:
+                merged["population"][a] = None
+        if conflicts:
+            refused.append((r, "readers disagree on " + ", ".join(conflicts)))
             continue
-        kept.append(r)
+        kept.append(merged)
     return kept, refused
 
 
@@ -136,6 +159,11 @@ def search_date(text: Optional[str]) -> Optional[str]:
     t = norm(text)
     months = "|".join(sorted(_MONTHS, key=len, reverse=True))
     found, spans = [], []
+    for m in re.finditer(r"\b(\d{4})-(\d{2})(?:-(\d{2}))?\b", t):      # ISO, as a reader may write it
+        y, mo = int(m.group(1)), int(m.group(2))
+        if 1 <= mo <= 12:
+            d = int(m.group(3)) if m.group(3) else calendar.monthrange(y, mo)[1]
+            found.append(date(y, mo, d)); spans.append(m.span())
     for m in re.finditer(rf"(\d{{1,2}})(?:st|nd|rd|th)? ({months})\.? (\d{{4}})", t):
         found.append(date(int(m.group(3)), _MONTHS[m.group(2)], int(m.group(1)))); spans.append(m.span())
     for m in re.finditer(rf"({months})\.? (\d{{1,2}}),? (\d{{4}})", t):

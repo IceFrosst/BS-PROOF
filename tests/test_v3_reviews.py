@@ -61,6 +61,15 @@ class Reconcile(unittest.TestCase):
         self.assertEqual(len(kept), 2)
         self.assertEqual(refused, [])
 
+    def test_a_field_only_one_reader_fills_becomes_unknown(self):
+        other = copy.deepcopy(OVERALL)
+        other["population"]["nutrient_status"] = "not_applicable"
+        other["i2_percent"] = 25
+        kept, refused = RV.reconcile([OVERALL], [other])
+        self.assertEqual(len(kept), 1)
+        self.assertIsNone(kept[0]["i2_percent"])           # single reading never enters a grade
+        self.assertIsNone(kept[0]["population"]["nutrient_status"])
+
     def test_missing_or_disagreeing_reading_refused(self):
         other = copy.deepcopy(OVERALL)
         other["population"]["training"] = "resistance_training"
@@ -89,6 +98,8 @@ class AmstarAndDates(unittest.TestCase):
         self.assertEqual(RV.search_date("from 1966 to 2011"), "2011-12-31")
         self.assertEqual(RV.search_date("from database inception to 5th August 2025"), "2025-08-05")
         self.assertIsNone(RV.search_date("not stated"))
+        self.assertEqual(RV.search_date("2025-08-28"), "2025-08-28")            # ISO, as reader 2 wrote it
+        self.assertEqual(RV.search_date("2025-08"), "2025-08-31")
 
     def test_form_matching_is_unique_or_unknown(self):
         self.assertEqual(RV._form_rule("creatine", ["creatine monohydrate (CrM)"]), "reference")
@@ -206,8 +217,23 @@ class RunEndToEnd(SignedOutcomes):
 class GradingBlockedUntilSigned(unittest.TestCase):
     def test_unsigned_outcomes_block_grading(self):
         from v3_extract import run
-        rules.clear_cache()
-        self.assertTrue(run.grading_ready("creatine"))
+        tmp = Path(tempfile.mkdtemp())
+        for f in vocab.VOCAB_DIR.glob("*.json"):
+            shutil.copy(f, tmp / f.name)
+        p = tmp / "outcomes.json"
+        d = json.loads(p.read_text())
+        it = d["items"]["lean_body_mass"]
+        for k in ("signed_by", "signed_on", "signed_value"):
+            it.pop(k, None)
+        it["status"] = "proposal"
+        p.write_text(json.dumps(d))
+        with mock.patch.object(vocab, "VOCAB_DIR", tmp):
+            rules.clear_cache()
+            try:
+                self.assertEqual(run.grading_ready("creatine"), ["outcomes.json lean_body_mass"])
+            finally:
+                rules.clear_cache()
+        self.assertEqual(run.grading_ready("creatine"), [])
 
 
 class Retrieval(unittest.TestCase):

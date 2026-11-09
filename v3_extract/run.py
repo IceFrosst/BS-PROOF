@@ -135,6 +135,9 @@ def main(argv=None, call=None) -> int:
           f"screeners disagreed {sum(s['disagree'] for _, s in screened)}, "
           f"failed calls {sum(s['failed'] for _, s in screened)}")
 
+    no_outcome = [r for r, s in screened if s["include"] and not s["outcome_ids"]]
+    included = [r for r, s in screened if s["include"] and s["outcome_ids"]]
+    print(f"  of which {len(no_outcome)} name none of the listed outcomes in the abstract (not read)")
     to_read = included[:3] if args.demo else included
     facts, logs, fetch_failed = [], [], []
     for r in to_read:
@@ -160,7 +163,10 @@ def main(argv=None, call=None) -> int:
         else:
             for g in grades:
                 rec = g["record"] or {}
-                print(f"  {g['outcome']:24s} {g['node']:28s} {rec.get('letter')} {rec.get('status')}")
+                what = rec.get("label") or rec.get("status")
+                est = rec.get("estimate_benefit_positive")
+                print(f"  {g['outcome']:16s} {g['node']:16s} {rec.get('letter')} {what:12s} "
+                      f"{'' if est is None else f'{est:+.2f}'} {g['index'] or ''}")
             print("VERDICT: demo complete; no report written")
         return 1 if fetch_failed else 0
 
@@ -172,7 +178,7 @@ def main(argv=None, call=None) -> int:
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     run = {"run_id": run_id, "ingredient": args.ingredient, "as_of": args.as_of,
            "method": "evidence-v3", "status": "draft", "ruleset": rules.ruleset_hash(),
-           "census": {"found": len(records), "included": len(included),
+           "census": {"found": len(records), "included": len(included), "no_listed_outcome": len(no_outcome),
                       "screen_disagree": sum(s["disagree"] for _, s in screened),
                       "read": len(logs), "full_text": sum(l["text_tier"] == "full_text" for l in logs),
                       "abstract_only": sum(l["text_tier"] == "abstract_only" for l in logs),

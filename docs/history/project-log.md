@@ -10,6 +10,26 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 first demos (founder) and fixes from them
+
+`vocab/v3/outcomes.json` signed (14 items; 75 of 76 v3 items signed, sleep
+latency open). The founder ran both demos; extraction worked and grading was
+blocked only by the unsigned outcomes. Re-run from cache only, with model calls
+blocked, which showed:
+- Every result had been refused at reconciliation over one blank field (one
+  reader wrote nutrient_status "not_applicable", the other left it blank). Fixed:
+  a field only one reader fills becomes unknown (never single-read, the grade is
+  incomplete); only two different filled values refuse. Result: 5 of 5 kept.
+- An ISO search date ("2025-08-28") would have been read as end-2025. Fixed.
+- 7 of 19 screened-in creatine reviews name none of the listed outcomes; they
+  are now counted and not read.
+
+First real grades (one 2026 review, postmenopausal women): lean mass D,
+incomplete (+0.32 to +0.37 kg, Trivial against 1 kg; AMSTAR 1 flaw, so its
+GRADE is not adopted). Strength refused: MD in kg with no signed natural MID.
+
+---
+
 ## 2026-11-09 — v3 M3 built: reading published reviews (not run yet)
 
 New agents in `bsproof/claude_adapter.py`, each at v3.0:
