@@ -635,6 +635,58 @@
         "opposite_directions": 2,
         "i2": 3
       }
+    },
+    "magnitude.borrowed_negative": {
+      "value": {
+        "categories": [
+          "null",
+          "trivial"
+        ],
+        "letter": "?"
+      },
+      "status": "signed",
+      "source": "Founder 2026-11-09 (vitamin D demo): evidence borrowed from a neighbouring population cannot show that the supplement does not work (F) or barely works (D) in this one",
+      "note": "A null or trivial result whose evidence is borrowed (population match 'disjoint') reads '?' with a flag; benefit categories are graded as usual (with the -1 for population).",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "categories": [
+          "null",
+          "trivial"
+        ],
+        "letter": "?"
+      }
+    },
+    "reconcile.counts": {
+      "value": {
+        "fields": [
+          "k",
+          "n",
+          "i2_percent",
+          "control_events",
+          "control_total",
+          "egger_p"
+        ],
+        "checked_against_own_quote_when_it_names_them": true,
+        "conflict": "unknown"
+      },
+      "status": "signed",
+      "source": "Founder 2026-11-09 (vitamin D demo, BMJ 2025: identical estimates and CIs, participant counts 92 045 vs 92 415 both printed in the paper; 74 344 vs a quote saying 72 344)",
+      "note": "A count each reader quotes must appear in that reader's quote when the quote names it (participants / trials / I2); a count failing its own quote is dropped. Counts still in conflict become unknown (the grade is incomplete, never published). Estimates and CIs must match exactly; conflicts on what the result is (population, combination, direction, subgroup) still refuse the result.",
+      "signed_by": "founder",
+      "signed_on": "2026-11-09",
+      "signed_value": {
+        "fields": [
+          "k",
+          "n",
+          "i2_percent",
+          "control_events",
+          "control_total",
+          "egger_p"
+        ],
+        "checked_against_own_quote_when_it_names_them": true,
+        "conflict": "unknown"
+      }
     }
   }
 }

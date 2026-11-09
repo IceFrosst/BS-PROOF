@@ -46,12 +46,16 @@ def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | N
     for side in ("first", "second"):
         ok = []
         for r in f[side].get("results", []):
+            r, count_notes = RV.check_counts(r)
+            refused += [(side + " count", r, n) for n in count_notes]
             why = RV.verify(r, text)
             (refused.append((side, r, "; ".join(why))) if why else ok.append(r))
         verified[side] = ok
     kept, conflicts = RV.reconcile(verified["first"], verified["second"])
     refused += [("reconcile", r, why) for r, why in conflicts]
     log["results_kept"] = len(kept)
+    log["count_notes"] = [{"outcome": r.get("outcome_id"), "note": w} for s, r, w in refused if s.endswith(" count")]
+    refused = [x for x in refused if not x[0].endswith(" count")]
     log["refused_results"] = [{"stage": s, "outcome": r.get("outcome_id"), "estimate": r.get("estimate"),
                                "why": w} for s, r, w in refused]
     log["search_date_text"] = f["first"].get("search_date")
@@ -117,7 +121,7 @@ def main(argv=None, call=None) -> int:
     ap.add_argument("ingredient")
     ap.add_argument("--terms", nargs="*", default=[], help="extra search terms (outcomes) to narrow discovery")
     ap.add_argument("--demo", action="store_true", help="census + 3 included reviews; no report")
-    ap.add_argument("--max-records", type=int, default=400)
+    ap.add_argument("--max-records", type=int, default=3000)
     ap.add_argument("--as-of", default=date.today().isoformat())
     args = ap.parse_args(argv)
     if call is None:

@@ -70,8 +70,41 @@ def verify(result: dict, text: str) -> list[str]:
 # --------------------------------------------------------------------- reconcile
 
 IDENTITY = ("outcome_id", "effect_type", "is_subgroup")
-AGREE = ("k", "n", "i2_percent", "convention", "grade", "control_events", "control_total",
-         "interaction_p", "prespecified", "subgroup_split", "ingredient_alone")
+# rules.json reconcile.counts: a conflict makes the count unknown (the grade is incomplete).
+COUNTS = ("k", "n", "i2_percent", "control_events", "control_total", "egger_p")
+# A conflict on what the result IS refuses it (CLAUDE.md invariant 9).
+AGREE = ("convention", "grade", "interaction_p", "prespecified", "subgroup_split", "ingredient_alone")
+
+_COUNT_WORDS = {"n": r"participants|patients|subjects|individuals|people|adults|women|men",
+                "k": r"trials|studies|rcts",
+                "i2_percent": r"i2|i²|i 2"}
+
+
+_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+          "fifteen sixteen seventeen eighteen nineteen twenty").split()
+
+
+def _integer_in(value, quote: str) -> bool:
+    """The count as printed: digits (with thousands separators) or a word up to twenty
+    ('In the four trials with resistance training')."""
+    q = norm(quote)
+    if float(value).is_integer() and 0 <= value < len(_WORDS) and re.search(rf"\b{_WORDS[int(value)]}\b", q):
+        return True
+    for _ in range(3):  # '92 045', '92,045', thin spaces
+        q = re.sub(r"(\d)[ ,\u2009\u202f](\d{3})(?!\d)", r"\1\2", q)
+    return any(abs(float(t) - float(value)) < 1e-9 for t in re.findall(r"\d+(?:\.\d+)?", q))
+
+
+def check_counts(result: dict) -> tuple[dict, list[str]]:
+    """Drop a count that contradicts the reader's own quote when the quote names it."""
+    r, notes = dict(result), []
+    q = norm(result.get("quote") or "")
+    for f, words in _COUNT_WORDS.items():
+        v = r.get(f)
+        if v is not None and re.search(words, q) and not _integer_in(v, q):
+            r[f] = None
+            notes.append(f"{f} {v} not in the reader's own quote")
+    return r, notes
 
 
 def _blank(v):
@@ -104,6 +137,10 @@ def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[t
         merged = dict(r)
         merged["population"] = dict(r.get("population") or {})
         conflicts = []
+        for f in COUNTS:
+            x, y = r.get(f), other.get(f)
+            if x is None or y is None or x != y:
+                merged[f] = None if (x is None or y is None or x != y) else x
         for f in AGREE:
             x, y = r.get(f), other.get(f)
             if x is not None and y is not None and x != y:
@@ -113,6 +150,9 @@ def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[t
         p1, p2 = r.get("population") or {}, other.get("population") or {}
         for a in nodes.AXES + ("condition",):
             x, y = _blank(p1.get(a)), _blank(p2.get(a))
+            if a == "condition" and x != y:
+                merged["population"][a] = None      # free-text wording ('critically ill' vs 'critical illness')
+                continue
             if x is not None and y is not None and x != y:
                 conflicts.append(f"population.{a}")
             elif x is None or y is None:

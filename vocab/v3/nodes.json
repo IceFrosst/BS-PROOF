@@ -127,10 +127,11 @@
         "borrow_neighbour_node": -1,
         "disease_population": "never used for a healthy node or for another disease",
         "direct_subset": "trials whose inclusion criteria match the node (at least 2) are direct evidence for it, including a review's estimate for exactly that subset of trials",
-        "unconfirmed_difference_flag": "when two nodes' letters differ and no interaction test confirms the difference, the card says 'difference between groups not confirmed'"
+        "unconfirmed_difference_flag": "when two nodes' letters differ and no interaction test confirms the difference, the card says 'difference between groups not confirmed'",
+        "deficient_node_direct_only_from": "populations the review states are deficient, or a deficient subgroup; mixed, replete or unstated status is borrowed (-1)"
       },
       "status": "signed",
-      "source": "Founder choice 2026-11-09; ideal, Population ('Subgroup differences should be used only when the interaction test is significant and was pre-specified') and Axis 1 table (population differs: -1). D1 (founder 2026-11-09): direct trial subsets beat the interaction-test rule, which applies to within-trial splits; found on Argeros 2025, which reports hypertensive (k = 17) and normotensive (k = 8) estimates without an interaction test",
+      "source": "Founder choice 2026-11-09; ideal, Population ('Subgroup differences should be used only when the interaction test is significant and was pre-specified') and Axis 1 table (population differs: -1). D1 (founder 2026-11-09): direct trial subsets beat the interaction-test rule, which applies to within-trial splits; found on Argeros 2025, which reports hypertensive (k = 17) and normotensive (k = 8) estimates without an interaction test. Deficiency rule: founder 2026-11-09, after the vitamin D demo graded falls F for deficient adults from a mostly non-deficient pool (BMJ 2025); the ideal: 'very few data on people with 25(OH)D <50 nmol/L'",
       "note": "Corrects the first draft, which gave -1 to an overall estimate applied to a subgroup (contradicting the mixed-population rule). Consequence: the ideal's creatine lean mass men A / women ? holds only if the review reports a credible sex interaction; otherwise both read the overall +0.68 kg (C). M1 checks.",
       "signed_by": "founder",
       "signed_on": "2026-11-09",
@@ -142,7 +143,8 @@
         "borrow_neighbour_node": -1,
         "disease_population": "never used for a healthy node or for another disease",
         "direct_subset": "trials whose inclusion criteria match the node (at least 2) are direct evidence for it, including a review's estimate for exactly that subset of trials",
-        "unconfirmed_difference_flag": "when two nodes' letters differ and no interaction test confirms the difference, the card says 'difference between groups not confirmed'"
+        "unconfirmed_difference_flag": "when two nodes' letters differ and no interaction test confirms the difference, the card says 'difference between groups not confirmed'",
+        "deficient_node_direct_only_from": "populations the review states are deficient, or a deficient subgroup; mixed, replete or unstated status is borrowed (-1)"
       }
     },
     "starter_nodes": {

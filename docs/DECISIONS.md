@@ -205,6 +205,14 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-11-09 | **v3 rules from the first demos** (founder; signed):
+- **Counts (`reconcile.counts`).** A count must appear in its reader's own quote when the quote names it; a count still in conflict becomes unknown (incomplete), instead of refusing a result whose estimate and CI both readers printed identically. Found on BMJ 2025: n 92 045 vs 92 415, both printed in the paper; one reader's 74 344 against its own quote's "72 344". This refines CLAUDE.md invariant 9.
+- **Deficient group (`match_rules.deficient_node_direct_only_from`).** Only deficient populations, or a deficient subgroup, are direct evidence for the deficient group; mixed or replete evidence is borrowed (−1).
+- **Borrowed nulls (`magnitude.borrowed_negative`).** A null or trivial result from borrowed evidence reads "?".
+
+Effect on the demo: vitamin D fractures and falls are F for non-deficient adults and "?" for deficient adults; creatine lean mass for men is "?" (women-only evidence).
+
+Also, Claude per founder rule: free-text condition wording is not a reader conflict; spelled-out counts are read. |
 | 2026-11-09 | **v3 grader choices** (founder, M2 review; signed in `vocab/v3/rules.json`):
 - **Unknown facts.** An unreported fact (risk of bias, I², N) costs no level, but the grade is `incomplete`, can never be published, and its record shows the letter at −1 per unknown domain.
 - **Indirectness cap.** Indirectness is capped at −2 in total, as one GRADE domain; "dose below half the minimum → Very low" stays outside the cap.

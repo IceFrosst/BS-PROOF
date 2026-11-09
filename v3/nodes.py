@@ -34,6 +34,8 @@ def match(evidence: dict, node: dict) -> str:
         if axis == "health":
             continue
         e, n = _axis(evidence, axis), _axis(node, axis)
+        if axis == "nutrient_status" and n == "deficient" and e != "deficient":
+            return "disjoint"            # match_rules.deficient_node_direct_only_from
         if e == n or n == "mixed":
             continue
         if e == "mixed":

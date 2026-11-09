@@ -79,6 +79,46 @@ class Reconcile(unittest.TestCase):
         self.assertTrue(any("did not report" in why for _, why in refused))
 
 
+class CountsFromBMJ2025(unittest.TestCase):
+    """The vitamin D demo (BMJ 2025, doi:10.1136/bmj-2025-088050): identical estimates and CIs."""
+    HIP1 = {**OVERALL, "outcome_id": "hip_fracture", "effect_type": "RR", "convention": None, "unit": None,
+            "estimate": 1.13, "ci_low": 1.00, "ci_high": 1.27, "k": 15, "n": 74344,
+            "quote": "Vitamin D has little to no effect on the risk of hip fracture (15 trials; 72 344 participants; 1.13, 1.00 to 1.27"}
+
+    def test_a_count_contradicting_its_own_quote_is_dropped(self):
+        r, notes = RV.check_counts(self.HIP1)
+        self.assertIsNone(r["n"])                       # the reader typed 74 344; its quote says 72 344
+        self.assertEqual(r["k"], 15)
+        self.assertTrue(notes)
+        ok, notes = RV.check_counts({**self.HIP1, "n": 72344})
+        self.assertEqual((ok["n"], notes), (72344, []))
+
+    def test_spelled_out_counts_are_read(self):
+        r = {**OVERALL, "k": 4, "quote": "In the four trials with resistance training, pooled MD was +0.32 kg"}
+        self.assertEqual(RV.check_counts(r)[0]["k"], 4)
+        self.assertIsNone(RV.check_counts({**r, "k": 5})[0]["k"])
+
+    def test_counts_the_paper_prints_twice_become_unknown_not_refused(self):
+        a = {**self.HIP1, "outcome_id": "fracture_any", "estimate": 1.00, "ci_low": 0.95, "ci_high": 1.06,
+             "k": 36, "n": 92045, "quote": "(36 trials, 92 045 participants; 1.00, 0.95 to 1.06; high certainty)"}
+        b = {**a, "n": 92415, "quote": "(36 trials, 92 415 participants; risk ratio 1.00, 95% CI 0.95 to 1.06"}
+        kept, refused = RV.reconcile([RV.check_counts(a)[0]], [RV.check_counts(b)[0]])
+        self.assertEqual(len(kept), 1)
+        self.assertIsNone(kept[0]["n"])
+        self.assertEqual(kept[0]["k"], 36)
+
+    def test_what_the_result_is_still_refuses(self):
+        b = {**OVERALL, "ingredient_alone": False}
+        self.assertEqual(RV.reconcile([OVERALL], [b])[0], [])
+
+    def test_condition_wording_is_not_a_conflict(self):
+        a = copy.deepcopy(OVERALL); a["population"].update(health="condition", condition="critically ill")
+        b = copy.deepcopy(a); b["population"]["condition"] = "critical illness"
+        kept, _ = RV.reconcile([a], [b])
+        self.assertEqual(len(kept), 1)
+        self.assertIsNone(kept[0]["population"]["condition"])
+
+
 class AmstarAndDates(unittest.TestCase):
     def test_flaws_counted_and_unknown_is_none(self):
         self.assertEqual(RV.amstar_flaws(AMSTAR_ALL_YES["items"]), 0)
@@ -169,6 +209,32 @@ class GradeFromReviews(SignedOutcomes):
         node = {"id": "adult_replete", "age_band": "adult_18_54", "nutrient_status": "replete", "health": "healthy"}
         g = RV.grade_node("vitamin_d", "fracture_any", node, [rv], date(2026, 11, 9))
         self.assertEqual((g.record["category"], g.record["letter"]), ("null", "F"))
+
+
+class DeficiencyAndBorrowedNulls(SignedOutcomes):
+    FALLS = {**OVERALL, "outcome_id": "falls", "effect_type": "RR", "convention": None, "unit": None,
+             "estimate": 1.01, "ci_low": 0.98, "ci_high": 1.04, "k": 32, "n": 65234, "i2_percent": 10.0,
+             "forms": ["cholecalciferol"], "grade": "high",
+             "population": {"sex": None, "training": None, "age_band": None, "nutrient_status": None,
+                            "health": "mixed", "condition": None}}
+
+    def test_mixed_pool_reads_f_for_replete_but_question_mark_for_deficient(self):
+        rv = RV.ReviewFacts("doi:10.1136/bmj-2025-088050", "BMJ 2025", "full_text", "2025-02-19", 1, [self.FALLS])
+        replete = {"id": "adult_replete", "age_band": "adult_18_54", "nutrient_status": "replete", "health": "healthy"}
+        deficient = {**replete, "id": "adult_deficient", "nutrient_status": "deficient"}
+        g_r = RV.grade_node("vitamin_d", "falls", replete, [rv], date(2026, 11, 9))
+        g_d = RV.grade_node("vitamin_d", "falls", deficient, [rv], date(2026, 11, 9))
+        self.assertEqual(g_r.record["letter"], "F")
+        self.assertEqual(g_d.record["letter"], "?")
+        self.assertTrue(any("borrowed" in f for f in g_d.record["flags"]))
+
+    def test_a_borrowed_benefit_is_still_graded(self):
+        from v3 import grade as G
+        from v3.certainty import Evidence
+        r = G.grade(G.GradeInput("lean_body_mass", "natural", 1.4, (1.1, 1.7),
+                                 evidence=Evidence(k=5, total_n=1000, i2=0.1, rob_high_weight_share=0.0,
+                                                   population_match="disjoint")))
+        self.assertEqual((r.category, r.letter), ("large", "A"))      # -1 to Moderate, Large -> A
 
 
 class RunEndToEnd(SignedOutcomes):

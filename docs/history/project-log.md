@@ -10,6 +10,23 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 second demos (founder): counts, deficiency, borrowed nulls
+
+BMJ 2025's vitamin-D-alone fracture results were refused over participant
+counts while both readers printed identical estimates and CIs: one reader
+mistyped (74 344 vs its quote's 72 344), and the paper prints two totals
+(92 045 and 92 415). Falls read F for deficient adults from a mostly
+non-deficient pool.
+
+Three rules signed (DECISIONS): counts checked against own quotes, else
+unknown; deficient groups need deficient evidence; borrowed null or trivial
+reads "?". Also fixed: the 400-record discovery cap (vitamin D has 410),
+condition wording, and spelled-out counts ("four trials").
+
+Re-graded from cache: vitamin D fractures and falls F (replete) / ? (deficient).
+
+---
+
 ## 2026-11-09 — v3 first demos (founder) and fixes from them
 
 `vocab/v3/outcomes.json` signed (14 items; 75 of 76 v3 items signed, sleep

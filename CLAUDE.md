@@ -132,7 +132,11 @@ estimate, CI, k and certainty, and "no data" (`I`, k = 0) must never render like
 Claude is the only extraction backend (Grok was removed 2026-10-15). Any second
 reader — the S5R reviewer, or a future backend — is stored separately and on
 disagreement the claim is refused for human review, never averaged or "pick the
-higher" (`pipeline/review.py`).
+higher" (`pipeline/review.py`). v3 refinement (founder 2026-11-09,
+`vocab/v3/rules.json reconcile.counts`): when two readers print the same
+estimate and CI, a count they disagree on (k, n, I², ...) becomes unknown and the
+grade incomplete (never published) instead of refusing the result; a value never
+comes from one reader alone.
 
 ---
 

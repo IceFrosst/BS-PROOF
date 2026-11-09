@@ -104,6 +104,10 @@ def grade(inp: GradeInput, vocab_dir=None) -> GradeRecord:
         letter = "?"
     else:
         letter = matrix[rating.level][cat]
+        bn = rules.rule("magnitude.borrowed_negative", vocab_dir)
+        if ev.population_match == "disjoint" and cat in bn["categories"]:
+            letter = bn["letter"]
+            flags.append(f"{cat} result borrowed from another population: not shown in this one")
     status, sens = "complete", None
     if not rating.complete:
         policy = rules.rule("certainty.not_assessed_policy", vocab_dir)
