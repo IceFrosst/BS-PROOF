@@ -10,6 +10,26 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 planned: comparison with the target method, diagnosis, plan
+
+The founder had a deep-research report written on how an ideal grading method
+should work (`docs/Supplement grading method.md`, now committed) and asked for
+a comparison with v2, an honest diagnosis and a plan for a fresh v3. Written as
+`docs/V3.md`. Core findings:
+- v2 rebuilds meta-analyses from open-access trial text only, which is about a
+  quarter of the evidence and is chosen by publisher;
+- its benchmark rewards wide CIs;
+- its rules were tuned on creatine with no held-out ingredient;
+- population is a filter, not an axis;
+- imprecision is penalised twice.
+
+Founder decisions (DECISIONS 2026-11-09): synthesis-first (reverses
+2026-10-17), population nodes from day 1, published data as the gold set, all
+lanes planned with efficacy first. Docs-only change on branch `v3`; no code, no
+model calls.
+
+---
+
 ## 2026-11-04 — vitamin D strength run 20261104_195129: first negative control passes
 
 54 of 144 read, 133 calls. muscle_strength k = 3, +0.08 [−0.26, +0.42], Low, I.

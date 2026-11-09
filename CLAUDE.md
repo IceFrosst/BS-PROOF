@@ -11,6 +11,7 @@ The current docs, one per topic and none duplicating another:
 | `docs/APP.md` | the app, section-numbered (code cites `APP §N`) |
 | `docs/DECISIONS.md` | open founder decisions, the v2 work list, decided items |
 | `docs/PAPERS_APIs.md` | where full text comes from, which keys/accounts would add papers, measured per supplement |
+| `docs/V3.md` | v2 vs the target method (`docs/Supplement grading method.md`), what is wrong with v2, the v3 plan (planned, not built) |
 | `docs/history/` | archives and the dated project log; never current |
 
 A change that makes any doc untrue updates that doc in the same commit.
@@ -318,6 +319,11 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
 
 ## Next
 
+0. **Evidence method v3** (`docs/V3.md`, founder 2026-11-09): a clean-room,
+   synthesis-first rebuild with population nodes; next step is milestone M0
+   (vocab drafts for sign-off, `v3/` scaffold, import-allowlist gate) on the
+   `v3` branch. In v3, reviews become the primary source but invariant 6 still
+   holds in spirit: a review is never pooled as a trial or with another review.
 1. The 2026-10-15 simplification is complete and merged into `Jans_attempt`
    (`docs/history/project-log.md`, 2026-10-15 entries).
 2. **v2 work list** (`docs/DECISIONS.md`), then connect `grade-v2.ts` in
