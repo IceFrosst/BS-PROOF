@@ -10,6 +10,24 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-09 — v3 open items decided (founder, one by one)
+
+Of the 17 open items, 16 were decided. `sleep_onset` waits for AASM 2017; the
+list is in DECISIONS 2026-11-09.
+
+Found along the way:
+- The ideal doc's size categories overlap: a precise +0.7 MID benefit would
+  read F. They were replaced by a partition.
+- The ideal doc's respiratory-infection example (OR 0.94, 0.88-1.00) sits on a
+  rounding boundary and reads F, not D.
+- My first draft of the CI imprecision rule was redundant under the partition.
+- v2's Hartung-Knapp already applies the ad hoc floor (`truncate=True`). I had
+  noted otherwise; corrected, and a test now exercises the floor.
+
+Next: open the outside sources, quote them and sign; then M1.
+
+---
+
 ## 2026-11-09 — v3 milestone M0: drafts, clean-room gate, independent checks
 
 On branch `v3`, with no model calls. Details are in V3 §8.

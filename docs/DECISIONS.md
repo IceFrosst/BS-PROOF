@@ -205,6 +205,28 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-11-09 | **v3 rule choices** (founder, item by item; values in `vocab/v3/`, each item's `source` and `note`).
+- **Yes/no outcomes:** an absolute MID per outcome, with RR 0.75 / 1.25 as the labelled fallback.
+- **Size categories:** a clean partition, first match wins: Large, Small, Null (CI holds 0, upper bound < 0.5 M), Trivial, Uncertain. Harm keeps F and adds a flag.
+- **Imprecision:** −1 when the CI crosses 0.5 M or M. Never added to the participant penalty; at most −2.
+- **"Opposite directions":** trials significant in both directions.
+- **Population nodes:**
+  - a mixed population counts as direct;
+  - a subgroup estimate is used only with a significant, pre-specified interaction, otherwise the overall estimate applies with no downgrade;
+  - direct evidence first (an index review or ≥ 2 trials), else a neighbouring node at −1;
+  - disease populations never transfer.
+- **Review gate:** AMSTAR 2 critical domains. 0 flaws: the review's GRADE is adopted. 1 flaw: index review, but we rate certainty ourselves. 2 or more: concordance only.
+- **MIDs:** lean mass 1 kg (labelled "set by the platform"), systolic BP 5 mmHg (BPLTTC 2021), sleep latency from AASM 2017.
+- **Pooled CI:** Hartung–Knapp with the ad hoc floor from k ≥ 3, Wald at k = 2. Review CIs are kept as published.
+- **Override:** a low-RoB trial with ≥ half the review's participants and a CI excluding its estimate goes to human review.
+- **Review age:** no cut-off; reviews older than 5 years are labelled.
+- **Forms:** magnesium pooled by elemental dose, −1 when most weight is from other salts; vitamin D2 ↔ D3 at −1, no conversion.
+- **Deficiency:** vitamin D < 50 nmol/L; magnesium by the trial's own definition.
+- **Flat dose-response:** only when a review states it.
+- **Funding rule:** small < 100, large ≥ 400.
+- **I²:** (Q − df)/Q.
+
+Nothing is signed yet: each item with an outside source is signed once its quote is opened (V3 §8). |
 | 2026-11-09 | **Evidence method v3 is planned from scratch** (founder; `docs/V3.md`). v3 is **synthesis-first**: published systematic reviews and meta-analyses are the primary source per (outcome, population node), and primary trials update them or fill gaps. This **reverses the 2026-10-17 decision** ("no outside sources"), for v3 only. A review is still never pooled as a trial, and reviews are never pooled with each other (one index review per node). Cochrane is linked, never ingested. Grades are stored **per population node from day 1**. The **gold set is published data** (per-trial and RoB tables from open meta-analyses), with disagreements adjudicated against the paper. Safety, EU-claim and living-update lanes are planned; efficacy is built and validated first. v2 keeps running, frozen, until v3 passes held-out validation (V3 §6, M5). Every v3 constant (`vocab/v3/rules.json`, `mids.json`) is open until signed. |
 | 2026-11-04 | **Grades shown only from a validated list** (founder; `vocab/grades_live.json`, APP §4): the app grades only pinned (ingredient, run, outcomes) entries, never "the newest run", and fails closed. An entry needs its benchmark passing in that run (enforced by `tests/test_grades_live.py`), the run's spot audit passing, and a negative control passing method-wide. Empty today. |
 | 2026-11-04 | **S7 doses checked against their own quote** (`pipeline/dose._span_refusal`; founder rule: rigorous and free, no prompt bump): a dose printed in micrograms but stored as mg, or a less-than-daily schedule, is refused (`dose_unit_mismatch`, `dose_not_daily`); a per-kg value copied into a mass field uses the stated body mass. Measured over 725 cached S7 arm readings: 6 refused, all real errors (vitamin D 500 µg/week read as 500 mg/day; 50,000 IU every 2 weeks stored per dose; creatine 3x/week stored as daily), 0 false refusals after trial lengths ("for 6 weeks") were excluded; one copied per-kg value (0.3 g/kg/day read as 300 mg) now gives 21 g. No pooled effect changes (dose is indirectness, not weight). |

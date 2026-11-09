@@ -48,23 +48,30 @@
     },
     "nutrient_status_thresholds": {
       "value": {
-        "vitamin_d": "deficient: mean or inclusion 25(OH)D < 50 nmol/L (20 ng/mL)",
-        "magnesium": "deficient: hypomagnesaemia by the trial's own definition (serum Mg below its laboratory reference)"
+        "vitamin_d": {
+          "deficient": "inclusion criterion or baseline mean 25(OH)D < 50 nmol/L (20 ng/mL)",
+          "replete": "baseline mean 25(OH)D >= 50 nmol/L ('mostly non-deficient')"
+        },
+        "magnesium": {
+          "deficient": "hypomagnesaemia by the trial's own definition (laboratory references differ)"
+        }
       },
-      "status": "open",
-      "source": "ideal, Population: 'very few data on people with 25(OH)D < 50 nmol/L'; Argeros 2025 (hypomagnesaemia subgroup)",
-      "note": "A trial is 'deficient' only when its inclusion criteria or baseline mean meet the threshold. Each threshold needs a primary source quoted before sign-off."
+      "status": "proposal",
+      "source": "Founder choice 2026-11-09; ideal, Population ('25(OH)D < 50 nmol/L'); Institute of Medicine 2011 Dietary Reference Intakes for calcium and vitamin D (50 nmol/L), to be quoted before signing",
+      "note": "Otherwise the axis is 'mixed'."
     },
     "match_rules": {
       "value": {
-        "same": 0,
-        "trial_mixed_contains_node": 0,
-        "disjoint": -1,
-        "different_condition": "not_used"
+        "mixed_population_containing_node": 0,
+        "subgroup_estimate_used_when": "the review reports the interaction test as significant (p < 0.05) and the subgroup analysis as pre-specified",
+        "no_credible_subgroup_difference": "the overall estimate applies to every subgroup node, no downgrade",
+        "direct_evidence_sufficient_when": "the node has an index review, or at least 2 direct trials",
+        "borrow_neighbour_node": -1,
+        "disease_population": "never used for a healthy node or for another disease"
       },
-      "status": "open",
-      "source": "ideal, Axis 1 table: population differs -> -1; subgroups only with a significant, pre-specified interaction",
-      "note": "Recommendation: a mixed trial population that contains the node is direct (0); a disjoint one (untrained evidence for a trained node) is -1 and used only when the node has no direct evidence; a trial in a disease population is never used for a healthy node or for another disease. A review's subgroup estimate is used for a node only when its interaction test is reported as significant (p < 0.05) and pre-specified; otherwise the node gets the overall estimate with -1."
+      "status": "proposal",
+      "source": "Founder choice 2026-11-09; ideal, Population ('Subgroup differences should be used only when the interaction test is significant and was pre-specified') and Axis 1 table (population differs: -1)",
+      "note": "Corrects the first draft, which gave -1 to an overall estimate applied to a subgroup (contradicting the mixed-population rule). Consequence: the ideal's creatine lean mass men A / women ? holds only if the review reports a credible sex interaction; otherwise both read the overall +0.68 kg (C). M1 checks."
     },
     "starter_nodes": {
       "value": {

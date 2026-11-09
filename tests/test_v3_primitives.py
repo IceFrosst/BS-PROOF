@@ -96,6 +96,18 @@ class MetaforBCG(unittest.TestCase):
         self.assertAlmostEqual(P.hartung_knapp_variance(self.ys, self.vs, tau2), expected, places=12)
 
 
+    def test_hartung_knapp_ad_hoc_floor_binds_when_trials_agree_too_well(self):
+        # Near-identical effects: the HK scale q < 1, so the floor (never below the
+        # random-effects Wald variance) must apply -- vocab/v3/rules.json pooling.ci_method.
+        ys, vs = [0.30, 0.31, 0.29, 0.30], [0.04, 0.05, 0.03, 0.06]
+        tau2 = P.reml_tau2(ys, vs)
+        w = [1 / (v + tau2) for v in vs]
+        mu = sum(wi * y for wi, y in zip(w, ys)) / sum(w)
+        q = sum(wi * (y - mu) ** 2 for wi, y in zip(w, ys)) / (len(ys) - 1)
+        self.assertLess(q, 1.0)
+        self.assertAlmostEqual(P.hartung_knapp_variance(ys, vs, tau2), 1 / sum(w), places=12)
+
+
 class IndependentSmallCases(unittest.TestCase):
     def test_reml_on_homogeneous_and_heterogeneous_sets(self):
         cases = [([0.1, 0.12, 0.09, 0.11], [0.04, 0.05, 0.03, 0.06]),     # tau^2 should be 0

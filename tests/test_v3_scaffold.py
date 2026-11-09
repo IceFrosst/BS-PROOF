@@ -101,8 +101,11 @@ class VocabSignOff(unittest.TestCase):
         def break_it(name, data):
             if name == "mids":
                 data["items"]["muscle_strength"]["source"] = ""
-                data["items"]["binary_outcomes"].pop("note")
                 data["items"]["memory"]["status"] = "approved"
+            if name == "rules":
+                any_item = next(iter(data["items"].values()))
+                any_item["status"] = "open"
+                any_item.pop("note", None)
         probs = vocab.problems(self._write(break_it))
         self.assertTrue(any("empty source" in p for p in probs))
         self.assertTrue(any("open item without a note" in p for p in probs))

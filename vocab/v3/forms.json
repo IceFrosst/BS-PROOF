@@ -69,9 +69,9 @@
           }
         }
       },
-      "status": "open",
-      "source": "ideal, Form ('Vitamin D3 raises 25(OH)D more than D2'); the 40 IU per ug conversion is the same as vocab/form.json",
-      "note": "Open: rule (c) allows either a dose adjustment or -1; the draft picks -1 because no conversion factor has been sourced."
+      "status": "proposal",
+      "source": "Founder choice 2026-11-09; ideal, Form ('Vitamin D3 raises 25(OH)D more than D2'); 40 IU per ug as in vocab/form.json",
+      "note": "Rule (c) applied as -1 with no dose conversion, because no D2-to-D3 potency factor is sourced (an unsourced factor would be an invented constant). Applies both ways (D3 evidence for a D2 product). Calcifediol: own trials only."
     },
     "magnesium": {
       "value": {
@@ -113,11 +113,12 @@
             "formula": null,
             "why": "the hexahydrate is common and usually unstated (2.1x difference); in the BP meta-analysis its effect is confounded with hypomagnesaemic populations (Argeros 2025)"
           }
-        }
+        },
+        "pooling": "one pool across salts on elemental Mg dose; trials of the product's own salt are direct (0); -1 (rule a) when more than half the weight is from other salts"
       },
-      "status": "open",
-      "source": "ideal, Form and Example 3",
-      "note": "Open: magnesium has no reference form, so every salt is rule (a) relative to 'magnesium, any readily dissociable salt'. Rule (a) requires human PK equivalence to be SHOWN; no PK source is cited yet for any salt. Until one is quoted, each salt is graded on pooled magnesium evidence with -1."
+      "status": "proposal",
+      "source": "Founder choice 2026-11-09; ideal, Form and Example 3 (glycinate graded by extrapolation at -1)",
+      "note": "Every salt delivers the same Mg2+ ion, so pooling across salts is not v2's cross-molecule problem. The chloride / hypomagnesaemia confound (Argeros 2025) is handled by population nodes: those trials map to the hypomagnesaemic node. A literal rule (b) would leave most salts, glycinate included, with no evidence."
     }
   }
 }
