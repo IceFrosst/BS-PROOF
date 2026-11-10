@@ -375,6 +375,12 @@ class CallBudget(unittest.TestCase):
         self.assertEqual(ca.max_budget_usd("V3S"), ca.MAX_BUDGET_USD)
         self.assertEqual(ca.max_budget_usd("S5N"), ca.MAX_BUDGET_USD)
 
+    def test_review_readers_get_a_longer_timeout(self):
+        from bsproof import claude_adapter as ca
+        for agent in ("V3F", "V3FR", "V3A"):
+            self.assertGreaterEqual(ca.timeout_s(agent), 600)   # V3FR timed out at 180 s (2026-11-10)
+        self.assertEqual(ca.timeout_s("S5N"), 180)
+
 
 if __name__ == "__main__":
     unittest.main()

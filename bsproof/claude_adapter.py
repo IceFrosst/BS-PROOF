@@ -533,6 +533,18 @@ AGENT_MAX_BUDGET_USD = {"V3F": 3.0, "V3FR": 3.0, "V3A": 3.0}
 def max_budget_usd(agent: str) -> float:
     return max(MAX_BUDGET_USD, AGENT_MAX_BUDGET_USD.get(agent, 0.0))
 
+
+# Per-call wall-clock limit, seconds. 180 s fits v2's per-study agents. MEASURED
+# 2026-11-10 (third creatine run): V3FR (Opus) on the two longest full-text reviews
+# (doi:10.1080/15502783.2026.2718316, doi:10.3390/nu17172748) timed out at 180 s on
+# every attempt; a budget-stopped V3FR had already run 110 s. Not a hang: a big job.
+DEFAULT_TIMEOUT_S = 180
+AGENT_TIMEOUT_S = {"V3F": 600, "V3FR": 600, "V3A": 600}
+
+
+def timeout_s(agent: str) -> int:
+    return AGENT_TIMEOUT_S.get(agent, DEFAULT_TIMEOUT_S)
+
 # Concurrency is a fetch-side property (Amdahl -- the bottleneck is retrieval,
 # not tokens), but the model boundary needs its own ceiling so a wide fan-out
 # cannot open 200 CLI subprocesses at once.
@@ -1276,7 +1288,7 @@ def _save_failure(agent: str, key: str, attempt: int, raw: str) -> str | None:
         return None
 
 
-def call(agent: str, payload: dict, timeout: int = 180, retries: int = 2,
+def call(agent: str, payload: dict, timeout: int | None = None, retries: int = 2,
          images: list[tuple[str, bytes]] | None = None):
     """
     Run one subagent. Returns (result_dict | None, meta).
@@ -1350,6 +1362,8 @@ def call(agent: str, payload: dict, timeout: int = 180, retries: int = 2,
                                             "data": base64.b64encode(b).decode()}}
               for mt, b in images)]}}) + "\n"
 
+    if timeout is None:
+        timeout = timeout_s(agent)
     last_err, timeouts, failure = None, 0, None
     for attempt in range(retries + 1):
         with _slots:
@@ -1383,7 +1397,8 @@ def call(agent: str, payload: dict, timeout: int = 180, retries: int = 2,
             # timeout -- 9 minutes per study at the defaults. Two hangs in a row
             # is a configuration problem, not a slow model.
             if timeouts >= 2:
-                last_err += " -- hung twice; run `claude auth status`"
+                last_err += (" -- timed out twice: a slow call (raise AGENT_TIMEOUT_S for this"
+                             " agent) or a broken login (run `claude auth status`)")
                 break
             time.sleep(2 ** attempt); continue
 

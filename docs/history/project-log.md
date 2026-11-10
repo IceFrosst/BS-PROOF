@@ -10,6 +10,16 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-10 — v3 creatine third run: 2 V3FR timeouts; review readers get 600 s
+
+The founder's re-run recovered the abstract-only review; V3FR still failed on the two longest
+full-text reviews (doi:10.1080/15502783.2026.2718316, doi:10.3390/nu17172748). Called live
+once to see why: `timeout after 180s` on every attempt, reported as "hung twice; run
+`claude auth status`" (misleading). `claude_adapter.AGENT_TIMEOUT_S`: V3F/V3FR/V3A 600 s,
+everything else keeps 180 s; the message now names both causes. No text is cut shorter and
+V3FR keeps Opus. (Empty `out/claude_failures/V3*` files at 12:38–12:41 came from a
+cache-only replay's stub, not from a run.)
+
 ## 2026-11-10 — v3 creatine re-run: 33 of 36 reviews read; 3 lost to a budget cap and a transport wrapper
 
 Founder re-run (after `09acfc8`): 106 candidates + 8 Cochrane (cited, not sent);

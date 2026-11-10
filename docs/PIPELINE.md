@@ -143,7 +143,7 @@ biases the result.
 | `SP_FIGURE_READER` | `1` | the figure route: S5F and S5FR read the figure of each claim whose text gives no effect (PMC articles; about 2 calls per such claim); `0` turns it off |
 | `SP_MODEL_A/B/C/R`, `SP_EFFORT_A/B/C/R` | `claude_adapter.TIER_MODEL` / `TIER_EFFORT` | Model and effort per tier (pinned full ids) |
 | `SP_MAX_CONCURRENCY` | `40` | Parallel model calls |
-| `SP_MAX_BUDGET_USD` | `0.50` | Per-call ceiling the CLI enforces (the v3 review readers V3F/V3FR/V3A get at least $3, `claude_adapter.AGENT_MAX_BUDGET_USD`) |
+| `SP_MAX_BUDGET_USD` | `0.50` | Per-call ceiling the CLI enforces (the v3 review readers V3F/V3FR/V3A get at least $3, `claude_adapter.AGENT_MAX_BUDGET_USD`); they also get a 600 s call timeout instead of 180 s, `AGENT_TIMEOUT_S`) |
 | `SP_QUOTA_WAIT_S` / `SP_QUOTA_MAX_WAIT_S` | 15 min / 8 h | Pause-and-probe on a usage limit |
 | `SP_ALLOW_INCOMPLETE` | `0` | `1` writes a report even when studies still carry a usage-limit failure or an unfetched table |
 | `SP_DUMP_EXTRACTIONS` | unset | Path to dump the full extractions (for auditing) |
