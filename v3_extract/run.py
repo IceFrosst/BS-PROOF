@@ -70,6 +70,8 @@ def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | N
         for r in f[side].get("results", []):
             r, count_notes = RV.check_counts(r)
             refused += [(side + " count", r, n) for n in count_notes]
+            r, age_notes = RV.check_age(r, text)
+            refused += [(side + " count", r, n) for n in age_notes]
             why = RV.verify(r, text)
             (refused.append((side, r, "; ".join(why))) if why else ok.append(r))
         verified[side] = ok
@@ -79,7 +81,10 @@ def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | N
     log["count_notes"] = [{"outcome": r.get("outcome_id"), "note": w} for s, r, w in refused if s.endswith(" count")]
     refused = [x for x in refused if not x[0].endswith(" count")]
     log["refused_results"] = [{"stage": s, "outcome": r.get("outcome_id"), "estimate": r.get("estimate"),
-                               "why": w} for s, r, w in refused]
+                               "why": w, "quote": r.get("quote")} for s, r, w in refused]
+    log["population_disputed"] = [{"outcome": r.get("outcome_id"), "estimate": r.get("estimate"),
+                                   "axes": r["population"]["disputed"]}
+                                  for r in kept if (r.get("population") or {}).get("disputed")]
     log["search_date_text"] = f["first"].get("search_date")
     rv = RV.ReviewFacts(id=log["id"], title=record.get("title") or "", text_tier=tier,
                         search_date=RV.search_date(f["first"].get("search_date")),
@@ -104,6 +109,8 @@ def grade_all(ingredient: str, reviews: list[RV.ReviewFacts], as_of: date) -> li
     out = []
     for o in agents.outcome_list(ingredient):
         for node in starter:
+            if node.get("outcomes") and o["id"] not in node["outcomes"]:
+                continue                  # founder 2026-11-10: each outcome has its own nodes
             g = RV.grade_node(ingredient, o["id"], node, reviews, as_of)
             out.append(asdict(g))
     return out

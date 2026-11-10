@@ -120,6 +120,30 @@ def check_counts(result: dict) -> tuple[dict, list[str]]:
     return r, notes
 
 
+def check_age(result: dict, text: str) -> tuple[dict, list[str]]:
+    """The age range must be printed: age_quote in the text and each bound in the quote.
+    Otherwise the age is treated as not stated (nodes.json unknown_axis), with a note;
+    the result itself is kept (its estimate is verified separately)."""
+    pop = dict(result.get("population") or {})
+    bounds = [b for b in ("age_min", "age_max") if pop.get(b) is not None]
+    if not bounds:
+        return result, []
+    q = pop.get("age_quote")
+    why = None
+    if not q:
+        why = "age range without a quote"
+    elif not quote_in(q, text):
+        why = "age quote not found in the review text"
+    else:
+        bad = [b for b in bounds if not _number_in(pop[b], q)]
+        if bad:
+            why = "age " + ", ".join(f"{b} {pop[b]}" for b in bad) + " not in the age quote"
+    if why is None:
+        return result, []
+    pop["age_min"] = pop["age_max"] = None
+    return {**result, "population": pop}, [why + "; age treated as not stated"]
+
+
 def _blank(v):
     """'not_applicable' and null say the same thing about a population axis."""
     return None if v in (None, "not_applicable") else v
@@ -161,15 +185,24 @@ def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[t
             elif x is None or y is None:
                 merged[f] = None
         p1, p2 = r.get("population") or {}, other.get("population") or {}
-        for a in nodes.AXES + ("condition",):
+        disputed = []
+        for a in nodes.AXES + ("condition", "age_min", "age_max"):
             x, y = _blank(p1.get(a)), _blank(p2.get(a))
             if a == "condition" and x != y:
                 merged["population"][a] = None      # free-text wording ('critically ill' vs 'critical illness')
                 continue
             if x is not None and y is not None and x != y:
-                conflicts.append(f"population.{a}")
+                # Founder 2026-11-10: a population trait the readers disagree on is
+                # unknown (not 'mixed', which would count as direct): the grade of a
+                # node that specifies it is incomplete. The result is kept.
+                merged["population"][a] = None
+                ax = "age" if a.startswith("age_") else a
+                if ax not in disputed:
+                    disputed.append(ax)
             elif x is None or y is None:
                 merged["population"][a] = None
+        if disputed:
+            merged["population"]["disputed"] = disputed
         if conflicts:
             refused.append((r, "readers disagree on " + ", ".join(conflicts)))
             continue
@@ -288,12 +321,6 @@ def _form_rule(ingredient: str, forms: list[str]) -> str:
     return worst
 
 
-def _traits_matched(pop: dict, node: dict) -> int:
-    """How many of the node's specific (non-mixed) axes the population states exactly."""
-    return sum(1 for a in nodes.AXES
-               if node.get(a) not in (None, "mixed") and pop.get(a) == node.get(a))
-
-
 def _measure_order(outcome: str) -> list[str]:
     """mids.json measure_order for this outcome (D4), or [] (the review's own measure)."""
     from v3.vocab import UnsignedRule
@@ -314,7 +341,7 @@ def _measure_rank(r: dict, order: list[str]) -> int:
 def _offer(review: ReviewFacts, outcome: str, node: dict) -> tuple[Optional[dict], Optional[str], str]:
     """The result this review offers the node: (result, node match, why not)."""
     best, best_rank, why = None, None, "no result for this outcome"
-    rank = {"same": 0, "contains": 1, "disjoint": 2}
+    rank = {"same": 0, "contains": 1, "unknown": 2, "disjoint": 3}
     order = _measure_order(outcome)
     for r in review.results:
         if r.get("outcome_id") != outcome:
@@ -339,7 +366,7 @@ def _offer(review: ReviewFacts, outcome: str, node: dict) -> tuple[Optional[dict
         # specific traits the result's population states); then the outcome's measure
         # order; then the review's overall estimate before a subgroup that is no more
         # direct (a duration or dose subgroup is not evidence about a population).
-        key = (rank[m], -_traits_matched(pop, node), _measure_rank(r, order),
+        key = (rank[m], -nodes.traits_matched(pop, node), _measure_rank(r, order),
                1 if r.get("is_subgroup") else 0, -(r.get("k") or 0))
         if best is None or key < best_rank:
             best, best_rank = (r, m), key

@@ -421,7 +421,8 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         # evidence method v3 (docs/V3.md §11): review screening,
                                         # review facts (two readers), AMSTAR 2 critical domains
                                         "V3S": "v3.0", "V3SR": "v3.0",
-                                        # v3.1 (2026-11-10): quotes copied character for character
+                                        # v3.1 (2026-11-10): quotes copied character for character;
+                                        # age as printed numbers, training defined by the intervention
                                         "V3F": "v3.1", "V3FR": "v3.1",
                                         "V3A": "v3.0"}
 

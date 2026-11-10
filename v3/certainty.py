@@ -27,7 +27,7 @@ class Evidence:
     form_rule: str = "reference"                 # reference | same_molecule | own | rule_a | rule_b | rule_c | unknown
     review_quality_unknown: bool = False         # the index review's AMSTAR 2 domains were not assessed
     dose: Optional[dict] = None                  # {"product": x, "trial_min": y} in active units
-    population_match: str = "same"               # same | contains | disjoint
+    population_match: str = "same"               # same | contains | unknown | disjoint
     observational_rr: Optional[float] = None      # for the large-effect upgrade
     observational_dose_response: bool = False
 
@@ -93,6 +93,9 @@ def _indirectness(ev: Evidence, r: Rating, vocab_dir) -> int:
         d = rules.rule("certainty.indirectness.population_mismatch", vocab_dir)
         down += -d
         r.changes.append(("indirectness: population", d, "evidence borrowed from a neighbouring node"))
+    elif ev.population_match == "unknown":
+        # Founder 2026-11-10: readers disagree on a trait the node specifies.
+        r.not_assessed.append(("indirectness: population", "the two readers disagree on the population"))
     elif ev.population_match not in ("same", "contains"):
         raise ValueError(f"unknown population match {ev.population_match!r}")
     cap = -rules.rule("certainty.indirectness.cap", vocab_dir)

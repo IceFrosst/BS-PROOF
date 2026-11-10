@@ -129,12 +129,21 @@ class VocabSignOff(unittest.TestCase):
     def test_starter_nodes_use_only_declared_axis_values(self):
         items = vocab.load("nodes")["items"]
         axes = items["axes"]["value"]
+        outcomes = vocab.load("outcomes")["items"]
         for ing, nodes in items["starter_nodes"]["value"].items():
             for n in nodes:
                 for axis, val in n.items():
-                    if axis in axes:
-                        with self.subTest(node=n["id"], axis=axis):
+                    with self.subTest(node=n["id"], axis=axis):
+                        if axis == "age":
+                            lo, hi = val
+                            self.assertTrue(isinstance(lo, int) and (hi is None or hi >= lo))
+                        elif axis == "outcomes":
+                            for o in val:
+                                self.assertIn(ing, outcomes[o]["value"]["ingredients"])
+                        elif axis in axes:
                             self.assertIn(val, axes[axis])
+                        else:
+                            self.assertIn(axis, ("id", "condition"))
 
 
 if __name__ == "__main__":

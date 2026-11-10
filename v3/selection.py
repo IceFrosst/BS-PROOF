@@ -14,7 +14,7 @@ from typing import Optional, Sequence
 
 from v3 import primitives, rules
 
-NODE_RANK = {"same": 0, "contains": 1, "disjoint": 2}
+NODE_RANK = {"same": 0, "contains": 1, "unknown": 2, "disjoint": 3}
 
 
 @dataclass

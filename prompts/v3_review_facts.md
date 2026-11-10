@@ -21,12 +21,24 @@ outcome_text    the outcome as the review names it.
 measure         the measure if named (e.g. "1RM bench press", "DXA lean mass").
 population_text who was pooled, as described for this result.
 population      each axis only when the text states it for this result:
-                sex, training (resistance_training = the trials included a
-                resistance-training programme; no_resistance_training = no
-                exercise programme), age_band, nutrient_status (deficient /
-                replete by the review's own definition), health (healthy;
-                condition = a disease population, name it in `condition`;
-                mixed). null when not stated. Never infer from typical samples.
+                sex, training, age, nutrient_status (deficient / replete by the
+                review's own definition), health (healthy; condition = a disease
+                population, name it in `condition`; mixed). null when not
+                stated. Never infer from typical samples.
+                training is about the INTERVENTION, not who the people were:
+                resistance_training = every pooled trial included a
+                resistance-training programme during the study;
+                no_resistance_training = no trial had an exercise programme;
+                mixed = some trials did and some did not. "Trained and untrained
+                participants, all undergoing resistance training" is
+                resistance_training.
+                age: copy the age range as printed into age_min and age_max
+                (numbers, years) and the words that print it into age_quote,
+                verbatim. "Older adults (>=60 years)" -> age_min 60, age_max
+                null. "Aged 49-69 years" -> 49 and 69. "Under 40" -> age_min
+                null, age_max 40. A mean age alone, or words without numbers
+                ("elderly"), is not a range: all three null. Never round to a
+                band.
 is_subgroup     true for a subgroup result, false for the overall result.
 subgroup_split  by_trial when the subgroup is made of whole trials (e.g. trials
                 in men vs trials in women); within_trial when it splits

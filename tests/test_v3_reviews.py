@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from v3 import reviews as RV
-from v3 import rules, vocab
+from v3 import nodes, rules, vocab
 
 # A review text built from Delpino 2022's abstract (verified 2026-11-09, PMID 35986981).
 TEXT = ("[ABSTRACT] Based on PRISMA guidelines, we searched ... (PROSPERO register: CRD42020207122) "
@@ -22,7 +22,8 @@ TEXT = ("[ABSTRACT] Based on PRISMA guidelines, we searched ... (PROSPERO regist
         "0.56–1.65), regardless of age.")
 
 OVERALL = {"outcome_id": "lean_body_mass", "outcome_text": "LBM", "measure": None, "population_text": "adults",
-           "population": {"sex": None, "training": "mixed", "age_band": None, "nutrient_status": None,
+           "population": {"sex": None, "training": "mixed", "age_min": None, "age_max": None, "age_quote": None,
+                          "nutrient_status": None,
                           "health": "healthy", "condition": None},
            "is_subgroup": False, "subgroup_split": None, "interaction_p": None, "prespecified": None,
            "ingredient_alone": True, "forms": ["creatine monohydrate"], "effect_type": "MD",
@@ -67,6 +68,31 @@ class Verify(unittest.TestCase):
         self.assertIn("quote not found in the review text", RV.verify(reworded, TEXT))
 
 
+class AgeRanges(unittest.TestCase):
+    """Founder 2026-11-10: readers copy printed ages; code matches ranges."""
+    OLDER, ADULT = {"age": [55, None]}, {"age": [18, 54]}
+
+    def m(self, lo, hi, node):
+        return nodes.age_match({"age_min": lo, "age_max": hi}, node)
+
+    def test_ranges(self):
+        self.assertEqual(self.m(60, None, self.OLDER), "same")       # '>=60' lies inside 55+
+        self.assertEqual(self.m(60, None, self.ADULT), "disjoint")
+        self.assertEqual(self.m(49, 69, self.OLDER), "contains")     # overlaps: mixed, direct
+        self.assertEqual(self.m(18, 30, self.ADULT), "same")
+        self.assertEqual(self.m(None, None, self.ADULT), "contains") # not stated: mixed
+        self.assertEqual(self.m(None, 40, self.ADULT), "contains")   # 'under 40'
+
+    def test_age_must_be_printed(self):
+        text = "Older adults (≥60 years); 10 effect sizes"
+        r = {**OVERALL, "population": {**OVERALL["population"], "age_min": 60, "age_quote": "Older adults (≥60 years)"}}
+        self.assertEqual(RV.check_age(r, text), (r, []))
+        wrong = {**r, "population": {**r["population"], "age_min": 65}}
+        fixed, notes = RV.check_age(wrong, text)
+        self.assertIsNone(fixed["population"]["age_min"])
+        self.assertIn("not in the age quote", notes[0])
+
+
 class Reconcile(unittest.TestCase):
     def test_identical_readings_kept(self):
         kept, refused = RV.reconcile([OVERALL, RT], [copy.deepcopy(RT), copy.deepcopy(OVERALL)])
@@ -82,13 +108,29 @@ class Reconcile(unittest.TestCase):
         self.assertIsNone(kept[0]["i2_percent"])           # single reading never enters a grade
         self.assertIsNone(kept[0]["population"]["nutrient_status"])
 
-    def test_missing_or_disagreeing_reading_refused(self):
+    def test_missing_reading_refused_disputed_population_kept_as_unknown(self):
         other = copy.deepcopy(OVERALL)
         other["population"]["training"] = "resistance_training"
         kept, refused = RV.reconcile([OVERALL, RT], [other])
-        self.assertEqual(kept, [])
-        self.assertTrue(any("population.training" in why for _, why in refused))
+        # Founder 2026-11-10: a disputed trait is unknown (not mixed); the result is kept.
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["population"]["disputed"], ["training"])
+        self.assertIsNone(kept[0]["population"]["training"])
         self.assertTrue(any("did not report" in why for _, why in refused))
+
+    def test_disputed_age_bound_makes_age_unknown(self):
+        a, b = copy.deepcopy(OVERALL), copy.deepcopy(OVERALL)
+        a["population"].update(age_min=60, age_max=None)
+        b["population"].update(age_min=65, age_max=None)
+        kept, _ = RV.reconcile([a], [b])
+        self.assertEqual(kept[0]["population"]["disputed"], ["age"])
+        self.assertIsNone(kept[0]["population"]["age_min"])
+
+    def test_effect_conflict_still_refuses(self):
+        other = {**copy.deepcopy(OVERALL), "convention": "control_minus_supplement"}
+        kept, refused = RV.reconcile([OVERALL], [other])
+        self.assertEqual(kept, [])
+        self.assertTrue(any("convention" in why for _, why in refused))
 
 
 class CountsFromBMJ2025(unittest.TestCase):
@@ -224,6 +266,20 @@ class GradeFromReviews(SignedOutcomes):
                           date(2026, 11, 9))
         self.assertEqual(g.result["estimate"], 0.68)
 
+    def test_disputed_trait_the_node_specifies_makes_the_grade_incomplete(self):
+        rt = copy.deepcopy(RT)
+        rt["population"].update(training=None, disputed=["training"])
+        node = {"id": "adult_rt_male", "sex": "male", "training": "resistance_training", "health": "healthy"}
+        g = RV.grade_node("creatine", "lean_body_mass", node, [self.review(results=[rt])], date(2026, 11, 9))
+        self.assertEqual(g.record["status"], "incomplete")
+        self.assertIn(["indirectness: population", "the two readers disagree on the population"],
+                      [list(x) for x in g.record["certainty"]["not_assessed"]])
+        # a node that does not specify training is unaffected
+        anyone = {"id": "adults", "health": "healthy"}
+        g2 = RV.grade_node("creatine", "lean_body_mass", anyone, [self.review(results=[rt])], date(2026, 11, 9))
+        self.assertNotIn("indirectness: population",
+                         [x[0] for x in g2.record["certainty"]["not_assessed"]])
+
     def test_combination_and_unconfirmed_subgroups_are_refused_with_reasons(self):
         combo = {**OVERALL, "ingredient_alone": False}
         within = {**RT, "subgroup_split": "within_trial", "interaction_p": 0.20}
@@ -239,7 +295,7 @@ class GradeFromReviews(SignedOutcomes):
              "estimate": 1.06, "ci_low": 0.98, "ci_high": 1.14, "k": 11, "n": 34243, "i2_percent": 0.0,
              "forms": ["cholecalciferol"], "population": {**OVERALL["population"], "training": None}}
         rv = RV.ReviewFacts("doi:10.1001/jamanetworkopen.2019.17789", "Yao 2019", "full_text", "2019-12-31", 0, [r])
-        node = {"id": "adult_replete", "age_band": "adult_18_54", "nutrient_status": "replete", "health": "healthy"}
+        node = {"id": "adult_replete", "age": [18, 54], "nutrient_status": "replete", "health": "healthy"}
         g = RV.grade_node("vitamin_d", "fracture_any", node, [rv], date(2026, 11, 9))
         self.assertEqual((g.record["category"], g.record["letter"]), ("null", "F"))
 
@@ -248,12 +304,13 @@ class DeficiencyAndBorrowedNulls(SignedOutcomes):
     FALLS = {**OVERALL, "outcome_id": "falls", "effect_type": "RR", "convention": None, "unit": None,
              "estimate": 1.01, "ci_low": 0.98, "ci_high": 1.04, "k": 32, "n": 65234, "i2_percent": 10.0,
              "forms": ["cholecalciferol"], "grade": "high",
-             "population": {"sex": None, "training": None, "age_band": None, "nutrient_status": None,
+             "population": {"sex": None, "training": None, "age_min": None, "age_max": None, "age_quote": None,
+                            "nutrient_status": None,
                             "health": "mixed", "condition": None}}
 
     def test_mixed_pool_reads_f_for_replete_but_question_mark_for_deficient(self):
         rv = RV.ReviewFacts("doi:10.1136/bmj-2025-088050", "BMJ 2025", "full_text", "2025-02-19", 1, [self.FALLS])
-        replete = {"id": "adult_replete", "age_band": "adult_18_54", "nutrient_status": "replete", "health": "healthy"}
+        replete = {"id": "adult_replete", "age": [18, 54], "nutrient_status": "replete", "health": "healthy"}
         deficient = {**replete, "id": "adult_deficient", "nutrient_status": "deficient"}
         g_r = RV.grade_node("vitamin_d", "falls", replete, [rv], date(2026, 11, 9))
         g_d = RV.grade_node("vitamin_d", "falls", deficient, [rv], date(2026, 11, 9))

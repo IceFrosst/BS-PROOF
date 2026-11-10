@@ -10,6 +10,20 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-10 — v3 populations: numeric age, disputed traits unknown, groups per outcome
+
+Founder accepted Claude's recommendations (DECISIONS 2026-11-10). In the first report the readers
+disagreed on 73 population traits: age band 42 (printed ">=60" / "49-69" vs bands 55-64 / 65+),
+training 25 ("trained and untrained, all undergoing resistance training"), health 6.
+- Readers copy `age_min` / `age_max` / `age_quote` (schema + prompt, V3F/V3FR v3.1); `reviews.check_age`
+  drops an age not printed in its quote; `nodes.age_match` matches ranges.
+- `reconcile`: a disputed trait goes to `population.disputed` (result kept); `nodes.match` returns
+  `unknown` for a node that specifies it; certainty lists it as not assessed (incomplete).
+- `starter_nodes`: `outcomes` per node; creatine memory on `adult_cognition` 18-54 / `older_cognition` 55+;
+  `older_rt` 55+. Refused results now also store their quote in the report.
+Verified: gates; 402 tests. Not replayable from cache (the readers' output changed); next is the
+founder's re-run.
+
 ## 2026-11-10 — v3 first creatine report checked; four fixes
 
 Run `reports/v3/20261110_115202_creatine` (36 reviews read, no failed call): 125 results kept,
