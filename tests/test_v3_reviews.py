@@ -54,6 +54,18 @@ class Verify(unittest.TestCase):
         r = {**OVERALL, "estimate": 0.29, "ci_low": 0.43, "ci_high": 1.01, "quote": q}
         self.assertIn("ci_low 0.43 not in the quote", RV.verify(r, q))
 
+    def test_table_row_quoted_cell_by_cell_matches_run_together_text(self):
+        # Measured 2026-11-10 (doi:10.3390/nu18060909): cells arrive without separators.
+        text = "gender 0.0910.76<1%44.79%*male370.55[0.32, 0.79] <0.001 female40.45[-0.18, 1.09] 0.16"
+        row = {**OVERALL, "estimate": 0.55, "ci_low": 0.32, "ci_high": 0.79,
+               "quote": "Male|37|0.55|[0.32, 0.79]"}
+        self.assertEqual(RV.verify(row, text), [])
+        wrong = {**row, "estimate": 0.65, "quote": "Male|35|0.65|[0.32, 0.79]"}   # other numbers
+        self.assertIn("quote not found in the review text", RV.verify(wrong, text))
+        reworded = {**OVERALL, "estimate": 1.1, "ci_low": 0.56, "ci_high": 1.65,
+                    "quote": "MD, 1.10 kg; 95% CI, 0.56-1.65"}                     # abbreviated
+        self.assertIn("quote not found in the review text", RV.verify(reworded, TEXT))
+
 
 class Reconcile(unittest.TestCase):
     def test_identical_readings_kept(self):
@@ -190,6 +202,27 @@ class GradeFromReviews(SignedOutcomes):
         g = RV.grade_node("creatine", "lean_body_mass", node, [self.review()], date(2026, 11, 9))
         self.assertEqual(g.result["estimate"], 0.68)          # only the mixed overall contains this node
         self.assertEqual(g.record["letter"], "C")
+
+    def test_a_measure_without_a_usable_mid_is_never_the_offer(self):
+        # D4: squat 1RM in kg (no signed strength MID) must not hide the review's SMD.
+        kg = {**OVERALL, "outcome_id": "muscle_strength", "effect_type": "MD", "unit": "kg",
+              "estimate": 9.0, "ci_low": 4.0, "ci_high": 14.0, "k": 20,
+              "population": {**OVERALL["population"], "training": "resistance_training"}}
+        smd = {**OVERALL, "outcome_id": "muscle_strength", "effect_type": "SMD", "unit": None,
+               "estimate": 0.3, "ci_low": 0.1, "ci_high": 0.5, "k": 30}
+        node = {"id": "adult_rt_male", "sex": "male", "training": "resistance_training", "health": "healthy"}
+        g = RV.grade_node("creatine", "muscle_strength", node, [self.review(results=[kg, smd])],
+                          date(2026, 11, 9))
+        self.assertEqual(g.result["effect_type"], "SMD")
+        self.assertIsNotNone(g.record["category"])
+
+    def test_a_non_population_subgroup_does_not_beat_the_overall(self):
+        short = {**RT, "population": OVERALL["population"], "estimate": 2.0, "ci_low": 1.0,
+                 "ci_high": 3.0, "outcome_text": "LBM, studies < 8 weeks"}
+        node = {"id": "adult_no_rt", "training": "no_resistance_training", "health": "healthy"}
+        g = RV.grade_node("creatine", "lean_body_mass", node, [self.review(results=[OVERALL, short])],
+                          date(2026, 11, 9))
+        self.assertEqual(g.result["estimate"], 0.68)
 
     def test_combination_and_unconfirmed_subgroups_are_refused_with_reasons(self):
         combo = {**OVERALL, "ingredient_alone": False}

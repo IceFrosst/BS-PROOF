@@ -61,6 +61,10 @@ rob_trials_high, rob_trials_total
                 of bias, and how many it rated, if the text states the counts.
 quote           a verbatim fragment containing the estimate and CI as printed.
                 The pipeline searches the text for this quote and refuses the
-                result if it is not there.
+                result if it is not there. Copy character for character: never
+                abbreviate ("mean difference [MD]" stays as printed, not "MD"),
+                expand, correct a typo, add a label ("Hedges g") or join two
+                places with "...". For a table row, copy the cells in order as
+                they appear in the text.
 
 A null is always acceptable. A number that is not printed is never acceptable.

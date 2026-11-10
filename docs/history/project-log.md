@@ -10,6 +10,29 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-10 — v3 first creatine report checked; four fixes
+
+Run `reports/v3/20261110_115202_creatine` (36 reviews read, no failed call): 125 results kept,
+135 refused; strength had a letter for one node only and power none. Causes and fixes:
+- **D4 not implemented.** `_offer` took one result per review without checking it could be
+  graded, so squat 1RM in kg (no signed MID) became the index and the node read "no evidence"
+  while 27 strength SMDs existed. Now only a measure with a usable MID is offered
+  (`rules.json measures.selection`), in the outcome's `measure_order` when one is signed.
+- **Any subgroup beat the overall.** Now: match level, then how many of the node's specific
+  traits the population states, then measure order, then the overall before a subgroup that
+  is no more direct ("CMJ, < 8 weeks" was the power result).
+- **Table rows.** 26 of 50 "quote not found" were rows quoted cell by cell against text whose
+  cells run together; `reviews.quote_in` also compares with whitespace and `|` removed (same
+  characters, same order; numbers still checked in the quote). About 10 quotes carry numbers
+  the text does not print: still refused.
+- **Reworded quotes** ("MD, 1.10 kg" for "mean difference [md], 1.10 kg"; lost the RT lean-mass
+  result): prompt rule "copy character for character", V3F/V3FR v3.0 -> v3.1.
+
+Cache-only replay with the fixes (v3.0 answers): kept 161, refused 99; strength D (Low, SMD
++0.46 [0.29, 0.63], nu18060909) for three nodes, ? for older; power still none (only D1-refused
+subgroups or W/cm with no MID). Open for the founder: population disagreements (65 refused)
+and per-outcome node sets (memory graded on sports nodes).
+
 ## 2026-11-10 — v3 creatine third run: 2 V3FR timeouts; review readers get 600 s
 
 The founder's re-run recovered the abstract-only review; V3FR still failed on the two longest

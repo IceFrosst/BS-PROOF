@@ -34,6 +34,19 @@ def norm(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip().lower()
 
 
+def squash(text: str) -> str:
+    """norm() without whitespace or table-cell separators: the same characters in the
+    same order. Table text arrives with cells run together ('male370.55[0.32, 0.79]')
+    while a reader quotes the row cell by cell ('Male|37|0.55|[0.32, 0.79]'):
+    measured 2026-11-10, 26 of 50 refused creatine quotes. The numbers are still
+    checked inside the quote (_number_in), so nothing is accepted that is not printed."""
+    return re.sub(r"[\s|]+", "", norm(text))
+
+
+def quote_in(quote: str, text: str) -> bool:
+    return norm(quote) in norm(text) or squash(quote) in squash(text)
+
+
 def _number_in(value: float, quote: str) -> bool:
     """The number as printed, sign included: '0.68', '−5.97', '1·04', '.94'. A hyphen
     between two digits is a range ('0.26-1.11'), never a minus sign."""
@@ -56,7 +69,7 @@ def verify(result: dict, text: str) -> list[str]:
     quote = result.get("quote")
     if not quote:
         return ["no quote"]
-    if norm(quote) not in norm(text):
+    if not quote_in(quote, text):
         out.append("quote not found in the review text")
     for f in NUMBER_FIELDS:
         v = result.get(f)
@@ -275,10 +288,34 @@ def _form_rule(ingredient: str, forms: list[str]) -> str:
     return worst
 
 
+def _traits_matched(pop: dict, node: dict) -> int:
+    """How many of the node's specific (non-mixed) axes the population states exactly."""
+    return sum(1 for a in nodes.AXES
+               if node.get(a) not in (None, "mixed") and pop.get(a) == node.get(a))
+
+
+def _measure_order(outcome: str) -> list[str]:
+    """mids.json measure_order for this outcome (D4), or [] (the review's own measure)."""
+    from v3.vocab import UnsignedRule
+    try:
+        v = rules.item("mids", outcome)
+    except (UnsignedRule, KeyError):
+        return []
+    return [norm(x) for x in (v.get("measure_order") or [])] if isinstance(v, dict) else []
+
+
+def _measure_rank(r: dict, order: list[str]) -> int:
+    if not order:
+        return 0
+    m = norm(r.get("measure") or r.get("outcome_text") or "")
+    return next((i for i, x in enumerate(order) if x == m), len(order))
+
+
 def _offer(review: ReviewFacts, outcome: str, node: dict) -> tuple[Optional[dict], Optional[str], str]:
     """The result this review offers the node: (result, node match, why not)."""
     best, best_rank, why = None, None, "no result for this outcome"
     rank = {"same": 0, "contains": 1, "disjoint": 2}
+    order = _measure_order(outcome)
     for r in review.results:
         if r.get("outcome_id") != outcome:
             continue
@@ -288,11 +325,22 @@ def _offer(review: ReviewFacts, outcome: str, node: dict) -> tuple[Optional[dict
         if not _subgroup_usable(r):
             why = "subgroup without a direct by-trial subset or a confirmed interaction (D1)"
             continue
-        m = nodes.match({k: v for k, v in (r.get("population") or {}).items() if v}, node)
+        pop = {k: v for k, v in (r.get("population") or {}).items() if v}
+        m = nodes.match(pop, node)
         if m not in rank:
             why = f"population {m} for this node"
             continue
-        key = (rank[m], 0 if r.get("is_subgroup") else 1, -(r.get("k") or 0))
+        # rules.json measures.selection (D4): only a measure with a usable MID qualifies.
+        _, not_gradable = _grade_input(outcome, r, Evidence())
+        if not_gradable:
+            why = not_gradable
+            continue
+        # Most direct population first (match level, then how many of the node's
+        # specific traits the result's population states); then the outcome's measure
+        # order; then the review's overall estimate before a subgroup that is no more
+        # direct (a duration or dose subgroup is not evidence about a population).
+        key = (rank[m], -_traits_matched(pop, node), _measure_rank(r, order),
+               1 if r.get("is_subgroup") else 0, -(r.get("k") or 0))
         if best is None or key < best_rank:
             best, best_rank = (r, m), key
     return (best[0], best[1], "") if best else (None, None, why)
