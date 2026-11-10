@@ -367,5 +367,14 @@ class Retrieval(unittest.TestCase):
         self.assertEqual(retrieve.plain("<h4>Background</h4>Creatine <i>is</i> safe."), "Background Creatine is safe.")
 
 
+class CallBudget(unittest.TestCase):
+    def test_review_readers_get_their_own_cap_others_keep_the_default(self):
+        from bsproof import claude_adapter as ca
+        for agent in ("V3F", "V3FR", "V3A"):
+            self.assertGreaterEqual(ca.max_budget_usd(agent), 3.0)   # > 3x the $0.89 measured
+        self.assertEqual(ca.max_budget_usd("V3S"), ca.MAX_BUDGET_USD)
+        self.assertEqual(ca.max_budget_usd("S5N"), ca.MAX_BUDGET_USD)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -68,7 +68,11 @@ class UniversalNegativeRepairTests(unittest.TestCase):
             return "\n".join(json.dumps(event) for event in events)
 
         for wrapped in ({"StructuredOutput": '{"x": 7}'},
-                        {"$PARAMETER_NAME": '{"x": 7}'}):
+                        {"$PARAMETER_NAME": '{"x": 7}'},
+                        # v3 review readers, first full creatine run (2026-11-10)
+                        {"dd": '{"x": 7}'},
+                        {"$PARAMETER_VALUE": '{"x": 7}'},
+                        {"$PARAMETER_NAME": "input", "$PARAMETER_NAME2": '{"x": 7}'}):
             payload, cost = claude_adapter._recover_max_turns_wrapper(
                 stream([wrapped]), schema)
             self.assertEqual(payload, {"x": 7})
@@ -100,6 +104,10 @@ class UniversalNegativeRepairTests(unittest.TestCase):
             stream([{"StructuredOutput": '{"x": "wrong"}'}]),
             stream([{"StructuredOutput": '{bad json'}]),
             stream([{"StructuredOutput": '{"x": 7}', "extra": 1}]),
+            stream([{"dd": '{"x": 7}', "note": "input"}]),     # a non-placeholder extra key
+            stream([{"$PARAMETER_NAME": "two words", "p2": '{"x": 7}'}]),
+            stream([{"a": '{"x": 7}', "b": '{"x": 8}'}]),       # two candidate answers
+            stream([{"dd": '{"x": 7'}]),
             stream([{"StructuredOutput": '{"x": 7}'}], tool="OtherTool"),
             stream([{"StructuredOutput": '{"x": 7}'}], subtype="cli_error",
                    terminal="execution_error"),

@@ -10,6 +10,24 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-10 — v3 creatine re-run: 33 of 36 reviews read; 3 lost to a budget cap and a transport wrapper
+
+Founder re-run (after `09acfc8`): 106 candidates + 8 Cochrane (cited, not sent);
+64 included (screeners disagreed on 20), 28 name no listed outcome, 36 read.
+33 reviews completed; 3 had failed calls, so no report was written (as designed).
+
+Causes, from `out/claude_failures/`:
+- **Per-call budget.** V3FR (Opus, a whole review) stopped at the $0.50 cap at
+  $0.50 / $0.69 / $0.89 notional cost, two after the answer was written. A budget stop
+  is fatal and never retried. `claude_adapter.AGENT_MAX_BUDGET_USD`: V3F/V3FR/V3A get $3.
+- **Transport wrapper.** The model sent the whole answer as one JSON string under a junk
+  key (`dd`, `$PARAMETER_VALUE`, `$PARAMETER_NAME`+`$PARAMETER_NAME2`).
+  `_stringified_answer` now accepts any key holding the one JSON object (other keys only
+  `$PARAMETER*` identifiers); the full schema still decides. All 3 saved answers pass it.
+
+Verified: the gates; 393 tests; a cache-only replay reproduces 33/36 with the same 3 failing.
+Next: the founder re-runs (about 5–7 uncached calls), then the letters are compared with the goldens.
+
 ## 2026-11-10 — v3 first full creatine run: usage limit mid-run; Cochrane excluded
 
 Founder run:

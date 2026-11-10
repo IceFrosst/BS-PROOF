@@ -65,7 +65,7 @@ retryable.
 """
 
 from __future__ import annotations
-import base64, subprocess, json, hashlib, os, time, sqlite3, threading
+import base64, subprocess, json, hashlib, os, re, time, sqlite3, threading
 from pathlib import Path
 from dataclasses import dataclass, field
 
@@ -521,6 +521,17 @@ VALID_EFFORT = ("low", "medium", "high", "xhigh", "max")
 # retry loop or a pathologically long full text cannot silently spend a fortune
 # across a multi-ingredient run. Raise deliberately, never to make a call pass.
 MAX_BUDGET_USD = float(os.environ.get("SP_MAX_BUDGET_USD", "0.50"))
+# v3 review readers read a whole systematic review (up to 150k chars) and write a
+# result per outcome: a different job from one v2 study agent. MEASURED 2026-11-10,
+# first full v3 creatine run: 3 of 36 V3FR (Opus) calls stopped at the $0.50 cap
+# at $0.50 / $0.69 / $0.89 notional cost (subscription: nothing metered), two of
+# them after the answer was already written; a budget stop is fatal, never
+# retried, so each lost a review. Raised deliberately to >3x the largest seen.
+AGENT_MAX_BUDGET_USD = {"V3F": 3.0, "V3FR": 3.0, "V3A": 3.0}
+
+
+def max_budget_usd(agent: str) -> float:
+    return max(MAX_BUDGET_USD, AGENT_MAX_BUDGET_USD.get(agent, 0.0))
 
 # Concurrency is a fetch-side property (Amdahl -- the bottleneck is retrieval,
 # not tokens), but the model boundary needs its own ceiling so a wide fan-out
@@ -1131,6 +1142,39 @@ def _extract_payload(raw: str, schema_text: str | None = None):
     return None, cost
 
 
+_PLACEHOLDER = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,39}")
+
+
+def _stringified_answer(tool_input: dict):
+    """The whole answer sent as ONE JSON-object string under a transport key.
+
+    Observed keys: "StructuredOutput", "$PARAMETER_NAME" (2026-08/10), and on the
+    v3 review readers (2026-11-10, first full creatine run) "dd",
+    "$PARAMETER_VALUE", and {"$PARAMETER_NAME": "input", "$PARAMETER_NAME2": "<json>"}.
+    The key name carries nothing, so any key is accepted; besides the one JSON
+    string, only "$PARAMETER*" keys holding a bare identifier may appear. The
+    parsed object must still pass the full schema (caller); nothing is altered."""
+    found, others = [], []
+    for key, value in tool_input.items():
+        parsed = None
+        if isinstance(value, str) and value.lstrip().startswith("{"):
+            try:
+                parsed = json.loads(value)
+            except json.JSONDecodeError:
+                return None
+        if isinstance(parsed, dict):
+            found.append(parsed)
+        else:
+            others.append((key, value))
+    if len(found) != 1:
+        return None
+    for key, value in others:
+        if not (key.startswith("$PARAMETER") and isinstance(value, str)
+                and _PLACEHOLDER.fullmatch(value)):
+            return None
+    return found[0]
+
+
 def _recover_max_turns_wrapper(raw: str, schema_text: str):
     """Recover only observed exact transport containers, then validate fully."""
     env = _result_envelope(raw)
@@ -1155,15 +1199,12 @@ def _recover_max_turns_wrapper(raw: str, schema_text: str):
     tool_input = tool_calls[0].get("input")
     if not isinstance(tool_input, dict):
         return None, 0.0
-    if (len(tool_input) == 1 and next(iter(tool_input)) in
+    stringified = _stringified_answer(tool_input)
+    if stringified is not None:
+        parsed = stringified
+    elif (len(tool_input) == 1 and next(iter(tool_input)) in
             ("StructuredOutput", "$PARAMETER_NAME")):
-        nested = next(iter(tool_input.values()))
-        if not isinstance(nested, str):
-            return None, 0.0
-        try:
-            parsed = json.loads(nested)
-        except json.JSONDecodeError:
-            return None, 0.0
+        return None, 0.0           # the named wrapper held something other than a JSON object
     else:
         # Observed transport shape: every schema field was direct except one
         # array argument arrived inside a redundant container of its own name,
@@ -1296,7 +1337,7 @@ def call(agent: str, payload: dict, timeout: int = 180, retries: int = 2,
         "--tools", "",
         "--model", model,
         "--max-turns", "1",
-        "--max-budget-usd", str(MAX_BUDGET_USD),
+        "--max-budget-usd", str(max_budget_usd(agent)),
     ]
     if effort:
         cmd += ["--effort", effort]
