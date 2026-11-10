@@ -101,6 +101,17 @@ def traits_matched(evidence: dict, node: dict) -> int:
                (a == "age" and _age_range(evidence) is not None or a != "age" and _axis(evidence, a) == _axis(node, a)))
 
 
+def unstated_axes(evidence: dict, node: dict) -> list:
+    """The node's specific axes the population does not state at all (not 'mixed' as
+    printed, not disputed). unknown_axis counts them as mixed, so the evidence is
+    direct; founder 2026-11-10: keep that, but flag every grade that rests on it."""
+    disputed = set(evidence.get("disputed") or ())
+    out = [a for a in AXES if _axis(node, a) != "mixed" and not evidence.get(a) and a not in disputed]
+    if node.get("age") and _age_range(evidence) is None and "age" not in disputed:
+        out.append("age")
+    return out
+
+
 def direct_enough(n_direct_trials: int, has_index_review: bool) -> bool:
     """match_rules.direct_evidence_sufficient_when: an index review, or >= 2 direct trials."""
     rules.item("nodes", "match_rules")

@@ -140,6 +140,11 @@ def summary_md(run: dict) -> str:
         lines.append(f"| {g['outcome']} | {g['node']} | **{letter}** {label} | {rec.get('status', '')} | {cert} | "
                      f"{rec.get('category') or ''} | {est_s} | {rec.get('k', '')} | {rec.get('total_n') or ''} | "
                      f"{g['index'] or ''} |")
+    pop_flags = [(g["outcome"], g["node"], f) for g in run["grades"]
+                 for f in ((g["record"] or {}).get("flags") or []) if f.startswith("population:")]
+    if pop_flags:
+        lines += ["", "Population assumed, not stated (counted as direct, founder 2026-11-10):"]
+        lines += [f"- {o} / {n}: {f[len('population: '):]}" for o, n, f in pop_flags]
     lines += ["", "Estimates are on the benefit-positive scale of each record (natural units, SMD, or log ratio).",
               "Every grade is `incomplete` until its unassessed domains are read; incomplete grades are never published."]
     return "\n".join(lines) + "\n"

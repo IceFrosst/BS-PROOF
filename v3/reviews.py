@@ -453,6 +453,11 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     rec = grading.grade(inp).as_dict()
     if sel.age_label:
         rec["flags"].append(sel.age_label)
+    unstated = nodes.unstated_axes({k: v for k, v in (r.get("population") or {}).items() if v}, node)
+    if unstated:
+        # founder 2026-11-10: unknown_axis stays 'mixed' (direct), but the grade says so
+        rec["flags"].append(f"population: the review does not state {', '.join(unstated)}; "
+                            "assumed to include this group (nodes.json unknown_axis)")
     conc = [{"review": c.id, "estimate": offers[c.id].get("estimate"),
              "ci": [offers[c.id].get("ci_low"), offers[c.id].get("ci_high")],
              "effect_type": offers[c.id].get("effect_type")} for c in sel.concordance if c.id in offers]

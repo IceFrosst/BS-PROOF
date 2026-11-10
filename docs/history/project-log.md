@@ -25,9 +25,10 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   "no_evidence". Fixed: a node whose reviews report the outcome but none is gradable is now
   labelled `not_gradable` (invariant 8). Offline re-grade from the run's facts reproduces
   every other letter.
-- What-if (not applied, founder decision): a trait the review does not state counted as
-  unknown for a node that specifies it. Only change: lean mass women A -> D (+0.37 kg,
-  postmenopausal-women review).
+- What-if: a trait the review does not state counted as unknown for a node that specifies
+  it. Only change: lean mass women A -> D (+0.37 kg, postmenopausal-women review). Founder:
+  keep it direct (unknown is too restrictive) but flag it; done (`nodes.unstated_axes`,
+  a `population:` flag on the grade, a list in the run summary). Only women is flagged here.
 
 ---
 

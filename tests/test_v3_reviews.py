@@ -280,6 +280,22 @@ class GradeFromReviews(SignedOutcomes):
         self.assertNotIn("indirectness: population",
                          [x[0] for x in g2.record["certainty"]["not_assessed"]])
 
+    def test_unstated_trait_is_direct_but_flagged(self):
+        # founder 2026-11-10: a trait the review never states stays 'mixed' (direct), flagged
+        node = {"id": "adult_rt_female", "sex": "female", "training": "resistance_training",
+                "age": [18, 54], "health": "healthy"}
+        g = RV.grade_node("creatine", "lean_body_mass", node, [self.review(results=[RT])], date(2026, 11, 9))
+        self.assertIsNotNone(g.index)
+        flag = [f for f in g.record["flags"] if f.startswith("population:")]
+        self.assertEqual(len(flag), 1)
+        self.assertIn("sex", flag[0])
+        self.assertIn("age", flag[0])
+        self.assertNotIn("training", flag[0])
+        # a node that specifies nothing the review omits carries no such flag
+        g2 = RV.grade_node("creatine", "lean_body_mass", {"id": "rt", "training": "resistance_training"},
+                           [self.review(results=[RT])], date(2026, 11, 9))
+        self.assertFalse([f for f in g2.record["flags"] if f.startswith("population:")])
+
     def test_combination_and_unconfirmed_subgroups_are_refused_with_reasons(self):
         combo = {**OVERALL, "ingredient_alone": False}
         within = {**RT, "subgroup_split": "within_trial", "interaction_p": 0.20}
