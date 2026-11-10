@@ -10,6 +10,27 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-10 (evening): third v3 creatine run (`reports/v3/20261110_193926`)
+
+- After the population change (82d5838): 36 reviews read, no failed calls. Results kept 267
+  (was 125), refused 51 (was 135; 26 have no CI, 10 quotes not found). Reader disagreements
+  on population traits 20 (was 73): training 12, health 7, age 1.
+- Letters (all incomplete): lean mass men A (+3.39 kg), women A (+1.82 kg, a sex-unstated
+  "trained" subgroup; the female-only review's RT subgroup gives no k and its overall has a
+  disputed health trait), no exercise D, older ? (SMD +0.35 [-0.09, 0.78]); strength D/D/D
+  (+0.46 SMD, training disputed) and older C (+0.31); memory C for both ages (+0.31 SMD,
+  all ages 20.8-76.4; Prokopidis fails AMSTAR with 2 critical flaws, so the golden
+  "memory young D" condition does not hold).
+- Power had 40 kept results, all MD in cm or W (no MID) or D1-refused subgroups, but read
+  "no_evidence". Fixed: a node whose reviews report the outcome but none is gradable is now
+  labelled `not_gradable` (invariant 8). Offline re-grade from the run's facts reproduces
+  every other letter.
+- What-if (not applied, founder decision): a trait the review does not state counted as
+  unknown for a node that specifies it. Only change: lean mass women A -> D (+0.37 kg,
+  postmenopausal-women review).
+
+---
+
 ## 2026-11-10 — v3 populations: numeric age, disputed traits unknown, groups per outcome
 
 Founder accepted Claude's recommendations (DECISIONS 2026-11-10). In the first report the readers

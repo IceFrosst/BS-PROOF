@@ -407,6 +407,18 @@ def _grade_input(outcome: str, r: dict, ev: Evidence) -> tuple[Optional[grading.
     return grading.GradeInput(outcome, "natural", est, (lo, hi), evidence=ev), ""
 
 
+def _no_grade(outcome: str, refused: list) -> dict:
+    """'?' without an index review. When reviews did report this outcome but none
+    could be graded (no MID for the unit, D1, AMSTAR gate, ...), say so: that is
+    not the same as no evidence (CLAUDE.md invariant 8)."""
+    rec = grading.grade(grading.GradeInput(outcome, "smd")).as_dict()
+    if refused:
+        rec["label"] = "not_gradable"
+        rec["flags"] = [f"{len({r for r, _ in refused})} review(s) report this outcome; none gradable "
+                        "(reasons in 'refused')"]
+    return rec
+
+
 def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFacts],
                as_of: date) -> NodeGrade:
     offers, refused = {}, []
@@ -422,13 +434,11 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
                                       r.get("n"), r.get("grade")))
     notes = ["trials newer than the index review not checked yet (trial layer, M4)"]
     if not cands:
-        rec = grading.grade(grading.GradeInput(outcome, "smd"))
-        return NodeGrade(outcome, node["id"], rec.as_dict(), None, None, [], refused, notes)
+        return NodeGrade(outcome, node["id"], _no_grade(outcome, refused), None, None, [], refused, notes)
     sel = selection.select(cands, as_of)
     refused += sel.refused
     if sel.index is None:
-        rec = grading.grade(grading.GradeInput(outcome, "smd"))
-        return NodeGrade(outcome, node["id"], rec.as_dict(), None, None, [], refused, notes)
+        return NodeGrade(outcome, node["id"], _no_grade(outcome, refused), None, None, [], refused, notes)
     r = offers[sel.index.id]
     rv = next(x for x in reviews if x.id == sel.index.id)
     ev = Evidence(design="rct", adopted_grade=r.get("grade") if sel.adopt_grade else None,
@@ -439,8 +449,7 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     inp, why = _grade_input(outcome, r, ev)
     if inp is None:
         refused.append((rv.id, why))
-        rec = grading.grade(grading.GradeInput(outcome, "smd"))
-        return NodeGrade(outcome, node["id"], rec.as_dict(), rv.id, r, [], refused, notes)
+        return NodeGrade(outcome, node["id"], _no_grade(outcome, refused), rv.id, r, [], refused, notes)
     rec = grading.grade(inp).as_dict()
     if sel.age_label:
         rec["flags"].append(sel.age_label)

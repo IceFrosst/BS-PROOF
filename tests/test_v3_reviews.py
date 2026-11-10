@@ -287,8 +287,11 @@ class GradeFromReviews(SignedOutcomes):
         g = RV.grade_node("creatine", "lean_body_mass", node, [self.review(results=[combo, within])],
                           date(2026, 11, 9))
         self.assertIsNone(g.index)
-        self.assertEqual(g.record["label"], "no_evidence")
+        # results exist but none is gradable: never labelled like "no evidence" (invariant 8)
+        self.assertEqual(g.record["label"], "not_gradable")
         self.assertTrue(g.refused)
+        empty = RV.grade_node("creatine", "lean_body_mass", node, [self.review(results=[])], date(2026, 11, 9))
+        self.assertEqual(empty.record["label"], "no_evidence")
 
     def test_ratio_result_uses_the_outcome_event(self):
         r = {**OVERALL, "outcome_id": "fracture_any", "effect_type": "RR", "convention": None, "unit": None,
