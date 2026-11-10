@@ -67,6 +67,15 @@
       "signed_on": "2026-11-09",
       "signed_value": "smd_fallback"
     },
+    "muscle_power": {
+      "value": "smd_fallback",
+      "status": "signed",
+      "source": "Claude search 2026-11-10 (founder asked for thresholds): no anchor-based MID found for jump height (cm) or power (W). Sport science uses the 'smallest worthwhile change', 0.2-0.25 x the between-athlete SD (distribution-based, i.e. an SMD of 0.2, not an anchor). Older adults: about 9-10 % leg-extensor power for mobility-limited adults (Kirn et al., PMC5007740) and 30-49 % in hospitalised patients (doi:10.1093/gerona/glae240): percentages, population-specific, not convertible to one value in W. Stair-climb MDC90 44 W (PMC6257032) is measurement error, not a MID.",
+      "note": "Same rule as muscle_strength. Reviews that report power only as a mean difference in cm or W stay not gradable until the trial layer (M4) computes SMDs from trial data. A platform-set MID in cm / W (like lean mass's 1 kg) would be a separate founder decision.",
+      "signed_by": "founder (Claude's recommendation, founder decision rule)",
+      "signed_on": "2026-11-10",
+      "signed_value": "smd_fallback"
+    },
     "memory": {
       "value": "smd_fallback",
       "status": "signed",

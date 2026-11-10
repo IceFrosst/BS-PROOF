@@ -29,6 +29,9 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   it. Only change: lean mass women A -> D (+0.37 kg, postmenopausal-women review). Founder:
   keep it direct (unknown is too restrictive) but flag it; done (`nodes.unstated_axes`,
   a `population:` flag on the grade, a list in the run summary). Only women is flagged here.
+- Power thresholds searched: no anchor-based MID in cm or W exists. `mids.json muscle_power`
+  signed `smd_fallback` (like strength). Creatine power stays not gradable on this run
+  (MD-only overall results; SMD results are D1-refused subgroups).
 
 ---
 
