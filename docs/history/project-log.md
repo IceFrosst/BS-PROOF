@@ -25,8 +25,10 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   C replete (SMD +0.32, 2014 review, k not reported). Creatine letters unchanged.
 - Goldens: fracture alone F, mortality F, ARI F match after the fixes; deficient mortality
   reads F from Zhang's <50 nmol/L subgroup where the golden says ? (it cited only D-Health).
-- Open: the reader schema has no study-design field, so a review pooling cohorts starts at
-  RCT certainty; Jolliffe 2025 and ~65 other reviews come in on the next run (plural terms).
+- Then (founder go): study designs per result (`designs`, `designs_quote`; V3F/V3FR v3.2):
+  randomised-only starts High, any non-randomised study Low, not stated or disputed is not
+  assessed (incomplete); randomised-only preferred in index selection. Every review is re-read
+  on the next run; Jolliffe 2025 and ~65 other reviews come in with it (plural terms).
 
 ---
 

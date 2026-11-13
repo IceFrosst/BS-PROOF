@@ -126,6 +126,26 @@ class Reconcile(unittest.TestCase):
         self.assertEqual(kept[0]["population"]["disputed"], ["age"])
         self.assertIsNone(kept[0]["population"]["age_min"])
 
+    def test_study_designs_kept_only_when_both_readers_agree(self):
+        rct = {**OVERALL, "designs": "rct_only", "designs_quote": "Thirty-five studies were included"}
+        mixed = {**OVERALL, "designs": "includes_non_randomised", "designs_quote": "x"}
+        kept, _ = RV.reconcile([rct], [copy.deepcopy(rct)])
+        self.assertEqual(kept[0]["designs"], "rct_only")
+        kept, _ = RV.reconcile([rct], [mixed])
+        self.assertIsNone(kept[0]["designs"])
+        self.assertTrue(kept[0]["designs_disputed"])
+        kept, _ = RV.reconcile([rct], [{**OVERALL, "designs": None}])
+        self.assertIsNone(kept[0]["designs"])               # one reader alone never decides
+        self.assertFalse(kept[0]["designs_disputed"])
+
+    def test_designs_need_a_quote_in_the_text(self):
+        ok = {**OVERALL, "designs": "rct_only", "designs_quote": "Thirty-five studies were included"}
+        self.assertEqual(RV.check_design(ok, TEXT), (ok, []))
+        for bad in ({**ok, "designs_quote": None}, {**ok, "designs_quote": "only RCTs were pooled"}):
+            r, notes = RV.check_design(bad, TEXT)
+            self.assertIsNone(r["designs"])
+            self.assertTrue(notes)
+
     def test_effect_conflict_still_refuses(self):
         other = {**copy.deepcopy(OVERALL), "convention": "control_minus_supplement"}
         kept, refused = RV.reconcile([OVERALL], [other])
@@ -252,6 +272,33 @@ class GradeFromReviews(SignedOutcomes):
         domains = [x[0] for x in g.record["certainty"]["not_assessed"]]
         self.assertIn("publication bias", domains)           # Egger needs k >= 10: not checkable
         self.assertIn("inconsistency", domains)
+
+    def test_study_design_sets_the_starting_certainty(self):
+        # Measured 2026-11-13 (vitamin D, doi:10.3390/nu14102134): 1 RCT + 3 cohorts, N 5.8 M,
+        # had started at RCT certainty.
+        node = {"id": "adults", "health": "healthy"}
+        start = lambda g: g.record["certainty"]["changes"][0]
+        na = lambda g: [x[0] for x in g.record["certainty"]["not_assessed"]]
+        def grade(**kw):
+            return RV.grade_node("creatine", "lean_body_mass", node,
+                                 [self.review(results=[{**OVERALL, **kw}])], date(2026, 11, 9))
+        rct, obs, unk = grade(designs="rct_only"), grade(designs="includes_non_randomised"), grade()
+        self.assertEqual(start(rct)[2], "rct")
+        self.assertNotIn("study design", na(rct))
+        self.assertEqual(start(obs)[2], "includes non-randomised studies")
+        levels = ["very_low", "low", "moderate", "high"]
+        self.assertLess(levels.index(obs.record["certainty"]["level"]),
+                        levels.index(rct.record["certainty"]["level"]))
+        self.assertIn("study design", na(unk))              # not stated: incomplete, never silent
+
+    def test_randomised_only_review_preferred_over_a_newer_mixed_design_one(self):
+        node = {"id": "adults", "health": "healthy"}
+        old = RV.ReviewFacts("doi:10.1/rct", "RCTs", "full_text", "2020-01-01", 0,
+                             [{**OVERALL, "designs": "rct_only"}])
+        new = RV.ReviewFacts("doi:10.1/mixed", "mixed", "full_text", "2024-01-01", 0,
+                             [{**OVERALL, "designs": "includes_non_randomised"}])
+        g = RV.grade_node("creatine", "lean_body_mass", node, [new, old], date(2026, 11, 9))
+        self.assertEqual(g.index, "doi:10.1/rct")
 
     def test_no_rt_node_borrows_with_a_downgrade(self):
         node = {"id": "adult_no_rt", "training": "no_resistance_training", "health": "healthy"}

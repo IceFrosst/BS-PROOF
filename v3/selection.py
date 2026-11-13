@@ -15,6 +15,7 @@ from typing import Optional, Sequence
 from v3 import primitives, rules
 
 NODE_RANK = {"same": 0, "contains": 1, "unknown": 2, "disjoint": 3}
+DESIGN_RANK = {"rct_only": 0, None: 1, "includes_non_randomised": 2}
 
 
 @dataclass
@@ -27,6 +28,7 @@ class Review:
     total_n: Optional[int] = None
     grade: Optional[str] = None          # the review's own GRADE for this outcome, if any
     traits_matched: int = 0              # the node's traits the offered result states (v3.nodes)
+    designs: Optional[str] = None        # rct_only | includes_non_randomised | None (not stated)
 
 
 @dataclass
@@ -70,7 +72,9 @@ def select(reviews: Sequence[Review], as_of: date, vocab_dir=None) -> Selection:
     # matches_node: the match level, then how many of the node's traits the result
     # states (founder rule, 2026-11-13: a review that states the node's population
     # is a better match than one that leaves it unstated; vitamin D mortality).
-    ok.sort(key=lambda r: (NODE_RANK[r.node_match], -r.traits_matched,
+    # Then randomised-only before not stated before including non-randomised studies
+    # (founder 2026-11-13, vitamin D: a review pooling 1 RCT and 3 cohorts, N 5.8 M).
+    ok.sort(key=lambda r: (NODE_RANK[r.node_match], -r.traits_matched, DESIGN_RANK.get(r.designs, 1),
                            -(date.fromisoformat(r.search_date).toordinal() if r.search_date else 0),
                            -r.k, r.id))
     idx = ok[0]

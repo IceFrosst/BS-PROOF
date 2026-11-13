@@ -15,7 +15,8 @@ from v3.rules import LEVELS
 @dataclass
 class Evidence:
     """Facts the certainty rules read. None = not known (never guessed)."""
-    design: str = "rct"                          # rct | observational
+    design: str = "rct"                          # rct | observational | unknown (not stated / disputed)
+    design_disputed: bool = False                # the two readers named different designs
     adopted_grade: Optional[str] = None          # a review's GRADE, adopted (D3)
     k: Optional[int] = 0                         # None: the review does not report it (never 0)
     total_n: Optional[int] = None
@@ -56,8 +57,12 @@ def _start(ev: Evidence, vocab_dir) -> tuple[int, list]:
         if not adopt["adopt"]:
             raise ValueError("adopting a review's GRADE is switched off")
         return LEVELS.index(ev.adopted_grade), [("start", 0, f"adopted the review's GRADE ({ev.adopted_grade})")]
-    key = "certainty.start.rct" if ev.design == "rct" else "certainty.start.observational"
-    return LEVELS.index(rules.rule(key, vocab_dir)), [("start", 0, f"{ev.design}")]
+    # unknown starts as randomised (the reviews' usual inclusion rule) but is never
+    # silent: rate() records it as not assessed, so the grade stays incomplete.
+    key = "certainty.start.observational" if ev.design == "observational" else "certainty.start.rct"
+    label = {"rct": "rct", "observational": "includes non-randomised studies",
+             "unknown": "rct assumed (designs not stated)"}[ev.design]
+    return LEVELS.index(rules.rule(key, vocab_dir)), [("start", 0, label)]
 
 
 def _indirectness(ev: Evidence, r: Rating, vocab_dir) -> int:
@@ -140,6 +145,9 @@ def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
     down = 0
     if ev.review_quality_unknown:
         r.not_assessed.append(("review quality (AMSTAR 2)", "critical domains not assessed"))
+    if ev.adopted_grade is None and ev.design == "unknown":
+        r.not_assessed.append(("study design", "the two readers disagree on the designs pooled"
+                               if ev.design_disputed else "the review does not state that it pooled only randomised trials"))
 
     if ev.adopted_grade is None:
         # risk of bias

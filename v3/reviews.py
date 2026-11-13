@@ -144,6 +144,18 @@ def check_age(result: dict, text: str) -> tuple[dict, list[str]]:
     return {**result, "population": pop}, [why + "; age treated as not stated"]
 
 
+def check_design(result: dict, text: str) -> tuple[dict, list[str]]:
+    """The study designs a result pools must be stated: designs_quote in the text.
+    Otherwise designs is treated as not stated (the grade is then incomplete)."""
+    if result.get("designs") is None:
+        return result, []
+    q = result.get("designs_quote")
+    if q and quote_in(q, text):
+        return result, []
+    why = "designs without a quote" if not q else "designs quote not found in the review text"
+    return {**result, "designs": None}, [why + "; designs treated as not stated"]
+
+
 def _blank(v):
     """'not_applicable' and null say the same thing about a population axis."""
     return None if v in (None, "not_applicable") else v
@@ -203,6 +215,11 @@ def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[t
                 merged["population"][a] = None
         if disputed:
             merged["population"]["disputed"] = disputed
+        # Study designs (2026-11-13): agreeing readers keep it; one reader alone or two
+        # different answers leave it unknown (start not assessed, grade incomplete).
+        if r.get("designs") is None or r.get("designs") != other.get("designs"):
+            merged["designs"] = None
+            merged["designs_disputed"] = (r.get("designs") is not None and other.get("designs") is not None)
         if conflicts:
             refused.append((r, "readers disagree on " + ", ".join(conflicts)))
             continue
@@ -432,7 +449,8 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
         offers[rv.id] = r
         pop = {k: v for k, v in (r.get("population") or {}).items() if v}
         cands.append(selection.Review(rv.id, rv.critical_flaws, m, rv.search_date, r.get("k") or 0,
-                                      r.get("n"), r.get("grade"), nodes.traits_matched(pop, node)))
+                                      r.get("n"), r.get("grade"), nodes.traits_matched(pop, node),
+                                      r.get("designs")))
     notes = ["trials newer than the index review not checked yet (trial layer, M4)"]
     if not cands:
         return NodeGrade(outcome, node["id"], _no_grade(outcome, refused), None, None, [], refused, notes)
@@ -442,7 +460,9 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
         return NodeGrade(outcome, node["id"], _no_grade(outcome, refused), None, None, [], refused, notes)
     r = offers[sel.index.id]
     rv = next(x for x in reviews if x.id == sel.index.id)
-    ev = Evidence(design="rct", adopted_grade=r.get("grade") if sel.adopt_grade else None,
+    design = {"rct_only": "rct", "includes_non_randomised": "observational"}.get(r.get("designs"), "unknown")
+    ev = Evidence(design=design, design_disputed=bool(r.get("designs_disputed")),
+                  adopted_grade=r.get("grade") if sel.adopt_grade else None,
                   k=r.get("k"), total_n=r.get("n"),   # None = not reported, never 0 trials
                   i2=None if r.get("i2_percent") is None else r["i2_percent"] / 100,
                   egger_p=r.get("egger_p"), form_rule=_form_rule(ingredient, r.get("forms") or []),

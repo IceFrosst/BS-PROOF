@@ -4,7 +4,7 @@
 "search_date":{"type":["string","null"]},
 "search_date_quote":{"type":["string","null"]},
 "results":{"type":"array","items":{"type":"object","additionalProperties":false,
- "required":["outcome_id","outcome_text","measure","population_text","population","is_subgroup","subgroup_split","interaction_p","prespecified","ingredient_alone","forms","effect_type","convention","unit","estimate","ci_low","ci_high","ci_level","k","n","i2_percent","control_events","control_total","egger_p","grade","rob_trials_high","rob_trials_total","quote"],
+ "required":["outcome_id","outcome_text","measure","population_text","population","is_subgroup","subgroup_split","interaction_p","prespecified","ingredient_alone","forms","effect_type","convention","unit","estimate","ci_low","ci_high","ci_level","k","n","i2_percent","control_events","control_total","egger_p","grade","rob_trials_high","rob_trials_total","designs","designs_quote","quote"],
  "properties":{
   "outcome_id":{"type":["string","null"]},
   "outcome_text":{"type":"string"},
@@ -43,4 +43,6 @@
   "grade":{"type":["string","null"],"enum":["high","moderate","low","very_low",null]},
   "rob_trials_high":{"type":["integer","null"]},
   "rob_trials_total":{"type":["integer","null"]},
+  "designs":{"type":["string","null"],"enum":["rct_only","includes_non_randomised",null]},
+  "designs_quote":{"type":["string","null"]},
   "quote":{"type":["string","null"]}}}}}}

@@ -72,6 +72,8 @@ def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | N
             refused += [(side + " count", r, n) for n in count_notes]
             r, age_notes = RV.check_age(r, text)
             refused += [(side + " count", r, n) for n in age_notes]
+            r, design_notes = RV.check_design(r, text)
+            refused += [(side + " count", r, n) for n in design_notes]
             why = RV.verify(r, text)
             (refused.append((side, r, "; ".join(why))) if why else ok.append(r))
         verified[side] = ok

@@ -71,6 +71,16 @@ grade           the review's own GRADE certainty for this result, if printed.
 rob_trials_high, rob_trials_total
                 how many of this result's trials the review rated at high risk
                 of bias, and how many it rated, if the text states the counts.
+designs         the study designs pooled in THIS result. rct_only when the text
+                says the studies pooled here are all randomised trials ("RCTs
+                were included", "randomised controlled trials only", a subgroup
+                "RCTs"); includes_non_randomised when this result pools any
+                cohort, case-control, non-randomised or observational study
+                ("one RCT and three cohort studies", "NRIS"); null when the text
+                does not say. Not from the title alone if the methods say
+                otherwise; never inferred from the word "trial" in an outcome.
+designs_quote   the words that state it, verbatim (e.g. "Only randomized
+                controlled trials were included"), else null.
 quote           a verbatim fragment containing the estimate and CI as printed.
                 The pipeline searches the text for this quote and refuses the
                 result if it is not there. Copy character for character: never
