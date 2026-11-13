@@ -303,6 +303,7 @@ def normalise(rec: dict) -> dict:
         "abstract": rec.get("abstractText"),
         "is_synthesis": is_synthesis(rec),
         "oa": oa_status(rec),
+        "open_access": rec.get("isOpenAccess"),     # Europe PMC's own flag: Y | N | None
         "pub_types": (rec.get("pubTypeList", {}) or {}).get("pubType", []),
         "mesh_terms": mesh_terms(rec),
         "full_text_urls": free_fulltext_urls(rec),

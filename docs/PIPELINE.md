@@ -109,7 +109,10 @@ the "no text" count the census printed.
 full-text filter keeps a study when an open copy is *listed*; the census shows
 how many can actually be read. Measured on vitamin C, 2026-11-03: Europe PMC
 serves no XML for PMC articles outside the open-access subset (HTTP 500), and
-many listed publisher or repository copies are login pages. PDFs set in a
+many listed publisher or repository copies are login pages. The v3 run
+(`v3_extract.retrieve.text`) reads that 500 as "no open XML" only when Europe PMC
+flags the record `isOpenAccess = N`, then tries the free copies and falls back to
+the abstract; a 5xx on any other record still stops the run. PDFs set in a
 typesetter symbol font that turns minus into "2" and plus into "þ" are refused
 (`sources/fulltext._broken_signs`): a misread sign would pool as an effect of 20.
 

@@ -475,6 +475,25 @@ class Retrieval(unittest.TestCase):
         self.assertIn("meta-analysis", q)
         self.assertEqual(retrieve.plain("<h4>Background</h4>Creatine <i>is</i> safe."), "Background Creatine is safe.")
 
+    def test_http_500_is_no_text_only_for_a_confirmed_non_open_access_record(self):
+        # Measured 2026-11-13: Europe PMC answers 500 (not 404) for isOpenAccess = N.
+        from unittest import mock
+        from v3 import primitives as P
+        from v3_extract import retrieve
+        rec = {"pmcid": "PMC5820727", "abstract": "Vitamin D and fractures.", "open_access": "N"}
+        err = P.SourceError("http 500 for PMC5820727", status=500)
+        with mock.patch.object(P, "fetch_xml", side_effect=err), \
+                mock.patch.object(P, "best_text", return_value=("", "abstract_only")) as ladder:
+            self.assertEqual(retrieve.text(rec), ("[ABSTRACT]\nVitamin D and fractures.", "abstract_only"))
+            ladder.assert_called_once()              # the free-copy ladder is still tried,
+            self.assertIsNone(ladder.call_args[0][0]["pmcid"])   # without asking Europe PMC again
+            for other in ({**rec, "open_access": "Y"}, {**rec, "open_access": None}):
+                with self.assertRaises(P.SourceError):
+                    retrieve.text(other)
+        with mock.patch.object(P, "fetch_xml", side_effect=P.SourceError("http 503", status=503)):
+            with self.assertRaises(P.SourceError):
+                retrieve.text(rec)
+
 
 class CallBudget(unittest.TestCase):
     def test_review_readers_get_their_own_cap_others_keep_the_default(self):

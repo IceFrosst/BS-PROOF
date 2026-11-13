@@ -10,6 +10,16 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-13 (later): vitamin D re-run stopped on 12 text fetches (http 500)
+
+- All 12 are records Europe PMC lists in PMC but flags `isOpenAccess = N`; its fullTextXML
+  answers those with a permanent http 500 (not 404), so re-running cannot help. v3 treated
+  every 5xx as a failed fetch (correct by default: never read "could not fetch" as "no text").
+- Fix: `europepmc.normalise` keeps the flag (`open_access`); `v3_extract.retrieve.text`
+  reads a 500 as "no open XML" only for `open_access == "N"`, then runs the free-copy
+  ladder without asking Europe PMC again. Live check on the 12: 5 full text (free copies),
+  7 abstract only (one, doi:10.1111/jhn.12605, has no abstract in Europe PMC).
+
 ## 2026-11-13: vitamin D v3 run stopped on 6 malformed review-reader answers
 
 - The founder's vitamin D run (`--terms fracture mortality "respiratory infection" "muscle

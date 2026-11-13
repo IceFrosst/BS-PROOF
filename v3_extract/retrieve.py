@@ -72,7 +72,17 @@ def text(record: dict) -> tuple[str, str]:
     """(text, tier): abstract + review sections + tables when open; else the ladder;
     else the abstract alone. A failed fetch raises SourceError (never 'no text')."""
     abs_text = plain(record.get("abstract"))
-    xml = P.fetch_xml(record.get("pmcid")) if record.get("pmcid") else None
+    try:
+        xml = P.fetch_xml(record.get("pmcid")) if record.get("pmcid") else None
+    except P.SourceError as e:
+        # Measured 2026-11-13 (vitamin D run): Europe PMC answers fullTextXML with a
+        # permanent http 500 (not 404) for records it lists in PMC but flags
+        # isOpenAccess = N; 12 of 12 such failures. Only for that confirmed flag
+        # is the 500 read as "no open XML"; the ladder below still tries the free
+        # copies. A 5xx on any other record still raises (never "no text").
+        if not (getattr(e, "status", None) == 500 and record.get("open_access") == "N"):
+            raise
+        xml, record = None, {**record, "pmcid": None}   # the ladder must not ask again
     if xml:
         sec = P.sections(xml)
         body = [f"[{k.upper()}]\n{sec[k]}" for k in REVIEW_SECTIONS if k in sec]
