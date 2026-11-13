@@ -10,6 +10,26 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-13 (evening): first v3 vitamin D report (`reports/v3/20261113_144114`)
+
+- 388 reviews found, 141 screened in and read (91 full text, 50 abstract), 596 results kept,
+  178 refused. As written: fracture, hip fracture, falls F (BMJ 2025) for replete adults and
+  older adults, ? for deficient adults (borrowed, -1); mortality ? for replete (a small 2023
+  review won on search date); strength "no evidence" (k unreported read as 0); respiratory
+  infection D from a review pooling 1 RCT with 3 cohorts (N 5.8 million).
+- Fixed offline (DECISIONS 2026-11-13): traits stated count in index selection; k None is
+  unknown; search terms match plurals. Offline re-grade from the run's facts: mortality F
+  (replete, umbrella review, 43 trials, RR 0.99) and F (deficient, Zhang 2019 <50 nmol/L
+  subgroup, 26 trials, RR 0.95 [0.90, 1.01]); respiratory infection F replete (Martineau 2019
+  IPD, >= 25 nmol/L, OR 0.89 [0.77, 1.04]) and D deficient (< 25 nmol/L, OR 0.58); strength
+  C replete (SMD +0.32, 2014 review, k not reported). Creatine letters unchanged.
+- Goldens: fracture alone F, mortality F, ARI F match after the fixes; deficient mortality
+  reads F from Zhang's <50 nmol/L subgroup where the golden says ? (it cited only D-Health).
+- Open: the reader schema has no study-design field, so a review pooling cohorts starts at
+  RCT certainty; Jolliffe 2025 and ~65 other reviews come in on the next run (plural terms).
+
+---
+
 ## 2026-11-13 (later): vitamin D re-run stopped on 12 text fetches (http 500)
 
 - All 12 are records Europe PMC lists in PMC but flags `isOpenAccess = N`; its fullTextXML

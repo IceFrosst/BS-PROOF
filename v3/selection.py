@@ -26,6 +26,7 @@ class Review:
     k: int
     total_n: Optional[int] = None
     grade: Optional[str] = None          # the review's own GRADE for this outcome, if any
+    traits_matched: int = 0              # the node's traits the offered result states (v3.nodes)
 
 
 @dataclass
@@ -66,7 +67,10 @@ def select(reviews: Sequence[Review], as_of: date, vocab_dir=None) -> Selection:
         refused.extend((r.id, "AMSTAR 2 not assessed; an assessed review qualifies") for r in unassessed)
     if not ok:
         return Selection(None, False, [r for r in reviews], refused)
-    ok.sort(key=lambda r: (NODE_RANK[r.node_match],
+    # matches_node: the match level, then how many of the node's traits the result
+    # states (founder rule, 2026-11-13: a review that states the node's population
+    # is a better match than one that leaves it unstated; vitamin D mortality).
+    ok.sort(key=lambda r: (NODE_RANK[r.node_match], -r.traits_matched,
                            -(date.fromisoformat(r.search_date).toordinal() if r.search_date else 0),
                            -r.k, r.id))
     idx = ok[0]

@@ -23,7 +23,11 @@ def query(ingredient: str, extra_terms: tuple[str, ...] = ()) -> str:
     for marker in MARKER_TITLES.get(ingredient, ()):
         q += f' NOT TITLE:"{marker}"'
     if extra_terms:
-        q += " AND (" + " OR ".join(f'TITLE:"{t}" OR ABSTRACT:"{t}"' for t in extra_terms) + ")"
+        # Europe PMC phrase search does not match plurals: "respiratory infection" missed
+        # Jolliffe 2025 ("...acute respiratory infections", 40 RCTs; vitamin D run
+        # 2026-11-13). Each term also matches its plural.
+        forms = [f for t in extra_terms for f in (t, t if t.endswith("s") else t + "s")]
+        q += " AND (" + " OR ".join(f'TITLE:"{t}" OR ABSTRACT:"{t}"' for t in dict.fromkeys(forms)) + ")"
     return f"({q}) AND {SR_FILTER} AND SRC:MED AND LANG:eng"
 
 

@@ -17,7 +17,7 @@ class Evidence:
     """Facts the certainty rules read. None = not known (never guessed)."""
     design: str = "rct"                          # rct | observational
     adopted_grade: Optional[str] = None          # a review's GRADE, adopted (D3)
-    k: int = 0
+    k: Optional[int] = 0                         # None: the review does not report it (never 0)
     total_n: Optional[int] = None
     i2: Optional[float] = None                   # fraction, (Q - df)/Q
     opposite_directions: Optional[bool] = None
@@ -123,6 +123,8 @@ def _imprecision(ev: Evidence, crosses: Optional[bool], r: Rating, vocab_dir) ->
             penalties.append((1, f"total N {ev.total_n} < {ois}"))
         if ev.k == 1 and ev.total_n < single["applies_when_total_n_below"]:
             penalties.append((-single["levels"], f"single trial of {ev.total_n} participants"))
+        elif ev.k is None and ev.total_n < single["applies_when_total_n_below"]:
+            r.not_assessed.append(("imprecision: single trial", "number of trials not reported"))
     if not penalties:
         return 0
     worst = max(penalties)  # the worse applies, never the sum (ci_rule note)
@@ -149,11 +151,11 @@ def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
             r.changes.append(("risk of bias", -1, f"{ev.rob_high_weight_share:.0%} of the weight from high-risk trials"))
         # inconsistency
         min_k = rules.rule("certainty.inconsistency.min_k", vocab_dir)
-        if ev.k < min_k["opposite_directions"]:
+        if ev.k is not None and ev.k < min_k["opposite_directions"]:
             r.notes.append(("inconsistency", f"fewer than {min_k['opposite_directions']} trials"))
         else:
             thr = rules.rule("certainty.inconsistency.i2_threshold", vocab_dir)
-            use_i2 = ev.k >= min_k["i2"]
+            use_i2 = ev.k is None or ev.k >= min_k["i2"]   # an I^2 printed by the review is used
             reasons = []
             if use_i2 and ev.i2 is not None and ev.i2 > thr:
                 reasons.append(f"I^2 {ev.i2:.0%} > {thr:.0%}")
@@ -169,7 +171,10 @@ def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
         down += _imprecision(ev, crosses, r, vocab_dir)
         # publication / funding bias (not stacked)
         pb = []
-        if ev.egger_p is not None and ev.k >= rules.rule("certainty.publication_bias.egger_min_k", vocab_dir) \
+        egger_min_k = rules.rule("certainty.publication_bias.egger_min_k", vocab_dir)
+        if ev.egger_p is not None and ev.k is None:
+            r.not_assessed.append(("publication bias", "Egger p reported but the number of trials is not"))
+        elif ev.egger_p is not None and ev.k >= egger_min_k \
                 and ev.egger_p < rules.rule("certainty.publication_bias.egger_alpha", vocab_dir):
             pb.append(f"Egger p = {ev.egger_p}")
         if ev.funding is not None:

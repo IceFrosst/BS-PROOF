@@ -239,6 +239,20 @@ class GradeFromReviews(SignedOutcomes):
         self.assertEqual(g.record["letter"], "A")
         self.assertEqual(g.record["status"], "incomplete")   # RoB and I^2 not reported
 
+    def test_unreported_k_is_unknown_never_zero_trials(self):
+        # Measured 2026-11-13 (vitamin D strength, doi:10.1016/j.jsams.2014.07.022): an SMD
+        # with a CI but no k read "no evidence" because k None became 0 (invariant 5).
+        r = {**OVERALL, "k": None, "n": None, "i2_percent": None, "egger_p": 0.01}
+        node = {"id": "adults", "health": "healthy"}
+        g = RV.grade_node("creatine", "lean_body_mass", node, [self.review(results=[r])], date(2026, 11, 9))
+        self.assertNotEqual(g.record["label"], "no_evidence")
+        self.assertNotEqual(g.record["letter"], "?")
+        self.assertIsNone(g.record["k"])
+        self.assertEqual(g.record["status"], "incomplete")
+        domains = [x[0] for x in g.record["certainty"]["not_assessed"]]
+        self.assertIn("publication bias", domains)           # Egger needs k >= 10: not checkable
+        self.assertIn("inconsistency", domains)
+
     def test_no_rt_node_borrows_with_a_downgrade(self):
         node = {"id": "adult_no_rt", "training": "no_resistance_training", "health": "healthy"}
         g = RV.grade_node("creatine", "lean_body_mass", node, [self.review()], date(2026, 11, 9))
@@ -470,7 +484,9 @@ class Retrieval(unittest.TestCase):
         from v3_extract import retrieve
         q = retrieve.query("vitamin_d", ("fracture",))
         self.assertIn('TITLE:"vitamin d"', q)
-        self.assertIn('AND (TITLE:"fracture" OR ABSTRACT:"fracture")', q)   # terms narrow, never widen
+        self.assertIn('AND (TITLE:"fracture" OR ABSTRACT:"fracture" OR TITLE:"fractures" OR '
+                      'ABSTRACT:"fractures")', q)                            # terms narrow, never widen
+        self.assertNotIn('"fracturess"', retrieve.query("vitamin_d", ("fractures",)))   # plurals (Jolliffe 2025)
         self.assertIn('NOT TITLE:"creatine kinase"', retrieve.query("creatine"))
         self.assertIn("meta-analysis", q)
         self.assertEqual(retrieve.plain("<h4>Background</h4>Creatine <i>is</i> safe."), "Background Creatine is safe.")

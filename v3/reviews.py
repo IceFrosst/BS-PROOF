@@ -430,8 +430,9 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
                 refused.append((rv.id, why))
             continue
         offers[rv.id] = r
+        pop = {k: v for k, v in (r.get("population") or {}).items() if v}
         cands.append(selection.Review(rv.id, rv.critical_flaws, m, rv.search_date, r.get("k") or 0,
-                                      r.get("n"), r.get("grade")))
+                                      r.get("n"), r.get("grade"), nodes.traits_matched(pop, node)))
     notes = ["trials newer than the index review not checked yet (trial layer, M4)"]
     if not cands:
         return NodeGrade(outcome, node["id"], _no_grade(outcome, refused), None, None, [], refused, notes)
@@ -442,7 +443,7 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     r = offers[sel.index.id]
     rv = next(x for x in reviews if x.id == sel.index.id)
     ev = Evidence(design="rct", adopted_grade=r.get("grade") if sel.adopt_grade else None,
-                  k=r.get("k") or 0, total_n=r.get("n"),
+                  k=r.get("k"), total_n=r.get("n"),   # None = not reported, never 0 trials
                   i2=None if r.get("i2_percent") is None else r["i2_percent"] / 100,
                   egger_p=r.get("egger_p"), form_rule=_form_rule(ingredient, r.get("forms") or []),
                   population_match=sel.index.node_match, review_quality_unknown=sel.quality_unknown)
