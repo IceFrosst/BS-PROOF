@@ -1227,11 +1227,17 @@ def _recover_max_turns_wrapper(raw: str, schema_text: str):
         # (v1.37 smoke run, 2026-10-17: 2 of 3 S5 attempts on one study).
         # Flatten that one exact container, then require the complete original
         # schema. No claim, arm, number or label is inferred or altered.
+        # v3 review readers, vitamin D run (2026-11-13, 6 V3F calls): the WHOLE
+        # answer nested under its array field, K={K:[...], other fields...},
+        # sometimes with those other fields also repeated at the top level. Accept
+        # only when every repeated field is identical in both places, so nothing
+        # is chosen between two values.
         wrapped = [k for k, v in tool_input.items()
-                   if isinstance(v, dict) and set(v) == {k} and isinstance(v[k], list)]
+                   if isinstance(v, dict) and isinstance(v.get(k), list)
+                   and all(tool_input[j] == v[j] for j in v if j != k and j in tool_input)]
         if len(wrapped) != 1:
             return None, 0.0
-        parsed = {**tool_input, wrapped[0]: tool_input[wrapped[0]][wrapped[0]]}
+        parsed = {**tool_input, **tool_input[wrapped[0]]}
     checked = _schema_checked(parsed, schema_text)
     if checked is None:
         return None, 0.0

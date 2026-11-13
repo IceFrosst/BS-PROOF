@@ -10,6 +10,20 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-13: vitamin D v3 run stopped on 6 malformed review-reader answers
+
+- The founder's vitamin D run (`--terms fracture mortality "respiratory infection" "muscle
+  strength"`) wrote no report: V3F sent its whole answer nested under its own `results` field
+  (`{"results": {"is_meta_analysis": ..., "results": [...]}}`), 5 times without and once with
+  identical copies of the other fields at the top level. Failure files `out/claude_failures/V3F_*`
+  of 2026-11-13.
+- Fix (`claude_adapter._recover_max_turns_wrapper`): the existing K={K:[...]} repair now also
+  accepts a K holding the whole answer; any field repeated at the top level must be identical
+  (never choose between two values); the full schema still decides. All 6 failure files recover
+  (0-3 results each). Tests in `tests/test_universal_negative_repair.py`.
+
+---
+
 ## 2026-11-10 (evening): third v3 creatine run (`reports/v3/20261110_193926`)
 
 - After the population change (82d5838): 36 reviews read, no failed calls. Results kept 267

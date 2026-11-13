@@ -97,6 +97,21 @@ class UniversalNegativeRepairTests(unittest.TestCase):
             stream([{"claims": {"claims": [{"a": 1}]}}]), claims_schema), ({"claims": [{"a": 1}]}, 0.25))
         self.assertIsNone(claude_adapter._recover_max_turns_wrapper(
             stream([{"claims": {"claims": [{"a": 1, "a_note": "x"}]}}]), claims_schema)[0])
+        # v3 review readers, vitamin D run (2026-11-13): the whole answer nested
+        # under its array field, with or without identical top-level copies.
+        facts_schema = json.dumps({
+            "type": "object", "required": ["is_ma", "results"], "additionalProperties": False,
+            "properties": {"is_ma": {"type": "boolean"},
+                           "results": {"type": "array", "items": {"type": "integer"}}}})
+        whole = {"is_ma": True, "results": [1, 2]}
+        for shape in ({"results": whole}, {"results": whole, "is_ma": True},
+                      {"results": {"is_ma": False, "results": []}}):
+            self.assertEqual(claude_adapter._recover_max_turns_wrapper(stream([shape]), facts_schema)[0],
+                             shape["results"])
+        for bad in ({"results": whole, "is_ma": False},            # two different values: never choose
+                    {"results": {"is_ma": True, "results": [1], "extra": 1}},  # the schema still decides
+                    {"results": {"is_ma": True}}):                 # no inner array
+            self.assertIsNone(claude_adapter._recover_max_turns_wrapper(stream([bad]), facts_schema)[0])
         refused_streams = (
             stream([{"x": 7}]),                         # direct is not recovery
             stream([{"arms": {"other": [1, 2]}}]),
