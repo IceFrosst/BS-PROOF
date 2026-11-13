@@ -25,6 +25,9 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   C replete (SMD +0.32, 2014 review, k not reported). Creatine letters unchanged.
 - Goldens: fracture alone F, mortality F, ARI F match after the fixes; deficient mortality
   reads F from Zhang's <50 nmol/L subgroup where the golden says ? (it cited only D-Health).
+- Golden added (founder 2026-11-13: an expected grade changes when new literature is found):
+  `vitd_mortality_deficient` F from Zhang 2019's < 50 nmol/L subset (26 trials, RR 0.95
+  [0.90, 1.01]); `vitd_deficient_any` (?) now covers outcomes without a deficient subset.
 - Then (founder go): study designs per result (`designs`, `designs_quote`; V3F/V3FR v3.2):
   randomised-only starts High, any non-randomised study Low, not stated or disputed is not
   assessed (incomplete); randomised-only preferred in index selection. Every review is re-read

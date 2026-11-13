@@ -730,13 +730,60 @@
       "ideal_letter": "?",
       "v3_letter": "?",
       "status": "firm",
-      "reasoning": "No direct evidence for the deficient node in the cited trials (placebo-group mean 77 nmol/L) -> ? (not 'does not work').",
+      "reasoning": "No direct evidence for the deficient node in the cited trials (placebo-group mean 77 nmol/L) -> ? (not 'does not work'). Scope (founder 2026-11-13: a golden changes when new literature is found): outcomes without a deficient subset. Mortality has one (vitd_mortality_deficient).",
       "conditions": [],
       "grader_input": {
         "outcome": "any",
         "scale": "ratio",
         "evidence": {
           "k": 0
+        }
+      }
+    },
+    {
+      "id": "vitd_mortality_deficient",
+      "ingredient": "vitamin_d",
+      "form": "vitamin_d3_cholecalciferol",
+      "outcome": "mortality_all_cause",
+      "node": "adult_deficient",
+      "source": {
+        "citation": "Zhang Y et al. BMJ 2019;366:l4673, subgroup: trials with baseline mean 25(OH)D < 50 nmol/L",
+        "pmid": "31405892",
+        "doi": "10.1136/bmj.l4673",
+        "pmcid": null,
+        "quote": "<50 | 26 | 16 080 | 19 | 0.95 (0.90 to 1.01)"
+      },
+      "data": {
+        "rr": 0.95,
+        "ci": [
+          0.9,
+          1.01
+        ],
+        "k": 26,
+        "n": 16080
+      },
+      "ideal_letter": "?",
+      "v3_letter": "F",
+      "status": "conditional",
+      "reasoning": "Found by the first v3 vitamin D run (20261113_144114); the earlier golden (vitd_deficient_any) cited only D-Health. By-trial subset (D1: direct, k >= 2). Benefit-positive +0.051 [-0.010, +0.105] -> Null; total N 16,080 >= 400; High -> F.",
+      "conditions": [
+        "the quote is a table row as the run's readers copied it; check against the paper when the gold tables are built (M4)"
+      ],
+      "discrepancy": "Ideal ? (deficient adults: 'very few data', citing only D-Health). Zhang 2019's by-trial subset of trials with baseline 25(OH)D < 50 nmol/L (26 trials, 16,080 people) is direct evidence, so v3 reads F.",
+      "grader_input": {
+        "outcome": "mortality_all_cause",
+        "scale": "ratio",
+        "ratio_type": "rr",
+        "estimate": 0.95,
+        "ci": [
+          0.9,
+          1.01
+        ],
+        "evidence": {
+          "k": 26,
+          "total_n": 16080,
+          "form_rule": "reference",
+          "population_match": "same"
         }
       }
     },
