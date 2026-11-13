@@ -16,7 +16,7 @@ import re as _re
 # QUOTA_MAX_WAIT_S of total waiting per run. Probing while still limited is
 # nearly free -- the CLI fails fast with no tokens spent.
 QUOTA_WAIT_S = int(os.environ.get("SP_QUOTA_WAIT_S", "900"))          # 15 min
-QUOTA_MAX_WAIT_S = int(os.environ.get("SP_QUOTA_MAX_WAIT_S", "28800"))  # 8 h
+QUOTA_MAX_WAIT_S = int(os.environ.get("SP_QUOTA_MAX_WAIT_S", "86400"))  # 24 h (founder 2026-11-13; was 8 h)
 _QUOTA_STRINGS = ("session limit", "usage limit", "rate limit", "rate_limit",
                   # Measured 2026-10-17: the subscription's WEEKLY ceiling reads
                   # "You've hit your weekly limit · resets 6am" with api_error
