@@ -10,6 +10,24 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-14: vitamin D v3 re-run with study designs (`reports/v3/20261114_073619`)
+
+- V3F/V3FR v3.2 (designs), plural search terms: 430 found, 153 read (97 full text, 56 abstract),
+  658 results kept, 139 refused, no failed calls. Jolliffe 2025 read (40 RCTs, OR 0.94 [0.88, 1.00]).
+- Goldens: fracture, hip fracture, falls F (replete, older); mortality F in every node (replete:
+  Zhang 2019 >= 50 nmol/L subset, 18 trials; deficient: < 50 subset, 26 trials); respiratory
+  infection F (replete, older; Martineau 2019 >= 25 nmol/L). All match.
+- The 1 RCT + 3 cohort COVID review (N 5.8 M) now starts Low: respiratory infection, deficient
+  reads ? (very low). It is still the index there because its nutrient status is disputed
+  ("unknown" ranks above borrowed); Jolliffe's < 25 / 25-50 nmol/L subsets are within-trial
+  without an interaction p (D1 refuses), its overall is borrowed for deficient. Letter ? either way.
+- Strength: older_replete C from a small direct review (vitamin D + resistance training vs
+  training alone, >= 65, replete; 3 RCTs, N 266, SMD +0.98, I^2 70 %, low certainty); it wins on
+  traits stated over larger reviews that leave the population unstated. Adults ? (borrowed, very low).
+- Creatine re-run (V3F/V3FR v3.2) not done yet.
+
+---
+
 ## 2026-11-13 (evening): first v3 vitamin D report (`reports/v3/20261113_144114`)
 
 - 388 reviews found, 141 screened in and read (91 full text, 50 abstract), 596 results kept,
