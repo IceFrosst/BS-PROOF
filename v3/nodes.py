@@ -6,7 +6,7 @@ A node and an evidence population are dicts over the axes in nodes.json
 numeric: a node has "age": [min, max] (max None = open), a population has
 age_min / age_max as the review prints them (founder 2026-11-10: readers copy the
 numbers, code decides the match; band rounding by the model caused 42 of 73 reader
-disagreements). A missing axis is 'mixed' (nodes.json unknown_axis). An axis the
+disagreements), or only age_mean (placed by nodes.json age_mean_older_cut). A missing axis is 'mixed' (nodes.json unknown_axis). An axis the
 two readers disagree on is listed in population["disputed"]: unknown, which is
 NOT mixed. Matching never refuses a trial for its population; it says how
 direct the evidence is.
@@ -28,6 +28,14 @@ def _axis(pop: dict, axis: str) -> str:
 def _age_range(pop: dict) -> Optional[tuple]:
     lo, hi = pop.get("age_min"), pop.get("age_max")
     if lo is None and hi is None:
+        # Only a mean printed (nodes.json age_mean_older_cut, founder 2026-11-17): a
+        # mean at or above the cut places the result at [cut, open); a lower mean
+        # does not bound the range and stays not stated. Trigger: creatine run
+        # 20261114_163639 graded women 18-54 from postmenopausal women, mean age ~62.
+        mean = pop.get("age_mean")
+        cut = rules.item("nodes", "age_mean_older_cut")
+        if mean is not None and mean >= cut:
+            return (cut, float("inf"))
         return None                       # not stated: mixed (unknown_axis)
     return (0 if lo is None else lo, float("inf") if hi is None else hi)
 

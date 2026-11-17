@@ -69,6 +69,15 @@
       "signed_on": "2026-11-09",
       "signed_value": "mixed"
     },
+    "age_mean_older_cut": {
+      "value": 55,
+      "status": "signed",
+      "source": "the older-adult age cut already in this file (axes.age: 55, EU creatine claim, Reg. (EU) 2017/672; older nodes start at 55)",
+      "note": "A review that prints only a mean age (no range): a mean >= 55 places the result at ages [55, open), so it is direct for the 55+ nodes and disjoint from the 18-54 nodes. A mean < 55 says nothing about the range (older people may be included) and stays not stated (unknown_axis). Trigger: creatine run 20261114_163639 graded women 18-54 who train from a review of postmenopausal women (mean age about 62) whose age the readers left blank.",
+      "signed_by": "founder (2026-11-17, Claude's recommendation)",
+      "signed_on": "2026-11-17",
+      "signed_value": 55
+    },
     "nutrient_status_thresholds": {
       "value": {
         "vitamin_d": {

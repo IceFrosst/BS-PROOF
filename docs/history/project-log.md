@@ -10,6 +10,23 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-17: creatine v3 re-run (`reports/v3/20261114_163639`); mean age (V3F/V3FR v3.3)
+
+- Creatine with V3F/V3FR v3.2 (designs): 36 reviews read (26 full text), 198 results kept, 94 refused,
+  no failed calls. 13 of 14 letters as `20261110_193926`; power now `not_gradable` (was no_evidence).
+- Lean mass, women 18-54 who train: A -> D. Kreider 2025 (+1.82 kg, sex not stated) pools
+  "randomized or non-randomized" controlled trials, so ranks below randomised-only reviews; the new
+  index (doi:10.1080/15502783.2026.2668435, +0.32 kg [0.08, 0.56], 4 RCTs) is about postmenopausal
+  women, mean age about 62, and its age was left blank. Fixed: `age_mean` (DECISIONS 2026-11-17).
+  Offline re-grade with mean 62 on that review: the group reads ? (as its golden); no other letter moves.
+- Not changed, noted: doi:10.1080/15502783.2026.2718316's table text runs cells together ("430.62" =
+  k 43 and 0.62), so 10 strength subgroup results fail the quote check (refused, safe); nu17172748
+  gave 22 results (75 before, none refused); memory k now unknown (readers disagree), still C.
+- Gates: invariants, selftest, v3.vocab (open: sleep_onset), pytest 412 passed.
+- Next: re-run creatine, then vitamin D (`--demo` first), then M4 gold tables.
+
+---
+
 ## 2026-11-14: vitamin D v3 re-run with study designs (`reports/v3/20261114_073619`)
 
 - V3F/V3FR v3.2 (designs), plural search terms: 430 found, 153 read (97 full text, 56 abstract),

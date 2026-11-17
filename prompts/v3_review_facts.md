@@ -25,6 +25,12 @@ population      each axis only when the text states it for this result:
                 review's own definition), health (healthy; condition = a disease
                 population, name it in `condition`; mixed). null when not
                 stated. Never infer from typical samples.
+                What the review states about ALL its included trials (its
+                inclusion criteria, or a description of every pooled
+                participant, e.g. "seven RCTs enrolled postmenopausal women
+                (mean age 62 y)") applies to every result, subgroups included:
+                fill those axes on each result (for age, that sentence is the
+                age_quote).
                 training is about the INTERVENTION, not who the people were:
                 resistance_training = every pooled trial included a
                 resistance-training programme during the study;
@@ -36,9 +42,13 @@ population      each axis only when the text states it for this result:
                 (numbers, years) and the words that print it into age_quote,
                 verbatim. "Older adults (>=60 years)" -> age_min 60, age_max
                 null. "Aged 49-69 years" -> 49 and 69. "Under 40" -> age_min
-                null, age_max 40. A mean age alone, or words without numbers
-                ("elderly"), is not a range: all three null. Never round to a
-                band.
+                null, age_max 40. Never round to a band.
+                age_mean: only when no range is printed and the text gives a
+                mean age (one number, years) for this population: copy it into
+                age_mean and the words that print it into age_quote; age_min and
+                age_max stay null. "Mean age 62 years" -> age_mean 62. A range
+                printed -> age_mean null. Words without numbers ("elderly",
+                "postmenopausal") are neither: age_min, age_max, age_mean null.
 is_subgroup     true for a subgroup result, false for the overall result.
 subgroup_split  by_trial when the subgroup is made of whole trials (e.g. trials
                 in men vs trials in women); within_trial when it splits

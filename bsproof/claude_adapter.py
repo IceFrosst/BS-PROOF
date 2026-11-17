@@ -424,7 +424,9 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         # v3.1 (2026-11-10): quotes copied character for character;
                                         # age as printed numbers, training defined by the intervention;
                                         # v3.2 (2026-11-13): study designs pooled per result, with a quote
-                                        "V3F": "v3.2", "V3FR": "v3.2",
+                                        # v3.3 (2026-11-17): age_mean when only a mean is printed; review-wide
+                                        # population statements apply to every result, subgroups included
+                                        "V3F": "v3.3", "V3FR": "v3.3",
                                         "V3A": "v3.0"}
 
 

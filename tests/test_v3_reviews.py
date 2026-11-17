@@ -92,6 +92,32 @@ class AgeRanges(unittest.TestCase):
         self.assertIsNone(fixed["population"]["age_min"])
         self.assertIn("not in the age quote", notes[0])
 
+    def test_mean_age_places_only_at_or_above_the_cut(self):
+        # nodes.json age_mean_older_cut (founder 2026-11-17): trigger, creatine run
+        # 20261114_163639, postmenopausal women (mean age ~62) graded as women 18-54.
+        def mm(mean, node):
+            return nodes.age_match({"age_min": None, "age_max": None, "age_mean": mean}, node)
+        self.assertEqual(mm(62, self.OLDER), "same")
+        self.assertEqual(mm(62, self.ADULT), "disjoint")
+        self.assertEqual(mm(55, self.ADULT), "disjoint")
+        self.assertEqual(mm(54.9, self.ADULT), "contains")  # a lower mean does not bound the range
+        self.assertEqual(mm(30, self.OLDER), "contains")
+        female = {"sex": "female", "training": "resistance_training", "age": [18, 54]}
+        pop = {"sex": "female", "training": "resistance_training", "age_mean": 62}
+        self.assertEqual(nodes.match(pop, female), "disjoint")
+        self.assertEqual(nodes.unstated_axes(pop, {"age": [55, None]}), [])
+        self.assertEqual(nodes.unstated_axes({**pop, "age_mean": 40}, {"age": [55, None]}), ["age"])
+
+    def test_mean_age_must_be_printed(self):
+        text = "Seven RCTs enrolled postmenopausal women (mean age ≈ 62 y)."
+        r = {**OVERALL, "population": {**OVERALL["population"], "age_mean": 62,
+                                       "age_quote": "postmenopausal women (mean age ≈ 62 y)"}}
+        self.assertEqual(RV.check_age(r, text), (r, []))
+        wrong = {**r, "population": {**r["population"], "age_mean": 65}}
+        fixed, notes = RV.check_age(wrong, text)
+        self.assertIsNone(fixed["population"]["age_mean"])
+        self.assertIn("age_mean 65 not in the age quote", notes[0])
+
 
 class Reconcile(unittest.TestCase):
     def test_identical_readings_kept(self):
@@ -125,6 +151,18 @@ class Reconcile(unittest.TestCase):
         kept, _ = RV.reconcile([a], [b])
         self.assertEqual(kept[0]["population"]["disputed"], ["age"])
         self.assertIsNone(kept[0]["population"]["age_min"])
+
+    def test_mean_age_from_one_reader_or_disputed_is_unknown(self):
+        a, b = copy.deepcopy(OVERALL), copy.deepcopy(OVERALL)
+        a["population"]["age_mean"] = 62
+        kept, _ = RV.reconcile([a], [b])
+        self.assertIsNone(kept[0]["population"]["age_mean"])
+        b["population"]["age_mean"] = 61
+        kept, _ = RV.reconcile([a], [b])
+        self.assertEqual(kept[0]["population"]["disputed"], ["age"])
+        b["population"]["age_mean"] = 62
+        kept, _ = RV.reconcile([a], [b])
+        self.assertEqual(kept[0]["population"]["age_mean"], 62)
 
     def test_study_designs_kept_only_when_both_readers_agree(self):
         rct = {**OVERALL, "designs": "rct_only", "designs_quote": "Thirty-five studies were included"}

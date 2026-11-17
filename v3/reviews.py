@@ -121,11 +121,11 @@ def check_counts(result: dict) -> tuple[dict, list[str]]:
 
 
 def check_age(result: dict, text: str) -> tuple[dict, list[str]]:
-    """The age range must be printed: age_quote in the text and each bound in the quote.
+    """The age range (or mean) must be printed: age_quote in the text and each number in the quote.
     Otherwise the age is treated as not stated (nodes.json unknown_axis), with a note;
     the result itself is kept (its estimate is verified separately)."""
     pop = dict(result.get("population") or {})
-    bounds = [b for b in ("age_min", "age_max") if pop.get(b) is not None]
+    bounds = [b for b in ("age_min", "age_max", "age_mean") if pop.get(b) is not None]
     if not bounds:
         return result, []
     q = pop.get("age_quote")
@@ -141,6 +141,8 @@ def check_age(result: dict, text: str) -> tuple[dict, list[str]]:
     if why is None:
         return result, []
     pop["age_min"] = pop["age_max"] = None
+    if "age_mean" in pop:
+        pop["age_mean"] = None
     return {**result, "population": pop}, [why + "; age treated as not stated"]
 
 
@@ -198,7 +200,7 @@ def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[t
                 merged[f] = None
         p1, p2 = r.get("population") or {}, other.get("population") or {}
         disputed = []
-        for a in nodes.AXES + ("condition", "age_min", "age_max"):
+        for a in nodes.AXES + ("condition", "age_min", "age_max", "age_mean"):
             x, y = _blank(p1.get(a)), _blank(p2.get(a))
             if a == "condition" and x != y:
                 merged["population"][a] = None      # free-text wording ('critically ill' vs 'critical illness')
