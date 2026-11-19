@@ -10,7 +10,7 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
-## 2026-11-19: vitamin D v3.3 run wrote no report (network outage); a lost connection now pauses
+## 2026-11-19: vitamin D v3.3 run wrote no report (network outage); a lost connection now pauses; creatine age check
 
 - The run (started 2026-11-19 ~00:00) waited out two usage limits correctly (resets 07:50 and 13:00).
   At 09:57-10:00 the model API was unreachable for about 3 minutes ("Unable to connect to API:
@@ -23,6 +23,13 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   "StructuredOutput", an invented `nutrient_status_quote` field, a `$PARAMETER_NAME` key) all
   succeeded on retry; not changed.
 - Every other call is cached: the re-run makes only the 14 failed calls.
+- Creatine v3.3 run `20261117_133512` (300 kept, 40 refused): the postmenopausal review now reads
+  mean age 62 on every result (out of the 18-54 groups), but women 18-54 who train took an older-adults
+  review (doi:10.3389/fnut.2026.1919884, ? uncertain) because its ">=60 years" was wiped: the reader
+  also gave the mean (67.4) and joined two passages with "...", so the age quote failed. Readers gave
+  range + mean on 9 reviews in the v3.3 cache. Fixed in code (`RV.check_age`): a printed range wins
+  over a mean, and each passage of an elided age quote is checked. No prompt change: a re-run reuses
+  every cached answer.
 - Gates: invariants, selftest, pytest 415 passed.
 
 ---

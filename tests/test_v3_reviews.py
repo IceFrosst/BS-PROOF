@@ -118,6 +118,26 @@ class AgeRanges(unittest.TestCase):
         self.assertIsNone(fixed["population"]["age_mean"])
         self.assertIn("age_mean 65 not in the age quote", notes[0])
 
+    def test_a_printed_range_wins_over_a_mean(self):
+        # creatine v3.3, doi:10.3389/fnut.2026.1919884: '>=60' was lost because the
+        # reader also gave the mean and joined two passages with '...'.
+        text = "Participants were aged ≥60 years. Across trials the pooled mean age of 67.4 ± 6.5 years."
+        pop = {**OVERALL["population"], "age_min": 60, "age_mean": 67.4,
+               "age_quote": "participants were aged ≥60 years ... pooled mean age of 67.4 ± 6.5 years"}
+        fixed, notes = RV.check_age({**OVERALL, "population": pop}, text)
+        self.assertEqual(fixed["population"]["age_min"], 60)
+        self.assertIsNone(fixed["population"]["age_mean"])
+        self.assertEqual(notes, ["age_mean dropped: a range is printed"])
+        # a mean the quote does not print no longer wipes the range
+        pop2 = {**pop, "age_mean": 76, "age_quote": "aged ≥60 years"}
+        fixed, _ = RV.check_age({**OVERALL, "population": pop2}, text)
+        self.assertEqual(fixed["population"]["age_min"], 60)
+        # each passage of an elided quote must still be in the text
+        pop3 = {**pop, "age_quote": "aged ≥60 years ... invented passage 60"}
+        fixed, notes = RV.check_age({**OVERALL, "population": pop3}, text)
+        self.assertIsNone(fixed["population"]["age_min"])
+        self.assertIn("age quote not found", notes[-1])
+
 
 class Reconcile(unittest.TestCase):
     def test_identical_readings_kept(self):

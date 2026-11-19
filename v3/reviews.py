@@ -125,25 +125,41 @@ def check_age(result: dict, text: str) -> tuple[dict, list[str]]:
     Otherwise the age is treated as not stated (nodes.json unknown_axis), with a note;
     the result itself is kept (its estimate is verified separately)."""
     pop = dict(result.get("population") or {})
+    notes = []
+    if pop.get("age_mean") is not None and (pop.get("age_min") is not None or pop.get("age_max") is not None):
+        # A printed range wins over a mean (prompt: "a range printed -> age_mean null").
+        # Measured 2026-11-17 (V3F/V3FR v3.3 cache): readers filled both on 9 reviews;
+        # a mean missing from the quote then wiped a valid range (creatine,
+        # doi:10.3389/fnut.2026.1919884, ">=60 years" lost, older adults read as any age).
+        pop["age_mean"] = None
+        result = {**result, "population": pop}
+        notes.append("age_mean dropped: a range is printed")
     bounds = [b for b in ("age_min", "age_max", "age_mean") if pop.get(b) is not None]
     if not bounds:
-        return result, []
+        return result, notes
     q = pop.get("age_quote")
     why = None
     if not q:
         why = "age range without a quote"
-    elif not quote_in(q, text):
+    elif not all(quote_in(part, text) for part in _quote_parts(q)):
         why = "age quote not found in the review text"
     else:
         bad = [b for b in bounds if not _number_in(pop[b], q)]
         if bad:
             why = "age " + ", ".join(f"{b} {pop[b]}" for b in bad) + " not in the age quote"
     if why is None:
-        return result, []
+        return result, notes
     pop["age_min"] = pop["age_max"] = None
     if "age_mean" in pop:
         pop["age_mean"] = None
-    return {**result, "population": pop}, [why + "; age treated as not stated"]
+    return {**result, "population": pop}, notes + [why + "; age treated as not stated"]
+
+
+def _quote_parts(q: str) -> list[str]:
+    """An age quote joining two printed passages with an ellipsis ('aged >=60 years ...
+    pooled mean age 67.4'): each passage must be in the text verbatim; the numbers are
+    still checked inside the quote."""
+    return [p for p in re.split(r"\s*(?:\.\.\.|…)\s*", q) if p.strip()] or [q]
 
 
 def check_design(result: dict, text: str) -> tuple[dict, list[str]]:
