@@ -105,10 +105,68 @@ def _flag_partial(grades: list, errors: list) -> None:
                 f"partial: {len(missing)} review(s) naming this outcome not read ({', '.join(missing)})")
 
 
+TEXTS: dict = {}      # review id -> full text with its tables, for the per-trial table readers
+
+
+def _index_results(grades: list) -> dict:
+    """review id -> the distinct pooled results it is the index for."""
+    out: dict = {}
+    for g in grades:
+        r = g.get("result")
+        if not g.get("index") or not r:
+            continue
+        lst = out.setdefault(g["index"], [])
+        if not any(x is r or (x.get("outcome_id"), x.get("effect_type"), x.get("estimate"))
+                   == (r.get("outcome_id"), r.get("effect_type"), r.get("estimate")) for x in lst):
+            lst.append(r)
+    return out
+
+
+def read_tables(rv: RV.ReviewFacts, results: list, call) -> dict:
+    """M4 stage 2: the index review's own per-trial rows for its index results, read by
+    V3P and V3PR, verified against the text and reconciled; sets rv.trial_rows."""
+    text = TEXTS[rv.id]
+    got = agents.trial_rows(text, "full_text", results, call)
+    log = {"id": rv.id, "failed": [n for n, x in (("V3P", got["first"]), ("V3PR", got["second"])) if x is None],
+           "truncated": got["truncated"], "results": []}
+    if log["failed"]:
+        return log
+    sides = {}
+    for side in ("first", "second"):
+        by_id = {}
+        for e in got[side].get("results", []):
+            i = e.get("result_id")
+            if not isinstance(i, int) or not 0 <= i < len(results) or not e.get("table_found"):
+                continue
+            rows, notes = [], []
+            for row in e.get("rows", []):
+                ok, why = RV.verify_trial_row(row, text)
+                notes += [f"{side} {row.get('trial')}: {w}" for w in why]
+                if ok:
+                    rows.append(ok)
+            by_id[i] = (rows, notes)
+        sides[side] = by_id
+    rows_out = []
+    for i, r in enumerate(results):
+        a, b = sides["first"].get(i, ([], [])), sides["second"].get(i, ([], []))
+        kept, notes = RV.reconcile_trial_rows(a[0], b[0])
+        for row in kept:
+            row.update(outcome_id=r.get("outcome_id"), effect_type=r.get("effect_type"),
+                       pooled_estimate=r.get("estimate"))
+        rows_out += kept
+        log["results"].append({"outcome": r.get("outcome_id"), "estimate": r.get("estimate"),
+                               "rows_first": len(a[0]), "rows_second": len(b[0]), "rows_kept": len(kept),
+                               "notes": a[1] + b[1] + notes})
+    rv.trial_rows = rows_out
+    return log
+
+
 def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | None, dict]:
     """Text, both fact readers and AMSTAR for one included review. Raises SourceError
     when the text could not be fetched (a failed fetch is never 'no text')."""
     text, tier = retrieve.text(record)
+    if tier == "full_text" and "[TABLE]" in text:
+        TEXTS[retrieve.review_id(record)] = text      # for the per-trial table readers (M4 stage 2)
     f = agents.facts(text, tier, ingredient, call)
     a = agents.amstar(text, tier, call)
     log = {"id": retrieve.review_id(record), "title": record.get("title"), "text_tier": tier,
@@ -188,12 +246,14 @@ def summary_md(run: dict) -> str:
              f"(screeners disagreed on {run['census']['screen_disagree']}); read: {run['census']['read']} "
              f"(full text {run['census']['full_text']}, abstract only {run['census']['abstract_only']})",
              f"- Results kept (both readers, quotes verified): {run['census']['results_kept']}; "
-             f"refused: {run['census']['results_refused']}", ""]
+             f"refused: {run['census']['results_refused']}",
+             f"- Index reviews' per-trial tables read: {run['census'].get('tables_read', 0)}; used "
+             f"(re-pooled to the review's estimate): {run['census'].get('tables_used', 0)}", ""]
     if run.get("grading_blocked"):
         lines += ["**Grading blocked**: unsigned vocabulary items: " + ", ".join(run["grading_blocked"]), ""]
         return "\n".join(lines) + "\n"
-    lines += ["| Outcome | Node | Letter | Status | Certainty | Category | Estimate [CI] | k | N | Index review |",
-              "|---|---|---|---|---|---|---|--:|--:|---|"]
+    lines += ["| Outcome | Node | Letter | Status | Certainty | Category | Estimate [CI] | k | N | RoB from | Index review |",
+              "|---|---|---|---|---|---|---|--:|--:|---|---|"]
     for g in run["grades"]:
         rec = g["record"] or {}
         cert = (rec.get("certainty") or {}).get("level") or ""
@@ -205,13 +265,16 @@ def summary_md(run: dict) -> str:
         mark = " †" if g.get("partial") else ""
         lines.append(f"| {g['outcome']} | {g['node']} | **{letter}**{mark} {label} | {rec.get('status', '')} | {cert} | "
                      f"{rec.get('category') or ''} | {est_s} | {rec.get('k', '')} | {rec.get('total_n') or ''} | "
-                     f"{g['index'] or ''} |")
+                     f"{(g.get('trials') or {}).get('rob_source') or ''} | {g['index'] or ''} |")
     pop_flags = [(g["outcome"], g["node"], f) for g in run["grades"]
                  for f in ((g["record"] or {}).get("flags") or []) if f.startswith("population:")]
     if pop_flags:
         lines += ["", "Population assumed, not stated (counted as direct, founder 2026-11-10):"]
         lines += [f"- {o} / {n}: {f[len('population: '):]}" for o, n, f in pop_flags]
-    lines += ["", "Estimates are on the benefit-positive scale of each record (natural units, SMD, or log ratio).",
+    lines += ["", "RoB from: `weights` = the review's per-trial RoB weighted by the re-pooled table; `count` = the "
+              "review's count of high-risk trials (no per-trial weights printed; rules.json "
+              "certainty.rob.count_share_fallback); blank = not available (the grade is incomplete).",
+              "", "Estimates are on the benefit-positive scale of each record (natural units, SMD, or log ratio).",
               "Every grade is `incomplete` until its unassessed domains are read; incomplete grades are never published."]
     return "\n".join(lines) + "\n"
 
@@ -227,6 +290,7 @@ def main(argv=None, call=None) -> int:
     if call is None:
         from bsproof.claude_adapter import call  # the only model door (pipeline.invariants)
     as_of = date.fromisoformat(args.as_of)
+    TEXTS.clear()
 
     records = retrieve.discover(args.ingredient, extra_terms=tuple(args.terms), max_records=args.max_records)
     cochrane = [r for r in records if retrieve.is_cochrane(r)]
@@ -270,6 +334,30 @@ def main(argv=None, call=None) -> int:
 
     blocked = grading_ready(args.ingredient)
     grades = [] if blocked else grade_all(args.ingredient, facts, as_of)
+    table_logs, table_failed = {}, []
+    if grades:
+        # M4 stage 2: the index reviews' own per-trial tables (RoB weight share, the table
+        # the update re-pool needs). The index does not depend on them, so grade, read the
+        # index reviews' tables, grade again.
+        wanted = {k: v for k, v in _index_results(grades).items() if k in TEXTS}
+        by_id = {f.id: f for f in facts}
+        todo = list(wanted)
+        for round_ in range(1 + (0 if args.demo else RETRY_ROUNDS)):
+            if round_:
+                print(f"{len(todo)} per-trial table read(s) failed; waiting {RETRY_WAIT_S // 60} min, "
+                      f"then reading them again (round {round_} of {RETRY_ROUNDS})")
+                _sleep(RETRY_WAIT_S)
+            for rid in todo:
+                log = _with_quota(lambda rid=rid: read_tables(by_id[rid], wanted[rid], call))
+                table_logs[rid] = log
+                kept = sum(x["rows_kept"] for x in log["results"])
+                print(f"  table {rid}: {len(wanted[rid])} index result(s), rows kept {kept}"
+                      + (f"  FAILED CALLS: {', '.join(log['failed'])}" if log["failed"] else ""))
+            todo = [rid for rid in todo if table_logs[rid]["failed"]]
+            if not todo:
+                break
+        table_failed = todo
+        grades = grade_all(args.ingredient, facts, as_of)
     if agents.FAILURES:
         errors = {}
         for f in agents.FAILURES:
@@ -278,6 +366,9 @@ def main(argv=None, call=None) -> int:
         for err, ag in errors.items():
             print(f"   {len(ag)} x {sorted(set(ag))}: {err}")
     if args.demo:
+        if table_failed:
+            print(f"VERDICT: {len(table_failed)} per-trial table read(s) failed; re-run before the full run")
+            return 1
         if call_failed:
             print(f"VERDICT: {len(call_failed)} review(s) had failed calls; re-run before the full run")
             return 1
@@ -304,7 +395,10 @@ def main(argv=None, call=None) -> int:
                 "error": f["error"], "outcomes": outcomes_of.get(f["id"], [])} for f in fetch_failed] +
               [{"id": l["id"], "title": l.get("title"), "kind": "model call failed",
                 "error": ", ".join(l["facts_failed"] + (["V3A"] if l["amstar_failed"] else [])),
-                "outcomes": outcomes_of.get(l["id"], [])} for l in logs if l["id"] in call_failed])
+                "outcomes": outcomes_of.get(l["id"], [])} for l in logs if l["id"] in call_failed] +
+              [{"id": rid, "title": title_of.get(rid), "kind": "per-trial table call failed",
+                "error": ", ".join(table_logs[rid]["failed"]), "outcomes": outcomes_of.get(rid, [])}
+               for rid in table_failed])
     _flag_partial(grades, errors)
     for e in errors:
         print(f"   NOT READ {e['id']}: {e['kind']}: {e['error']}")
@@ -317,10 +411,13 @@ def main(argv=None, call=None) -> int:
                       "read": len(logs), "full_text": sum(l["text_tier"] == "full_text" for l in logs),
                       "abstract_only": sum(l["text_tier"] == "abstract_only" for l in logs),
                       "results_kept": sum(l.get("results_kept", 0) for l in logs),
-                      "results_refused": sum(len(l.get("refused_results", [])) for l in logs)},
+                      "results_refused": sum(len(l.get("refused_results", [])) for l in logs),
+                      "tables_read": len(table_logs),
+                      "tables_used": len({g["index"] for g in grades
+                                          if (g.get("trials") or {}).get("table") == "used"})},
            "cochrane_cited_not_ingested": [{"id": retrieve.review_id(r), "title": r.get("title")} for r in cochrane],
            "screening": [{"id": retrieve.review_id(r), "title": r.get("title"), **s} for r, s in screened],
-           "reviews": logs, "facts": [asdict(f) for f in facts], "grading_blocked": blocked, "grades": grades}
+           "reviews": logs, "tables": list(table_logs.values()), "facts": [asdict(f) for f in facts], "grading_blocked": blocked, "grades": grades}
     OUT.mkdir(parents=True, exist_ok=True)
     base = OUT / f"{run_id}_{args.ingredient}"
     base.with_suffix(".json").write_text(json.dumps(run, indent=1, ensure_ascii=False, default=str))

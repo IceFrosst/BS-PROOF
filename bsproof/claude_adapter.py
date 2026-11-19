@@ -427,7 +427,9 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         # v3.3 (2026-11-17): age_mean when only a mean is printed; review-wide
                                         # population statements apply to every result, subgroups included
                                         "V3F": "v3.3", "V3FR": "v3.3",
-                                        "V3A": "v3.0"}
+                                        "V3A": "v3.0",
+                                        # M4 (docs/V3.md §12): the index review's own per-trial rows
+                                        "V3P": "v3.0", "V3PR": "v3.0"}
 
 
 def prompt_version(agent: str) -> str:
@@ -533,7 +535,7 @@ MAX_BUDGET_USD = float(os.environ.get("SP_MAX_BUDGET_USD", "0.50"))
 # at $0.50 / $0.69 / $0.89 notional cost (subscription: nothing metered), two of
 # them after the answer was already written; a budget stop is fatal, never
 # retried, so each lost a review. Raised deliberately to >3x the largest seen.
-AGENT_MAX_BUDGET_USD = {"V3F": 3.0, "V3FR": 3.0, "V3A": 3.0}
+AGENT_MAX_BUDGET_USD = {"V3F": 3.0, "V3FR": 3.0, "V3A": 3.0, "V3P": 3.0, "V3PR": 3.0}
 
 
 def max_budget_usd(agent: str) -> float:
@@ -545,7 +547,7 @@ def max_budget_usd(agent: str) -> float:
 # (doi:10.1080/15502783.2026.2718316, doi:10.3390/nu17172748) timed out at 180 s on
 # every attempt; a budget-stopped V3FR had already run 110 s. Not a hang: a big job.
 DEFAULT_TIMEOUT_S = 180
-AGENT_TIMEOUT_S = {"V3F": 600, "V3FR": 600, "V3A": 600}
+AGENT_TIMEOUT_S = {"V3F": 600, "V3FR": 600, "V3A": 600, "V3P": 600, "V3PR": 600}
 
 
 def timeout_s(agent: str) -> int:
@@ -614,6 +616,11 @@ AGENTS = {
     "V3FR": ("R", "v3_review_facts.json", "v3_review_facts.md"),
     # AMSTAR 2 critical domains (Shea 2017), item questions quoted in the prompt.
     "V3A": ("B", "v3_amstar.json",    "v3_amstar.md"),
+    # M4 (docs/V3.md §12): the index review's own per-trial rows (forest-plot or
+    # outcome-data table, per-trial RoB), read twice on two models; a row is kept
+    # only when both readers copy the same numbers (invariant 9).
+    "V3P": ("B", "v3_review_trials.json", "v3_review_trials.md"),
+    "V3PR": ("R", "v3_review_trials.json", "v3_review_trials.md"),
 }
 
 

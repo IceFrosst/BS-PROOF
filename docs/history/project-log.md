@@ -23,6 +23,9 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
     `trials.window`, `trials.outcome_measure_preference`, `override.status`, `validation.repool_tolerance_md`.
 - The RoB 2 guidance PDF (22 Aug 2019) was read from riskofbias.info. Its decision tables are typed into
   `tests/test_v3_rob2.py` row by row. It is not committed: it is copyrighted.
+- Stage 2 built (not run): V3P/V3PR copy each index review's own per-trial rows and RoB, verified
+  against the text and reconciled; used only when the rows re-pool to the review's estimate. Next: the
+  founder's `--demo`, then full runs (only V3P/V3PR calls are new).
 - Count fallback, re-graded offline: 2 vitamin D grades complete; creatine strength in older adults C → D
   (6 of 11 trials high risk, quoted). Gates: pytest 456 passed; invariants, selftest and v3.vocab OK
   (86 of 87 signed; `sleep_onset` still open).

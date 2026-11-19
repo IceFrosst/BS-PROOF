@@ -1,9 +1,13 @@
 """v3 trial layer, deterministic half (v3/effects.py, v3/trials.py, grade_node's use of
 them; docs/V3.md §4 step 5, milestone M4). Hand-entered inputs; no model, no network."""
 import copy
+import json
+import tempfile
 import math
 import unittest
 from datetime import date
+from pathlib import Path
+from unittest import mock
 
 from tests.test_v3_reviews import OVERALL, SignedOutcomes
 from v3 import effects, grade, rules, selection, trials
@@ -85,6 +89,15 @@ class TableAndRobShare(SignedOutcomes):
         self.assertIn("k = 4", trials.check_table({**result, "k": 4}, rows).reason)
         rows[0]["ci_low"] = None
         self.assertIn("lacks", trials.check_table(result, rows).reason)
+
+    def test_arm_means_stand_in_for_a_missing_effect(self):
+        r = {"effect": None, "mean_supplement": 103, "sd_supplement": 5.5, "n_supplement": 50,
+             "mean_control": 100, "sd_control": 4.5, "n_control": 50, "trial": "B"}
+        t = trials.row_trial(r, "MD")
+        self.assertAlmostEqual(t.effect, 3.0)
+        self.assertAlmostEqual(t.variance, 1.01)
+        self.assertAlmostEqual(trials.row_trial(r, "MD", "control_minus_supplement").effect, -3.0)
+        self.assertIsNone(trials.row_trial({**r, "sd_control": None}, "MD"))
 
     def test_rows_of_another_analysis_are_not_used(self):
         result, rows = table()
@@ -195,3 +208,116 @@ class CountShareInTheGrade(SignedOutcomes):
         g2 = RV.grade_node("creatine", "lean_body_mass", node,
                            [RV.ReviewFacts("doi:10.1/r", "R", "full_text", "2022-05-31", 0, [r2])], date(2026, 11, 19))
         self.assertFalse([c for c in g2.record["certainty"]["changes"] if c[0] == "risk of bias"])
+
+
+# ------------------------------------------------ stage 2: the review's per-trial rows
+
+TABLE_TEXT = ("[TABLE] Table 2 Lean body mass, all trials\nStudy | MD [95% CI] | Weight (%)\n"
+              "Smith 2019 | 0.48 [-0.02, 0.98] | 33.3\nJones 2020 | 0.68 [0.18, 1.18] | 33.3\n"
+              "Lee 2021 | 0.88 [0.38, 1.38] | 33.3\n\n"
+              "[TABLE] Table 3 Risk of bias (RoB 2)\nStudy | Overall\nSmith 2019 | Low\nJones 2020 | High\n"
+              "Lee 2021 | Some concerns")
+ROWS = [("Smith", 2019, 0.48, -0.02, 0.98, "low", "Smith 2019 | Low"),
+        ("Jones", 2020, 0.68, 0.18, 1.18, "high", "Jones 2020 | High"),
+        ("Lee", 2021, 0.88, 0.38, 1.38, "some_concerns", "Lee 2021 | Some concerns")]
+
+
+def reader_rows():
+    return [{"trial": f"{a} {y}", "year": y, "registry_id": None, "n_supplement": None, "n_control": None,
+             "effect": e, "ci_low": lo, "ci_high": hi, "mean_supplement": None, "sd_supplement": None,
+             "mean_control": None, "sd_control": None, "weight_percent": 33.3,
+             "row_quote": f"{a} {y} | {e:.2f} [{lo:.2f}, {hi:.2f}] | 33.3", "rob_overall": rob, "rob_quote": rq}
+            for a, y, e, lo, hi, rob, rq in ROWS]
+
+
+class VerifyAndReconcileRows(unittest.TestCase):
+    def test_a_printed_row_passes(self):
+        for r in reader_rows():
+            ok, notes = RV.verify_trial_row(r, TABLE_TEXT)
+            self.assertIsNotNone(ok)
+            self.assertEqual(notes, [])
+            self.assertEqual(ok["rob_overall"], r["rob_overall"])
+
+    def test_a_row_not_printed_or_with_a_wrong_number_is_refused(self):
+        r = reader_rows()[0]
+        self.assertIsNone(RV.verify_trial_row({**r, "row_quote": "Smith 2019 | 0.49"}, TABLE_TEXT)[0])
+        self.assertIsNone(RV.verify_trial_row({**r, "ci_high": 0.99}, TABLE_TEXT)[0])
+
+    def test_side_values_and_rob_not_backed_by_a_quote_become_unknown(self):
+        r = reader_rows()[0]
+        ok, notes = RV.verify_trial_row({**r, "weight_percent": 40.0}, TABLE_TEXT)
+        self.assertIsNone(ok["weight_percent"])
+        ok, _ = RV.verify_trial_row({**r, "rob_quote": "Jones 2020 | High"}, TABLE_TEXT)   # names another trial
+        self.assertIsNone(ok["rob_overall"])
+        ok, _ = RV.verify_trial_row({**r, "rob_quote": "Smith 2019 | High"}, TABLE_TEXT)   # not in the text
+        self.assertIsNone(ok["rob_overall"])
+
+    def test_two_readers(self):
+        a, b = reader_rows(), reader_rows()
+        kept, _ = RV.reconcile_trial_rows(a, b)
+        self.assertEqual(len(kept), 3)
+        b[0] = {**b[0], "effect": 0.47}
+        b[1] = {**b[1], "rob_overall": "some_concerns"}
+        kept, notes = RV.reconcile_trial_rows(a, b[:2] + b[2:])
+        self.assertEqual([k["trial"] for k in kept], ["Jones 2020", "Lee 2021"])
+        self.assertIsNone(kept[0]["rob_overall"])
+        kept, _ = RV.reconcile_trial_rows(a, b[1:])          # Smith copied by one reader only
+        self.assertNotIn("Smith 2019", [k["trial"] for k in kept])
+
+
+class TablePhaseEndToEnd(unittest.TestCase):
+    def setUp(self):
+        from tests.test_v3_reviews import RunEndToEnd
+        self.base = RunEndToEnd("test_full_run_writes_a_report_and_demo_does_not")
+        self.base.setUp()
+
+    def tearDown(self):
+        self.base.tearDown()
+
+    def stub(self, agent, payload):
+        from tests.test_v3_reviews import FACTS
+        if agent in ("V3F", "V3FR"):
+            f = copy.deepcopy(FACTS)
+            f["results"][0]["k"] = 3
+            return f, {}
+        if agent in ("V3P", "V3PR"):
+            ids = [r["result_id"] for r in payload["results"] if r["estimate"] == 0.68]
+            return {"results": [{"result_id": i, "table_found": True, "rows": reader_rows()} for i in ids]}, {}
+        return self.base.stub_call(agent, payload)
+
+    def test_the_index_reviews_table_gives_the_rob_weight_share(self):
+        from tests.test_v3_reviews import TEXT
+        from v3_extract import retrieve, run
+        out = Path(tempfile.mkdtemp())
+        with mock.patch.object(retrieve, "discover", return_value=[dict(self.base.RECORD)]), \
+                mock.patch.object(retrieve, "text", return_value=(TEXT + "\n\n" + TABLE_TEXT, "full_text")), \
+                mock.patch.object(run, "OUT", out):
+            self.assertEqual(run.main(["creatine", "--as-of", "2026-11-19"], call=self.stub), 0)
+        data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
+        self.assertEqual((data["census"]["tables_read"], data["census"]["tables_used"]), (1, 1))
+        used = [g for g in data["grades"] if (g.get("trials") or {}).get("table") == "used"]
+        self.assertTrue(used)
+        for g in used:
+            self.assertEqual(g["trials"]["rob_source"], "weights")
+            self.assertNotIn("risk of bias", [x[0] for x in g["record"]["certainty"]["not_assessed"]])
+        summary = next(p for p in out.iterdir() if p.name.endswith("_summary.md")).read_text()
+        self.assertIn("per-trial tables read: 1; used", summary)
+
+    def test_a_failed_table_call_makes_the_run_partial(self):
+        from tests.test_v3_reviews import TEXT
+        from v3_extract import agents, retrieve, run
+        out = Path(tempfile.mkdtemp())
+
+        def failing(agent, payload):
+            if agent == "V3PR":
+                return None, {"error": "schema violation"}
+            return self.stub(agent, payload)
+        with mock.patch.object(retrieve, "discover", return_value=[dict(self.base.RECORD)]), \
+                mock.patch.object(retrieve, "text", return_value=(TEXT + "\n\n" + TABLE_TEXT, "full_text")), \
+                mock.patch.object(run, "OUT", out), mock.patch.object(run, "_sleep", lambda s: None):
+            agents.FAILURES.clear()
+            self.assertEqual(run.main(["creatine", "--as-of", "2026-11-19"], call=failing), 1)
+            agents.FAILURES.clear()
+        data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
+        self.assertEqual(data["status"], "partial")
+        self.assertEqual(data["errors"][0]["kind"], "per-trial table call failed")

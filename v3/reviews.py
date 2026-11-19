@@ -253,6 +253,72 @@ CRITICAL = ("protocol_registered", "comprehensive_search", "excluded_studies_jus
             "publication_bias_assessed")
 
 
+# ------------------------------------------------- the review's per-trial rows (M4 stage 2)
+
+ROW_CORE = ("effect", "ci_low", "ci_high", "mean_supplement", "sd_supplement", "mean_control", "sd_control")
+ROW_SIDE = ("n_supplement", "n_control", "weight_percent", "year")
+
+
+def _trial_key(row: dict) -> tuple:
+    words = re.findall(r"[a-z]+", norm(row.get("trial") or ""))
+    return (words[0] if words else "", row.get("year"))
+
+
+def verify_trial_row(row: dict, text: str) -> tuple[Optional[dict], list[str]]:
+    """A per-trial row is kept only when its quote is in the text and holds every core number
+    (the effect and CI, or the arm means and SDs). A side number (n, weight, year) not in the
+    quote becomes null; a RoB judgement whose quote is not in the text, or does not name the
+    trial, becomes null. Returns (row or None, notes)."""
+    q = row.get("row_quote") or ""
+    if not q or not quote_in(q, text):
+        return None, ["row quote not in the text"]
+    bad = [f for f in ROW_CORE if row.get(f) is not None and not _number_in(row[f], q)]
+    if bad:
+        return None, [f"{', '.join(bad)} not in the row quote"]
+    row, notes = dict(row), []
+    for f in ROW_SIDE:
+        if row.get(f) is not None and not _number_in(row[f], q):
+            notes.append(f"{f} {row[f]} not in the row quote: unknown")
+            row[f] = None
+    if row.get("rob_overall") is not None:
+        rq = row.get("rob_quote") or ""
+        name = _trial_key(row)[0]
+        if not (rq and quote_in(rq, text) and name and name in norm(rq)):
+            notes.append("risk-of-bias quote not in the text or not naming the trial: unknown")
+            row["rob_overall"] = None
+    return row, notes
+
+
+def reconcile_trial_rows(first: list[dict], second: list[dict]) -> tuple[list[dict], list[str]]:
+    """Rows of one pooled result from two readers (CLAUDE.md invariant 9). A row is kept only
+    when both readers copied it with the same core numbers; a side value or RoB judgement
+    they disagree on becomes unknown. A row only one reader copied is dropped, so the table
+    then fails v3.trials.check_table's trial count and is not used."""
+    def index(rows):
+        out = {}
+        for r in rows:
+            out.setdefault(_trial_key(r), []).append(r)
+        return out
+    a, b = index(first), index(second)
+    kept, notes = [], []
+    for key in sorted(set(a) | set(b), key=str):
+        ra, rb = a.get(key, []), b.get(key, [])
+        if len(ra) != 1 or len(rb) != 1:
+            notes.append(f"{key}: copied by {len(ra)} and {len(rb)} reader rows: dropped")
+            continue
+        x, y = ra[0], rb[0]
+        if any(x.get(f) != y.get(f) for f in ROW_CORE):
+            notes.append(f"{key}: the readers copied different numbers: dropped")
+            continue
+        row = dict(x)
+        for f in ROW_SIDE + ("registry_id", "rob_overall"):
+            if x.get(f) != y.get(f):
+                row[f] = None
+                notes.append(f"{key}: {f} differs between readers: unknown")
+        kept.append(row)
+    return kept, notes
+
+
 def amstar_flaws(items: Optional[dict]) -> Optional[int]:
     """Critical flaws = critical domains answered 'no'. None when any is not assessed."""
     gate = rules.rule("review.quality_gate")

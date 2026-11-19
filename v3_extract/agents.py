@@ -86,3 +86,16 @@ def amstar(text: str, tier: str, call) -> dict:
     body, cut = _text_payload(text, tier)
     a = _call(call, "V3A", {"text_tier": tier, "text": body})
     return {"answers": (a or {}).get("items"), "failed": a is None, "truncated": cut}
+
+
+def trial_rows(text: str, tier: str, results: list[dict], call) -> dict:
+    """M4 stage 2: the review's own per-trial rows for each given pooled result (V3P + V3PR).
+    `results`: the review's pooled results, each given a result_id (its list position)."""
+    body, cut = _text_payload(text, tier)
+    keys = ("outcome_id", "outcome_text", "measure", "effect_type", "unit", "estimate", "ci_low",
+            "ci_high", "k", "quote")
+    payload = {"text_tier": tier, "text": body,
+               "results": [{"result_id": i, **{k: r.get(k) for k in keys}} for i, r in enumerate(results)]}
+    a = _call(call, "V3P", payload)
+    b = _call(call, "V3PR", payload)
+    return {"first": a, "second": b, "truncated": cut}

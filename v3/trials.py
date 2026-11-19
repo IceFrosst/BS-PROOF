@@ -34,11 +34,28 @@ def raw(value: float, effect_type: str) -> float:
     return math.log(value) if effect_type in RATIOS else value
 
 
-def row_trial(row: dict, effect_type: str) -> Optional[selection.Trial]:
-    """A printed per-trial row -> Trial on the raw scale (variance from its 95% CI), or None."""
+def _from_arms(row: dict, effect_type: str, convention: Optional[str]) -> Optional[selection.Trial]:
+    """A row that prints arm means and SDs (an outcome-data table) but no trial effect."""
+    from v3 import effects
+    a = [row.get(k) for k in ("mean_supplement", "sd_supplement", "n_supplement",
+                              "mean_control", "sd_control", "n_control")]
+    if effect_type not in ("MD", "SMD") or None in a:
+        return None
+    try:
+        e = (effects.md if effect_type == "MD" else effects.smd)(*a)
+    except ValueError:
+        return None
+    sign = -1 if convention == "control_minus_supplement" else 1
+    rob = row.get("rob_overall") if row.get("rob_overall") in ROB_LEVELS else None
+    return selection.Trial(row.get("trial") or "?", sign * e.effect, e.variance, e.n, rob)
+
+
+def row_trial(row: dict, effect_type: str, convention: Optional[str] = None) -> Optional[selection.Trial]:
+    """A printed per-trial row -> Trial on the raw scale (variance from its 95% CI; else from
+    its arm means and SDs), or None."""
     e, lo, hi = row.get("effect"), row.get("ci_low"), row.get("ci_high")
     if e is None or lo is None or hi is None:
-        return None
+        return _from_arms(row, effect_type, convention)
     if effect_type in RATIOS and min(e, lo, hi) <= 0:
         return None
     a, b = raw(lo, effect_type), raw(hi, effect_type)
@@ -76,9 +93,9 @@ def check_table(result: dict, rows: Sequence[dict], vocab_dir=None) -> TableChec
     et = result.get("effect_type")
     if not rows:
         return TableCheck(False, "no per-trial table")
-    trials = [row_trial(r, et) for r in rows]
+    trials = [row_trial(r, et, result.get("convention")) for r in rows]
     if any(t is None for t in trials):
-        return TableCheck(False, "a per-trial row lacks an effect or CI")
+        return TableCheck(False, "a per-trial row lacks an effect with its CI, or arm means and SDs")
     k = result.get("k")
     if k is not None and k != len(trials):
         return TableCheck(False, f"table has {len(trials)} trials, the result says k = {k}")
