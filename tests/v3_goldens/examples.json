@@ -180,7 +180,8 @@
           "form_rule": "reference",
           "population_match": "same"
         }
-      }
+      },
+      "run_note": "2026-11-19, creatine run 20261119_151942: the run grades women who train A (+1.39 kg [1.07, 1.70], k 44) from doi:10.1080/15502783.2025.2586523, a review that does not state sex. Under nodes.json unknown_axis (founder 2026-11-10, kept 2026-11-19) an unstated sex counts as mixed, i.e. direct for this node, and that review ranks before Delpino's female subgroup (a within-trial split without a confirmed interaction, D1). The expected letter here stays '?': it is Delpino's female estimate, the only sex-specific source. The difference is the signed rule, not a reading error."
     },
     {
       "id": "creatine_lbm_no_exercise",

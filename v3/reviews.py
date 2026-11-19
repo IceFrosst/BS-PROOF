@@ -14,13 +14,14 @@ Every refusal is kept with its reason.
 from __future__ import annotations
 
 import calendar
+import math
 import re
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Optional
 
 from v3 import grade as grading
-from v3 import nodes, rules, selection
+from v3 import nodes, rules, selection, trials
 from v3.certainty import Evidence
 
 # --------------------------------------------------------------------------- text
@@ -311,6 +312,7 @@ class ReviewFacts:
     critical_flaws: Optional[int]
     results: list                   # reconciled, verified result dicts
     refused: list = field(default_factory=list)
+    trial_rows: list = field(default_factory=list)   # the review's own per-trial rows (M4 stage 2)
 
 
 @dataclass
@@ -323,6 +325,7 @@ class NodeGrade:
     concordance: list
     refused: list
     notes: list
+    trials: Optional[dict] = None   # per-trial table check, RoB source, newer trials (M4)
 
 
 def _subgroup_usable(r: dict) -> bool:
@@ -454,8 +457,44 @@ def _no_grade(outcome: str, refused: list) -> dict:
     return rec
 
 
+def _newer_trials(outcome: str, node: dict, r: dict, rv: ReviewFacts, check, new_trials) -> tuple[list, list]:
+    """Newer trials (rules.json trials.window) on this node and outcome, each reduced to the
+    index result's raw scale; and (trial id, reason) for those not usable."""
+    ids = trials.table_ids(trials.rows_for(r, rv.trial_rows))
+    kept, skipped = [], []
+    for t in new_trials:
+        if t.get("outcome_id") != outcome:
+            continue
+        pop = {k: v for k, v in (t.get("population") or {}).items() if v}
+        if nodes.match(pop, node) not in ("same", "contains"):
+            continue
+        if not trials.newer(t, rv.search_date, ids):
+            continue
+        tr, why = trials.trial_effect(t, outcome, r)
+        (kept.append(tr) if tr else skipped.append((t["id"], why)))
+    return kept, skipped
+
+
+def _benefit_sign(outcome: str, r: dict) -> int:
+    o = rules.item("outcomes", outcome)
+    if r["effect_type"] in trials.RATIOS:
+        return -1 if o["event"] == "unwanted" else 1
+    conv = 1 if r.get("convention") != "control_minus_supplement" else -1
+    return conv * (1 if o["direction"] == "higher_better" else -1)
+
+
+def _repooled_result(r: dict, pool) -> dict:
+    """The index result with the update re-pool's numbers (V3 §4 step 5)."""
+    f = math.exp if r["effect_type"] in trials.RATIOS else (lambda x: x)
+    return {**r, "estimate": f(pool.estimate), "ci_low": f(pool.ci[0]), "ci_high": f(pool.ci[1]),
+            "k": pool.k, "n": pool.total_n or None,
+            "i2_percent": None if pool.i2 is None else 100 * pool.i2}
+
+
 def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFacts],
-               as_of: date) -> NodeGrade:
+               as_of: date, new_trials: Optional[list] = None) -> NodeGrade:
+    """new_trials: the trial layer's reconciled trial records for this ingredient (any
+    outcome, any node), or None when the trial layer did not run."""
     offers, refused = {}, []
     cands = []
     for rv in reviews:
@@ -469,7 +508,8 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
         cands.append(selection.Review(rv.id, rv.critical_flaws, m, rv.search_date, r.get("k") or 0,
                                       r.get("n"), r.get("grade"), nodes.traits_matched(pop, node),
                                       r.get("designs")))
-    notes = ["trials newer than the index review not checked yet (trial layer, M4)"]
+    notes = ([] if new_trials is not None
+             else ["trials newer than the index review not checked (trial layer not run)"])
     if not cands:
         return NodeGrade(outcome, node["id"], _no_grade(outcome, refused), None, None, [], refused, notes)
     sel = selection.select(cands, as_of)
@@ -479,12 +519,24 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     r = offers[sel.index.id]
     rv = next(x for x in reviews if x.id == sel.index.id)
     design = {"rct_only": "rct", "includes_non_randomised": "observational"}.get(r.get("designs"), "unknown")
+    check = trials.check_table(r, trials.rows_for(r, rv.trial_rows)) if rv.trial_rows else None
+    upd, skipped = trials.Update("none"), []
+    if new_trials is not None:
+        kept, skipped = _newer_trials(outcome, node, r, rv, check, new_trials)
+        upd = trials.update(r, check, kept, _benefit_sign(outcome, r))
+        if upd.mode == "repooled":
+            r = _repooled_result(r, upd.pool)
+    share, share_src = trials.rob_share(r, check)
+    if upd.mode == "repooled":
+        share = upd.pool.rob_high_weight_share
+        share_src = "weights" if share is not None else None
     ev = Evidence(design=design, design_disputed=bool(r.get("designs_disputed")),
                   adopted_grade=r.get("grade") if sel.adopt_grade else None,
                   k=r.get("k"), total_n=r.get("n"),   # None = not reported, never 0 trials
                   i2=None if r.get("i2_percent") is None else r["i2_percent"] / 100,
                   egger_p=r.get("egger_p"), form_rule=_form_rule(ingredient, r.get("forms") or []),
-                  population_match=sel.index.node_match, review_quality_unknown=sel.quality_unknown)
+                  population_match=sel.index.node_match, review_quality_unknown=sel.quality_unknown,
+                  rob_high_weight_share=share, rob_share_source=share_src)
     inp, why = _grade_input(outcome, r, ev)
     if inp is None:
         refused.append((rv.id, why))
@@ -497,7 +549,13 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
         # founder 2026-11-10: unknown_axis stays 'mixed' (direct), but the grade says so
         rec["flags"].append(f"population: the review does not state {', '.join(unstated)}; "
                             "assumed to include this group (nodes.json unknown_axis)")
+    rec["flags"].extend(upd.flags)
+    if upd.override:
+        rec["status"] = rules.rule("override.status")
+    tinfo = {"table": None if check is None else ("used" if check.usable else check.reason),
+             "rob_source": share_src, "newer_trials": upd.mode, "incorporated": upd.incorporated,
+             "override": upd.override, "not_usable": skipped}
     conc = [{"review": c.id, "estimate": offers[c.id].get("estimate"),
              "ci": [offers[c.id].get("ci_low"), offers[c.id].get("ci_high")],
              "effect_type": offers[c.id].get("effect_type")} for c in sel.concordance if c.id in offers]
-    return NodeGrade(outcome, node["id"], rec, rv.id, r, conc, refused, notes)
+    return NodeGrade(outcome, node["id"], rec, rv.id, r, conc, refused, notes, tinfo)

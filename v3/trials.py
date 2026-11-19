@@ -1,0 +1,214 @@
+"""
+The trial layer's deterministic half (docs/V3.md §4 step 5; milestone M4).
+
+Two inputs, both read by models elsewhere and verified before they arrive:
+  - the index review's own per-trial rows (its forest-plot / RoB table, stage 2):
+    one row per included trial for one pooled analysis, on the review's scale;
+  - newer trials (stage 4), each already reduced to one effect on the same scale
+    (v3.effects) with its RoB 2 overall (v3.rob2).
+
+From them: the risk-of-bias weight share (certainty.rob.*), whether the review's
+table is trustworthy (it must re-pool to the review's estimate,
+validation.repool_tolerance_sd), the update re-pool, and the large-trial
+override (override.*). Reviews are never pooled with each other; a review's
+pooled estimate is never split back onto trials (CLAUDE.md invariant 6): only
+the review's own per-trial rows are re-pooled.
+
+Scales: rows and trials are on the review's raw analysis scale, arm 1 minus arm 2
+as the review prints it: MD or SMD as printed, ratios as natural logs.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from typing import Optional, Sequence
+
+from v3 import rules, selection
+
+Z95 = 1.959963984540054
+RATIOS = ("RR", "OR", "HR")
+ROB_LEVELS = ("low", "some_concerns", "high")
+
+
+def raw(value: float, effect_type: str) -> float:
+    return math.log(value) if effect_type in RATIOS else value
+
+
+def row_trial(row: dict, effect_type: str) -> Optional[selection.Trial]:
+    """A printed per-trial row -> Trial on the raw scale (variance from its 95% CI), or None."""
+    e, lo, hi = row.get("effect"), row.get("ci_low"), row.get("ci_high")
+    if e is None or lo is None or hi is None:
+        return None
+    if effect_type in RATIOS and min(e, lo, hi) <= 0:
+        return None
+    a, b = raw(lo, effect_type), raw(hi, effect_type)
+    se = abs(b - a) / (2 * Z95)
+    if se <= 0:
+        return None
+    n = (row.get("n_supplement") or 0) + (row.get("n_control") or 0)
+    rob = row.get("rob_overall") if row.get("rob_overall") in ROB_LEVELS else None
+    return selection.Trial(row.get("trial") or "?", raw(e, effect_type), se * se, n, rob)
+
+
+def rows_for(result: dict, rows: Sequence[dict]) -> list[dict]:
+    """The rows of the pooled analysis that gave `result`: same outcome and effect type, and
+    the pooled estimate the reader saw printed with them equal to the result's estimate."""
+    return [r for r in rows
+            if r.get("outcome_id") == result.get("outcome_id")
+            and r.get("effect_type") == result.get("effect_type")
+            and r.get("pooled_estimate") is not None
+            and math.isclose(r["pooled_estimate"], result["estimate"], abs_tol=1e-9)]
+
+
+@dataclass
+class TableCheck:
+    usable: bool
+    reason: str
+    trials: list = field(default_factory=list)
+    pool: Optional[selection.Pool] = None
+
+
+def check_table(result: dict, rows: Sequence[dict], vocab_dir=None) -> TableCheck:
+    """A table is used only when it has one computable row per pooled trial and re-pools to
+    the review's printed estimate (validation.repool_tolerance_sd; for a mean difference in
+    natural units the same fraction of the larger of |estimate| and the CI half-width,
+    rules.json validation.repool_tolerance_md)."""
+    et = result.get("effect_type")
+    if not rows:
+        return TableCheck(False, "no per-trial table")
+    trials = [row_trial(r, et) for r in rows]
+    if any(t is None for t in trials):
+        return TableCheck(False, "a per-trial row lacks an effect or CI")
+    k = result.get("k")
+    if k is not None and k != len(trials):
+        return TableCheck(False, f"table has {len(trials)} trials, the result says k = {k}")
+    pool = selection.repool(trials, vocab_dir)
+    est = raw(result["estimate"], et)
+    diff = abs(pool.estimate - est)
+    tol = rules.rule("validation.repool_tolerance_sd", vocab_dir)
+    if et == "MD":
+        md = rules.rule("validation.repool_tolerance_md", vocab_dir)
+        half = abs(raw(result["ci_high"], et) - raw(result["ci_low"], et)) / 2
+        tol = md * max(abs(est), half)
+    if diff > tol:
+        return TableCheck(False, f"table re-pools to {pool.estimate:.3f}, the review prints "
+                                 f"{est:.3f} (tolerance {tol:.3f})", trials, pool)
+    return TableCheck(True, "", trials, pool)
+
+
+def rob_share(result: dict, check: Optional[TableCheck], vocab_dir=None) -> tuple[Optional[float], Optional[str]]:
+    """(share of weight from RoB-high trials, source). Source 'weights' (printed weights or the
+    re-pool's random-effects weights) or 'count' (certainty.rob.count_share_fallback)."""
+    if check is not None and check.usable and all(t.rob_overall for t in check.trials):
+        if check.pool.rob_high_weight_share is not None:
+            return check.pool.rob_high_weight_share, "weights"
+    fallback = rules.rule("certainty.rob.count_share_fallback", vocab_dir)
+    if fallback:
+        hi, tot = result.get("rob_trials_high"), result.get("rob_trials_total")
+        if hi is not None and tot:
+            return hi / tot, "count"
+    return None, None
+
+
+@dataclass
+class Update:
+    mode: str                         # none | repooled | not_incorporated
+    pool: Optional[selection.Pool] = None
+    flags: list = field(default_factory=list)
+    override: list = field(default_factory=list)   # trial ids that trigger human review
+    incorporated: int = 0
+
+
+def _direction(trials: Sequence[selection.Trial], benefit_sign: int) -> str:
+    signs = {(t.effect * benefit_sign > 0) - (t.effect * benefit_sign < 0) for t in trials}
+    return {frozenset({1}): "+", frozenset({-1}): "-"}.get(frozenset(signs - {0}), "mixed")
+
+
+def update(result: dict, check: Optional[TableCheck], new: Sequence[selection.Trial],
+           benefit_sign: int, vocab_dir=None) -> Update:
+    """docs/V3.md §4 step 5. `new`: newer trials on the review's raw scale. `benefit_sign`:
+    +1 when a positive raw effect is a benefit. With a usable table: re-pool table + new
+    trials; otherwise keep the review's estimate and say what was not incorporated. Every
+    newer trial is checked for the large-trial override against the review's estimate."""
+    u = Update("none")
+    if not new:
+        return u
+    est = raw(result["estimate"], result["effect_type"])
+    u.override = [t.id for t in new if selection.override_needed(t, est, result.get("n"), vocab_dir)]
+    if check is not None and check.usable:
+        u.mode, u.incorporated = "repooled", len(new)
+        u.pool = selection.repool(list(check.trials) + list(new), vocab_dir)
+        u.flags.append(f"{len(new)} newer trial(s) added to the review's {len(check.trials)} "
+                       f"and re-pooled ({u.pool.method})")
+    else:
+        u.mode = "not_incorporated"
+        u.flags.append(f"{len(new)} newer trial(s) not incorporated (the review prints no usable "
+                       f"per-trial table), direction {_direction(new, benefit_sign)}")
+    if u.override:
+        u.flags.append(f"large-trial override: {', '.join(u.override)} contradicts the review "
+                       f"(rules.json override.large_trial_share_of_review_n)")
+    return u
+
+
+# ------------------------------------------------------------- newer trials (stage 4)
+
+def _norm_unit(u) -> str:
+    return (u or "").lower().replace(" ", "")
+
+
+def trial_effect(rec: dict, outcome: str, result: dict, vocab_dir=None) -> tuple[Optional[selection.Trial], str]:
+    """A newer trial's reconciled record -> one Trial on the index result's raw scale, or
+    (None, reason). rec["arms"]: supplement and control numbers for this outcome, either
+    {mean, sd, n} or {events, n}; rec["value_type"]: final | change
+    (rules.json trials.outcome_measure_preference); rec["rob_overall"] from v3.rob2."""
+    from v3 import effects
+    et = result.get("effect_type")
+    pref = rules.rule("trials.outcome_measure_preference", vocab_dir)
+    want = pref["default"].removesuffix("_values")          # the review's type is not extracted
+    if rec.get("value_type") != want:
+        return None, f"reports {rec.get('value_type') or 'an unstated value type'}, the pool takes {want} values"
+    s, c = rec.get("supplement") or {}, rec.get("control") or {}
+    try:
+        if et in ("MD", "SMD"):
+            if None in (s.get("mean"), s.get("sd"), s.get("n"), c.get("mean"), c.get("sd"), c.get("n")):
+                return None, "arm mean, SD or N not printed"
+            if et == "MD" and _norm_unit(rec.get("unit")) != _norm_unit(result.get("unit")):
+                return None, f"unit {rec.get('unit')!r} differs from the review's {result.get('unit')!r}"
+            fn = effects.md if et == "MD" else effects.smd
+            e = fn(s["mean"], s["sd"], s["n"], c["mean"], c["sd"], c["n"])
+            if result.get("convention") == "control_minus_supplement":
+                e = effects.Effect(e.measure, -e.effect, e.variance, e.n)
+        elif et == "RR":
+            if None in (s.get("events"), s.get("n"), c.get("events"), c.get("n")):
+                return None, "arm events or N not printed"
+            e = effects.log_rr(s["events"], s["n"], c["events"], c["n"])
+            if e is None:
+                return None, "no events in either arm (no information)"
+        else:
+            return None, f"the review pools {et}; a trial's {et} is not recomputed from arm counts"
+    except ValueError as err:
+        return None, f"arm numbers unusable: {err}"
+    return selection.Trial(rec["id"], e.effect, e.variance, e.n, rec.get("rob_overall")), ""
+
+
+def newer(rec: dict, search_date: Optional[str], table_ids: set, vocab_dir=None) -> bool:
+    """rules.json trials.window: first published after the review's last search date; with no
+    date on either side, newer unless the review's own table lists it (registry id, or first
+    author + year)."""
+    if rules.rule("trials.window", vocab_dir) != "first_publication_after_index_search_date":
+        raise ValueError("trials.window changed; update v3.trials.newer")
+    pub = rec.get("published")
+    if pub and search_date:
+        return pub > search_date
+    keys = {k for k in (rec.get("registry_id"), rec.get("author_year")) if k}
+    return not (keys & table_ids)
+
+
+def table_ids(rows: Sequence[dict]) -> set:
+    ids = set()
+    for r in rows:
+        if r.get("registry_id"):
+            ids.add(r["registry_id"])
+        if r.get("trial") and r.get("year"):
+            ids.add(f"{r['trial'].split()[0].lower()} {r['year']}")
+    return ids

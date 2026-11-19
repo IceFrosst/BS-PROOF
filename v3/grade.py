@@ -41,7 +41,7 @@ class GradeRecord:
     total_n: Optional[int]
     flags: list
     ruleset: str
-    status: str = "complete"                # complete | incomplete (certainty.not_assessed_policy)
+    status: str = "complete"                # complete | incomplete (certainty.not_assessed_policy) | human_review (override.status)
     letter_if_unknowns_downgraded: Optional[str] = None
 
     def as_dict(self):
@@ -127,6 +127,8 @@ def publishable(rec: GradeRecord, vocab_dir=None) -> bool:
     """The publication gate (M7 grade card, grades_live): incomplete grades never go live."""
     if rec.status == "complete":
         return True
+    if rec.status == rules.rule("override.status", vocab_dir):
+        return False          # a large-trial override waits for a person's sign-off
     return bool(rules.rule("certainty.not_assessed_policy", vocab_dir)["publishable"])
 
 

@@ -687,6 +687,75 @@
         "checked_against_own_quote_when_it_names_them": true,
         "conflict": "unknown"
       }
+    },
+    "rob2.algorithm": {
+      "value": "rob2_2019_default_trees",
+      "status": "signed",
+      "source": "RoB 2 full guidance, parallel-group trials, 22 August 2019 version (Higgins, Savovic, Page, Sterne; riskofbias.info, file 20190822_RoB_2.0_guidance_parallel_trial.pdf), read 2026-11-19: Tables 4 (randomization), 6 (deviations, effect of assignment), 10 (missing outcome data), 12 (measurement of the outcome), 14 (selection of the reported result). Each table: 'This is only a suggested decision tree: all default judgements can be overridden by assessors.'",
+      "note": "v3/rob2.py implements the default trees exactly, for the effect of assignment to intervention, and never overrides a default (an override is a reviewer's judgement; v3 has no reviewer). Two gaps in a table are filled from the domain's criteria table: domain 1, sequence N/PN with allocation concealed Y/PY and no imbalance problem, is 'Some concerns' (Table 3, Some concerns (i.1)+(i.2.1)). An unanswered or disputed signalling question that the tree needs leaves the domain unknown (the grade incomplete), never Low.",
+      "signed_by": "Claude per founder rule 2026-10-28 (M4 plan approved 2026-11-19)",
+      "signed_on": "2026-11-19",
+      "signed_value": "rob2_2019_default_trees"
+    },
+    "rob2.overall": {
+      "value": "worst_domain",
+      "status": "signed",
+      "source": "RoB 2 full guidance, parallel-group trials, 22 August 2019 version (Higgins, Savovic, Page, Sterne; riskofbias.info, file 20190822_RoB_2.0_guidance_parallel_trial.pdf), read 2026-11-19, Table 1: 'Low: low risk of bias for all domains'; 'Some concerns: some concerns in at least one domain ... but not ... high risk of bias for any domain'; 'High: high risk of bias in at least one domain ... Or ... some concerns for multiple domains in a way that substantially lowers confidence in the result.'",
+      "note": "The worst domain, literally. The second High criterion ('some concerns for multiple domains in a way that substantially lowers confidence') is a judgement with no stated threshold, so v3 does not apply it; the number of Some-concerns domains is shown as a flag. Any unknown domain makes the overall unknown.",
+      "signed_by": "founder (2026-11-19)",
+      "signed_on": "2026-11-19",
+      "signed_value": "worst_domain"
+    },
+    "certainty.rob.count_share_fallback": {
+      "value": true,
+      "status": "signed",
+      "source": "Founder choice 2026-11-19 (M4 question: 'Review's table, count fallback').",
+      "note": "certainty.rob.high_risk_weight_share needs per-trial weights. When the index review prints no per-trial weights but states how many of its trials it judged at high risk (rob_trials_high of rob_trials_total, both readers agreeing), the count share stands in for the weight share, compared with the same threshold, and the grade says so. The review's own judgements are used as printed (RoB 2 or the older Cochrane tool; 'high' only). Neither known: the domain stays not assessed.",
+      "signed_by": "founder (2026-11-19)",
+      "signed_on": "2026-11-19",
+      "signed_value": true
+    },
+    "trials.window": {
+      "value": "first_publication_after_index_search_date",
+      "status": "signed",
+      "source": "docs/V3.md §4 step 5: 'Trials published after the index review's search date ... are extracted'.",
+      "note": "A trial is 'newer' than the index review when its first publication date (Europe PMC firstPublicationDate) is after the review's last search date. A trial with no date, or an index review with no stated search date, is checked against the review's own per-trial table instead (registry id, else first author + year); not found there counts as newer, flagged.",
+      "signed_by": "Claude per founder rule 2026-10-28 (M4 plan approved 2026-11-19)",
+      "signed_on": "2026-11-19",
+      "signed_value": "first_publication_after_index_search_date"
+    },
+    "trials.outcome_measure_preference": {
+      "value": {
+        "same_as_index_review": true,
+        "default": "final_values"
+      },
+      "status": "signed",
+      "source": "Cochrane Handbook 10.5.2: final values and change scores may be combined in a meta-analysis of mean differences, not of SMDs.",
+      "note": "A new trial contributes the measure type the index review pooled (final values or change from baseline); when the review does not say, final values. For an SMD pool, a trial reporting only the other type is not incorporated (counted with its reason).",
+      "signed_by": "Claude per founder rule 2026-10-28 (M4 plan approved 2026-11-19)",
+      "signed_on": "2026-11-19",
+      "signed_value": {
+        "same_as_index_review": true,
+        "default": "final_values"
+      }
+    },
+    "override.status": {
+      "value": "human_review",
+      "status": "signed",
+      "source": "docs/V3.md §4 step 5 (large-trial override: 'sends the node to human review').",
+      "note": "When v3.selection.override_needed fires for a newer trial, the grade's status is 'human_review': the letter is shown with the trial and is never published until a person signs it.",
+      "signed_by": "Claude per founder rule 2026-10-28 (M4 plan approved 2026-11-19)",
+      "signed_on": "2026-11-19",
+      "signed_value": "human_review"
+    },
+    "validation.repool_tolerance_md": {
+      "value": 0.05,
+      "status": "signed",
+      "source": "docs/V3.md §5 item 2 (re-pool within 0.05 SD); this item carries it to mean differences in natural units, where an SD is not printed.",
+      "note": "A review's per-trial table is used (RoB weight share, update re-pool) only when its rows re-pool (REML) to the review's printed point estimate. For an SMD or a log ratio the tolerance is validation.repool_tolerance_sd on that scale; for a mean difference it is this fraction of the larger of |estimate| and the CI half-width. Only the point estimate is compared: reviews differ in CI method (Wald, HK).",
+      "signed_by": "Claude per founder rule 2026-10-28 (M4 plan approved 2026-11-19)",
+      "signed_on": "2026-11-19",
+      "signed_value": 0.05
     }
   }
 }

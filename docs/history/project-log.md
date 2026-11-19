@@ -10,6 +10,23 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-19: v3 M4 started: RoB 2 in code, the trial layer's deterministic half
+
+- Re-runs after the partial-report fix: vitamin D `20261119_142557` read all 153 reviews, with no errors.
+  Creatine `20261119_151942`, cache only: the women 18-54 lean-mass row now comes from a review that does
+  not state sex (A, +1.39 kg, k 44). Founder: keep unknown_axis as direct; the golden keeps '?' with a note.
+- M4 plan approved, with 4 founder answers (DECISIONS 2026-11-19).
+- Stage 0 and 1 built:
+  - `v3/rob2.py`, `v3/effects.py`, `v3/trials.py`;
+  - `grade_node` takes the review's per-trial rows and newer trials;
+  - new signed rules: `rob2.algorithm`, `rob2.overall`, `certainty.rob.count_share_fallback`,
+    `trials.window`, `trials.outcome_measure_preference`, `override.status`, `validation.repool_tolerance_md`.
+- The RoB 2 guidance PDF (22 Aug 2019) was read from riskofbias.info. Its decision tables are typed into
+  `tests/test_v3_rob2.py` row by row. It is not committed: it is copyrighted.
+- Count fallback, re-graded offline: 2 vitamin D grades complete; creatine strength in older adults C → D
+  (6 of 11 trials high risk, quoted). Gates: pytest 456 passed; invariants, selftest and v3.vocab OK
+  (86 of 87 signed; `sleep_onset` still open).
+
 ## 2026-11-19: vitamin D v3.3 run wrote no report (network outage); a lost connection now pauses; creatine age check
 
 - The run (started 2026-11-19 ~00:00) waited out two usage limits correctly (resets 07:50 and 13:00).

@@ -23,6 +23,7 @@ class Evidence:
     i2: Optional[float] = None                   # fraction, (Q - df)/Q
     opposite_directions: Optional[bool] = None
     rob_high_weight_share: Optional[float] = None
+    rob_share_source: Optional[str] = None       # weights | count (certainty.rob.count_share_fallback)
     egger_p: Optional[float] = None
     funding: Optional[dict] = None               # {"small_maker_funded_share": x, "large_independent_trial": bool}
     form_rule: str = "reference"                 # reference | same_molecule | own | rule_a | rule_b | rule_c | unknown
@@ -154,9 +155,14 @@ def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
         share = rules.rule("certainty.rob.high_risk_weight_share", vocab_dir)
         if ev.rob_high_weight_share is None:
             r.not_assessed.append(("risk of bias", "per-trial RoB 2 not available"))
-        elif ev.rob_high_weight_share > share:
-            down += 1
-            r.changes.append(("risk of bias", -1, f"{ev.rob_high_weight_share:.0%} of the weight from high-risk trials"))
+        else:
+            what = ("of the trials (by count; no per-trial weights printed)" if ev.rob_share_source == "count"
+                    else "of the weight")
+            if ev.rob_share_source == "count":
+                r.notes.append(("risk of bias", f"{ev.rob_high_weight_share:.0%} {what} at high risk"))
+            if ev.rob_high_weight_share > share:
+                down += 1
+                r.changes.append(("risk of bias", -1, f"{ev.rob_high_weight_share:.0%} {what} at high risk"))
         # inconsistency
         min_k = rules.rule("certainty.inconsistency.min_k", vocab_dir)
         if ev.k is not None and ev.k < min_k["opposite_directions"]:
