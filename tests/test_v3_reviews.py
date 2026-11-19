@@ -497,15 +497,43 @@ class RunEndToEnd(SignedOutcomes):
         self.assertEqual(letters[("lean_body_mass", "adult_rt_male")], "A")
         self.assertIn("**A**", (out / files[1]).read_text())
 
-    def test_failed_fetch_writes_no_report(self):
+    def test_failed_fetch_writes_a_partial_report(self):
+        # Founder 2026-11-19: after the retry rounds, the report is written anyway,
+        # marked partial, with the errors listed and the grades they could change flagged.
         from v3 import primitives as P
         from v3_extract import retrieve, run
-        out = Path(tempfile.mkdtemp())
+        out, waits = Path(tempfile.mkdtemp()), []
         with mock.patch.object(retrieve, "discover", return_value=[dict(self.RECORD)]), \
-                mock.patch.object(retrieve, "text", side_effect=P.SourceError("http 500")), \
-                mock.patch.object(run, "OUT", out):
+                mock.patch.object(retrieve, "text", side_effect=P.SourceError("http 503 for PMC1")), \
+                mock.patch.object(run, "OUT", out), mock.patch.object(run, "_sleep", waits.append):
             self.assertEqual(run.main(["creatine", "--as-of", "2026-11-09"], call=self.stub_call), 1)
-        self.assertEqual(list(out.iterdir()), [])
+        self.assertEqual(waits, [run.RETRY_WAIT_S] * run.RETRY_ROUNDS)
+        data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
+        self.assertEqual(data["status"], "partial")
+        self.assertEqual(data["errors"][0]["kind"], "text fetch failed")
+        self.assertEqual(data["errors"][0]["outcomes"], ["lean_body_mass"])
+        lbm = [g for g in data["grades"] if g["outcome"] == "lean_body_mass"]
+        self.assertTrue(lbm and all(g["partial"] for g in lbm))
+        summary = next(p for p in out.iterdir() if p.name.endswith("_summary.md")).read_text()
+        self.assertIn("PARTIAL RUN. The following errors occurred", summary)
+        self.assertIn("http 503 for PMC1", summary)
+
+    def test_a_fetch_that_recovers_on_the_retry_round_gives_a_full_report(self):
+        from v3 import primitives as P
+        from v3_extract import retrieve, run
+        out, n = Path(tempfile.mkdtemp()), {"calls": 0}
+
+        def flaky(record):
+            n["calls"] += 1
+            if n["calls"] == 1:
+                raise P.SourceError("fulltext transport error: The read operation timed out")
+            return TEXT, "full_text"
+        with mock.patch.object(retrieve, "discover", return_value=[dict(self.RECORD)]), \
+                mock.patch.object(retrieve, "text", side_effect=flaky), \
+                mock.patch.object(run, "OUT", out), mock.patch.object(run, "_sleep", lambda s: None):
+            self.assertEqual(run.main(["creatine", "--as-of", "2026-11-09"], call=self.stub_call), 0)
+        data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
+        self.assertEqual((data["status"], data["errors"], data["census"]["read"]), ("draft", [], 1))
 
 
 class RunFailures(RunEndToEnd):
@@ -523,7 +551,8 @@ class RunFailures(RunEndToEnd):
         with mock.patch.object(retrieve, "discover", return_value=records or [dict(self.RECORD)]), \
                 mock.patch.object(retrieve, "text", return_value=(TEXT, "full_text")), \
                 mock.patch.object(run, "OUT", out), \
-                mock.patch("bsproof.worker_quota.QUOTA_WAIT_S", 0), mock.patch("time.sleep"):
+                mock.patch("bsproof.worker_quota.QUOTA_WAIT_S", 0), mock.patch("time.sleep"), \
+                mock.patch.object(run, "_sleep", lambda s: None):
             code = run.main(["creatine", "--as-of", "2026-11-09"], call=call)
         return code, out
 
@@ -539,14 +568,17 @@ class RunFailures(RunEndToEnd):
         self.assertEqual(code, 0)
         self.assertEqual(len(list(out.iterdir())), 2)
 
-    def test_a_failed_call_blocks_the_report(self):
+    def test_a_failed_call_gives_a_partial_report(self):
         def broken(agent, payload):
             if agent == "V3F":
                 return None, {"error": "timeout after 180s (attempt 2)"}
             return self.stub_call(agent, payload)
         code, out = self.run_with(broken)
         self.assertEqual(code, 1)
-        self.assertEqual(list(out.iterdir()), [])
+        data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
+        self.assertEqual(data["status"], "partial")
+        self.assertEqual((data["errors"][0]["kind"], data["errors"][0]["error"]), ("model call failed", "V3F"))
+        self.assertEqual(data["facts"], [])            # a review with a failed reader never enters a grade
 
     def test_cochrane_never_reaches_a_model(self):
         seen = []

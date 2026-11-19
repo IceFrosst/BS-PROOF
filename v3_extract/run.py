@@ -60,6 +60,50 @@ def _with_quota(step, sleep=None):
 
 _WAITED = 0
 
+# Failed reviews (a text fetch or a model call) are read again after a pause, at the
+# end of the run. Measured 2026-11-19 (vitamin D): Europe PMC answered 503 / timed out
+# on 5 full texts; fetch_xml's own 3 retries span about 6 seconds. Operational.
+RETRY_WAIT_S = int(os.environ.get("SP_RETRY_WAIT_S", "300"))
+RETRY_ROUNDS = int(os.environ.get("SP_RETRY_ROUNDS", "2"))
+
+
+def _sleep(s):
+    import time
+    time.sleep(s)
+
+
+def _failed(got) -> bool:
+    if isinstance(got, str):
+        return True
+    _, log = got
+    return bool(log["facts_failed"] or log["amstar_failed"])
+
+
+def _read_all(records, done: dict, ingredient: str, call) -> None:
+    for r in records:
+        rid = retrieve.review_id(r)
+        try:
+            rv, log = _with_quota(lambda r=r: read_review(r, ingredient, call))
+        except P.SourceError as e:
+            done[rid] = str(e)
+            print(f"  {rid}: TEXT FETCH FAILED: {e}")
+            continue
+        done[rid] = (rv, log)
+        failed = log["facts_failed"] + (["V3A"] if log["amstar_failed"] else [])
+        print(f"  {log['id']}: {log['text_tier']}, kept {log.get('results_kept', 0)}, "
+              f"refused {len(log.get('refused_results', []))}, AMSTAR flaws "
+              f"{rv.critical_flaws if rv else 'n/a'}" + (f"  FAILED CALLS: {', '.join(failed)}" if failed else ""))
+
+
+def _flag_partial(grades: list, errors: list) -> None:
+    """Each grade whose outcome a missing review names gets a flag and partial=True."""
+    for g in grades:
+        missing = [e["id"] for e in errors if g["outcome"] in e["outcomes"]]
+        g["partial"] = bool(missing)
+        if missing and g.get("record") is not None:
+            g["record"].setdefault("flags", []).append(
+                f"partial: {len(missing)} review(s) naming this outcome not read ({', '.join(missing)})")
+
 
 def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | None, dict]:
     """Text, both fact readers and AMSTAR for one included review. Raises SourceError
@@ -131,7 +175,15 @@ def grade_all(ingredient: str, reviews: list[RV.ReviewFacts], as_of: date) -> li
 
 def summary_md(run: dict) -> str:
     lines = [f"# v3 run {run['run_id']}: {run['ingredient']}", "",
-             f"Evidence method v3 (`docs/V3.md`), status **draft**; ruleset `{run['ruleset']}`.", "",
+             f"Evidence method v3 (`docs/V3.md`), status **{run.get('status', 'draft')}**; "
+             f"ruleset `{run['ruleset']}`.", ""]
+    if run.get("errors"):
+        lines += [f"**PARTIAL RUN. The following errors occurred: {len(run['errors'])} review(s) were not read.** "
+                  "Grades marked † may change when they are read; re-run to complete (finished work is cached).", ""]
+        lines += [f"- {e['id']} ({e['kind']}: {e['error']}); outcomes: {', '.join(e['outcomes']) or 'none listed'}"
+                  for e in run["errors"]]
+        lines.append("")
+    lines += [
              f"- Reviews found: {run['census']['found']}; screened in: {run['census']['included']} "
              f"(screeners disagreed on {run['census']['screen_disagree']}); read: {run['census']['read']} "
              f"(full text {run['census']['full_text']}, abstract only {run['census']['abstract_only']})",
@@ -150,7 +202,8 @@ def summary_md(run: dict) -> str:
         est_s = "" if est is None else f"{est:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}]" if ci else f"{est:+.3f}"
         letter = rec.get("letter") or ""
         label = rec.get("label") or ""
-        lines.append(f"| {g['outcome']} | {g['node']} | **{letter}** {label} | {rec.get('status', '')} | {cert} | "
+        mark = " †" if g.get("partial") else ""
+        lines.append(f"| {g['outcome']} | {g['node']} | **{letter}**{mark} {label} | {rec.get('status', '')} | {cert} | "
                      f"{rec.get('category') or ''} | {est_s} | {rec.get('k', '')} | {rec.get('total_n') or ''} | "
                      f"{g['index'] or ''} |")
     pop_flags = [(g["outcome"], g["node"], f) for g in run["grades"]
@@ -193,20 +246,26 @@ def main(argv=None, call=None) -> int:
     included = [r for r, s in screened if s["include"] and s["outcome_ids"]]
     print(f"  of which {len(no_outcome)} name none of the listed outcomes in the abstract (not read)")
     to_read = included[:3] if args.demo else included
+    done = {}                             # review id -> (rv, log) or SourceError text
+    _read_all(to_read, done, args.ingredient, call)
+    for round_ in range(0 if args.demo else RETRY_ROUNDS):
+        again = [r for r in to_read if _failed(done[retrieve.review_id(r)])]
+        if not again:
+            break
+        print(f"{len(again)} review(s) failed (text fetch or model call); waiting {RETRY_WAIT_S // 60} min, "
+              f"then reading them again (round {round_ + 1} of {RETRY_ROUNDS})")
+        _sleep(RETRY_WAIT_S)
+        _read_all(again, done, args.ingredient, call)
     facts, logs, fetch_failed = [], [], []
     for r in to_read:
-        try:
-            rv, log = _with_quota(lambda r=r: read_review(r, args.ingredient, call))
-        except P.SourceError as e:
-            fetch_failed.append({"id": retrieve.review_id(r), "error": str(e)})
+        got = done[retrieve.review_id(r)]
+        if isinstance(got, str):
+            fetch_failed.append({"id": retrieve.review_id(r), "error": got})
             continue
+        rv, log = got
         logs.append(log)
         if rv:
             facts.append(rv)
-        failed = log["facts_failed"] + (["V3A"] if log["amstar_failed"] else [])
-        print(f"  {log['id']}: {log['text_tier']}, kept {log.get('results_kept', 0)}, "
-              f"refused {len(log.get('refused_results', []))}, AMSTAR flaws "
-              f"{rv.critical_flaws if rv else 'n/a'}" + (f"  FAILED CALLS: {', '.join(failed)}" if failed else ""))
     call_failed = [l["id"] for l in logs if l["facts_failed"] or l["amstar_failed"]]
 
     blocked = grading_ready(args.ingredient)
@@ -236,18 +295,23 @@ def main(argv=None, call=None) -> int:
             print("VERDICT: demo complete; no report written")
         return 1 if fetch_failed else 0
 
-    if call_failed:
-        print(f"{len(call_failed)} review(s) had failed model calls; no report written. "
-              f"Re-run: every call that succeeded is cached.")
-        return 1
-    if fetch_failed:
-        print(f"{len(fetch_failed)} text fetch(es) failed; no report written. Re-run (fetched texts are cached).")
-        for f in fetch_failed:
-            print("  ", f["id"], f["error"])
-        return 1
+    # Founder 2026-11-19: a run with reviews that still failed after the retry rounds
+    # writes its report anyway, marked partial: the errors are listed at the top and
+    # every grade whose outcome a missing review names (by its screening) is flagged.
+    outcomes_of = {retrieve.review_id(r): s["outcome_ids"] for r, s in screened}
+    title_of = {retrieve.review_id(r): r.get("title") for r in to_read}
+    errors = ([{"id": f["id"], "title": title_of.get(f["id"]), "kind": "text fetch failed",
+                "error": f["error"], "outcomes": outcomes_of.get(f["id"], [])} for f in fetch_failed] +
+              [{"id": l["id"], "title": l.get("title"), "kind": "model call failed",
+                "error": ", ".join(l["facts_failed"] + (["V3A"] if l["amstar_failed"] else [])),
+                "outcomes": outcomes_of.get(l["id"], [])} for l in logs if l["id"] in call_failed])
+    _flag_partial(grades, errors)
+    for e in errors:
+        print(f"   NOT READ {e['id']}: {e['kind']}: {e['error']}")
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     run = {"run_id": run_id, "ingredient": args.ingredient, "as_of": args.as_of,
-           "method": "evidence-v3", "status": "draft", "ruleset": rules.ruleset_hash(),
+           "method": "evidence-v3", "status": "partial" if errors else "draft", "errors": errors,
+           "ruleset": rules.ruleset_hash(),
            "census": {"found": len(records), "included": len(included), "no_listed_outcome": len(no_outcome),
                       "screen_disagree": sum(s["disagree"] for _, s in screened),
                       "read": len(logs), "full_text": sum(l["text_tier"] == "full_text" for l in logs),
@@ -262,6 +326,10 @@ def main(argv=None, call=None) -> int:
     base.with_suffix(".json").write_text(json.dumps(run, indent=1, ensure_ascii=False, default=str))
     base.with_name(base.name + "_summary.md").write_text(summary_md(run))
     print(f"wrote {base}.json and {base.name}_summary.md")
+    if errors:
+        print(f"PARTIAL: {len(errors)} review(s) not read; the report lists them and flags the grades "
+              f"they could change. Re-run to complete it (everything that succeeded is cached).")
+        return 1
     return 0
 
 

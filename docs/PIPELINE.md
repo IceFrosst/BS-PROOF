@@ -148,6 +148,7 @@ biases the result.
 | `SP_MAX_CONCURRENCY` | `40` | Parallel model calls |
 | `SP_MAX_BUDGET_USD` | `0.50` | Per-call ceiling the CLI enforces (the v3 review readers V3F/V3FR/V3A get at least $3, `claude_adapter.AGENT_MAX_BUDGET_USD`); they also get a 600 s call timeout instead of 180 s, `AGENT_TIMEOUT_S`) |
 | `SP_QUOTA_WAIT_S` / `SP_QUOTA_MAX_WAIT_S` | 15 min / 24 h | Pause-and-probe on a usage limit |
+| `SP_RETRY_WAIT_S` / `SP_RETRY_ROUNDS` | 5 min / 2 | v3 runs: reviews whose text fetch or model call failed are read again after this pause; still failing, the report is written with status `partial` and the errors listed |
 | `SP_NETWORK_WAIT_S` | 5 min | v3 runs: pause and retry the same review when the model API cannot be reached (counts toward `SP_QUOTA_MAX_WAIT_S`) |
 | `SP_ALLOW_INCOMPLETE` | `0` | `1` writes a report even when studies still carry a usage-limit failure or an unfetched table |
 | `SP_DUMP_EXTRACTIONS` | unset | Path to dump the full extractions (for auditing) |

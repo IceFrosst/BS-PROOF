@@ -23,6 +23,11 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   "StructuredOutput", an invented `nutrient_status_quote` field, a `$PARAMETER_NAME` key) all
   succeeded on retry; not changed.
 - Every other call is cached: the re-run makes only the 14 failed calls.
+- Re-run 14:07: a second network failure at 14:45 (same error) was waited out by the new code; the
+  run then ended with 5 text fetches failed (Europe PMC http 503 x3, read timeouts x2: PMC5820727,
+  PMC6885933, PMC6584896, PMC6745813, PMC9340982) and no report. Founder: write the report anyway,
+  flagged. Now: failed reviews are read again after 5 min (2 rounds), then a `partial` report
+  (DECISIONS 2026-11-19).
 - Creatine v3.3 run `20261117_133512` (300 kept, 40 refused): the postmenopausal review now reads
   mean age 62 on every result (out of the 18-54 groups), but women 18-54 who train took an older-adults
   review (doi:10.3389/fnut.2026.1919884, ? uncertain) because its ">=60 years" was wiped: the reader
