@@ -28,6 +28,9 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   PMC6885933, PMC6584896, PMC6745813, PMC9340982) and no report. Founder: write the report anyway,
   flagged. Now: failed reviews are read again after 5 min (2 rounds), then a `partial` report
   (DECISIONS 2026-11-19).
+- All 5 failed records are flagged `isOpenAccess = N` (the same records that returned http 500 on
+  2026-11-13). fullTextXML serves only the open-access subset, so for such a record any XML failure
+  (503, timeout) is now "no open XML" after one attempt, and the free-copy ladder runs, as for the 500.
 - Creatine v3.3 run `20261117_133512` (300 kept, 40 refused): the postmenopausal review now reads
   mean age 62 on every result (out of the 18-54 groups), but women 18-54 who train took an older-adults
   review (doi:10.3389/fnut.2026.1919884, ? uncertain) because its ">=60 years" was wiped: the reader

@@ -76,15 +76,21 @@ def text(record: dict) -> tuple[str, str]:
     """(text, tier): abstract + review sections + tables when open; else the ladder;
     else the abstract alone. A failed fetch raises SourceError (never 'no text')."""
     abs_text = plain(record.get("abstract"))
+    not_open = record.get("open_access") == "N"
     try:
-        xml = P.fetch_xml(record.get("pmcid")) if record.get("pmcid") else None
-    except P.SourceError as e:
+        # One attempt for a not-open record (a cached copy is still read first).
+        xml = (P.fetch_xml(record["pmcid"], **({"retries": 1} if not_open else {}))
+               if record.get("pmcid") else None)
+    except P.SourceError:
         # Measured 2026-11-13 (vitamin D run): Europe PMC answers fullTextXML with a
         # permanent http 500 (not 404) for records it lists in PMC but flags
-        # isOpenAccess = N; 12 of 12 such failures. Only for that confirmed flag
-        # is the 500 read as "no open XML"; the ladder below still tries the free
-        # copies. A 5xx on any other record still raises (never "no text").
-        if not (getattr(e, "status", None) == 500 and record.get("open_access") == "N"):
+        # isOpenAccess = N; 12 of 12 such failures. 2026-11-19: the same records
+        # answered 503 or timed out instead (5 of 5), and the run wrote no report.
+        # fullTextXML serves the open-access subset only, so for a record Europe PMC
+        # flags isOpenAccess = N any failure there means "no open XML"; the ladder
+        # below still tries the free copies. A failure on any other record still
+        # raises (never "no text").
+        if not not_open:
             raise
         xml, record = None, {**record, "pmcid": None}   # the ladder must not ask again
     if xml:

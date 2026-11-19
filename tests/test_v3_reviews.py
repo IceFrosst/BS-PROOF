@@ -628,7 +628,7 @@ class Retrieval(unittest.TestCase):
         self.assertIn("meta-analysis", q)
         self.assertEqual(retrieve.plain("<h4>Background</h4>Creatine <i>is</i> safe."), "Background Creatine is safe.")
 
-    def test_http_500_is_no_text_only_for_a_confirmed_non_open_access_record(self):
+    def test_xml_failure_is_no_text_only_for_a_confirmed_non_open_access_record(self):
         # Measured 2026-11-13: Europe PMC answers 500 (not 404) for isOpenAccess = N.
         from unittest import mock
         from v3 import primitives as P
@@ -643,9 +643,16 @@ class Retrieval(unittest.TestCase):
             for other in ({**rec, "open_access": "Y"}, {**rec, "open_access": None}):
                 with self.assertRaises(P.SourceError):
                     retrieve.text(other)
-        with mock.patch.object(P, "fetch_xml", side_effect=P.SourceError("http 503", status=503)):
-            with self.assertRaises(P.SourceError):
-                retrieve.text(rec)
+        # 2026-11-19: the same records answered 503 / timed out (5 of 5): for a record
+        # flagged not open access any XML failure is "no open XML", after one attempt.
+        for err in (P.SourceError("http 503 for PMC5820727", status=503),
+                    P.SourceError("fulltext transport error for PMC6745813: The read operation timed out")):
+            with mock.patch.object(P, "fetch_xml", side_effect=err) as fx, \
+                    mock.patch.object(P, "best_text", return_value=("", "abstract_only")):
+                self.assertEqual(retrieve.text(rec)[1], "abstract_only")
+                self.assertEqual(fx.call_args.kwargs, {"retries": 1})
+                with self.assertRaises(P.SourceError):
+                    retrieve.text({**rec, "open_access": "Y"})
 
 
 class CallBudget(unittest.TestCase):
