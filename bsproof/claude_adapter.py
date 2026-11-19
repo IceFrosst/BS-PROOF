@@ -1463,6 +1463,12 @@ def call(agent: str, payload: dict, timeout: int | None = None, retries: int = 2
         toks = _envelope_tokens(proc.stdout)
         if result is None:
             last_err = "schema violation / unparseable envelope"
+            env = _result_envelope(proc.stdout)
+            if env and env.get("is_error") and isinstance(env.get("result"), str):
+                # An API error can arrive with exit 0 (2026-11-19: "Unable to connect to
+                # API", subtype success, is_error true): keep its text so the caller
+                # can tell a lost connection from a bad answer (v3_extract.agents).
+                last_err += f": {env['result'].strip()[:300]}"
             failure = {**_failure_shape(proc.stdout, schema),
                        "raw_saved": _save_failure(agent, k, attempt, proc.stdout)}
             USAGE.finish_attempt(

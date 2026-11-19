@@ -10,6 +10,23 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-19: vitamin D v3.3 run wrote no report (network outage); a lost connection now pauses
+
+- The run (started 2026-11-19 ~00:00) waited out two usage limits correctly (resets 07:50 and 13:00).
+  At 09:57-10:00 the model API was unreachable for about 3 minutes ("Unable to connect to API:
+  Self-signed certificate detected", a network-side TLS problem, not the code). Each call's 3 quick
+  retries were spent within seconds: 14 reader calls (V3F + V3FR) on 7 reviews failed. The run then
+  finished at 13:45 and, as designed, wrote no report because reviews had failed calls.
+- Fix: `v3_extract.agents.ConnectionLost`; `run._with_quota` pauses `SP_NETWORK_WAIT_S` (5 min) and
+  retries the same review, within the 24 h total wait. The adapter keeps an API error's text when it
+  arrives with exit 0. 12 schema failures in the same run (an answer as a string under
+  "StructuredOutput", an invented `nutrient_status_quote` field, a `$PARAMETER_NAME` key) all
+  succeeded on retry; not changed.
+- Every other call is cached: the re-run makes only the 14 failed calls.
+- Gates: invariants, selftest, pytest 415 passed.
+
+---
+
 ## 2026-11-17: creatine v3 re-run (`reports/v3/20261114_163639`); mean age (V3F/V3FR v3.3)
 
 - Creatine with V3F/V3FR v3.2 (designs): 36 reviews read (26 full text), 198 results kept, 94 refused,

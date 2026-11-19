@@ -613,3 +613,41 @@ class CallBudget(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConnectionLostWaits(unittest.TestCase):
+    """2026-11-19 vitamin D run: a ~3 min network outage failed 14 reader calls in
+    seconds and the run wrote no report. A lost connection now pauses and retries."""
+    MSG = ("API Error: Unable to connect to API: Self-signed certificate detected "
+           "(DEPTH_ZERO_SELF_SIGNED_CERT)")
+
+    def setUp(self):
+        from v3_extract import agents, run
+        self.agents, self.run = agents, run
+        self.agents.FAILURES.clear()
+        self.run._WAITED = 0
+
+    def test_unreachable_api_raises_connection_lost(self):
+        with self.assertRaises(self.agents.ConnectionLost):
+            self.agents._call(lambda a, p: (None, {"error": self.MSG}), "V3F", {})
+        self.assertFalse(self.agents.connection_signal("readers disagree on k"))
+
+    def test_step_is_retried_after_a_wait(self):
+        calls, waits = [], []
+
+        def step():
+            calls.append(1)
+            if len(calls) < 3:
+                return self.agents._call(lambda a, p: (None, {"error": self.MSG}), "V3F", {})
+            return "done"
+        self.assertEqual(self.run._with_quota(step, sleep=waits.append), "done")
+        self.assertEqual(waits, [self.run.NETWORK_WAIT_S] * 2)
+        self.assertEqual(self.agents.FAILURES, [])     # waited-out failures are not counted
+
+    def test_gives_up_after_the_total_wait(self):
+        from bsproof.worker_quota import QUOTA_MAX_WAIT_S
+        self.run._WAITED = QUOTA_MAX_WAIT_S
+        with self.assertRaises(SystemExit):
+            self.run._with_quota(
+                lambda: self.agents._call(lambda a, p: (None, {"error": self.MSG}), "V3F", {}),
+                sleep=lambda s: None)

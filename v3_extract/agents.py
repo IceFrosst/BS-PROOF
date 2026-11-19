@@ -12,6 +12,23 @@ class UsageLimit(RuntimeError):
     recording every remaining review as failed (v2 measured this 2026-08-10: 364 of 906 calls)."""
 
 
+class ConnectionLost(RuntimeError):
+    """The model API could not be reached. Measured 2026-11-19 (vitamin D run): the
+    network failed for about 3 minutes ("Unable to connect to API: Self-signed
+    certificate detected"); the adapter's 3 quick retries were spent within seconds,
+    14 reader calls on 7 reviews failed and the run wrote no report. Like a usage
+    limit, the run must pause and retry the same step, not mark reviews as failed."""
+
+
+_CONNECTION_STRINGS = ("unable to connect to api", "connection error", "econnreset",
+                       "econnrefused", "etimedout", "enotfound", "network is unreachable")
+
+
+def connection_signal(err) -> bool:
+    e = str(err or "").lower()
+    return any(s in e for s in _CONNECTION_STRINGS)
+
+
 FAILURES: list[dict] = []   # every failed call of this process: agent, error
 
 
@@ -23,6 +40,8 @@ def _call(call, agent: str, payload: dict):
         from bsproof.worker_quota import _quota_signal
         if _quota_signal(err):
             raise UsageLimit(str(err)[:300])
+        if connection_signal(err):
+            raise ConnectionLost(str(err)[:300])
     return res
 
 

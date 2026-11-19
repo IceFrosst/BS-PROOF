@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import asdict
 from datetime import date, datetime, timezone
@@ -28,23 +29,33 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "reports" / "v3"
 
 
-def _with_quota(step):
+# Between retries after the model API could not be reached (agents.ConnectionLost);
+# the waits count toward QUOTA_MAX_WAIT_S. Operational, not a grading constant.
+NETWORK_WAIT_S = int(os.environ.get("SP_NETWORK_WAIT_S", "300"))
+
+
+def _with_quota(step, sleep=None):
     """Run one step (a screen, a review); on a usage limit wait and probe, as v2 does
-    (bsproof.worker_quota: QUOTA_WAIT_S between probes, QUOTA_MAX_WAIT_S in total)."""
+    (bsproof.worker_quota: QUOTA_WAIT_S between probes, QUOTA_MAX_WAIT_S in total).
+    A lost connection to the model API waits NETWORK_WAIT_S and retries the same way.
+    Calls that finished before the pause are cached, so a retried step repeats none."""
     import time
     from bsproof.worker_quota import QUOTA_MAX_WAIT_S, QUOTA_WAIT_S
+    sleep = sleep or time.sleep
     global _WAITED
     while True:
         try:
             return step()
-        except agents.UsageLimit as e:
-            if _WAITED + QUOTA_WAIT_S > QUOTA_MAX_WAIT_S:
-                raise SystemExit(f"usage limit still hit after {_WAITED // 60} min of waiting: {e}. "
+        except (agents.UsageLimit, agents.ConnectionLost) as e:
+            what, wait = (("usage limit hit", QUOTA_WAIT_S) if isinstance(e, agents.UsageLimit)
+                          else ("model API unreachable", NETWORK_WAIT_S))
+            if _WAITED + wait > QUOTA_MAX_WAIT_S:
+                raise SystemExit(f"{what} after {_WAITED // 60} min of waiting: {e}. "
                                  f"Re-run later; every finished call is cached.")
-            print(f"  usage limit hit ({e}); waiting {QUOTA_WAIT_S // 60} min, then retrying the same step")
+            print(f"  {what} ({e}); waiting {wait // 60} min, then retrying the same step")
             agents.FAILURES.pop()
-            time.sleep(QUOTA_WAIT_S)
-            _WAITED += QUOTA_WAIT_S
+            sleep(wait)
+            _WAITED += wait
 
 
 _WAITED = 0
