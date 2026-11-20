@@ -127,6 +127,16 @@ review's printed estimate. The summary shows `RoB from` per grade (`weights`, `c
 blank) and how many tables were read and used. A table call that still fails after the
 retry rounds makes the report `partial`.
 
+**v3 newer trials (M4 stage 4, docs/V3.md §12).** Then the run searches Europe PMC for
+randomised trials published after each outcome's index-review search date, screens them
+(V3TS + V3TSR), reads the included ones (V3TF + V3TFR for per-arm numbers; on full text,
+V3RB + V3RBR for the RoB 2 signalling questions) and grades again. Each node's grade shows
+`Newer trials`: re-pooled with the review's own per-trial table, or "k not incorporated
+(direction)" when the review prints no usable table; an `OVERRIDE` (a large low-risk trial
+contradicting the review) sets status `human_review`. `--no-trials` skips the phase;
+`--demo` screens 10 and reads 3. Expect about 2 screening calls per trial found and 4
+reading calls per trial read (creatine found 30, vitamin D 360, dry run 2026-11-20).
+
 The `fontTools is required to fully parse the encoding...` lines come from pypdf
 reading PDF fonts; install `fonttools` (`requirements.txt`) to silence them. They
 did not change the extracted text (measured on 6 PDFs).
@@ -157,7 +167,7 @@ biases the result.
 | `SP_FIGURE_READER` | `1` | the figure route: S5F and S5FR read the figure of each claim whose text gives no effect (PMC articles; about 2 calls per such claim); `0` turns it off |
 | `SP_MODEL_A/B/C/R`, `SP_EFFORT_A/B/C/R` | `claude_adapter.TIER_MODEL` / `TIER_EFFORT` | Model and effort per tier (pinned full ids) |
 | `SP_MAX_CONCURRENCY` | `40` | Parallel model calls |
-| `SP_MAX_BUDGET_USD` | `0.50` | Per-call ceiling the CLI enforces (the v3 review readers V3F/V3FR/V3A and the per-trial table readers V3P/V3PR get at least $3, `claude_adapter.AGENT_MAX_BUDGET_USD`); they also get a 600 s call timeout instead of 180 s, `AGENT_TIMEOUT_S`) |
+| `SP_MAX_BUDGET_USD` | `0.50` | Per-call ceiling the CLI enforces (the v3 review readers V3F/V3FR/V3A and the per-trial table readers V3P/V3PR and the trial readers V3TF/V3TFR/V3RB/V3RBR get at least $3, `claude_adapter.AGENT_MAX_BUDGET_USD`); they also get a 600 s call timeout instead of 180 s, `AGENT_TIMEOUT_S`) |
 | `SP_QUOTA_WAIT_S` / `SP_QUOTA_MAX_WAIT_S` | 15 min / 24 h | Pause-and-probe on a usage limit |
 | `SP_RETRY_WAIT_S` / `SP_RETRY_ROUNDS` | 5 min / 2 | v3 runs: reviews whose text fetch or model call failed are read again after this pause; still failing, the report is written with status `partial` and the errors listed |
 | `SP_NETWORK_WAIT_S` | 5 min | v3 runs: pause and retry the same review when the model API cannot be reached (counts toward `SP_QUOTA_MAX_WAIT_S`) |

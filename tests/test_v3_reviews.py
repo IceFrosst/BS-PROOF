@@ -298,10 +298,16 @@ class SignedOutcomes(unittest.TestCase):
         p.write_text(json.dumps(d))
         self.patch = mock.patch.object(vocab, "VOCAB_DIR", self.tmp)
         self.patch.start()
+        # No test reaches Europe PMC: the newer-trial search finds nothing unless a test
+        # patches it (tests/test_v3_trial_layer.py).
+        from v3_extract import trials as trials_src
+        self.no_trials = mock.patch.object(trials_src, "discover", return_value=[])
+        self.no_trials.start()
         rules.clear_cache()
 
     def tearDown(self):
         self.patch.stop()
+        self.no_trials.stop()
         rules.clear_cache()
 
 

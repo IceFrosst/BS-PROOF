@@ -1,0 +1,6 @@
+{"type":"object","required":["include","reason","outcome_ids","evidence_span"],"additionalProperties":false,
+"properties":{
+"include":{"type":["boolean","null"]},
+"reason":{"type":"string","enum":["rct_of_ingredient","not_randomised","not_this_ingredient_alone","no_control_without_ingredient","not_oral_supplementation","not_humans","not_a_trial_report","no_listed_outcome","other"]},
+"outcome_ids":{"type":"array","items":{"type":"string"}},
+"evidence_span":{"type":["string","null"]}}}

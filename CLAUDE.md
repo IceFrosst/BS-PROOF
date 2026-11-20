@@ -230,7 +230,9 @@ v3/         evidence method v3 (docs/V3.md), deterministic; reaches v2 ONLY via
   grade.py                       certainty x magnitude -> letter record (V3 §10)
   reviews.py                     review facts -> verified, reconciled -> grades per node (V3 §11)
   rob2.py effects.py trials.py   RoB 2 decision trees; a trial's effect; the trial layer (V3 §12)
-v3_extract/ v3 model side: retrieve.py (reviews), agents.py (V3S/V3SR, V3F/V3FR, V3A), run.py
+  trial_read.py                  a newer trial's two readings -> verified, reconciled records
+v3_extract/ v3 model side: retrieve.py (reviews), trials.py (newer trials), agents.py (V3S/V3SR,
+            V3F/V3FR, V3A, V3P/V3PR, V3TS/V3TSR, V3TF/V3TFR, V3RB/V3RBR), run.py
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
 app/        Next.js routes: /scan (product), /api/scan, /methodology, / (waitlist)
@@ -339,8 +341,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    are done (V3 §8-9): rules signed in `vocab/v3/` (`python3 -m v3.vocab`),
    expected grades in `tests/v3_goldens/`; M2 (the grader, `v3/grade.py`)
    is built; M3 (review extraction, `v3_extract/`) has run on creatine and
-   vitamin D. M4 (the trial layer, V3 §12) is in progress: RoB 2 in code and
-   the deterministic half are built. In v3, reviews become the primary source but invariant 6 still
+   vitamin D. M4 (the trial layer, V3 §12) is in progress: RoB 2 in code, the
+   index reviews' table readers (found none in open text) and the newer-trial layer are built. In v3, reviews become the primary source but invariant 6 still
    holds in spirit: a review is never pooled as a trial or with another review.
 1. The 2026-10-15 simplification is complete and merged into `Jans_attempt`
    (`docs/history/project-log.md`, 2026-10-15 entries).

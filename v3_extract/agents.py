@@ -99,3 +99,32 @@ def trial_rows(text: str, tier: str, results: list[dict], call) -> dict:
     a = _call(call, "V3P", payload)
     b = _call(call, "V3PR", payload)
     return {"first": a, "second": b, "truncated": cut}
+
+
+# ------------------------------------------------------- newer trials (M4 stage 4)
+
+def trial_screen(record: dict, ingredient: str, outcomes: list[dict], call) -> dict:
+    """Two models; excluded only when BOTH say false (as screen())."""
+    payload = {"ingredient": ingredient, "title": record.get("title"),
+               "abstract": record.get("abstract_plain"), "outcomes": outcomes}
+    a = _call(call, "V3TS", payload)
+    b = _call(call, "V3TSR", payload)
+    votes = [x.get("include") if x else None for x in (a, b)]
+    return {"include": not (votes[0] is False and votes[1] is False), "votes": votes,
+            "disagree": votes[0] != votes[1],
+            "reasons": [x.get("reason") if x else "call failed" for x in (a, b)],
+            "outcome_ids": sorted(set((a or {}).get("outcome_ids", [])) | set((b or {}).get("outcome_ids", []))),
+            "failed": a is None or b is None}
+
+
+def trial_facts(text: str, tier: str, ingredient: str, outcomes: list[dict], call) -> dict:
+    body, cut = _text_payload(text, tier)
+    payload = {"ingredient": ingredient, "outcomes": outcomes, "text_tier": tier, "text": body}
+    return {"first": _call(call, "V3TF", payload), "second": _call(call, "V3TFR", payload), "truncated": cut}
+
+
+def trial_rob(text: str, outcome_ids: list[str], call) -> dict:
+    """RoB 2 signalling answers, two readers (full text only; the caller decides)."""
+    body, cut = _text_payload(text, "full_text")
+    payload = {"text": body, "outcome_ids": sorted(outcome_ids)}
+    return {"first": _call(call, "V3RB", payload), "second": _call(call, "V3RBR", payload), "truncated": cut}

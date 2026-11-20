@@ -1,0 +1,148 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "trial",
+  "outcomes"
+ ],
+ "properties": {
+  "trial": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "q",
+     "answer",
+     "quote"
+    ],
+    "properties": {
+     "q": {
+      "type": "string",
+      "enum": [
+       "1.1",
+       "1.2",
+       "1.3",
+       "2.1",
+       "2.2",
+       "2.3",
+       "2.4",
+       "2.5",
+       "2.6",
+       "2.7",
+       "3.1",
+       "3.2",
+       "3.3",
+       "3.4",
+       "4.1",
+       "4.2",
+       "4.3",
+       "4.4",
+       "4.5",
+       "5.1",
+       "5.2",
+       "5.3"
+      ]
+     },
+     "answer": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "Y",
+       "PY",
+       "PN",
+       "N",
+       "NI",
+       null
+      ]
+     },
+     "quote": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "outcomes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "outcome_id",
+     "answers"
+    ],
+    "properties": {
+     "outcome_id": {
+      "type": "string"
+     },
+     "answers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "q",
+        "answer",
+        "quote"
+       ],
+       "properties": {
+        "q": {
+         "type": "string",
+         "enum": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5",
+          "2.6",
+          "2.7",
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.5",
+          "5.1",
+          "5.2",
+          "5.3"
+         ]
+        },
+        "answer": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "enum": [
+          "Y",
+          "PY",
+          "PN",
+          "N",
+          "NI",
+          null
+         ]
+        },
+        "quote": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

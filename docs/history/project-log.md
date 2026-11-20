@@ -10,7 +10,7 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
-## 2026-11-20: v3 M4 stage 2 measured: no open index review prints per-trial data
+## 2026-11-20: v3 M4 stage 2 measured (no per-trial data in open review text); stage 4 built
 
 - Runs: creatine `20261119_205000` and vitamin D `20261119_235308`, with no errors. They are cache-only except V3P/V3PR.
 - Per-trial tables: 9 index reviews read (5 creatine, 4 vitamin D), 0 used. V3P and V3PR both answered
@@ -23,7 +23,16 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   - creatine strength in older adults goes C → D;
   - vitamin D fracture_any (deficient; older replete) is now complete.
 - Stage 3 stop condition hit (founder 2026-11-19: fewer than 3 usable open reviews, so stop and report).
-  The gold set cannot come from these reviews' open text. Waiting on the founder.
+  The gold set cannot come from these reviews' open text.
+- Founder: build stage 4 now; gold set from open-access newer trials checked by hand; option 2 (the review's
+  own GRADE RoB rating) as the fallback; read the figures. A look at the fetched figures: forest plots print
+  each trial's numbers as text (e.g. BMJ 2019 mortality, 50 trials with events, weights, RRs); RoB 2
+  traffic-light charts are legible.
+- Stage 4 built (not run): `v3_extract/trials.py`, `v3/trial_read.py`, V3TS/V3TSR, V3TF/V3TFR, V3RB/V3RBR,
+  `--no-trials`. Dry-run search: creatine 30 newer trials, vitamin D 360. Europe PMC answered 503 once in the
+  dry run, so a failed trial search retries and then makes the report partial. Tests: 19 new; a mutation
+  check (first reader alone for results or RoB, unchecked RoB quotes, no design check, no window) fails one
+  test each.
 
 ## 2026-11-19: v3 M4 started: RoB 2 in code, the trial layer's deterministic half
 

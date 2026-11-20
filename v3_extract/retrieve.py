@@ -72,9 +72,10 @@ def _tables_text(tables: list[dict]) -> str:
     return "\n\n".join(parts)
 
 
-def text(record: dict) -> tuple[str, str]:
-    """(text, tier): abstract + review sections + tables when open; else the ladder;
-    else the abstract alone. A failed fetch raises SourceError (never 'no text')."""
+def text(record: dict, sections: tuple[str, ...] = REVIEW_SECTIONS) -> tuple[str, str]:
+    """(text, tier): abstract + the given sections (a review's by default; a trial's,
+    v3_extract.trials.TRIAL_SECTIONS) + tables when open; else the ladder; else the
+    abstract alone. A failed fetch raises SourceError (never 'no text')."""
     abs_text = plain(record.get("abstract"))
     not_open = record.get("open_access") == "N"
     try:
@@ -95,12 +96,12 @@ def text(record: dict) -> tuple[str, str]:
         xml, record = None, {**record, "pmcid": None}   # the ladder must not ask again
     if xml:
         sec = P.sections(xml)
-        body = [f"[{k.upper()}]\n{sec[k]}" for k in REVIEW_SECTIONS if k in sec]
+        body = [f"[{k.upper()}]\n{sec[k]}" for k in sections if k in sec]
         if body:
             tables = _tables_text(P.extract_tables(xml))
             parts = [f"[ABSTRACT]\n{P.abstract(xml) or abs_text}", *body] + ([tables] if tables else [])
             return "\n\n".join(parts), "full_text"
-    body, tier = P.best_text(record, prefer=REVIEW_SECTIONS)
+    body, tier = P.best_text(record, prefer=sections)
     if tier == "full_text":
         return f"[ABSTRACT]\n{abs_text}\n\n{body}", "full_text"
     return f"[ABSTRACT]\n{abs_text}", "abstract_only"

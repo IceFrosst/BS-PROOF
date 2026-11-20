@@ -185,6 +185,29 @@ def _key(r: dict):
             r.get("estimate"), r.get("ci_low"), r.get("ci_high"))
 
 
+def merge_population(p1: dict, p2: dict) -> dict:
+    """Two readers' population dicts -> one. Founder 2026-11-10: a population trait the
+    readers disagree on is unknown (not 'mixed', which would count as direct): listed in
+    "disputed", and the grade of a node that specifies it is incomplete. A trait only one
+    reader fills becomes null (not stated)."""
+    merged, disputed = dict(p1), []
+    for a in nodes.AXES + ("condition", "age_min", "age_max", "age_mean"):
+        x, y = _blank(p1.get(a)), _blank(p2.get(a))
+        if a == "condition" and x != y:
+            merged[a] = None      # free-text wording ('critically ill' vs 'critical illness')
+            continue
+        if x is not None and y is not None and x != y:
+            merged[a] = None
+            ax = "age" if a.startswith("age_") else a
+            if ax not in disputed:
+                disputed.append(ax)
+        elif x is None or y is None:
+            merged[a] = None
+    if disputed:
+        merged["disputed"] = disputed
+    return merged
+
+
 def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[tuple[dict, str]]]:
     """Keep a result only when both readers printed the same numbers. A field both
     readers fill with DIFFERENT values refuses the result (no averaging, no 'pick one').
@@ -215,25 +238,7 @@ def reconcile(first: list[dict], second: list[dict]) -> tuple[list[dict], list[t
                 conflicts.append(f)
             elif x is None or y is None:
                 merged[f] = None
-        p1, p2 = r.get("population") or {}, other.get("population") or {}
-        disputed = []
-        for a in nodes.AXES + ("condition", "age_min", "age_max", "age_mean"):
-            x, y = _blank(p1.get(a)), _blank(p2.get(a))
-            if a == "condition" and x != y:
-                merged["population"][a] = None      # free-text wording ('critically ill' vs 'critical illness')
-                continue
-            if x is not None and y is not None and x != y:
-                # Founder 2026-11-10: a population trait the readers disagree on is
-                # unknown (not 'mixed', which would count as direct): the grade of a
-                # node that specifies it is incomplete. The result is kept.
-                merged["population"][a] = None
-                ax = "age" if a.startswith("age_") else a
-                if ax not in disputed:
-                    disputed.append(ax)
-            elif x is None or y is None:
-                merged["population"][a] = None
-        if disputed:
-            merged["population"]["disputed"] = disputed
+        merged["population"] = merge_population(r.get("population") or {}, other.get("population") or {})
         # Study designs (2026-11-13): agreeing readers keep it; one reader alone or two
         # different answers leave it unknown (start not assessed, grade incomplete).
         if r.get("designs") is None or r.get("designs") != other.get("designs"):
@@ -532,9 +537,18 @@ def _newer_trials(outcome: str, node: dict, r: dict, rv: ReviewFacts, check, new
         if t.get("outcome_id") != outcome:
             continue
         pop = {k: v for k, v in (t.get("population") or {}).items() if v}
-        if nodes.match(pop, node) not in ("same", "contains"):
+        m = nodes.match(pop, node)
+        if m in ("disjoint", "excluded"):
             continue
         if not trials.newer(t, rv.search_date, ids):
+            continue
+        if m == "unknown":
+            skipped.append((t["id"], "the readers disagree on a population trait this node specifies"))
+            continue
+        from v3 import trial_read
+        bad = trial_read.unusable(t)
+        if bad:
+            skipped.append((t["id"], bad))
             continue
         tr, why = trials.trial_effect(t, outcome, r)
         (kept.append(tr) if tr else skipped.append((t["id"], why)))
@@ -619,8 +633,9 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     if upd.override:
         rec["status"] = rules.rule("override.status")
     tinfo = {"table": None if check is None else ("used" if check.usable else check.reason),
-             "rob_source": share_src, "newer_trials": upd.mode, "incorporated": upd.incorporated,
-             "override": upd.override, "not_usable": skipped}
+             "rob_source": share_src, "newer_trials": None if new_trials is None else upd.mode,
+             "incorporated": upd.incorporated, "not_incorporated": upd.not_incorporated,
+             "direction": upd.direction, "override": upd.override, "not_usable": skipped}
     conc = [{"review": c.id, "estimate": offers[c.id].get("estimate"),
              "ci": [offers[c.id].get("ci_low"), offers[c.id].get("ci_high")],
              "effect_type": offers[c.id].get("effect_type")} for c in sel.concordance if c.id in offers]

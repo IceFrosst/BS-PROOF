@@ -134,6 +134,8 @@ class Update:
     flags: list = field(default_factory=list)
     override: list = field(default_factory=list)   # trial ids that trigger human review
     incorporated: int = 0
+    not_incorporated: int = 0
+    direction: Optional[str] = None                # + | - | mixed (benefit sign) when not incorporated
 
 
 def _direction(trials: Sequence[selection.Trial], benefit_sign: int) -> str:
@@ -158,9 +160,9 @@ def update(result: dict, check: Optional[TableCheck], new: Sequence[selection.Tr
         u.flags.append(f"{len(new)} newer trial(s) added to the review's {len(check.trials)} "
                        f"and re-pooled ({u.pool.method})")
     else:
-        u.mode = "not_incorporated"
+        u.mode, u.not_incorporated, u.direction = "not_incorporated", len(new), _direction(new, benefit_sign)
         u.flags.append(f"{len(new)} newer trial(s) not incorporated (the review prints no usable "
-                       f"per-trial table), direction {_direction(new, benefit_sign)}")
+                       f"per-trial table), direction {u.direction}")
     if u.override:
         u.flags.append(f"large-trial override: {', '.join(u.override)} contradicts the review "
                        f"(rules.json override.large_trial_share_of_review_n)")

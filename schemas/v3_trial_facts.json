@@ -1,0 +1,303 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "design",
+  "design_quote",
+  "registry_id",
+  "ingredient_alone",
+  "arms_quote",
+  "population_text",
+  "population",
+  "results"
+ ],
+ "properties": {
+  "design": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "parallel",
+    "crossover",
+    "cluster",
+    "non_randomised",
+    null
+   ]
+  },
+  "design_quote": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "registry_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "ingredient_alone": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "arms_quote": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "population_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "population": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sex",
+    "training",
+    "age_min",
+    "age_max",
+    "age_mean",
+    "age_quote",
+    "nutrient_status",
+    "health",
+    "condition"
+   ],
+   "properties": {
+    "sex": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "male",
+      "female",
+      "mixed",
+      null
+     ]
+    },
+    "training": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "resistance_training",
+      "no_resistance_training",
+      "mixed",
+      "not_applicable",
+      null
+     ]
+    },
+    "age_min": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "age_max": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "age_mean": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "age_quote": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "nutrient_status": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "deficient",
+      "replete",
+      "mixed",
+      "not_applicable",
+      null
+     ]
+    },
+    "health": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "healthy",
+      "condition",
+      "mixed",
+      null
+     ]
+    },
+    "condition": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "results": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "outcome_id",
+     "measure",
+     "primary",
+     "value_type",
+     "unit",
+     "supplement",
+     "control",
+     "quote",
+     "n_quote"
+    ],
+    "properties": {
+     "outcome_id": {
+      "type": "string"
+     },
+     "measure": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "primary": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "value_type": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "final",
+       "change",
+       null
+      ]
+     },
+     "unit": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "supplement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "mean",
+       "sd",
+       "se",
+       "n",
+       "events"
+      ],
+      "properties": {
+       "mean": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "sd": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "se": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "n": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "events": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       }
+      }
+     },
+     "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "mean",
+       "sd",
+       "se",
+       "n",
+       "events"
+      ],
+      "properties": {
+       "mean": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "sd": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "se": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "n": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "events": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       }
+      }
+     },
+     "quote": {
+      "type": "string"
+     },
+     "n_quote": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ }
+}
