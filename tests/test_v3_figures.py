@@ -221,5 +221,29 @@ class FigurePhaseEndToEnd(SignedOutcomes):
         self.assertEqual({g["trials"]["rob_source"] for g in used}, {"weights"})
 
 
+    def run_with_failing_figure_list(self, open_access):
+        from tests.test_v3_reviews import TEXT
+        from v3 import primitives as P
+        from v3_extract import retrieve, run
+        out = Path(tempfile.mkdtemp())
+        rec = {**RunEndToEnd.RECORD, "pmcid": "PMC9", "open_access": open_access}
+        with mock.patch.object(retrieve, "discover", return_value=[rec]), \
+                mock.patch.object(retrieve, "text", return_value=(TEXT, "full_text")), \
+                mock.patch.object(P, "figures", side_effect=P.SourceError("http 500 for PMC9")), \
+                mock.patch.object(run, "OUT", out), mock.patch.object(run, "_sleep", lambda s: None):
+            code = run.main(["creatine", "--as-of", "2026-11-20", "--no-trials"], call=self.stub)
+        return code, json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
+
+    def test_a_not_open_record_without_figures_is_skipped_not_a_crash(self):
+        code, data = self.run_with_failing_figure_list("N")
+        self.assertEqual((code, data["status"]), (0, "draft"))
+        self.assertIn("not open access", data["tables"][0]["figures"]["skipped"])
+
+    def test_a_failed_figure_list_on_an_open_record_makes_the_run_partial(self):
+        code, data = self.run_with_failing_figure_list("Y")
+        self.assertEqual((code, data["status"]), (1, "partial"))
+        self.assertEqual(data["errors"][0]["kind"], "per-trial table call failed")
+
+
 if __name__ == "__main__":
     unittest.main()

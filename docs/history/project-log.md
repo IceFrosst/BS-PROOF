@@ -43,6 +43,9 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   the JSON; `out/claude_failures/V3TFR_d44efa*`). Not repaired (subagent contract). Fix: population fields at
   the top level (V3TF/V3TFR v3.1), and the figure readers' `rob` object likewise (V3PF/V3PFR v3.1, never run);
   a test now refuses a top-level object in any Opus-tier v3 schema.
+- Vitamin D run crashed in the figure step: PMC11534935 (doi:10.1007/s11606-024-08933-1, Europe PMC
+  isOpenAccess = N) answered http 500 to the figure list. Fix: the text fetch's rule (not open -> no figures;
+  otherwise a failed read: retry rounds, then partial). Two tests.
 
 ## 2026-11-19: v3 M4 started: RoB 2 in code, the trial layer's deterministic half
 

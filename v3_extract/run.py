@@ -189,12 +189,25 @@ def read_figures(rv: RV.ReviewFacts, results: list, wanted: list, call) -> dict:
     """The index review's forest plots and RoB figure (V3PF + V3PFR) for the results whose
     text gave no per-trial rows (v3.figure_read); adds the rows to rv.trial_rows."""
     from v3 import figure_read as FR
-    pmcid = (RECORDS.get(rv.id) or {}).get("pmcid")
+    record = RECORDS.get(rv.id) or {}
+    pmcid = record.get("pmcid")
     log = {"figures_sent": 0, "failed": [], "results": []}
     if not pmcid:
         log["skipped"] = "no PMC id (no open figures)"
         return log
-    figs = [f for f in P.figures(pmcid) if FIGURE_CAPTION.search(f["caption"]) and not FIGURE_NOT.search(f["caption"])]
+    try:
+        listed = P.figures(pmcid)
+    except P.SourceError as e:
+        # Measured 2026-11-20 (vitamin D run): PMC11534935 (doi:10.1007/s11606-024-08933-1,
+        # Europe PMC isOpenAccess = N) answered http 500 to the figure list and the run
+        # crashed. As in retrieve.text: for a not-open record any failure means no open
+        # XML; for any other record it is a failed read (retry rounds, then partial).
+        if record.get("open_access") == "N":
+            log["skipped"] = "Europe PMC flags it not open access: no open figures"
+        else:
+            log["failed"] = [f"figure list fetch ({str(e)[:120]})"]
+        return log
+    figs = [f for f in listed if FIGURE_CAPTION.search(f["caption"]) and not FIGURE_NOT.search(f["caption"])]
     log["figures_found"] = len(figs)
     sent, images = [], []
     for f in figs[:MAX_FIGURES]:
