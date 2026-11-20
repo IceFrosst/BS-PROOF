@@ -78,6 +78,13 @@ def _rob_key(label: str, year) -> tuple:
     return (words[0] if words else "", y, m.group(2) if m else "")
 
 
+def rob_reading(answer: Optional[dict]) -> Optional[dict]:
+    """V3PF v3.1 puts the RoB figure's fields at the top level (rob_figure_index, ...)."""
+    if not answer:
+        return None
+    return {k: answer.get("rob_" + k) for k in ("figure_index", "tool", "has_overall", "trials")}
+
+
 def reconcile_rob(first: Optional[dict], second: Optional[dict]) -> tuple[dict, list]:
     """(trial key -> overall, notes). Only figures that print an overall judgement, read
     the same by both readers; a trial listed twice or read differently is unknown."""

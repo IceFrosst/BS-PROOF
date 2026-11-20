@@ -36,15 +36,15 @@ effect, ci_low, ci_high   the trial's effect and 95% CI as printed on its line.
 weight_percent  its weight (%), as printed.
 not_estimable   true when the line says "Not estimable", else false.
 
-rob: the review's risk-of-bias figure (a "traffic-light" plot or table of
-judgements per trial), if one is among the images, else figure_index null and
-trials [].
-figure_index    its index in `figures`.
-tool            rob2, rob1 (the older Cochrane tool: low / unclear / high per
+rob_*: top-level fields for the review's risk-of-bias figure (a "traffic-light"
+plot or table of judgements per trial), if one is among the images, else
+rob_figure_index null, rob_has_overall false and rob_trials [].
+rob_figure_index its index in `figures`.
+rob_tool        rob2, rob1 (the older Cochrane tool: low / unclear / high per
                 domain), robust_rct, or other.
-has_overall     true only when the figure prints an OVERALL judgement per trial
+rob_has_overall true only when the figure prints an OVERALL judgement per trial
                 (an "Overall" column or row).
-trials          one entry per trial in the figure, in the printed order:
+rob_trials      one entry per trial in the figure, in the printed order:
   trial         its label as printed.
   year          the year in the label, as a number, else null.
   overall       the OVERALL judgement printed for it: low, some_concerns

@@ -211,7 +211,7 @@ def read_figures(rv: RV.ReviewFacts, results: list, wanted: list, call) -> dict:
     log["failed"] = [n for n, x in (("V3PF", got["first"]), ("V3PFR", got["second"])) if x is None]
     if log["failed"]:
         return log
-    rob, rnotes = FR.reconcile_rob(got["first"].get("rob"), got["second"].get("rob"))
+    rob, rnotes = FR.reconcile_rob(FR.rob_reading(got["first"]), FR.rob_reading(got["second"]))
     log["rob_trials"], log["rob_notes"] = len(rob), rnotes
     e1 = {e.get("result_id"): e for e in got["first"].get("results", [])}
     e2 = {e.get("result_id"): e for e in got["second"].get("results", [])}

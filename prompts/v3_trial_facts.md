@@ -19,7 +19,8 @@ ingredient_alone true when the only planned difference between the supplement
                 ingredient the control arm does not; null if unclear.
 arms_quote      the words that describe the supplement and control arms, verbatim.
 population_text who was randomised, as described.
-population      each axis only when the text states it for the participants:
+Population: top-level fields (not one object), each only when the text states
+it for the participants:
                 sex (male, female, mixed); training: resistance_training when the
                 trial's intervention includes a resistance-training programme for
                 both arms, no_resistance_training when it includes no exercise
@@ -27,7 +28,7 @@ population      each axis only when the text states it for the participants:
                 nutrient_status (deficient / replete by the trial's own
                 definition or its baseline levels as stated); health (healthy;
                 condition = a disease population, name it in `condition`).
-                age: copy the inclusion age range or the printed age range into
+                age_min, age_max, age_mean, age_quote: copy the inclusion age range or the printed age range into
                 age_min / age_max (years) and the words that print it into
                 age_quote, verbatim; when no range is printed but a mean age is,
                 put it in age_mean (age_min, age_max null). Never infer from

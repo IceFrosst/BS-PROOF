@@ -3,7 +3,10 @@
  "additionalProperties": false,
  "required": [
   "results",
-  "rob"
+  "rob_figure_index",
+  "rob_tool",
+  "rob_has_overall",
+  "rob_trials"
  ],
  "properties": {
   "results": {
@@ -174,71 +177,59 @@
     }
    }
   },
-  "rob": {
-   "type": "object",
-   "additionalProperties": false,
-   "required": [
-    "figure_index",
-    "tool",
-    "has_overall",
-    "trials"
+  "rob_figure_index": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "rob_tool": {
+   "type": [
+    "string",
+    "null"
    ],
-   "properties": {
-    "figure_index": {
-     "type": [
-      "integer",
-      "null"
-     ]
-    },
-    "tool": {
-     "type": [
-      "string",
-      "null"
-     ],
-     "enum": [
-      "rob2",
-      "rob1",
-      "robust_rct",
-      "other",
-      null
-     ]
-    },
-    "has_overall": {
-     "type": "boolean"
-    },
-    "trials": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-       "trial",
-       "year",
-       "overall"
+   "enum": [
+    "rob2",
+    "rob1",
+    "robust_rct",
+    "other",
+    null
+   ]
+  },
+  "rob_has_overall": {
+   "type": "boolean"
+  },
+  "rob_trials": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "trial",
+     "year",
+     "overall"
+    ],
+    "properties": {
+     "trial": {
+      "type": "string"
+     },
+     "year": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "overall": {
+      "type": [
+       "string",
+       "null"
       ],
-      "properties": {
-       "trial": {
-        "type": "string"
-       },
-       "year": {
-        "type": [
-         "integer",
-         "null"
-        ]
-       },
-       "overall": {
-        "type": [
-         "string",
-         "null"
-        ],
-        "enum": [
-         "low",
-         "some_concerns",
-         "high",
-         null
-        ]
-       }
-      }
+      "enum": [
+       "low",
+       "some_concerns",
+       "high",
+       null
+      ]
      }
     }
    }

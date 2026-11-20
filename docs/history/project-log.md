@@ -38,6 +38,11 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   V3P/V3PR v3.1 also copy the review's own GRADE RoB call; `certainty.rob.review_grade_fallback` signed
   (founder). Dry run: 7 of 9 index reviews have figures to read. Tests: 19 new; mutation check: 6 mutants,
   each fails a test (one survived the first pass, a misread-weights test was added).
+- Founder's creatine `--demo`: 1 failed call, V3TFR `max_turns` on 3 of 3 attempts (ISRCTN83081058). Opus
+  broke its tool call at the nested top-level `population` object (`<parameter name="sex">mixed, ...` inside
+  the JSON; `out/claude_failures/V3TFR_d44efa*`). Not repaired (subagent contract). Fix: population fields at
+  the top level (V3TF/V3TFR v3.1), and the figure readers' `rob` object likewise (V3PF/V3PFR v3.1, never run);
+  a test now refuses a top-level object in any Opus-tier v3 schema.
 
 ## 2026-11-19: v3 M4 started: RoB 2 in code, the trial layer's deterministic half
 

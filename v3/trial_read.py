@@ -20,6 +20,10 @@ from v3 import rob2
 from v3 import reviews as RV
 
 ARM_NUMBERS = ("mean", "sd", "se", "events")
+# V3TF v3.1: the population fields sit at the top level of the answer (the review schema's
+# population object, flattened; a nested top-level object broke Opus's tool call).
+POPULATION_FIELDS = ("sex", "training", "age_min", "age_max", "age_mean", "age_quote",
+                     "nutrient_status", "health", "condition")
 # Explicit designs the update re-pool does not take: a crossover's arms are the same
 # people (a parallel-arm variance would count them twice), a cluster trial needs its
 # design effect, a non-randomised study is not a trial. Unstated stays usable
@@ -159,7 +163,7 @@ def trial_records(record: dict, facts_first: dict, facts_second: dict, text: str
                   outcomes=None) -> tuple[list, dict]:
     """One reconciled record per outcome for v3.reviews.grade_node(new_trials=...), and
     a log. `record`: the Europe PMC record (id, published, first_author, year)."""
-    pop1, pop2 = [RV.check_age({"population": f.get("population") or {}}, text)
+    pop1, pop2 = [RV.check_age({"population": {k: f.get(k) for k in POPULATION_FIELDS}}, text)
                   for f in (facts_first, facts_second)]
     population = RV.merge_population(pop1[0]["population"], pop2[0]["population"])
     design = _agree(facts_first.get("design"), facts_second.get("design"))

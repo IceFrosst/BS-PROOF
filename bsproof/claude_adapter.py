@@ -433,11 +433,16 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         # judgement per result (founder: fallback when RoB is unknown)
                                         "V3P": "v3.1", "V3PR": "v3.1",
                                         # M4 (2026-11-20): the index review's forest plots and RoB figure
-                                        "V3PF": "v3.0", "V3PFR": "v3.0",
+                                        # v3.1 (2026-11-20): rob_* at the top level, not one object
+                                        "V3PF": "v3.1", "V3PFR": "v3.1",
                                         # M4 stage 4 (docs/V3.md §12): newer trials -- screen,
                                         # facts (per-arm numbers), RoB 2 signalling answers
                                         "V3TS": "v3.0", "V3TSR": "v3.0",
-                                        "V3TF": "v3.0", "V3TFR": "v3.0",
+                                        # V3TF v3.1 (2026-11-20, creatine demo): population fields at the
+                                        # top level. Opus broke its tool call at the nested top-level
+                                        # `population` object on 3 of 3 attempts ('<parameter name="sex">'
+                                        # inside the JSON, error_max_turns; out/claude_failures/V3TFR_d44efa*)
+                                        "V3TF": "v3.1", "V3TFR": "v3.1",
                                         "V3RB": "v3.0", "V3RBR": "v3.0"}
 
 

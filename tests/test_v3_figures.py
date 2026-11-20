@@ -194,7 +194,8 @@ class FigurePhaseEndToEnd(SignedOutcomes):
         if agent in ("V3PF", "V3PFR"):
             assert images and len(images) == len(payload["figures"]) == 2
             ids = [r["result_id"] for r in payload["results"] if r["estimate"] == 0.68]
-            return {"results": [fig_entry(i) for i in ids], "rob": copy.deepcopy(ROB_FIG)}, {}
+            return {"results": [fig_entry(i) for i in ids],
+                    **{"rob_" + k: copy.deepcopy(v) for k, v in ROB_FIG.items()}}, {}
         return RunEndToEnd.stub_call(self, agent, payload)
 
     def test_forest_plot_rows_give_the_rob_weight_share(self):

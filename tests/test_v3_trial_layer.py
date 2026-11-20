@@ -33,7 +33,7 @@ POP = {"sex": "male", "training": "resistance_training", "age_min": 20, "age_max
        "age_quote": "aged 20-30 years", "nutrient_status": None, "health": "healthy", "condition": None}
 FACTS = {"design": "parallel", "design_quote": "parallel-group trial", "registry_id": "NCT01234567",
          "ingredient_alone": True, "arms_quote": "creatine or placebo", "population_text": "trained men",
-         "population": POP, "results": [LBM]}
+         **POP, "results": [LBM]}
 
 
 def ans(q, a, quote=None):
@@ -145,7 +145,7 @@ class TrialsIntoGrades(SignedOutcomes):
 
     def test_trials_outside_the_node_or_unusable_are_not_counted(self):
         women = copy.deepcopy(FACTS)
-        women["population"]["sex"] = "female"
+        women["sex"] = "female"
         g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [self.review()], date(2026, 11, 20),
                           self.records(women))
         self.assertEqual(g.trials["newer_trials"], "none")
@@ -236,6 +236,21 @@ class TrialPhaseEndToEnd(SignedOutcomes):
         data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
         self.assertEqual((data["status"], data["errors"][0]["kind"]), ("partial", "trial search failed"))
         self.assertTrue(any("trial layer not run" in n for g in data["grades"] for n in g["notes"]))
+
+
+class SchemaShape(unittest.TestCase):
+    def test_no_v3_reader_on_opus_has_a_top_level_object(self):
+        # Measured 2026-11-20 (creatine demo): V3TFR (Opus) broke its tool call at the
+        # nested top-level `population` object on 3 of 3 attempts ('<parameter name="sex">'
+        # inside the JSON -> error_max_turns). Objects inside array items work (V3F).
+        from bsproof import claude_adapter as A
+        for agent, (tier, schema_f, _) in A.AGENTS.items():
+            if not agent.startswith("V3") or tier != "R":
+                continue
+            props = json.loads((A.SCHEMAS / schema_f).read_text())["properties"]
+            nested = [k for k, v in props.items() if "object" in (v.get("type") if isinstance(v.get("type"), list)
+                                                                   else [v.get("type")])]
+            self.assertEqual(nested, [], f"{agent}: top-level object field(s) {nested}")
 
 
 if __name__ == "__main__":
