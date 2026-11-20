@@ -10,6 +10,21 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-20: v3 M4 stage 2 measured: no open index review prints per-trial data
+
+- Runs: creatine `20261119_205000` and vitamin D `20261119_235308`, with no errors. They are cache-only except V3P/V3PR.
+- Per-trial tables: 9 index reviews read (5 creatine, 4 vitamin D), 0 used. V3P and V3PR both answered
+  `table_found: false` for all 20 results.
+- Checked by hand against the re-fetched texts (22 tables in all), and the readers were right:
+  - the per-trial effects are only in forest plots, which are images;
+  - per-trial RoB 2 is only in figures;
+  - the tables hold study characteristics, subgroup results and GRADE summaries.
+- Grade changes match the offline count-fallback regrade exactly:
+  - creatine strength in older adults goes C → D;
+  - vitamin D fracture_any (deficient; older replete) is now complete.
+- Stage 3 stop condition hit (founder 2026-11-19: fewer than 3 usable open reviews, so stop and report).
+  The gold set cannot come from these reviews' open text. Waiting on the founder.
+
 ## 2026-11-19: v3 M4 started: RoB 2 in code, the trial layer's deterministic half
 
 - Re-runs after the partial-report fix: vitamin D `20261119_142557` read all 153 reviews, with no errors.
