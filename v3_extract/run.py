@@ -398,7 +398,10 @@ def run_trials(ingredient: str, grades: list, facts: list, review_ids: set, as_o
     phase = {"windows": windows, "no_search_date": undated, "found": len(found),
              "screening": [{"id": r["id"], "title": r.get("title"), "published": r.get("published"), **s}
                            for r, s in screened],
-             "reads": logs}
+             "reads": logs,
+             # the reconciled records grade_node received (population, numbers, RoB): a trial
+             # placed on no node (e.g. a patient population for healthy nodes) is visible here
+             "records": records}
     return records, phase, failed
 
 

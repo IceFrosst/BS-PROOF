@@ -195,6 +195,7 @@ class TrialPhaseEndToEnd(SignedOutcomes):
                          (1, 1, 1, 1))
         g = next(g for g in data["grades"] if (g["outcome"], g["node"]) == ("lean_body_mass", "adult_rt_male"))
         self.assertEqual(g["trials"]["newer_trials"], "not_incorporated")
+        self.assertEqual([r["outcome_id"] for r in data["trials"]["records"]], ["lean_body_mass"])
         summary = next(p for p in out.iterdir() if p.name.endswith("_summary.md")).read_text()
         self.assertIn("1 not incorporated (+)", summary)
         self.assertIn("Newer trials (after the index reviews' search dates): found 1", summary)

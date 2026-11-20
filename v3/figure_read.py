@@ -48,23 +48,43 @@ def _label(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", RV.norm(s or "")).strip()
 
 
+EFFECT = ("effect", "ci_low", "ci_high")
+
+
+def _core(a: dict, b: dict) -> tuple:
+    """The numbers a line is pooled from (v3.trials.row_trial): its effect and CI when both
+    readers copied one; else the arm numbers (means, SDs, n; or events and n). A line both
+    read as "Not estimable" is not pooled (v3.trials.check_table): only that must agree."""
+    if a.get("not_estimable") and b.get("not_estimable"):
+        return ("not_estimable",)
+    if all(a.get(f) is not None and b.get(f) is not None for f in EFFECT):
+        return EFFECT + ("not_estimable",)
+    return ROW_NUMBERS + ("not_estimable",)
+
+
 def reconcile_rows(first: list, second: list) -> tuple[Optional[list], list]:
-    """Both readers' lines, position by position: same count, same labels, same numbers.
-    Any difference drops the table (a partial table is worse than none). A weight the
-    readers disagree on becomes unknown."""
+    """Both readers' lines, position by position: same count, same labels, and the same
+    numbers the line is pooled from. Any difference there drops the table (a partial table
+    is worse than none). Another number the readers disagree on (an arm mean or SD beside a
+    printed effect, n, a weight) becomes unknown, as reconcile.counts does for a review's
+    counts. Measured 2026-11-20 (creatine memory, 36 lines): one reader copied an arm mean
+    9 as 9.1 while both copied the line's effect and CI; the whole table was dropped."""
     if len(first) != len(second):
         return None, [f"readers copied {len(first)} and {len(second)} lines"]
     rows, notes = [], []
     for i, (a, b) in enumerate(zip(first, second)):
         if _label(a.get("trial")) != _label(b.get("trial")):
             return None, [f"line {i + 1}: labels differ ({a.get('trial')!r} vs {b.get('trial')!r})"]
-        diff = [f for f in ROW_NUMBERS + ("not_estimable",) if a.get(f) != b.get(f)]
+        core = _core(a, b)
+        diff = [f for f in core if a.get(f) != b.get(f)]
         if diff:
             return None, [f"line {i + 1} {a.get('trial')!r}: readers differ on {', '.join(diff)}"]
         row = {**a, "source": "figure", "registry_id": None, "rob_overall": None}
-        if a.get("weight_percent") != b.get("weight_percent"):
-            row["weight_percent"] = None
-            notes.append(f"line {i + 1}: weight differs between readers: unknown")
+        side = [f for f in ROW_NUMBERS + ("weight_percent",) if f not in core and a.get(f) != b.get(f)]
+        for f in side:
+            row[f] = None
+        if side:
+            notes.append(f"line {i + 1}: {', '.join(side)} differ between readers: unknown")
         rows.append(row)
     return rows, notes
 
@@ -131,7 +151,7 @@ def figure_rows(result: dict, first: Optional[dict], second: Optional[dict], rob
     notes = []
     for side, e in (("first", first), ("second", second)):
         if e.get("figure_index") is None or not e.get("rows"):
-            return [], [f"{side} reader found no forest plot for this result"]
+            return [], [f"{side} reader found no forest plot with per-trial lines for this result"]
         if not total_matches(e, result):
             return [], [f"{side} reader's figure total {e.get('total_estimate')} "
                         f"[{e.get('total_ci_low')}, {e.get('total_ci_high')}] is not the result's "

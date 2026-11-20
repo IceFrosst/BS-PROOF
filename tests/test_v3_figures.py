@@ -78,6 +78,21 @@ class FigureRows(unittest.TestCase):
         self.assertEqual(rows, [])
         self.assertIn("is not the result's", notes[0])
 
+    def test_an_arm_mean_beside_a_printed_effect_becomes_unknown_not_a_refusal(self):
+        a, b = fig_rows(), fig_rows()
+        for r in a + b:
+            r.update(mean_supplement=9.0, sd_supplement=1.2)
+        b[1]["mean_supplement"] = 9.1                     # misread; the line's effect and CI agree
+        rows, notes = FR.figure_rows(RESULT, fig_entry(rows=a), fig_entry(rows=b), {})
+        self.assertEqual(len(rows), 3)
+        self.assertIsNone(rows[1]["mean_supplement"])
+        self.assertEqual(rows[1]["sd_supplement"], 1.2)
+        # a line with no effect is pooled from its arm numbers: those must agree
+        a, b = copy.deepcopy(a), copy.deepcopy(b)
+        for r in a + b:
+            r.update(effect=None, ci_low=None, ci_high=None)
+        self.assertEqual(FR.figure_rows(RESULT, fig_entry(rows=a), fig_entry(rows=b), {})[0], [])
+
     def test_a_differing_weight_becomes_unknown_not_a_refusal(self):
         other = fig_rows()
         other[0]["weight_percent"] = 33.4

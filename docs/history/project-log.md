@@ -46,6 +46,13 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 - Vitamin D run crashed in the figure step: PMC11534935 (doi:10.1007/s11606-024-08933-1, Europe PMC
   isOpenAccess = N) answered http 500 to the figure list. Fix: the text fetch's rule (not open -> no figures;
   otherwise a failed read: retry rounds, then partial). Two tests.
+- Creatine `20261120_122038` (no errors): figure tables used 0. Memory (36 forest lines, 767 px image): the
+  readers disagreed on one arm mean beside an agreed effect (now a side value: unknown, as reconcile.counts),
+  on a "Not estimable" line's n (not pooled: only the flag must agree) and on one CI bound (a real
+  disagreement: table dropped). 1800546 RoB chart: one reader read 33 overall judgements, the other none.
+  The publisher (Frontiers) serves the same figures at 1906 px, PMC at 767 px. Newer trials: 30 found, 19
+  read, 4 with agreed results; 3 are patient populations (excluded from healthy nodes, correct), 1 a
+  crossover on power (no index review). The run JSON now keeps the trial records.
 
 ## 2026-11-19: v3 M4 started: RoB 2 in code, the trial layer's deterministic half
 
