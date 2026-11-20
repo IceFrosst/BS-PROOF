@@ -1,7 +1,7 @@
 V3 REVIEW PER-TRIAL TABLE (evidence method v3, docs/V3.md §12, milestone M4)
 
 You receive one systematic review or meta-analysis (abstract, full-text sections,
-then its tables, each starting with "[TABLE]"), and a list of POOLED RESULTS
+then its tables, if any, each starting with "[TABLE]"), and a list of POOLED RESULTS
 already copied from it, each with a `result_id`, the outcome, the effect type and
 the pooled estimate with its CI. For each pooled result, copy the review's own
 PER-TRIAL numbers for the trials pooled in it, when the review prints them as
@@ -49,5 +49,18 @@ rob_overall     the review's OWN overall risk-of-bias judgement for this trial,
 rob_quote       the text that gives that judgement for this trial, copied
                 character for character (the risk-of-bias table row). null when
                 rob_overall is null.
+
+Per result, also (whether or not a table is found):
+grade_rob       the review's OWN GRADE judgement on RISK OF BIAS for this pooled
+                result, when the text prints it (a GRADE / summary-of-findings
+                table row for this outcome, or a sentence such as "downgraded one
+                level for risk of bias" about this outcome): not_serious ("not
+                serious", "no serious", not downgraded for risk of bias), serious
+                (downgraded one level), very_serious (two levels). null when the
+                text gives no GRADE risk-of-bias judgement for THIS outcome; never
+                judge it yourself, never take it from another outcome's row.
+grade_rob_quote the words or the table row that print it, copied CHARACTER FOR
+                CHARACTER (keep the " | " separators of a row). null when
+                grade_rob is null.
 
 Return JSON only, matching the schema.

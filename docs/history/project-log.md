@@ -10,7 +10,7 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
-## 2026-11-20: v3 M4 stage 2 measured (no per-trial data in open review text); stage 4 built
+## 2026-11-20: v3 M4 stage 2 measured (no per-trial data in open review text); stage 4, figures, GRADE fallback built
 
 - Runs: creatine `20261119_205000` and vitamin D `20261119_235308`, with no errors. They are cache-only except V3P/V3PR.
 - Per-trial tables: 9 index reviews read (5 creatine, 4 vitamin D), 0 used. V3P and V3PR both answered
@@ -33,6 +33,11 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   dry run, so a failed trial search retries and then makes the report partial. Tests: 19 new; a mutation
   check (first reader alone for results or RoB, unchecked RoB quotes, no design check, no window) fails one
   test each.
+- Figure route and GRADE fallback built (not run): V3PF/V3PFR read forest plots and RoB figures as images;
+  checks are the figure total = the text's estimate and CI, identical lines from both readers, and the re-pool.
+  V3P/V3PR v3.1 also copy the review's own GRADE RoB call; `certainty.rob.review_grade_fallback` signed
+  (founder). Dry run: 7 of 9 index reviews have figures to read. Tests: 19 new; mutation check: 6 mutants,
+  each fails a test (one survived the first pass, a misread-weights test was added).
 
 ## 2026-11-19: v3 M4 started: RoB 2 in code, the trial layer's deterministic half
 

@@ -32,8 +32,8 @@ def connection_signal(err) -> bool:
 FAILURES: list[dict] = []   # every failed call of this process: agent, error
 
 
-def _call(call, agent: str, payload: dict):
-    res, meta = call(agent, payload)
+def _call(call, agent: str, payload: dict, images=None):
+    res, meta = call(agent, payload, images=images) if images else call(agent, payload)
     if res is None:
         err = (meta or {}).get("error") or "no result"
         FAILURES.append({"agent": agent, "error": str(err)[:300]})
@@ -128,3 +128,13 @@ def trial_rob(text: str, outcome_ids: list[str], call) -> dict:
     body, cut = _text_payload(text, "full_text")
     payload = {"text": body, "outcome_ids": sorted(outcome_ids)}
     return {"first": _call(call, "V3RB", payload), "second": _call(call, "V3RBR", payload), "truncated": cut}
+
+
+def review_figures(results: list[dict], figures: list[dict], images: list, call) -> dict:
+    """The index review's forest plots and RoB figure (V3PF + V3PFR), images in the order
+    of `figures` ([{figure_index, caption}])."""
+    keys = ("outcome_id", "outcome_text", "measure", "effect_type", "unit", "estimate", "ci_low",
+            "ci_high", "k")
+    payload = {"figures": figures,
+               "results": [{"result_id": i, **{k: r.get(k) for k in keys}} for i, r in enumerate(results)]}
+    return {"first": _call(call, "V3PF", payload, images), "second": _call(call, "V3PFR", payload, images)}

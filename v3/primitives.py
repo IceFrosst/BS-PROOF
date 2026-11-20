@@ -34,6 +34,10 @@ ALLOWED_V2_MODULES: dict[str, str] = {
     "sources.europepmc": "Europe PMC search and record normalisation (discovery of reviews)",
     "sources.fulltext": "JATS full text, sections and tables; the open-access text ladder",
     "sources.http": "SourceError: a failed fetch raises, never reads as 'no text'",
+    # Added at M4 (docs/V3.md §12, 2026-11-20): index reviews print per-trial data only
+    # in forest plots and RoB figures. HTTP only: the figure list from JATS and the
+    # image bytes (disk-cached); v2's figure route (pipeline/figure.py) is NOT used.
+    "sources.figures": "figure captions and image bytes of an open-access PMC article",
 }
 
 from pipeline.meta_effects import (  # noqa: E402
@@ -51,13 +55,14 @@ from pipeline.dedup import canonical_id, dedup, registry_id  # noqa: E402
 from sources.europepmc import normalise, search, search_term  # noqa: E402
 from sources.fulltext import abstract, best_text, extract_tables, fetch_xml, sections  # noqa: E402
 from sources.http import SourceError  # noqa: E402
+from sources.figures import figures, image  # noqa: E402
 
 __all__ = [
     "ALLOWED_V2_MODULES",
     "EffectEstimate", "MetaAnalysisResult", "hartung_knapp_variance", "hedges_g",
     "heterogeneity_q", "i_squared", "inverse_variance_pool",
     "random_effects_meta_analysis", "reml_tau2",
-    "canonical_id", "dedup", "registry_id",
+    "canonical_id", "dedup", "registry_id", "figures", "image",
     "normalise", "search", "search_term",
     "abstract", "best_text", "extract_tables", "fetch_xml", "sections", "SourceError",
 ]

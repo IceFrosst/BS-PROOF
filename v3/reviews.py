@@ -324,6 +324,27 @@ def reconcile_trial_rows(first: list[dict], second: list[dict]) -> tuple[list[di
     return kept, notes
 
 
+GRADE_ROB_WORDS = ("serious", "bias", "downgrad")
+
+
+def reconcile_grade_rob(result: dict, first: Optional[dict], second: Optional[dict],
+                        text: str) -> tuple[Optional[dict], list[str]]:
+    """The review's own GRADE risk-of-bias judgement for one result (V3P + V3PR), kept only
+    when both readers give the same rating and each quote is in the text and speaks of it."""
+    notes, ratings = [], []
+    for side, e in (("first", first), ("second", second)):
+        rating, q = (e or {}).get("grade_rob"), (e or {}).get("grade_rob_quote")
+        if rating is None:
+            return None, notes
+        if not (q and quote_in(q, text) and any(w in norm(q) for w in GRADE_ROB_WORDS)):
+            return None, notes + [f"{side} GRADE risk-of-bias quote not in the text or not about it"]
+        ratings.append((rating, q))
+    if ratings[0][0] != ratings[1][0]:
+        return None, notes + [f"GRADE risk of bias read as {ratings[0][0]} and {ratings[1][0]}: unknown"]
+    return {"outcome_id": result.get("outcome_id"), "effect_type": result.get("effect_type"),
+            "estimate": result.get("estimate"), "rating": ratings[0][0], "quote": ratings[0][1]}, notes
+
+
 def amstar_flaws(items: Optional[dict]) -> Optional[int]:
     """Critical flaws = critical domains answered 'no'. None when any is not assessed."""
     gate = rules.rule("review.quality_gate")
@@ -384,6 +405,8 @@ class ReviewFacts:
     results: list                   # reconciled, verified result dicts
     refused: list = field(default_factory=list)
     trial_rows: list = field(default_factory=list)   # the review's own per-trial rows (M4 stage 2)
+    grade_rob: list = field(default_factory=list)    # its own GRADE RoB judgement per result:
+                                                     # {outcome_id, effect_type, estimate, rating, quote}
 
 
 @dataclass
@@ -610,13 +633,23 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     if upd.mode == "repooled":
         share = upd.pool.rob_high_weight_share
         share_src = "weights" if share is not None else None
+    review_rob = None
+    if share is None:
+        # certainty.rob.review_grade_fallback (founder 2026-11-20): the review's own GRADE call
+        review_rob = next((g["rating"] for g in rv.grade_rob
+                           if (g["outcome_id"], g["effect_type"]) == (r.get("outcome_id"), r.get("effect_type"))
+                           and math.isclose(g["estimate"], r["estimate"], abs_tol=1e-9)), None)
+        if review_rob is not None and upd.mode != "repooled":
+            share_src = "review_grade"
+        else:
+            review_rob = None
     ev = Evidence(design=design, design_disputed=bool(r.get("designs_disputed")),
                   adopted_grade=r.get("grade") if sel.adopt_grade else None,
                   k=r.get("k"), total_n=r.get("n"),   # None = not reported, never 0 trials
                   i2=None if r.get("i2_percent") is None else r["i2_percent"] / 100,
                   egger_p=r.get("egger_p"), form_rule=_form_rule(ingredient, r.get("forms") or []),
                   population_match=sel.index.node_match, review_quality_unknown=sel.quality_unknown,
-                  rob_high_weight_share=share, rob_share_source=share_src)
+                  rob_high_weight_share=share, rob_share_source=share_src, rob_review_grade=review_rob)
     inp, why = _grade_input(outcome, r, ev)
     if inp is None:
         refused.append((rv.id, why))

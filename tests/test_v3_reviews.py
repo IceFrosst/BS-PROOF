@@ -484,6 +484,9 @@ class RunEndToEnd(SignedOutcomes):
             return copy.deepcopy(FACTS), {}
         if agent == "V3A":
             return copy.deepcopy(AMSTAR_ALL_YES), {}
+        if agent in ("V3P", "V3PR"):      # M4: no per-trial table, no GRADE risk-of-bias call
+            return {"results": [{"result_id": r["result_id"], "table_found": False, "rows": [],
+                                 "grade_rob": None, "grade_rob_quote": None} for r in payload["results"]]}, {}
         raise AssertionError(agent)
 
     def test_full_run_writes_a_report_and_demo_does_not(self):

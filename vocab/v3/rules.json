@@ -706,6 +706,25 @@
       "signed_on": "2026-11-19",
       "signed_value": "worst_domain"
     },
+    "certainty.rob.review_grade_fallback": {
+      "value": {
+        "use": true,
+        "serious": -1,
+        "very_serious": -1,
+        "not_serious": 0
+      },
+      "status": "signed",
+      "source": "Founder 2026-11-20 (M4 stage 2 found no per-trial data in the open index reviews; option 2 of three: 'I agree that n2 might be best').",
+      "note": "Used only when neither per-trial weights (certainty.rob.high_risk_weight_share) nor the review's count of high-risk trials (certainty.rob.count_share_fallback) is known: the index review's OWN GRADE risk-of-bias judgement for this result, both table readers agreeing and its quote in the text. Serious -> -1; very serious -> -1 too (Claude per founder rule 2026-10-28: v3's own risk-of-bias rule never takes more than one level, so the review's word does not take two); not serious -> no change. The grade says the judgement is the review's.",
+      "signed_by": "founder (2026-11-20); levels Claude per founder rule 2026-10-28",
+      "signed_on": "2026-11-20",
+      "signed_value": {
+        "use": true,
+        "serious": -1,
+        "very_serious": -1,
+        "not_serious": 0
+      }
+    },
     "certainty.rob.count_share_fallback": {
       "value": true,
       "status": "signed",

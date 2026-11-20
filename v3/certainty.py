@@ -24,6 +24,8 @@ class Evidence:
     opposite_directions: Optional[bool] = None
     rob_high_weight_share: Optional[float] = None
     rob_share_source: Optional[str] = None       # weights | count (certainty.rob.count_share_fallback)
+    rob_review_grade: Optional[str] = None       # not_serious | serious | very_serious: the index review's
+                                                 # own GRADE RoB judgement (certainty.rob.review_grade_fallback)
     egger_p: Optional[float] = None
     funding: Optional[dict] = None               # {"small_maker_funded_share": x, "large_independent_trial": bool}
     form_rule: str = "reference"                 # reference | same_molecule | own | rule_a | rule_b | rule_c | unknown
@@ -153,7 +155,16 @@ def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
     if ev.adopted_grade is None:
         # risk of bias
         share = rules.rule("certainty.rob.high_risk_weight_share", vocab_dir)
-        if ev.rob_high_weight_share is None:
+        fb = rules.rule("certainty.rob.review_grade_fallback", vocab_dir)
+        if ev.rob_high_weight_share is None and ev.rob_review_grade in fb and fb["use"]:
+            step = fb[ev.rob_review_grade]
+            why = (f"the index review's own GRADE: risk of bias {ev.rob_review_grade.replace('_', ' ')} "
+                   "(no per-trial RoB printed in text or figures)")
+            r.notes.append(("risk of bias", why))
+            if step:
+                down -= step
+                r.changes.append(("risk of bias", step, why))
+        elif ev.rob_high_weight_share is None:
             r.not_assessed.append(("risk of bias", "per-trial RoB 2 not available"))
         else:
             what = ("of the trials (by count; no per-trial weights printed)" if ev.rob_share_source == "count"

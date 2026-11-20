@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from dataclasses import asdict
 from datetime import date, datetime, timezone
@@ -109,7 +110,14 @@ def _flag_partial(grades: list, errors: list) -> None:
                 f"partial: {len(missing)} review(s) naming this outcome not read ({', '.join(missing)})")
 
 
-TEXTS: dict = {}      # review id -> full text with its tables, for the per-trial table readers
+TEXTS: dict = {}      # review id -> full text (with its tables), for the per-trial table readers
+RECORDS: dict = {}    # review id -> its Europe PMC record (pmcid, for the figure readers)
+
+# Figures sent to the figure readers: forest plots and risk-of-bias figures, by caption.
+FIGURE_CAPTION = re.compile(r"forest|risk[- ]of[- ]bias|\brob\b|bias (assessment|summary|graph)|"
+                            r"traffic[- ]light|pooled (effect|estimate)", re.I)
+FIGURE_NOT = re.compile(r"funnel|egger|sensitivity|prisma|flow", re.I)
+MAX_FIGURES = 12      # images per call (operational: a review with more is read from its first 12)
 
 
 def _index_results(grades: list) -> dict:
@@ -150,18 +158,69 @@ def read_tables(rv: RV.ReviewFacts, results: list, call) -> dict:
                     rows.append(ok)
             by_id[i] = (rows, notes)
         sides[side] = by_id
-    rows_out = []
+    rows_out, grade_rob = [], []
+    entry = {side: {e.get("result_id"): e for e in got[side].get("results", [])} for side in ("first", "second")}
     for i, r in enumerate(results):
         a, b = sides["first"].get(i, ([], [])), sides["second"].get(i, ([], []))
         kept, notes = RV.reconcile_trial_rows(a[0], b[0])
-        for row in kept:
-            row.update(outcome_id=r.get("outcome_id"), effect_type=r.get("effect_type"),
-                       pooled_estimate=r.get("estimate"))
-        rows_out += kept
+        g, gnotes = RV.reconcile_grade_rob(r, entry["first"].get(i), entry["second"].get(i), text)
+        if g:
+            grade_rob.append(g)
+        rows_out += _tag(kept, r)
         log["results"].append({"outcome": r.get("outcome_id"), "estimate": r.get("estimate"),
                                "rows_first": len(a[0]), "rows_second": len(b[0]), "rows_kept": len(kept),
-                               "notes": a[1] + b[1] + notes})
-    rv.trial_rows = rows_out
+                               "grade_rob": g and g["rating"], "notes": a[1] + b[1] + notes + gnotes})
+    rv.trial_rows, rv.grade_rob = rows_out, grade_rob
+    missing = [i for i, x in enumerate(log["results"]) if not x["rows_kept"]]
+    if missing:
+        log["figures"] = read_figures(rv, results, missing, call)
+        log["failed"] += log["figures"].get("failed", [])
+    return log
+
+
+def _tag(rows: list, r: dict) -> list:
+    for row in rows:
+        row.update(outcome_id=r.get("outcome_id"), effect_type=r.get("effect_type"),
+                   pooled_estimate=r.get("estimate"))
+    return rows
+
+
+def read_figures(rv: RV.ReviewFacts, results: list, wanted: list, call) -> dict:
+    """The index review's forest plots and RoB figure (V3PF + V3PFR) for the results whose
+    text gave no per-trial rows (v3.figure_read); adds the rows to rv.trial_rows."""
+    from v3 import figure_read as FR
+    pmcid = (RECORDS.get(rv.id) or {}).get("pmcid")
+    log = {"figures_sent": 0, "failed": [], "results": []}
+    if not pmcid:
+        log["skipped"] = "no PMC id (no open figures)"
+        return log
+    figs = [f for f in P.figures(pmcid) if FIGURE_CAPTION.search(f["caption"]) and not FIGURE_NOT.search(f["caption"])]
+    log["figures_found"] = len(figs)
+    sent, images = [], []
+    for f in figs[:MAX_FIGURES]:
+        img = P.image(pmcid, f["href"])
+        if img is None:
+            continue
+        sent.append({"figure_index": len(sent), "caption": f["caption"]})
+        images.append(img)
+    log["figures_sent"] = len(sent)
+    if not sent:
+        log["skipped"] = "no forest plot or risk-of-bias figure could be fetched"
+        return log
+    got = agents.review_figures(results, sent, images, call)
+    log["failed"] = [n for n, x in (("V3PF", got["first"]), ("V3PFR", got["second"])) if x is None]
+    if log["failed"]:
+        return log
+    rob, rnotes = FR.reconcile_rob(got["first"].get("rob"), got["second"].get("rob"))
+    log["rob_trials"], log["rob_notes"] = len(rob), rnotes
+    e1 = {e.get("result_id"): e for e in got["first"].get("results", [])}
+    e2 = {e.get("result_id"): e for e in got["second"].get("results", [])}
+    for i in wanted:
+        rows, notes = FR.figure_rows(results[i], e1.get(i), e2.get(i), rob)
+        rv.trial_rows += _tag(rows, results[i])
+        log["results"].append({"outcome": results[i].get("outcome_id"), "estimate": results[i].get("estimate"),
+                               "rows_kept": len(rows), "rob_known": sum(1 for x in rows if x["rob_overall"]),
+                               "notes": notes})
     return log
 
 
@@ -169,7 +228,8 @@ def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | N
     """Text, both fact readers and AMSTAR for one included review. Raises SourceError
     when the text could not be fetched (a failed fetch is never 'no text')."""
     text, tier = retrieve.text(record)
-    if tier == "full_text" and "[TABLE]" in text:
+    RECORDS[retrieve.review_id(record)] = record
+    if tier == "full_text":
         TEXTS[retrieve.review_id(record)] = text      # for the per-trial table readers (M4 stage 2)
     f = agents.facts(text, tier, ingredient, call)
     a = agents.amstar(text, tier, call)
@@ -439,6 +499,7 @@ def main(argv=None, call=None) -> int:
         from bsproof.claude_adapter import call  # the only model door (pipeline.invariants)
     as_of = date.fromisoformat(args.as_of)
     TEXTS.clear()
+    RECORDS.clear()
 
     records = retrieve.discover(args.ingredient, extra_terms=tuple(args.terms), max_records=args.max_records)
     cochrane = [r for r in records if retrieve.is_cochrane(r)]
@@ -499,7 +560,10 @@ def main(argv=None, call=None) -> int:
                 log = _with_quota(lambda rid=rid: read_tables(by_id[rid], wanted[rid], call))
                 table_logs[rid] = log
                 kept = sum(x["rows_kept"] for x in log["results"])
-                print(f"  table {rid}: {len(wanted[rid])} index result(s), rows kept {kept}"
+                fig = log.get("figures") or {}
+                fkept = sum(x["rows_kept"] for x in fig.get("results", []))
+                print(f"  table {rid}: {len(wanted[rid])} index result(s), rows kept {kept} from text, "
+                      f"{fkept} from {fig.get('figures_sent', 0)} figure(s)"
                       + (f"  FAILED CALLS: {', '.join(log['failed'])}" if log["failed"] else ""))
             todo = [rid for rid in todo if table_logs[rid]["failed"]]
             if not todo:

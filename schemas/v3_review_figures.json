@@ -1,0 +1,247 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "results",
+  "rob"
+ ],
+ "properties": {
+  "results": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "result_id",
+     "figure_index",
+     "panel",
+     "total_estimate",
+     "total_ci_low",
+     "total_ci_high",
+     "method_label",
+     "rows"
+    ],
+    "properties": {
+     "result_id": {
+      "type": "integer"
+     },
+     "figure_index": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "panel": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "total_estimate": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "total_ci_low": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "total_ci_high": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "method_label": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "trial",
+        "year",
+        "n_supplement",
+        "n_control",
+        "events_supplement",
+        "events_control",
+        "mean_supplement",
+        "sd_supplement",
+        "mean_control",
+        "sd_control",
+        "effect",
+        "ci_low",
+        "ci_high",
+        "weight_percent",
+        "not_estimable"
+       ],
+       "properties": {
+        "trial": {
+         "type": "string"
+        },
+        "year": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "n_supplement": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "n_control": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "events_supplement": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "events_control": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "mean_supplement": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "sd_supplement": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "mean_control": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "sd_control": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "effect": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "ci_low": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "ci_high": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "weight_percent": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "not_estimable": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "rob": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "figure_index",
+    "tool",
+    "has_overall",
+    "trials"
+   ],
+   "properties": {
+    "figure_index": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "tool": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "rob2",
+      "rob1",
+      "robust_rct",
+      "other",
+      null
+     ]
+    },
+    "has_overall": {
+     "type": "boolean"
+    },
+    "trials": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "trial",
+       "year",
+       "overall"
+      ],
+      "properties": {
+       "trial": {
+        "type": "string"
+       },
+       "year": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "overall": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "enum": [
+         "low",
+         "some_concerns",
+         "high",
+         null
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

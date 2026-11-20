@@ -429,7 +429,11 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         "V3F": "v3.3", "V3FR": "v3.3",
                                         "V3A": "v3.0",
                                         # M4 (docs/V3.md §12): the index review's own per-trial rows
-                                        "V3P": "v3.0", "V3PR": "v3.0",
+                                        # v3.1 (2026-11-20): also the review's own GRADE risk-of-bias
+                                        # judgement per result (founder: fallback when RoB is unknown)
+                                        "V3P": "v3.1", "V3PR": "v3.1",
+                                        # M4 (2026-11-20): the index review's forest plots and RoB figure
+                                        "V3PF": "v3.0", "V3PFR": "v3.0",
                                         # M4 stage 4 (docs/V3.md §12): newer trials -- screen,
                                         # facts (per-arm numbers), RoB 2 signalling answers
                                         "V3TS": "v3.0", "V3TSR": "v3.0",
@@ -540,7 +544,7 @@ MAX_BUDGET_USD = float(os.environ.get("SP_MAX_BUDGET_USD", "0.50"))
 # at $0.50 / $0.69 / $0.89 notional cost (subscription: nothing metered), two of
 # them after the answer was already written; a budget stop is fatal, never
 # retried, so each lost a review. Raised deliberately to >3x the largest seen.
-AGENT_MAX_BUDGET_USD = {"V3F": 3.0, "V3FR": 3.0, "V3A": 3.0, "V3P": 3.0, "V3PR": 3.0,
+AGENT_MAX_BUDGET_USD = {"V3F": 3.0, "V3FR": 3.0, "V3A": 3.0, "V3P": 3.0, "V3PR": 3.0, "V3PF": 3.0, "V3PFR": 3.0,
                         "V3TF": 3.0, "V3TFR": 3.0, "V3RB": 3.0, "V3RBR": 3.0}
 
 
@@ -553,7 +557,7 @@ def max_budget_usd(agent: str) -> float:
 # (doi:10.1080/15502783.2026.2718316, doi:10.3390/nu17172748) timed out at 180 s on
 # every attempt; a budget-stopped V3FR had already run 110 s. Not a hang: a big job.
 DEFAULT_TIMEOUT_S = 180
-AGENT_TIMEOUT_S = {"V3F": 600, "V3FR": 600, "V3A": 600, "V3P": 600, "V3PR": 600,
+AGENT_TIMEOUT_S = {"V3F": 600, "V3FR": 600, "V3A": 600, "V3P": 600, "V3PR": 600, "V3PF": 600, "V3PFR": 600,
                    "V3TF": 600, "V3TFR": 600, "V3RB": 600, "V3RBR": 600}
 
 
@@ -628,6 +632,12 @@ AGENTS = {
     # only when both readers copy the same numbers (invariant 9).
     "V3P": ("B", "v3_review_trials.json", "v3_review_trials.md"),
     "V3PR": ("R", "v3_review_trials.json", "v3_review_trials.md"),
+    # M4 (docs/V3.md §12, 2026-11-20): the index review's forest plots and risk-of-bias
+    # figure, as images (the open texts print per-trial data nowhere else). Two readers;
+    # code keeps a row only when both copy the same numbers and the figure's total equals
+    # the result's printed estimate and CI.
+    "V3PF": ("B", "v3_review_figures.json", "v3_review_figures.md"),
+    "V3PFR": ("R", "v3_review_figures.json", "v3_review_figures.md"),
     # M4 stage 4 (docs/V3.md §12): trials published after the index review's search.
     # Screened by two models (excluded only when both exclude), then read twice for
     # per-arm numbers and twice for RoB 2 signalling answers (invariant 9: a number

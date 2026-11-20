@@ -35,8 +35,19 @@ def raw(value: float, effect_type: str) -> float:
 
 
 def _from_arms(row: dict, effect_type: str, convention: Optional[str]) -> Optional[selection.Trial]:
-    """A row that prints arm means and SDs (an outcome-data table) but no trial effect."""
+    """A row that prints arm means and SDs (an outcome-data table), or events per arm for a
+    risk ratio (a forest plot's events/total columns), but no trial effect with its CI."""
     from v3 import effects
+    rob = row.get("rob_overall") if row.get("rob_overall") in ROB_LEVELS else None
+    if effect_type == "RR":
+        ev = [row.get(k) for k in ("events_supplement", "n_supplement", "events_control", "n_control")]
+        if None in ev:
+            return None
+        try:
+            e = effects.log_rr(*ev)
+        except ValueError:
+            return None
+        return None if e is None else selection.Trial(row.get("trial") or "?", e.effect, e.variance, e.n, rob)
     a = [row.get(k) for k in ("mean_supplement", "sd_supplement", "n_supplement",
                               "mean_control", "sd_control", "n_control")]
     if effect_type not in ("MD", "SMD") or None in a:
@@ -46,7 +57,6 @@ def _from_arms(row: dict, effect_type: str, convention: Optional[str]) -> Option
     except ValueError:
         return None
     sign = -1 if convention == "control_minus_supplement" else 1
-    rob = row.get("rob_overall") if row.get("rob_overall") in ROB_LEVELS else None
     return selection.Trial(row.get("trial") or "?", sign * e.effect, e.variance, e.n, rob)
 
 
@@ -83,40 +93,58 @@ class TableCheck:
     reason: str
     trials: list = field(default_factory=list)
     pool: Optional[selection.Pool] = None
+    weights: Optional[list] = None      # the review's printed weights (%), one per trial, when all printed
+    matched_by: Optional[str] = None    # reml | printed_weights
 
 
 def check_table(result: dict, rows: Sequence[dict], vocab_dir=None) -> TableCheck:
     """A table is used only when it has one computable row per pooled trial and re-pools to
     the review's printed estimate (validation.repool_tolerance_sd; for a mean difference in
     natural units the same fraction of the larger of |estimate| and the CI half-width,
-    rules.json validation.repool_tolerance_md)."""
+    rules.json validation.repool_tolerance_md): by REML, or, when every row prints its
+    weight, by the review's own weights (a fixed-effect or Mantel-Haenszel review weighs
+    trials differently from REML; the printed weights reproduce its estimate). A row
+    printed "Not estimable" (no events in either arm: no information, Handbook 10.4.4.2)
+    counts toward k but is not pooled."""
     et = result.get("effect_type")
     if not rows:
         return TableCheck(False, "no per-trial table")
-    trials = [row_trial(r, et, result.get("convention")) for r in rows]
+    pooled = [r for r in rows if not r.get("not_estimable")]
+    if not pooled:
+        return TableCheck(False, "every per-trial row is not estimable")
+    trials = [row_trial(r, et, result.get("convention")) for r in pooled]
     if any(t is None for t in trials):
         return TableCheck(False, "a per-trial row lacks an effect with its CI, or arm means and SDs")
     k = result.get("k")
-    if k is not None and k != len(trials):
-        return TableCheck(False, f"table has {len(trials)} trials, the result says k = {k}")
+    if k is not None and k not in (len(rows), len(trials)):
+        return TableCheck(False, f"table has {len(rows)} trials, the result says k = {k}")
     pool = selection.repool(trials, vocab_dir)
     est = raw(result["estimate"], et)
-    diff = abs(pool.estimate - est)
     tol = rules.rule("validation.repool_tolerance_sd", vocab_dir)
     if et == "MD":
         md = rules.rule("validation.repool_tolerance_md", vocab_dir)
         half = abs(raw(result["ci_high"], et) - raw(result["ci_low"], et)) / 2
         tol = md * max(abs(est), half)
-    if diff > tol:
-        return TableCheck(False, f"table re-pools to {pool.estimate:.3f}, the review prints "
-                                 f"{est:.3f} (tolerance {tol:.3f})", trials, pool)
-    return TableCheck(True, "", trials, pool)
+    w = [r.get("weight_percent") for r in pooled]
+    weights = w if all(x is not None and x > 0 for x in w) else None
+    if abs(pool.estimate - est) <= tol:
+        return TableCheck(True, "", trials, pool, weights, "reml")
+    if weights:
+        wmean = sum(x * t.effect for x, t in zip(weights, trials)) / sum(weights)
+        if abs(wmean - est) <= tol:
+            return TableCheck(True, "", trials, pool, weights, "printed_weights")
+    return TableCheck(False, f"table re-pools to {pool.estimate:.3f}, the review prints "
+                             f"{est:.3f} (tolerance {tol:.3f})", trials, pool, weights)
 
 
 def rob_share(result: dict, check: Optional[TableCheck], vocab_dir=None) -> tuple[Optional[float], Optional[str]]:
-    """(share of weight from RoB-high trials, source). Source 'weights' (printed weights or the
-    re-pool's random-effects weights) or 'count' (certainty.rob.count_share_fallback)."""
+    """(share of weight from RoB-high trials, source). Source 'weights': the review's printed
+    weights when every row prints one (the meta-analysis weight the rule names), else the
+    re-pool's random-effects weights; or 'count' (certainty.rob.count_share_fallback)."""
     if check is not None and check.usable and all(t.rob_overall for t in check.trials):
+        if check.weights:
+            hi = sum(w for w, t in zip(check.weights, check.trials) if t.rob_overall == "high")
+            return hi / sum(check.weights), "weights"
         if check.pool.rob_high_weight_share is not None:
             return check.pool.rob_high_weight_share, "weights"
     fallback = rules.rule("certainty.rob.count_share_fallback", vocab_dir)
