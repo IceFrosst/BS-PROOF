@@ -17,7 +17,8 @@
   "age_quote",
   "nutrient_status",
   "health",
-  "condition"
+  "condition",
+  "control_gets_ingredient"
  ],
  "properties": {
   "design": {
@@ -287,6 +288,12 @@
   "condition": {
    "type": [
     "string",
+    "null"
+   ]
+  },
+  "control_gets_ingredient": {
+   "type": [
+    "boolean",
     "null"
    ]
   }

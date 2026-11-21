@@ -1,0 +1,35 @@
+{
+ "id": "doi:10.1002/jcsm.12759",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "falls",
+   "measure": "Any fall over 3 months (diary)",
+   "value_type": "final",
+   "unit": null,
+   "supplement": {
+    "mean": null,
+    "sd": null,
+    "n": 1045,
+    "events": 159
+   },
+   "control": {
+    "mean": null,
+    "sd": null,
+    "n": 1048,
+    "events": 153
+   },
+   "where": "Table 2"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "falls",
+   "overall": "low",
+   "why": "D-Health (as above); falls diary in a random subsample"
+  }
+ ],
+ "notes": "The annual-survey counts (2174/36 294) are survey responses, not people."
+}

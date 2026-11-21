@@ -17,6 +17,10 @@ ingredient_alone true when the only planned difference between the supplement
                 as training or another nutrient given to BOTH arms are fine);
                 false when the supplement arm also gets another active
                 ingredient the control arm does not; null if unclear.
+control_gets_ingredient true when the comparison arm also takes the target
+                ingredient (a dose or schedule comparison: "single dose vs daily
+                dose", "1000 IU vs 4000 IU"); false when it takes none (placebo,
+                no treatment); null if unclear.
 arms_quote      the words that describe the supplement and control arms, verbatim.
 population_text who was randomised, as described.
 Population: top-level fields (not one object), each only when the text states

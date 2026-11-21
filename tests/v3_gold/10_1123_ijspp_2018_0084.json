@@ -1,0 +1,250 @@
+{
+ "id": "doi:10.1123/ijspp.2018-0084",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Mid-thigh pull (male)",
+   "value_type": "final",
+   "unit": "N",
+   "supplement": {
+    "mean": 1399.3,
+    "sd": 179.1,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 1389.0,
+    "sd": 199.2,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Mid-thigh pull (female)",
+   "value_type": "final",
+   "unit": "N",
+   "supplement": {
+    "mean": 891.2,
+    "sd": 163.4,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 922.0,
+    "sd": 162.7,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Countermovement jump (male)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 37.2,
+    "sd": 5.06,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 38.6,
+    "sd": 2.25,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Countermovement jump (female)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 25.6,
+    "sd": 2.95,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 25.9,
+    "sd": 4.57,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Hop height left (male)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 18.4,
+    "sd": 2.83,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 20.1,
+    "sd": 2.09,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Hop height left (female)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 13.1,
+    "sd": 2.24,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 12.8,
+    "sd": 2.76,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Hop height right (male)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 19.1,
+    "sd": 3.22,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 21.3,
+    "sd": 1.32,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Hop height right (female)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 13.0,
+    "sd": 2.31,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 12.7,
+    "sd": 2.51,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Depth jump (male)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 37.5,
+    "sd": 6.22,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 39.8,
+    "sd": 4.12,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Depth jump (female)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 27.2,
+    "sd": 3.55,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 28.3,
+    "sd": 3.86,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "RSI (male)",
+   "value_type": "final",
+   "unit": null,
+   "supplement": {
+    "mean": 1.57,
+    "sd": 0.255,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 1.78,
+    "sd": 0.259,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "RSI (female)",
+   "value_type": "final",
+   "unit": null,
+   "supplement": {
+    "mean": 1.11,
+    "sd": 0.264,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 1.21,
+    "sd": 0.174,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, post"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "some_concerns",
+   "why": "numbered identical opaque tubs prepared by an independent researcher, double-blind, blinded assessors; about 20% not analysed, reasons not outcome related; no protocol or registration (D5)"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "overall": "some_concerns",
+   "why": "as muscle_strength"
+  }
+ ],
+ "notes": "Results by sex; arm n per sex not printed (37 vs 17 overall).",
+ "adjudicated": "2026-11-21: measures the readers found and the first gold entry missed were added after checking each against the paper"
+}

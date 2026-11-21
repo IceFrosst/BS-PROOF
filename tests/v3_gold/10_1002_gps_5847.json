@@ -1,0 +1,55 @@
+{
+ "id": "doi:10.1002/gps.5847",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "depressive_symptoms",
+   "measure": "PHQ-9 score, year 5",
+   "value_type": "final",
+   "unit": "points",
+   "supplement": {
+    "mean": 2.7,
+    "sd": 3.73,
+    "n": 9226,
+    "events": null
+   },
+   "control": {
+    "mean": 2.63,
+    "sd": 3.68,
+    "n": 9096,
+    "events": null
+   },
+   "where": "Table 2, year 5"
+  },
+  {
+   "outcome_id": "depressive_symptoms",
+   "measure": "Clinically relevant depression (PHQ-9 ≥10), year 5",
+   "value_type": "final",
+   "unit": null,
+   "supplement": {
+    "mean": null,
+    "sd": null,
+    "n": 9226,
+    "events": 564
+   },
+   "control": {
+    "mean": null,
+    "sd": null,
+    "n": 9096,
+    "events": 534
+   },
+   "where": "Table 2, year 5 (yes/no, not the continuous score)"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "depressive_symptoms",
+   "overall": "low",
+   "why": "D-Health: computer permuted blocks, identical capsules, double-blind, registered ACTRN12613000743763; about 89% with PHQ-9 at year 5"
+  }
+ ],
+ "notes": "",
+ "adjudicated": "2026-11-21: measures the readers found and the first gold entry missed were added after checking each against the paper"
+}

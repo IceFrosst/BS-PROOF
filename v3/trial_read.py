@@ -168,13 +168,18 @@ def trial_records(record: dict, facts_first: dict, facts_second: dict, text: str
     population = RV.merge_population(pop1[0]["population"], pop2[0]["population"])
     design = _agree(facts_first.get("design"), facts_second.get("design"))
     alone = _agree(facts_first.get("ingredient_alone"), facts_second.get("ingredient_alone"))
+    # Either reader saying the control arm takes the ingredient too is enough to refuse it
+    # (CLAUDE.md invariant 7: no real contrast); never pooled on one reader's 'false'.
+    both_arms = True if True in (facts_first.get("control_gets_ingredient"),
+                                 facts_second.get("control_gets_ingredient")) else None
     registry = _agree(facts_first.get("registry_id"), facts_second.get("registry_id")) or record.get("registration_id")
     kept, notes = agreed_results(facts_first.get("results"), facts_second.get("results"), text, outcomes)
     notes += pop1[1] + pop2[1]
     author = (record.get("first_author") or "").split()
     base = {"id": record["id"], "published": record.get("published"), "registry_id": registry,
             "author_year": f"{author[0].lower()} {record['year']}" if author and record.get("year") else None,
-            "design": design, "ingredient_alone": alone, "population": population, "text_tier": tier}
+            "design": design, "ingredient_alone": alone, "control_gets_ingredient": both_arms,
+            "population": population, "text_tier": tier}
     out = []
     for r in kept:
         rb = (rob(rob_first, rob_second, r["outcome_id"], text) if tier == "full_text"
@@ -196,4 +201,6 @@ def unusable(rec: dict) -> Optional[str]:
         return f"{rec['design']} design (not re-pooled with parallel trials)"
     if rec.get("ingredient_alone") is False:
         return "the supplement arm also gets another active ingredient"
+    if rec.get("control_gets_ingredient"):
+        return "the control arm also takes the ingredient (a dose comparison, no real control)"
     return None

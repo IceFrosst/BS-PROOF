@@ -134,6 +134,8 @@ reviews; Frontiers figures come from the publisher at about 2.5× PMC's width). 
 (V3RB + V3RBR) for those trials, heaviest first, until the unknown weight cannot change
 the risk-of-bias call (at most 12 per result; `RoB from: weight_bound`); the summary counts
 these reads. V3P/V3PR v3.2 also read whether the review pooled final values or change scores.
+`scripts/v3_gold_score.py` scores the trial readers against `tests/v3_gold/` from the model
+cache only (it stops on an uncached call; run it after a run that read those trials).
 
 **v3 newer trials (M4 stage 4, docs/V3.md §12).** Then the run searches Europe PMC for
 randomised trials published after each outcome's index-review search date, screens them

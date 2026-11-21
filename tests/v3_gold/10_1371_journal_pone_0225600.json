@@ -1,0 +1,92 @@
+{
+ "id": "doi:10.1371/journal.pone.0225600",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Hip flexion",
+   "value_type": "change",
+   "unit": "N",
+   "supplement": {
+    "mean": -0.6,
+    "sd": 49.9,
+    "n": 206,
+    "events": null
+   },
+   "control": {
+    "mean": -2.8,
+    "sd": 42.3,
+    "n": 198,
+    "events": null
+   },
+   "where": "Table 2"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Biceps flexion",
+   "value_type": "change",
+   "unit": "N",
+   "supplement": {
+    "mean": 5.2,
+    "sd": 49.3,
+    "n": 206,
+    "events": null
+   },
+   "control": {
+    "mean": 1.2,
+    "sd": 51.1,
+    "n": 198,
+    "events": null
+   },
+   "where": "Table 2"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Pectoralis",
+   "value_type": "change",
+   "unit": "N",
+   "supplement": {
+    "mean": 18.4,
+    "sd": 83.4,
+    "n": 205,
+    "events": null
+   },
+   "control": {
+    "mean": 11.9,
+    "sd": 82.6,
+    "n": 197,
+    "events": null
+   },
+   "where": "Table 2"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Hand grip",
+   "value_type": "change",
+   "unit": "kg",
+   "supplement": {
+    "mean": 1.0,
+    "sd": 4.2,
+    "n": 206,
+    "events": null
+   },
+   "control": {
+    "mean": 0.5,
+    "sd": 4.3,
+    "n": 199,
+    "events": null
+   },
+   "where": "Table 2"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "low",
+   "why": "block randomisation by a randomisation unit, concealed; identical placebo, all blinded; about 98% analysed; registered (just after the first inclusion)"
+  }
+ ],
+ "notes": "Final values not printed, only change."
+}

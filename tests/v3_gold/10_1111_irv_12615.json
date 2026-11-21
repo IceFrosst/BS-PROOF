@@ -1,0 +1,73 @@
+{
+ "id": "doi:10.1111/irv.12615",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "respiratory_infection",
+   "measure": "≥1 RT-PCR confirmed viral infection",
+   "value_type": "final",
+   "unit": null,
+   "supplement": {
+    "mean": null,
+    "sd": null,
+    "n": 650,
+    "events": 177
+   },
+   "control": {
+    "mean": null,
+    "sd": null,
+    "n": 650,
+    "events": 209
+   },
+   "where": "Table 2/3, all years"
+  },
+  {
+   "outcome_id": "respiratory_infection",
+   "measure": "RT-PCR confirmed influenza A or B",
+   "value_type": "final",
+   "unit": null,
+   "supplement": {
+    "mean": null,
+    "sd": null,
+    "n": 650,
+    "events": 50
+   },
+   "control": {
+    "mean": null,
+    "sd": null,
+    "n": 650,
+    "events": 43
+   },
+   "where": "Table 2, all years"
+  },
+  {
+   "outcome_id": "respiratory_infection",
+   "measure": "RT-PCR confirmed non-influenza virus",
+   "value_type": "final",
+   "unit": null,
+   "supplement": {
+    "mean": null,
+    "sd": null,
+    "n": 650,
+    "events": 146
+   },
+   "control": {
+    "mean": null,
+    "sd": null,
+    "n": 650,
+    "events": 185
+   },
+   "where": "Table 2, all years"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "respiratory_infection",
+   "overall": "some_concerns",
+   "why": "external computer permuted blocks, identical placebo, blinded assessors, all 1300 analysed (low D1-D4); no registration in the open text (D5 5.1 NI)"
+  }
+ ],
+ "notes": "Children and adolescents 3-17 years."
+}

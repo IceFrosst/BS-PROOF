@@ -1,0 +1,155 @@
+{
+ "id": "doi:10.1371/journal.pone.0353630",
+ "ingredient": "creatine",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Grip strength",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 38.9,
+    "sd": 9.79,
+    "n": 13,
+    "events": null
+   },
+   "control": {
+    "mean": 32.37,
+    "sd": 7.39,
+    "n": 11,
+    "events": null
+   },
+   "where": "Table 2, post (placebo column first)"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Chest press",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 57.92,
+    "sd": 24.63,
+    "n": 13,
+    "events": null
+   },
+   "control": {
+    "mean": 43.71,
+    "sd": 15.28,
+    "n": 11,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Leg extension",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 61.44,
+    "sd": 17.58,
+    "n": 11,
+    "events": null
+   },
+   "control": {
+    "mean": 51.34,
+    "sd": 13.04,
+    "n": 11,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "measure": "LST (DXA)",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 60.91,
+    "sd": 12.68,
+    "n": 13,
+    "events": null
+   },
+   "control": {
+    "mean": 48.91,
+    "sd": 4.47,
+    "n": 11,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "measure": "LST (DXA)",
+   "value_type": "change",
+   "unit": "kg",
+   "supplement": {
+    "mean": 1.87,
+    "sd": 2.91,
+    "n": null,
+    "events": null
+   },
+   "control": {
+    "mean": 0.58,
+    "sd": 2.08,
+    "n": null,
+    "events": null
+   },
+   "where": "Table 2, change (n not printed)"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "measure": "ALM (DXA)",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 26.77,
+    "sd": 7.39,
+    "n": 13,
+    "events": null
+   },
+   "control": {
+    "mean": 20.56,
+    "sd": 2.22,
+    "n": 11,
+    "events": null
+   },
+   "where": "Table 2, post"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "measure": "ALM/height2 (DXA)",
+   "value_type": "final",
+   "unit": "kg/m2",
+   "supplement": {
+    "mean": 8.76,
+    "sd": 2.02,
+    "n": 13,
+    "events": null
+   },
+   "control": {
+    "mean": 7.37,
+    "sd": 0.63,
+    "n": 11,
+    "events": null
+   },
+   "where": "Table 2, post"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "some_concerns",
+   "why": "computer sequence by the statistician, double-blind, registered NCT06420726; 3 of 14 placebo participants missing at post (D3 some concerns); protocol changes reported"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "overall": "some_concerns",
+   "why": "as muscle_strength"
+  }
+ ],
+ "notes": "Colorectal cancer survivors (a condition population).",
+ "adjudicated": "2026-11-21: measures the readers found and the first gold entry missed were added after checking each against the paper"
+}

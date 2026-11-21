@@ -1,0 +1,155 @@
+{
+ "id": "doi:10.3390/jcm14238538",
+ "ingredient": "creatine",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "IMS knee flexion, symptomatic side",
+   "value_type": "final",
+   "unit": "mmHg",
+   "supplement": {
+    "mean": 134.5,
+    "sd": 8.57,
+    "n": 20,
+    "events": null
+   },
+   "control": {
+    "mean": 121.3,
+    "sd": 6.17,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 3, follow-up"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "IMS knee extension, symptomatic side",
+   "value_type": "final",
+   "unit": "mmHg",
+   "supplement": {
+    "mean": 141.25,
+    "sd": 14.41,
+    "n": 20,
+    "events": null
+   },
+   "control": {
+    "mean": 128.15,
+    "sd": 7.43,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 3, follow-up"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "measure": "Skeletal muscle mass",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 22.53,
+    "sd": 4.21,
+    "n": 20,
+    "events": null
+   },
+   "control": {
+    "mean": 19.69,
+    "sd": 4.28,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 4, follow-up"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "IMS knee flexion, asymptomatic side",
+   "value_type": "final",
+   "unit": "mmHg",
+   "supplement": {
+    "mean": 150.0,
+    "sd": 9.73,
+    "n": 20,
+    "events": null
+   },
+   "control": {
+    "mean": 143.1,
+    "sd": 6.73,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 3, follow-up"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "IMS knee extension, asymptomatic side",
+   "value_type": "final",
+   "unit": "mmHg",
+   "supplement": {
+    "mean": 172.25,
+    "sd": 15.68,
+    "n": 20,
+    "events": null
+   },
+   "control": {
+    "mean": 159.0,
+    "sd": 9.03,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 3, follow-up"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "measure": "Segmental lean, right leg",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 6.89,
+    "sd": 1.51,
+    "n": 20,
+    "events": null
+   },
+   "control": {
+    "mean": 7.0,
+    "sd": 1.09,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 4, follow-up"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "measure": "Segmental lean, left leg",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 6.3,
+    "sd": 1.36,
+    "n": 20,
+    "events": null
+   },
+   "control": {
+    "mean": 6.42,
+    "sd": 0.98,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 4, follow-up"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "low",
+   "why": "simple random sequence by an independent researcher, opaque sealed envelopes, participants and assessors blinded, no dropouts, prospectively registered NCT04423887"
+  },
+  {
+   "outcome_id": "lean_body_mass",
+   "overall": "low",
+   "why": "as muscle_strength"
+  }
+ ],
+ "notes": "Knee osteoarthritis patients (a condition population).",
+ "adjudicated": "2026-11-21: measures the readers found and the first gold entry missed were added after checking each against the paper"
+}

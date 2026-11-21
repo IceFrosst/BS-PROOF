@@ -1,0 +1,59 @@
+{
+ "id": "doi:10.1136/bmjsem-2024-002019",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Grip strength",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 20.9,
+    "sd": 5.1,
+    "n": 201,
+    "events": null
+   },
+   "control": {
+    "mean": 20.6,
+    "sd": 5.2,
+    "n": 188,
+    "events": null
+   },
+   "where": "Table 2, overall"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Standing long jump",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 128.2,
+    "sd": 22.1,
+    "n": 201,
+    "events": null
+   },
+   "control": {
+    "mean": 122.1,
+    "sd": 21.0,
+    "n": 188,
+    "events": null
+   },
+   "where": "Table 2, overall"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "low",
+   "why": "stratified randomisation, concealed allocation, matched placebo, registered (NCT02880982); 86% at 3 years, losses unrelated to strength"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "overall": "low",
+   "why": "as muscle_strength"
+  }
+ ],
+ "notes": ""
+}

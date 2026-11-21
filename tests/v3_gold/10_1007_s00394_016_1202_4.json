@@ -1,0 +1,135 @@
+{
+ "id": "doi:10.1007/s00394-016-1202-4",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Left handgrip strength",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 36.77,
+    "sd": 11.05,
+    "n": 22,
+    "events": null
+   },
+   "control": {
+    "mean": 32.98,
+    "sd": 11.3,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 1, week 12"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Right handgrip strength",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 39.51,
+    "sd": 10.76,
+    "n": 22,
+    "events": null
+   },
+   "control": {
+    "mean": 30.07,
+    "sd": 11.3,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 1, week 12"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Left handgrip strength",
+   "value_type": "change",
+   "unit": "kg",
+   "supplement": {
+    "mean": -0.03,
+    "sd": 5.51,
+    "n": 22,
+    "events": null
+   },
+   "control": {
+    "mean": 3.3,
+    "sd": 5.98,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 2"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Right handgrip strength",
+   "value_type": "change",
+   "unit": "kg",
+   "supplement": {
+    "mean": 0.18,
+    "sd": 5.64,
+    "n": 22,
+    "events": null
+   },
+   "control": {
+    "mean": 3.56,
+    "sd": 6.69,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 2"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Vertical jump height",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 32.15,
+    "sd": 8.91,
+    "n": 22,
+    "events": null
+   },
+   "control": {
+    "mean": 28.85,
+    "sd": 6.99,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 1, week 12"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "Vertical jump height",
+   "value_type": "change",
+   "unit": "cm",
+   "supplement": {
+    "mean": 0.42,
+    "sd": 6.59,
+    "n": 22,
+    "events": null
+   },
+   "control": {
+    "mean": 1.51,
+    "sd": 6.95,
+    "n": 20,
+    "events": null
+   },
+   "where": "Table 2"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "some_concerns",
+   "why": "D1 sequence and concealment not described (NI); D2 blinding not stated; D5 no protocol or registration in the text; no domain high"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "overall": "some_concerns",
+   "why": "as muscle_strength"
+  }
+ ],
+ "notes": "Open text is abstract-length methods; n per arm from the table headers (ITT; 7 lost to follow-up)."
+}

@@ -19,6 +19,11 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 - `identify` live: LeBoff 2022 -> NEJM 2022 (PMC9716639), Waterhouse 2023, Smith 2007, Lyons 2007 each one
   paper; Ganmaa 2020 -> NEJM 2020; the Lancet respiratory labels have no year (unknown).
 - Tests: 16 new; mutation check: 6 mutants, all fail a test (the 50 % boundary needed a test of its own).
+- Gold set (stage 3, revised): 20 trials by hand in `tests/v3_gold/`; scored (stage 5) from cache with
+  `scripts/v3_gold_score.py`. First pass: numbers 64-84 %; adjudication found the gold wrong in 5 places
+  (missed measures, T2 vs T1, text values taken as figure-only); after it, numbers V3TF 90 %, V3TFR 94 %,
+  reconciled 96 % (pass). One real pipeline error: a single- vs daily-dose trial pooled -> V3TF/V3TFR v3.2
+  `control_gets_ingredient`. RoB 2 fails (reconciled 3/8 agree, coverage 8/27): founder decision opened.
 
 ## 2026-11-21: vitamin D run with the full M4 layer (`20261121_083210`)
 

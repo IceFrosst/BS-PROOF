@@ -1,0 +1,59 @@
+{
+ "id": "doi:10.1186/s12986-015-0029-y",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Isometric knee extension strength, % change (young)",
+   "value_type": "change",
+   "unit": "%",
+   "supplement": {
+    "mean": 6.3,
+    "sd": null,
+    "n": 7,
+    "events": null,
+    "se": 2.8
+   },
+   "control": {
+    "mean": 8.9,
+    "sd": null,
+    "n": 10,
+    "events": null,
+    "se": 2.9
+   },
+   "where": "Results text; '± SEM' per methods"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Isometric knee extension strength, % change (elderly)",
+   "value_type": "change",
+   "unit": "%",
+   "supplement": {
+    "mean": 15.0,
+    "sd": null,
+    "n": 7,
+    "events": null,
+    "se": 2.3
+   },
+   "control": {
+    "mean": 8.4,
+    "sd": null,
+    "n": 10,
+    "events": null,
+    "se": 3.4
+   },
+   "where": "Results text; '± SEM' per methods"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "some_concerns",
+   "why": "envelope method, enrolled and randomised by the principal investigator (concealment doubtful); assessors blinded; registered NCT01252381"
+  }
+ ],
+ "notes": "Post-training strength is shown only in figures; the text prints baseline strength only. Vitamin D + calcium vs calcium. Adjudicated 2026-11-21: % changes are printed in the results text (± SEM); first gold entry missed them.",
+ "adjudicated": "2026-11-21: measures the readers found and the first gold entry missed were added after checking each against the paper"
+}

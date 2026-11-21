@@ -445,7 +445,9 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         # top level. Opus broke its tool call at the nested top-level
                                         # `population` object on 3 of 3 attempts ('<parameter name="sex">'
                                         # inside the JSON, error_max_turns; out/claude_failures/V3TFR_d44efa*)
-                                        "V3TF": "v3.1", "V3TFR": "v3.1",
+                                        # v3.2 (2026-11-21, gold set): whether the control arm also takes
+                                        # the ingredient (a single-dose vs daily-dose trial was pooled)
+                                        "V3TF": "v3.2", "V3TFR": "v3.2",
                                         "V3RB": "v3.0", "V3RBR": "v3.0"}
 
 

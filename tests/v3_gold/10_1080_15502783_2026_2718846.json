@@ -1,0 +1,79 @@
+{
+ "id": "doi:10.1080/15502783.2026.2718846",
+ "ingredient": "creatine",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "lean_body_mass",
+   "measure": "Muscle mass (BIA)",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 65.4,
+    "sd": null,
+    "n": 9,
+    "events": null
+   },
+   "control": {
+    "mean": 64.6,
+    "sd": null,
+    "n": 11,
+    "events": null
+   },
+   "where": "Table 2, POST, printed as mean (95% CI): no SD"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "5-RM knee extension, injured leg",
+   "value_type": "final",
+   "unit": "kg",
+   "supplement": {
+    "mean": 44.1,
+    "sd": null,
+    "n": 9,
+    "events": null
+   },
+   "control": {
+    "mean": 42.6,
+    "sd": null,
+    "n": 11,
+    "events": null
+   },
+   "where": "Results text, POST: mean (95% CI), no SD"
+  },
+  {
+   "outcome_id": "muscle_power",
+   "measure": "CMJ height (creatine group only printed)",
+   "value_type": "final",
+   "unit": "cm",
+   "supplement": {
+    "mean": 37.6,
+    "sd": null,
+    "n": 9,
+    "events": null
+   },
+   "control": {
+    "mean": null,
+    "sd": null,
+    "n": 11,
+    "events": null
+   },
+   "where": "Abstract, POST"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "lean_body_mass",
+   "overall": "some_concerns",
+   "why": "computerised random list, blinded capsules; 6 of 20 did not complete (D3); registered NCT06482619"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "some_concerns",
+   "why": "as lean_body_mass"
+  }
+ ],
+ "notes": "Patellar tendinopathy (a condition population). Values printed as mean (95% CI), no SD; n as printed at randomisation (CR 9, PLA 11; 6 did not complete). Adjudicated 2026-11-21: the 5-RM POST values are in the results text, not only in a figure (first gold entry was wrong).",
+ "adjudicated": "2026-11-21: measures the readers found and the first gold entry missed were added after checking each against the paper"
+}

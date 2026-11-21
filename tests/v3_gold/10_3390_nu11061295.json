@@ -1,0 +1,54 @@
+{
+ "id": "doi:10.3390/nu11061295",
+ "ingredient": "vitamin_d",
+ "checked": "Claude, 2026-11-21, by hand against the Europe PMC open text of the paper (tables and results as printed); not copied from reader output",
+ "eligible": true,
+ "results": [
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Hand grip strength, right",
+   "value_type": "change",
+   "unit": "kg",
+   "supplement": {
+    "mean": 1.4,
+    "sd": 3.4,
+    "n": 49,
+    "events": null
+   },
+   "control": {
+    "mean": 1.1,
+    "sd": 2.8,
+    "n": 48,
+    "events": null
+   },
+   "where": "Table 3"
+  },
+  {
+   "outcome_id": "muscle_strength",
+   "measure": "Hand grip strength, left",
+   "value_type": "change",
+   "unit": "kg",
+   "supplement": {
+    "mean": 1.2,
+    "sd": 3.3,
+    "n": 49,
+    "events": null
+   },
+   "control": {
+    "mean": 0.5,
+    "sd": 4.1,
+    "n": 48,
+    "events": null
+   },
+   "where": "Table 3"
+  }
+ ],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "some_concerns",
+   "why": "central computerised permuted blocks; 'the active and placebo capsules were not identical in appearance' (blinding of participants and carers in doubt, D2 and D4); registered UMIN000007002"
+  }
+ ],
+ "notes": "Stroke patients (a condition population)."
+}

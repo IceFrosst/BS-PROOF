@@ -155,6 +155,15 @@ class TrialsIntoGrades(SignedOutcomes):
         self.assertEqual(g.trials["newer_trials"], "none")
         self.assertIn("crossover", g.trials["not_usable"][0][1])
 
+    def test_a_dose_comparison_is_not_pooled(self):
+        # gold set 2026-11-21: single dose vs daily dose of vitamin D (doi:10.1186/s12902-018-0277-8)
+        dose = {**copy.deepcopy(FACTS), "control_gets_ingredient": True}
+        recs, _ = TR.trial_records(RECORD, dose, {**copy.deepcopy(FACTS), "control_gets_ingredient": False},
+                                   TRIAL_TEXT, "full_text", ROB_LOW, copy.deepcopy(ROB_LOW), {"lean_body_mass"})
+        g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [self.review()], date(2026, 11, 20), recs)
+        self.assertEqual(g.trials["newer_trials"], "none")
+        self.assertIn("dose comparison", g.trials["not_usable"][0][1])
+
     def test_a_trial_published_before_the_search_date_is_not_newer(self):
         old = [{**r, "published": "2021-01-01"} for r in self.records()]
         g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [self.review()], date(2026, 11, 20), old)
