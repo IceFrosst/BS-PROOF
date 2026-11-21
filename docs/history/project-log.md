@@ -10,6 +10,16 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-21: weight-bound RoB, N from tables, review value type, Frontiers figures (built)
+
+- Founder: "do 1 to 4 and the Frontiers images". Built and tested (not run): `certainty.rob.weight_bound`
+  (signed) with `run.read_rob_bound`; total N from a used table; V3P/V3PR v3.2 value type; MD pools take
+  change-score trials (rule note, Handbook 10.5.2); `sources.figures.publisher_image` (Frontiers: 1902-3504 px
+  vs PMC 767 px, live on 3 of 4 Frontiers index reviews); WebP figures (1919884 now fetches from PMC).
+- `identify` live: LeBoff 2022 -> NEJM 2022 (PMC9716639), Waterhouse 2023, Smith 2007, Lyons 2007 each one
+  paper; Ganmaa 2020 -> NEJM 2020; the Lancet respiratory labels have no year (unknown).
+- Tests: 16 new; mutation check: 6 mutants, all fail a test (the 50 % boundary needed a test of its own).
+
 ## 2026-11-21: vitamin D run with the full M4 layer (`20261121_083210`)
 
 - No errors. Letters and statuses identical to `20261119_235308`.

@@ -144,7 +144,14 @@ class NewerTrials(SignedOutcomes):
     def test_trial_effect_reasons(self):
         r = {**OVERALL}
         self.assertIsNotNone(trials.trial_effect(trial_rec(), "lean_body_mass", r)[0])
-        self.assertIn("change", trials.trial_effect(trial_rec(value_type="change"), "lean_body_mass", r)[1])
+        # trials.outcome_measure_preference (Handbook 10.5.2): an MD pool combines final values
+        # and change scores; an SMD pool takes only the review's type (default final values)
+        self.assertIsNotNone(trials.trial_effect(trial_rec(value_type="change"), "lean_body_mass", r)[0])
+        smd = {**r, "effect_type": "SMD"}
+        self.assertIn("SMD pool takes final", trials.trial_effect(trial_rec(value_type="change"), "lean_body_mass", smd)[1])
+        self.assertIsNotNone(trials.trial_effect(trial_rec(value_type="change"), "lean_body_mass",
+                                                 {**smd, "value_type": "change"})[0])
+        self.assertIn("not stated", trials.trial_effect(trial_rec(value_type=None), "lean_body_mass", r)[1])
         self.assertIn("unit", trials.trial_effect(trial_rec(unit="lb"), "lean_body_mass", r)[1])
         bad = trial_rec(); bad["control"]["sd"] = None
         self.assertIn("SD", trials.trial_effect(bad, "lean_body_mass", r)[1])

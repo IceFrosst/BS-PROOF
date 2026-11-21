@@ -120,6 +120,7 @@ class Pool:
     i2: Optional[float]
     method: str
     rob_high_weight_share: Optional[float]
+    tau2: float = 0.0
 
 
 def repool(trials: Sequence[Trial], vocab_dir=None) -> Pool:
@@ -143,4 +144,4 @@ def repool(trials: Sequence[Trial], vocab_dir=None) -> Pool:
         w = [1 / (t.variance + res.tau2) for t in trials]
         share = sum(wi for wi, t in zip(w, trials) if t.rob_overall == "high") / sum(w)
     return Pool(res.estimate, (res.ci_lower, res.ci_upper), len(trials), n, res.i2,
-                "REML + Hartung-Knapp (ad hoc floor)" if hk else "REML + Wald", share)
+                "REML + Hartung-Knapp (ad hoc floor)" if hk else "REML + Wald", share, res.tau2)

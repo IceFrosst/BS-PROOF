@@ -706,6 +706,15 @@
       "signed_on": "2026-11-19",
       "signed_value": "worst_domain"
     },
+    "certainty.rob.weight_bound": {
+      "value": true,
+      "status": "signed",
+      "source": "Founder 2026-11-21 ('Yes, do 1 to 4'; item 1: risk of bias by weight bound). Trigger: vitamin D 20261121_083210, two forest-plot tables usable with no per-trial RoB; 4 trials hold over half the fracture weight.",
+      "note": "When a usable per-trial table gives the weights but not every trial's RoB 2 overall, certainty.rob.high_risk_weight_share is decided from the trials whose RoB is known if the answer cannot change: known high-risk weight > the threshold (downgrade), or known high-risk weight + the weight of trials with unknown RoB <= the threshold (no downgrade). Otherwise the share stays unknown. Trials with unknown RoB are read (RoB 2, two readers) heaviest first, only until the bound decides. The review's own per-trial judgement is used when printed; v3's RoB 2 reading only fills the rest. Weights: the review's printed weights when every trial has one, else the REML re-pool's. Exact, not an estimate: an unknown trial is counted as high on one side and as not high on the other.",
+      "signed_by": "founder (2026-11-21)",
+      "signed_on": "2026-11-21",
+      "signed_value": true
+    },
     "certainty.rob.review_grade_fallback": {
       "value": {
         "use": true,

@@ -62,5 +62,13 @@ grade_rob       the review's OWN GRADE judgement on RISK OF BIAS for this pooled
 grade_rob_quote the words or the table row that print it, copied CHARACTER FOR
                 CHARACTER (keep the " | " separators of a row). null when
                 grade_rob is null.
+value_type      for a mean difference or SMD: whether this pooled result combines
+                FINAL values (post-intervention values) or CHANGE from baseline,
+                as the review states it for this analysis or for all its analyses
+                ("we used change-from-baseline values", "post-intervention means
+                were pooled"); mixed when it says it combined both; null when it
+                does not say, and for ratios.
+value_type_quote the words that state it, copied CHARACTER FOR CHARACTER; null
+                when value_type is null.
 
 Return JSON only, matching the schema.

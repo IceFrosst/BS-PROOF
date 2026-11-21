@@ -23,7 +23,7 @@ class Evidence:
     i2: Optional[float] = None                   # fraction, (Q - df)/Q
     opposite_directions: Optional[bool] = None
     rob_high_weight_share: Optional[float] = None
-    rob_share_source: Optional[str] = None       # weights | count (certainty.rob.count_share_fallback)
+    rob_share_source: Optional[str] = None       # weights | weight_bound | count | review_grade
     rob_review_grade: Optional[str] = None       # not_serious | serious | very_serious: the index review's
                                                  # own GRADE RoB judgement (certainty.rob.review_grade_fallback)
     egger_p: Optional[float] = None
@@ -168,7 +168,11 @@ def rate(ev: Evidence, crosses: Optional[bool], vocab_dir=None) -> Rating:
             r.not_assessed.append(("risk of bias", "per-trial RoB 2 not available"))
         else:
             what = ("of the trials (by count; no per-trial weights printed)" if ev.rob_share_source == "count"
+                    else "of the weight (the heaviest trials' RoB known; the rest cannot change the "
+                         "answer, certainty.rob.weight_bound)" if ev.rob_share_source == "weight_bound"
                     else "of the weight")
+            if ev.rob_share_source == "weight_bound":
+                r.notes.append(("risk of bias", f"{ev.rob_high_weight_share:.0%} {what} at high risk"))
             if ev.rob_share_source == "count":
                 r.notes.append(("risk of bias", f"{ev.rob_high_weight_share:.0%} {what} at high risk"))
             if ev.rob_high_weight_share > share:

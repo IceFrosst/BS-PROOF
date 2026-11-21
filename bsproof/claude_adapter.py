@@ -431,7 +431,10 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         # M4 (docs/V3.md §12): the index review's own per-trial rows
                                         # v3.1 (2026-11-20): also the review's own GRADE risk-of-bias
                                         # judgement per result (founder: fallback when RoB is unknown)
-                                        "V3P": "v3.1", "V3PR": "v3.1",
+                                        # v3.2 (2026-11-21): also whether the result pooled final values
+                                        # or change scores (newer trials: 7 change-score trials refused
+                                        # in vitamin D 20261121_083210 under the final-values default)
+                                        "V3P": "v3.2", "V3PR": "v3.2",
                                         # M4 (2026-11-20): the index review's forest plots and RoB figure
                                         # v3.1 (2026-11-20): rob_* at the top level, not one object
                                         "V3PF": "v3.1", "V3PFR": "v3.1",

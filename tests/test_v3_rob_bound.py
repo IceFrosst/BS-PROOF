@@ -1,0 +1,194 @@
+"""2026-11-21 (founder: items 1-3 and Frontiers images): RoB by weight bound
+(certainty.rob.weight_bound), total N from a used table, the index review's value type for
+newer trials, trial identification from a forest label, and the publisher's sharper figures.
+Hand-entered inputs; no network, no model."""
+import copy
+import json
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+from unittest import mock
+
+from tests.test_v3_figures import ROB_FIG, fig_entry, fig_rows
+from tests.test_v3_reviews import RunEndToEnd, SignedOutcomes
+from tests.test_v3_trial_layer import ROB_LOW, TRIAL_TEXT
+from v3 import reviews as RV
+from v3 import trials as T
+from v3.certainty import Evidence, rate
+
+RES = {"outcome_id": "lean_body_mass", "effect_type": "MD", "estimate": 0.68, "ci_low": 0.26, "ci_high": 1.11,
+       "k": 3, "convention": "supplement_minus_control"}
+
+
+def rows(weights, robs):
+    out = []
+    for r, w, rob in zip(fig_rows(), weights, robs):
+        out.append({**r, "weight_percent": w, "rob_overall": rob})
+    return out
+
+
+class Bound(unittest.TestCase):
+    def check(self, weights, robs):
+        c = T.check_table(RES, rows(weights, robs))
+        self.assertTrue(c.usable, c.reason)
+        return c
+
+    def test_known_high_weight_over_half_decides_a_downgrade(self):
+        c = self.check([60.0, 30.0, 10.0], ["high", None, None])
+        self.assertEqual(T.rob_share(RES, c), (0.6, "weight_bound"))
+
+    def test_unknown_weight_that_cannot_reach_half_decides_no_downgrade(self):
+        c = self.check([60.0, 30.0, 10.0], ["low", "high", None])      # 0.3 + 0.1 <= 0.5
+        share, src = T.rob_share(RES, c)
+        self.assertEqual(src, "weight_bound")
+        self.assertAlmostEqual(share, 0.3)
+
+    def test_unknown_weight_that_could_tip_it_stays_unknown(self):
+        c = self.check([60.0, 30.0, 10.0], [None, "high", "low"])
+        self.assertEqual(T.rob_share(RES, c), (None, None))
+        self.assertEqual(T.rob_bound(c)[1:], (0.3, 0.6))
+
+    def test_exactly_half_with_unknowns_is_not_a_downgrade_only_when_certain(self):
+        # threshold is strictly greater: high 0.4 + unknown 0.1 = 0.5 -> cannot exceed 0.5
+        c = self.check([50.0, 40.0, 10.0], ["low", "high", None])
+        self.assertEqual(T.rob_share(RES, c)[1], "weight_bound")
+
+    def test_known_high_weight_of_exactly_half_does_not_decide_a_downgrade(self):
+        # strictly greater than 0.5 downgrades; 0.5 known high + 0.1 unknown could go either way
+        c = self.check([50.0, 40.0, 10.0], ["high", "low", None])
+        self.assertEqual(T.rob_share(RES, c), (None, None))
+
+    def test_certainty_says_the_share_came_from_the_bound(self):
+        r = rate(Evidence(k=3, total_n=120, i2=0.0, rob_high_weight_share=0.6, rob_share_source="weight_bound"),
+                 False)
+        self.assertIn(("risk of bias", -1), [(x[0], x[1]) for x in r.changes])
+        self.assertTrue(any("weight_bound" in x[1] for x in r.notes))
+
+
+class TotalNAndValueType(SignedOutcomes):
+    NODE = {"id": "adult_rt_male", "sex": "male", "training": "resistance_training", "age": [18, 54],
+            "health": "healthy"}
+
+    def review(self, rows_, result_extra=None):
+        from tests.test_v3_reviews import RT
+        r = {**RT, "estimate": 0.68, "ci_low": 0.26, "ci_high": 1.11, "k": 3, "n": None, **(result_extra or {})}
+        rv = RV.ReviewFacts("doi:10.1016/j.nut.2022.111791", "Delpino 2022", "full_text", "2022-05-31", 0, [r])
+        rv.trial_rows = [{**x, "outcome_id": "lean_body_mass", "effect_type": "MD", "pooled_estimate": 0.68}
+                         for x in rows_]
+        return rv
+
+    def test_total_n_is_summed_from_a_used_table(self):
+        g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [self.review(rows([33.3] * 3, ["low"] * 3))],
+                          date(2026, 11, 21))
+        self.assertEqual(g.trials["table"], "used")
+        self.assertEqual(g.record["total_n"], 120)
+        self.assertTrue(any("total N 120 summed" in f for f in g.record["flags"]))
+        self.assertNotIn("imprecision: participants", [x[0] for x in g.record["certainty"]["not_assessed"]])
+
+    def test_a_missing_arm_n_leaves_the_total_unknown(self):
+        rr = rows([33.3] * 3, ["low"] * 3)
+        rr[0]["n_control"] = None
+        g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [self.review(rr)], date(2026, 11, 21))
+        self.assertIsNone(g.record["total_n"])
+
+    def test_the_review_value_type_needs_both_readers_and_a_quote(self):
+        text = "We pooled change-from-baseline values for all outcomes."
+        e = {"value_type": "change", "value_type_quote": "We pooled change-from-baseline values"}
+        self.assertEqual(RV.reconcile_value_type(RES, e, dict(e), text)["value_type"], "change")
+        self.assertIsNone(RV.reconcile_value_type(RES, e, {**e, "value_type": "final"}, text))
+        self.assertIsNone(RV.reconcile_value_type(RES, e, {**e, "value_type_quote": "not there"}, text))
+        self.assertIsNone(RV.reconcile_value_type(RES, e, {**e, "value_type": "mixed"}, text))
+
+
+class Identify(unittest.TestCase):
+    def raw(self, pmid, author, title="Vitamin D and fractures: a randomized trial", synthesis=False):
+        return {"pmid": pmid, "doi": f"10.1/{pmid}", "authorString": f"{author} MS, Other A.", "title": title,
+                "pubYear": "2022", "firstPublicationDate": "2022-07-28",
+                "pubTypeList": {"pubType": ["Meta-Analysis"] if synthesis else ["Randomized Controlled Trial"]}}
+
+    def test_one_matching_paper_is_identified_more_are_not(self):
+        from v3_extract import trials as TS
+        self.assertEqual(TS.label_parts("Bischoff-Ferrari 2016", None), ("bischoff-ferrari", 2016))
+        self.assertEqual(TS.label_parts("SandKühler 2023 (BDS)", None), ("sandkuhler", 2023))
+        self.assertEqual(TS.label_parts("Pham‡", None), ("pham", None))
+        with mock.patch.object(TS.P, "search", return_value=[self.raw("1", "LeBoff"),
+                                                             self.raw("2", "Manson"),
+                                                             self.raw("3", "LeBoff", synthesis=True)]):
+            rec, why = TS.identify("Leboff 2022", None, "vitamin_d", "fracture_any")
+            self.assertEqual((rec["id"], why), ("doi:10.1/1", ""))
+        with mock.patch.object(TS.P, "search", return_value=[self.raw("1", "LeBoff"), self.raw("4", "LeBoff")]):
+            self.assertEqual(TS.identify("Leboff 2022", None, "vitamin_d", "fracture_any"),
+                             (None, "2 candidate papers: not identified"))
+        self.assertEqual(TS.identify("Camargo", None, "vitamin_d", "respiratory_infection")[1],
+                         "label gives no first author and year")
+
+
+class PublisherImages(unittest.TestCase):
+    def test_frontiers_url_and_fallbacks(self):
+        from sources import figures as F
+        seen = []
+        with mock.patch.object(F, "_fetch", side_effect=lambda url, name, t: seen.append(url) or None):
+            self.assertIsNone(F.publisher_image("10.3389/fnut.2024.1424972", "fnut-11-1424972-g007.jpg"))
+        self.assertEqual(seen[0], "https://www.frontiersin.org/files/Articles/1424972/"
+                                  "fnut-11-1424972-HTML-r1/image_m/fnut-11-1424972-g007.jpg")
+        self.assertEqual(len(seen), len(F.FRONTIERS_FOLDERS))
+        self.assertIsNone(F.publisher_image("10.1136/bmj.l4673", "bmj-g1.jpg"))
+        with mock.patch.object(F, "_fetch", return_value=("image/jpeg", b"x" * (F.MAX_IMAGE_BYTES + 1))):
+            self.assertIsNone(F.publisher_image("10.3389/fnut.2024.1424972", "fnut-11-1424972-g007.jpg"))
+
+    def test_webp_is_an_image(self):
+        from sources import figures as F
+        self.assertEqual(F._media(b"RIFF\x00\x00\x00\x00WEBPVP8 "), "image/webp")
+        self.assertIsNone(F._media(b"<html>"))
+
+
+class BoundPhaseEndToEnd(SignedOutcomes):
+    """The figure table is usable but its RoB figure has no overall: the heaviest trial is
+    read with RoB 2 (low), which decides the bound; the grade's RoB comes from it."""
+
+    def stub(self, agent, payload, images=None):
+        if agent in ("V3F", "V3FR"):
+            from tests.test_v3_reviews import FACTS
+            f = copy.deepcopy(FACTS)
+            f["results"][0]["k"] = 3
+            return f, {}
+        if agent in ("V3PF", "V3PFR"):
+            ids = [r["result_id"] for r in payload["results"] if r["estimate"] == 0.68]
+            rr = fig_rows()
+            for x, w in zip(rr, (70.0, 20.0, 10.0)):
+                x["weight_percent"] = w
+            return {"results": [fig_entry(i, rows=rr) for i in ids],
+                    **{"rob_" + k: v for k, v in {**ROB_FIG, "has_overall": False}.items()}}, {}
+        if agent in ("V3RB", "V3RBR"):
+            return copy.deepcopy(ROB_LOW), {}
+        return RunEndToEnd.stub_call(self, agent, payload)
+
+    def test_the_heaviest_trial_decides(self):
+        from tests.test_v3_reviews import TEXT
+        from v3 import primitives as P
+        from v3_extract import retrieve, run
+        from v3_extract import trials as TS
+        out = Path(tempfile.mkdtemp())
+        figs = [{"id": "f3", "caption": "Forest plot of lean body mass.", "href": "c.jpg"}]
+        paper = {"id": "doi:10.1/smith", "title": "Smith trial", "pmcid": "PMC1"}
+        with mock.patch.object(retrieve, "discover", return_value=[{**RunEndToEnd.RECORD, "pmcid": "PMC9"}]), \
+                mock.patch.object(retrieve, "text", return_value=(TEXT, "full_text")), \
+                mock.patch.object(P, "figures", return_value=figs), \
+                mock.patch.object(P, "image", return_value=("image/png", b"\x89PNG")), \
+                mock.patch.object(P, "publisher_image", return_value=None), \
+                mock.patch.object(TS, "identify", return_value=(paper, "")) as ident, \
+                mock.patch.object(TS, "text", return_value=(TRIAL_TEXT, "full_text")), \
+                mock.patch.object(run, "OUT", out):
+            self.assertEqual(run.main(["creatine", "--as-of", "2026-11-21", "--no-trials"], call=self.stub), 0)
+        self.assertEqual(ident.call_count, 1)                       # 70 % of the weight decides it
+        data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
+        (entry,) = data["rob_bound"]
+        self.assertEqual((entry["decided"], entry["reads"][0]["overall"]), (0.0, "low"))
+        self.assertEqual(data["census"]["rob_bound_decided"], 1)
+        used = [g for g in data["grades"] if (g.get("trials") or {}).get("table") == "used"]
+        self.assertEqual({g["trials"]["rob_source"] for g in used}, {"weight_bound"})
+
+
+if __name__ == "__main__":
+    unittest.main()

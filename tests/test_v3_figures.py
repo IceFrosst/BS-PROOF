@@ -225,6 +225,7 @@ class FigurePhaseEndToEnd(SignedOutcomes):
                 mock.patch.object(retrieve, "text", return_value=(TEXT, "full_text")), \
                 mock.patch.object(P, "figures", return_value=figs), \
                 mock.patch.object(P, "image", return_value=("image/png", b"\x89PNG")), \
+                mock.patch.object(P, "publisher_image", return_value=None), \
                 mock.patch.object(run, "OUT", out):
             self.assertEqual(run.main(["creatine", "--as-of", "2026-11-20", "--no-trials"], call=self.stub), 0)
         data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())

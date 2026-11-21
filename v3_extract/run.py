@@ -158,7 +158,7 @@ def read_tables(rv: RV.ReviewFacts, results: list, call) -> dict:
                     rows.append(ok)
             by_id[i] = (rows, notes)
         sides[side] = by_id
-    rows_out, grade_rob = [], []
+    rows_out, grade_rob, value_types = [], [], []
     entry = {side: {e.get("result_id"): e for e in got[side].get("results", [])} for side in ("first", "second")}
     for i, r in enumerate(results):
         a, b = sides["first"].get(i, ([], [])), sides["second"].get(i, ([], []))
@@ -166,11 +166,15 @@ def read_tables(rv: RV.ReviewFacts, results: list, call) -> dict:
         g, gnotes = RV.reconcile_grade_rob(r, entry["first"].get(i), entry["second"].get(i), text)
         if g:
             grade_rob.append(g)
+        vt = RV.reconcile_value_type(r, entry["first"].get(i), entry["second"].get(i), text)
+        if vt:
+            value_types.append(vt)
         rows_out += _tag(kept, r)
         log["results"].append({"outcome": r.get("outcome_id"), "estimate": r.get("estimate"),
                                "rows_first": len(a[0]), "rows_second": len(b[0]), "rows_kept": len(kept),
-                               "grade_rob": g and g["rating"], "notes": a[1] + b[1] + notes + gnotes})
-    rv.trial_rows, rv.grade_rob = rows_out, grade_rob
+                               "grade_rob": g and g["rating"], "value_type": vt and vt["value_type"],
+                               "notes": a[1] + b[1] + notes + gnotes})
+    rv.trial_rows, rv.grade_rob, rv.value_types = rows_out, grade_rob, value_types
     missing = [i for i, x in enumerate(log["results"]) if not x["rows_kept"]]
     if missing:
         log["figures"] = read_figures(rv, results, missing, call)
@@ -210,13 +214,16 @@ def read_figures(rv: RV.ReviewFacts, results: list, wanted: list, call) -> dict:
     figs = [f for f in listed if FIGURE_CAPTION.search(f["caption"]) and not FIGURE_NOT.search(f["caption"])]
     log["figures_found"] = len(figs)
     sent, images = [], []
+    sharper = 0
     for f in figs[:MAX_FIGURES]:
-        img = P.image(pmcid, f["href"])
+        img = P.publisher_image(record.get("doi"), f["href"])     # Frontiers: ~2.5x PMC's width
+        sharper += img is not None
+        img = img or P.image(pmcid, f["href"])
         if img is None:
             continue
         sent.append({"figure_index": len(sent), "caption": f["caption"]})
         images.append(img)
-    log["figures_sent"] = len(sent)
+    log["figures_sent"], log["figures_from_publisher"] = len(sent), sharper
     if not sent:
         log["skipped"] = "no forest plot or risk-of-bias figure could be fetched"
         return log
@@ -283,6 +290,71 @@ def read_review(record: dict, ingredient: str, call) -> tuple[RV.ReviewFacts | N
                         critical_flaws=None if a["failed"] else RV.amstar_flaws(a["answers"]),
                         results=kept, refused=log["refused_results"])
     return rv, log
+
+
+MAX_BOUND_READS = 12   # trials read per index result for the weight bound (operational)
+
+
+def read_rob_bound(ingredient: str, grades: list, facts: list, demo: bool, call) -> tuple[list, list]:
+    """certainty.rob.weight_bound: for each index result whose per-trial table is usable but
+    whose trials' RoB is not all known, read RoB 2 (V3RB + V3RBR) for its trials, heaviest
+    first, until the unknown weight cannot change the answer. The review's own per-trial
+    judgement is never replaced. Returns (log, failed reads)."""
+    from v3 import trials as TL
+    by_id = {f.id: f for f in facts}
+    log, failed = [], []
+    budget = 2 if demo else None
+    for rid, results in _index_results(grades).items():
+        rv = by_id.get(rid)
+        for r in results:
+            rows = TL.rows_for(r, rv.trial_rows) if rv else []
+            check = TL.check_table(r, rows) if rows else None
+            if check is None or not check.usable or TL.rob_bound(check)[0] is not None:
+                continue
+            pooled = [x for x in rows if not x.get("not_estimable")]
+            order = sorted(((w, row) for w, row in zip(TL.table_weights(check), pooled)
+                            if row.get("rob_overall") is None), key=lambda p: -p[0])
+            entry = {"review": rid, "outcome": r.get("outcome_id"), "estimate": r.get("estimate"), "reads": []}
+            for w, row in order[:MAX_BOUND_READS]:
+                if budget is not None and budget <= 0:
+                    break
+                rec, why = trials_src.identify(row.get("trial"), row.get("year"), ingredient, r["outcome_id"])
+                read = {"trial": row.get("trial"), "weight": round(w, 4), "paper": rec and rec["id"], "note": why}
+                entry["reads"].append(read)
+                if rec is None:
+                    continue
+                try:
+                    text, tier = trials_src.text(rec)
+                except P.SourceError as e:
+                    read["note"] = f"text fetch failed: {e}"
+                    failed.append({"id": rec["id"], "title": rec.get("title"), "kind": "RoB bound read failed",
+                                   "error": str(e)[:300], "outcomes": [r["outcome_id"]]})
+                    continue
+                if tier != "full_text":
+                    read["note"] = "abstract only: RoB 2 not assessed"
+                    continue
+                if budget is not None:
+                    budget -= 1
+                rb = _with_quota(lambda: agents.trial_rob(text, [r["outcome_id"]], call))
+                if rb["first"] is None or rb["second"] is None:
+                    failed.append({"id": rec["id"], "title": rec.get("title"), "kind": "RoB bound read failed",
+                                   "error": ", ".join(n for n, x in (("V3RB", rb["first"]), ("V3RBR", rb["second"]))
+                                                      if x is None), "outcomes": [r["outcome_id"]]})
+                    continue
+                got = trial_read.rob(rb["first"], rb["second"], r["outcome_id"], text)
+                read.update(overall=got["overall"], domains=got["domains"], disputed=got["disputed"])
+                row["rob_overall"], row["rob_source"] = got["overall"], "v3_rob2"
+                share, hi, unknown = TL.rob_bound(TL.check_table(r, rows))
+                read.update(high_weight=round(hi, 4), unknown_weight=round(unknown, 4))
+                if share is not None:
+                    entry["decided"] = round(share, 4)
+                    break
+            print(f"  RoB bound {rid} {r.get('outcome_id')} {r.get('estimate')}: read "
+                  f"{sum('overall' in x for x in entry['reads'])} trial(s), "
+                  + (f"decided: {entry['decided']:.0%} of the weight at high risk" if "decided" in entry
+                     else "not decided"))
+            log.append(entry)
+    return log, failed
 
 
 def trial_windows(grades: list, facts: list) -> tuple[dict, list]:
@@ -461,7 +533,9 @@ def summary_md(run: dict) -> str:
              f"- Results kept (both readers, quotes verified): {run['census']['results_kept']}; "
              f"refused: {run['census']['results_refused']}",
              f"- Index reviews' per-trial tables read: {run['census'].get('tables_read', 0)}; used "
-             f"(re-pooled to the review's estimate): {run['census'].get('tables_used', 0)}",
+             f"(re-pooled to the review's estimate): {run['census'].get('tables_used', 0)}; RoB 2 read for "
+             f"the weight bound: {run['census'].get('rob_bound_reads', 0)} trial(s), "
+             f"{run['census'].get('rob_bound_decided', 0)} result(s) decided",
              (f"- Newer trials (after the index reviews' search dates): found {run['census']['trials_found']}; "
               f"screened in {run['census']['trials_included']}; read {run['census']['trials_read']}; "
               f"with a result both readers copied {run['census']['trials_with_results']}"
@@ -491,7 +565,10 @@ def summary_md(run: dict) -> str:
         lines += [f"- {o} / {n}: {f[len('population: '):]}" for o, n, f in pop_flags]
     lines += ["", "RoB from: `weights` = the review's per-trial RoB weighted by the re-pooled table; `count` = the "
               "review's count of high-risk trials (no per-trial weights printed; rules.json "
-              "certainty.rob.count_share_fallback); blank = not available (the grade is incomplete).",
+              "certainty.rob.count_share_fallback); `weight_bound` = the heaviest trials' RoB known (the review's or "
+              "v3's RoB 2), the rest cannot change the answer (certainty.rob.weight_bound); `review_grade` = the "
+              "review's own GRADE risk-of-bias call (certainty.rob.review_grade_fallback); blank = not available "
+              "(the grade is incomplete).",
               "", "Newer trials: `+k re-pooled` = k trials added to the review's own per-trial table; `k not "
               "incorporated (dir)` = no usable table, the trials' direction (+ benefit, - harm, mixed); "
               "`k unusable` = found but no effect on the review's scale (reasons in the JSON); "
@@ -559,7 +636,7 @@ def main(argv=None, call=None) -> int:
 
     blocked = grading_ready(args.ingredient)
     grades = [] if blocked else grade_all(args.ingredient, facts, as_of)
-    table_logs, table_failed = {}, []
+    table_logs, table_failed, bound_log, bound_failed = {}, [], [], []
     if grades:
         # M4 stage 2: the index reviews' own per-trial tables (RoB weight share, the table
         # the update re-pool needs). The index does not depend on them, so grade, read the
@@ -586,6 +663,10 @@ def main(argv=None, call=None) -> int:
                 break
         table_failed = todo
         grades = grade_all(args.ingredient, facts, as_of)
+        # certainty.rob.weight_bound (founder 2026-11-21): RoB 2 for a usable table's heaviest trials
+        bound_log, bound_failed = read_rob_bound(args.ingredient, grades, facts, args.demo, call)
+        if bound_log:
+            grades = grade_all(args.ingredient, facts, as_of)
     trial_phase, trial_failed = None, []
     if grades and not args.no_trials:
         # M4 stage 4: trials published after the index reviews' search dates.
@@ -601,6 +682,9 @@ def main(argv=None, call=None) -> int:
         for err, ag in errors.items():
             print(f"   {len(ag)} x {sorted(set(ag))}: {err}")
     if args.demo:
+        if bound_failed:
+            print(f"VERDICT: {len(bound_failed)} RoB 2 read(s) for the weight bound failed; re-run before the full run")
+            return 1
         if trial_failed:
             print(f"VERDICT: {len(trial_failed)} trial read(s) failed; re-run before the full run")
             return 1
@@ -637,7 +721,7 @@ def main(argv=None, call=None) -> int:
                 "outcomes": outcomes_of.get(l["id"], [])} for l in logs if l["id"] in call_failed] +
               [{"id": rid, "title": title_of.get(rid), "kind": "per-trial table call failed",
                 "error": ", ".join(table_logs[rid]["failed"]), "outcomes": outcomes_of.get(rid, [])}
-               for rid in table_failed] + trial_failed)
+               for rid in table_failed] + bound_failed + trial_failed)
     _flag_partial(grades, errors)
     for e in errors:
         print(f"   NOT READ {e['id']}: {e['kind']}: {e['error']}")
@@ -654,6 +738,8 @@ def main(argv=None, call=None) -> int:
                       "tables_read": len(table_logs),
                       "tables_used": len({g["index"] for g in grades
                                           if (g.get("trials") or {}).get("table") == "used"}),
+                      "rob_bound_reads": sum("overall" in x for e in bound_log for x in e["reads"]),
+                      "rob_bound_decided": sum("decided" in e for e in bound_log),
                       **({} if trial_phase is None or "found" not in trial_phase else {
                           "trials_found": trial_phase["found"],
                           "trials_included": sum(s["include"] and bool(s["outcome_ids"]) for s in trial_phase["screening"]),
@@ -661,7 +747,7 @@ def main(argv=None, call=None) -> int:
                           "trials_with_results": sum(bool(l.get("results")) for l in trial_phase["reads"])})},
            "cochrane_cited_not_ingested": [{"id": retrieve.review_id(r), "title": r.get("title")} for r in cochrane],
            "screening": [{"id": retrieve.review_id(r), "title": r.get("title"), **s} for r, s in screened],
-           "reviews": logs, "tables": list(table_logs.values()), "trials": trial_phase, "facts": [asdict(f) for f in facts], "grading_blocked": blocked, "grades": grades}
+           "reviews": logs, "tables": list(table_logs.values()), "rob_bound": bound_log, "trials": trial_phase, "facts": [asdict(f) for f in facts], "grading_blocked": blocked, "grades": grades}
     OUT.mkdir(parents=True, exist_ok=True)
     base = OUT / f"{run_id}_{args.ingredient}"
     base.with_suffix(".json").write_text(json.dumps(run, indent=1, ensure_ascii=False, default=str))

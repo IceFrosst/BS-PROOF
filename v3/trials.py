@@ -137,16 +137,38 @@ def check_table(result: dict, rows: Sequence[dict], vocab_dir=None) -> TableChec
                              f"{est:.3f} (tolerance {tol:.3f})", trials, pool, weights)
 
 
+def table_weights(check: TableCheck) -> list[float]:
+    """Each pooled trial's share of the weight: the review's printed weights when every row
+    prints one (the meta-analysis weight the rule names), else the REML re-pool's."""
+    w = check.weights or [1 / (t.variance + (check.pool.tau2 or 0.0)) for t in check.trials]
+    total = sum(w)
+    return [x / total for x in w]
+
+
+def rob_bound(check: TableCheck, vocab_dir=None) -> tuple[Optional[float], float, float]:
+    """(share or None, known high-risk weight, weight with unknown RoB): certainty.rob.weight_bound.
+    The share is returned only when the unknown trials cannot change the comparison with
+    certainty.rob.high_risk_weight_share."""
+    thr = rules.rule("certainty.rob.high_risk_weight_share", vocab_dir)
+    w = table_weights(check)
+    hi = sum(x for x, t in zip(w, check.trials) if t.rob_overall == "high")
+    unknown = sum(x for x, t in zip(w, check.trials) if t.rob_overall is None)
+    if unknown == 0 or hi > thr or hi + unknown <= thr:
+        return hi, hi, unknown
+    return None, hi, unknown
+
+
 def rob_share(result: dict, check: Optional[TableCheck], vocab_dir=None) -> tuple[Optional[float], Optional[str]]:
-    """(share of weight from RoB-high trials, source). Source 'weights': the review's printed
-    weights when every row prints one (the meta-analysis weight the rule names), else the
-    re-pool's random-effects weights; or 'count' (certainty.rob.count_share_fallback)."""
-    if check is not None and check.usable and all(t.rob_overall for t in check.trials):
-        if check.weights:
-            hi = sum(w for w, t in zip(check.weights, check.trials) if t.rob_overall == "high")
-            return hi / sum(check.weights), "weights"
-        if check.pool.rob_high_weight_share is not None:
-            return check.pool.rob_high_weight_share, "weights"
+    """(share of weight from RoB-high trials, source). Source 'weights' (every trial's RoB
+    known; table_weights), 'weight_bound' (some unknown, but they cannot change the answer:
+    certainty.rob.weight_bound), or 'count' (certainty.rob.count_share_fallback)."""
+    if check is not None and check.usable:
+        if all(t.rob_overall for t in check.trials):
+            return sum(x for x, t in zip(table_weights(check), check.trials) if t.rob_overall == "high"), "weights"
+        if rules.rule("certainty.rob.weight_bound", vocab_dir):
+            share, _, _ = rob_bound(check, vocab_dir)
+            if share is not None:
+                return share, "weight_bound"
     fallback = rules.rule("certainty.rob.count_share_fallback", vocab_dir)
     if fallback:
         hi, tot = result.get("rob_trials_high"), result.get("rob_trials_total")
@@ -207,13 +229,21 @@ def trial_effect(rec: dict, outcome: str, result: dict, vocab_dir=None) -> tuple
     """A newer trial's reconciled record -> one Trial on the index result's raw scale, or
     (None, reason). rec["arms"]: supplement and control numbers for this outcome, either
     {mean, sd, n} or {events, n}; rec["value_type"]: final | change
-    (rules.json trials.outcome_measure_preference); rec["rob_overall"] from v3.rob2."""
+    (rules.json trials.outcome_measure_preference; result["value_type"]: the index review's
+    own type when read); rec["rob_overall"] from v3.rob2."""
     from v3 import effects
     et = result.get("effect_type")
     pref = rules.rule("trials.outcome_measure_preference", vocab_dir)
-    want = pref["default"].removesuffix("_values")          # the review's type is not extracted
-    if rec.get("value_type") != want:
-        return None, f"reports {rec.get('value_type') or 'an unstated value type'}, the pool takes {want} values"
+    # The index review's own type (V3P v3.2, both readers agreeing), else the default.
+    # The rule's note (Handbook 10.5.2): an MD pool may combine final values and change
+    # scores; an SMD pool takes only the review's type.
+    review_type = result.get("value_type") if pref["same_as_index_review"] else None
+    want = review_type if review_type in ("final", "change") else pref["default"].removesuffix("_values")
+    vt = rec.get("value_type")
+    if vt not in ("final", "change"):
+        return None, "the trial's value type (final or change) is not stated"
+    if vt != want and et != "MD":
+        return None, f"reports {vt}, the {et} pool takes {want} values"
     s, c = rec.get("supplement") or {}, rec.get("control") or {}
     try:
         if et in ("MD", "SMD"):

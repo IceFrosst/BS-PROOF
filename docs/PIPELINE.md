@@ -129,7 +129,11 @@ retry rounds makes the report `partial`. Since 2026-11-20 V3P/V3PR (v3.1) read e
 full-text index review and also copy its own GRADE risk-of-bias judgement (`RoB from:
 review_grade`), and when the text gives no rows, V3PF/V3PFR read the review's forest plots
 and risk-of-bias figure as images (2 calls per such review; 7 of the 9 current index
-reviews).
+reviews; Frontiers figures come from the publisher at about 2.5× PMC's width). Since
+2026-11-21, for a usable table whose trials' RoB is not all known, the run reads RoB 2
+(V3RB + V3RBR) for those trials, heaviest first, until the unknown weight cannot change
+the risk-of-bias call (at most 12 per result; `RoB from: weight_bound`); the summary counts
+these reads. V3P/V3PR v3.2 also read whether the review pooled final values or change scores.
 
 **v3 newer trials (M4 stage 4, docs/V3.md §12).** Then the run searches Europe PMC for
 randomised trials published after each outcome's index-review search date, screens them

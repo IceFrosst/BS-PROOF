@@ -89,3 +89,45 @@ def discover(ingredient: str, windows: dict, until: str, *, max_records: int = 4
 
 def text(record: dict) -> tuple[str, str]:
     return retrieve.text(record, sections=TRIAL_SECTIONS)
+
+
+# ------------------------------------------- the index review's own trials (weight bound)
+
+def _fold(s: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c)).lower()
+
+
+def label_parts(label: str, year) -> tuple[str, int | None]:
+    """'LeBoff 2022' -> ('leboff', 2022); 'Bischoff-Ferrari 2016' -> ('bischoff-ferrari', 2016);
+    'Pham‡' -> ('pham', None)."""
+    import re
+    m = re.match(r"\s*([^\W\d_][\w'’-]*)", label or "")
+    surname = _fold(m.group(1)).strip("-'’") if m else ""
+    if year is None:
+        y = re.search(r"\b(19\d{2}|20\d{2})", label or "")
+        year = int(y.group(1)) if y else None
+    return surname, year
+
+
+def identify(label: str, year, ingredient: str, outcome_id: str) -> tuple[dict | None, str]:
+    """The paper of one trial in an index review's forest plot, from its label: first author
+    and year, the ingredient, randomised, and the outcome in the title or abstract. Exactly
+    one such paper, or none is chosen (never the 'most likely' one)."""
+    surname, year = label_parts(label, year)
+    if not surname or year is None:
+        return None, "label gives no first author and year"
+    term = P.search_term(ingredient)
+    terms = SEARCH_TERMS.get(outcome_id) or ()
+    oc = " OR ".join(f'TITLE:"{t}" OR ABSTRACT:"{t}"' for t in terms)
+    q = (f'AUTH:"{surname}" AND PUB_YEAR:{year} AND (TITLE:"{term}" OR ABSTRACT:"{term}")'
+         + (f" AND ({oc})" if oc else "") + f" AND {RCT_FILTER} AND SRC:MED")
+    hits = []
+    for raw in P.search(q, max_records=25):
+        r = P.normalise(raw)
+        if r.get("is_synthesis") or not _fold(r.get("first_author") or "").startswith(surname):
+            continue
+        hits.append({**r, "id": trial_id(r), "published": raw.get("firstPublicationDate")})
+    if len(hits) == 1:
+        return hits[0], ""
+    return None, ("no paper found" if not hits else f"{len(hits)} candidate papers: not identified")

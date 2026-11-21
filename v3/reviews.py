@@ -345,6 +345,22 @@ def reconcile_grade_rob(result: dict, first: Optional[dict], second: Optional[di
             "estimate": result.get("estimate"), "rating": ratings[0][0], "quote": ratings[0][1]}, notes
 
 
+def reconcile_value_type(result: dict, first: Optional[dict], second: Optional[dict],
+                         text: str) -> Optional[dict]:
+    """Whether the index review pooled final values or change scores for this result (V3P
+    v3.2): kept only when both readers say the same and each quote is in the text."""
+    got = []
+    for e in (first, second):
+        vt, q = (e or {}).get("value_type"), (e or {}).get("value_type_quote")
+        if vt not in ("final", "change") or not (q and quote_in(q, text)):
+            return None
+        got.append((vt, q))
+    if got[0][0] != got[1][0]:
+        return None
+    return {"outcome_id": result.get("outcome_id"), "effect_type": result.get("effect_type"),
+            "estimate": result.get("estimate"), "value_type": got[0][0], "quote": got[0][1]}
+
+
 def amstar_flaws(items: Optional[dict]) -> Optional[int]:
     """Critical flaws = critical domains answered 'no'. None when any is not assessed."""
     gate = rules.rule("review.quality_gate")
@@ -407,6 +423,8 @@ class ReviewFacts:
     trial_rows: list = field(default_factory=list)   # the review's own per-trial rows (M4 stage 2)
     grade_rob: list = field(default_factory=list)    # its own GRADE RoB judgement per result:
                                                      # {outcome_id, effect_type, estimate, rating, quote}
+    value_types: list = field(default_factory=list)  # final | change pooled, per result (V3P v3.2):
+                                                     # {outcome_id, effect_type, estimate, value_type, quote}
 
 
 @dataclass
@@ -594,6 +612,13 @@ def _repooled_result(r: dict, pool) -> dict:
             "i2_percent": None if pool.i2 is None else 100 * pool.i2}
 
 
+def _for_result(items: list, r: dict) -> Optional[dict]:
+    """The entry of a per-result list (grade_rob, value_types) for this pooled result."""
+    return next((g for g in items
+                 if (g["outcome_id"], g["effect_type"]) == (r.get("outcome_id"), r.get("effect_type"))
+                 and math.isclose(g["estimate"], r["estimate"], abs_tol=1e-9)), None)
+
+
 def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFacts],
                as_of: date, new_trials: Optional[list] = None) -> NodeGrade:
     """new_trials: the trial layer's reconciled trial records for this ingredient (any
@@ -622,7 +647,18 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     r = offers[sel.index.id]
     rv = next(x for x in reviews if x.id == sel.index.id)
     design = {"rct_only": "rct", "includes_non_randomised": "observational"}.get(r.get("designs"), "unknown")
-    check = trials.check_table(r, trials.rows_for(r, rv.trial_rows)) if rv.trial_rows else None
+    vt = _for_result(rv.value_types, r)
+    if vt:
+        r = {**r, "value_type": vt["value_type"]}
+    table_rows = trials.rows_for(r, rv.trial_rows)
+    check = trials.check_table(r, table_rows) if rv.trial_rows else None
+    n_flag = None
+    if check is not None and check.usable and r.get("n") is None:
+        ns = [(x.get("n_supplement"), x.get("n_control")) for x in table_rows]
+        if all(a is not None and b is not None for a, b in ns):
+            # The review prints no total N; its own per-trial table, used, prints every arm's n.
+            r = {**r, "n": sum(a + b for a, b in ns)}
+            n_flag = f"total N {r['n']} summed from the review's per-trial table"
     upd, skipped = trials.Update("none"), []
     if new_trials is not None:
         kept, skipped = _newer_trials(outcome, node, r, rv, check, new_trials)
@@ -636,9 +672,7 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     review_rob = None
     if share is None:
         # certainty.rob.review_grade_fallback (founder 2026-11-20): the review's own GRADE call
-        review_rob = next((g["rating"] for g in rv.grade_rob
-                           if (g["outcome_id"], g["effect_type"]) == (r.get("outcome_id"), r.get("effect_type"))
-                           and math.isclose(g["estimate"], r["estimate"], abs_tol=1e-9)), None)
+        review_rob = (_for_result(rv.grade_rob, r) or {}).get("rating")
         if review_rob is not None and upd.mode != "repooled":
             share_src = "review_grade"
         else:
@@ -663,6 +697,8 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
         rec["flags"].append(f"population: the review does not state {', '.join(unstated)}; "
                             "assumed to include this group (nodes.json unknown_axis)")
     rec["flags"].extend(upd.flags)
+    if n_flag:
+        rec["flags"].append(n_flag)
     if upd.override:
         rec["status"] = rules.rule("override.status")
     tinfo = {"table": None if check is None else ("used" if check.usable else check.reason),
