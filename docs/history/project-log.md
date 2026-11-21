@@ -10,6 +10,22 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-21: vitamin D run with the full M4 layer (`20261121_083210`)
+
+- No errors. Letters and statuses identical to `20261119_235308`.
+- Figures: 2 forest plots pass every check and re-pool to the review's estimate: BMJ 2025 any fracture
+  (36 trials, N 92 415) and Lancet D&E 2025 respiratory infection (40 trials, N 61 589). Neither review's
+  figures give per-trial overall RoB (no RoB figure, or RoB 1 without an overall), so RoB stays unknown.
+  Weight is concentrated: 4 trials hold over 50 % of the fracture weight (LeBoff 2022, Waterhouse 2023,
+  Smith 2007, Lyons 2007), 5 of the respiratory weight.
+- Other figures: BMJ 2019 mortality (the figure's totals are not the results the text gave), power (readers
+  copied 10 and 11 lines), BMJ 2025 hip fracture and falls (no per-trial figure).
+- Newer trials: 357 found, 138 screened in and read, 42 with agreed results; on nodes: strength 7 not
+  incorporated, power 6; unusable 17 (7 change scores where the pool takes final values, 6 population
+  disputed, 3 arm numbers missing, 1 non-randomised).
+- Still not assessed (27 graded nodes): risk of bias 16, form 12, participants 11, inconsistency 7,
+  AMSTAR 3, design 3.
+
 ## 2026-11-20: v3 M4 stage 2 measured (no per-trial data in open review text); stage 4, figures, GRADE fallback built
 
 - Runs: creatine `20261119_205000` and vitamin D `20261119_235308`, with no errors. They are cache-only except V3P/V3PR.
