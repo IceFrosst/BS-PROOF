@@ -13,16 +13,25 @@ answer (the "If ..." condition fails). Use NI when the text is silent; never
 guess Y or N from what trials usually do.
 
 quote: the words that support the answer, copied CHARACTER FOR CHARACTER from
-the text. Required for Y and N (code checks it is in the text, and drops the
-answer if not); give one for PY and PN when a passage supports it; null for NI.
+the text: one passage, or two passages joined by " ... ". Never paraphrase,
+shorten inside a passage, fix spelling or add words. Required for Y and N
+(code checks every passage is in the text and drops the answer if not); when no
+passage states the answer outright, answer PY or PN instead of Y or N. Give a
+quote for PY and PN when a passage supports it; null for NI.
 
 `trial`: domains 1 and 2, once for the trial.
 1.1 Was the allocation sequence random (computer generated, random number
-    table, coin, drawing lots)?
+    table, coin, drawing lots)? "Randomised" with no method: NI. Allocation by
+    alternation, date, order of body mass or other rule: N.
 1.2 Was the sequence concealed until participants were enrolled and assigned
-    (central or third-party allocation, sealed opaque sequential envelopes)?
+    (central or third-party allocation, pharmacy-controlled, numbered identical
+    containers, sealed opaque sequentially numbered envelopes)? Envelopes
+    without those safeguards, or nothing said: NI. Allocation by the recruiting
+    investigator from a visible list: N.
 1.3 Do baseline differences between groups suggest a problem with the
-    randomisation (beyond chance)?
+    randomisation? Differences of the size chance produces, especially in a
+    small trial: N or PN. Y only for differences too large or too many for
+    chance, or a stated problem with the randomisation.
 2.1 Were participants aware of their assigned intervention during the trial?
     (A matched placebo described as double-blind: N or PN.)
 2.2 Were carers and the people delivering the interventions aware of it?
@@ -30,10 +39,12 @@ answer if not); give one for PY and PN when a passage supports it; null for NI.
     intervention that arose because of the trial context?
 2.4 If Y/PY to 2.3: were these deviations likely to have affected the outcome?
 2.5 If Y/PY/NI to 2.4: were these deviations balanced between groups?
-2.6 Was an appropriate analysis used to estimate the effect of assignment
-    (intention to treat, or modified ITT excluding only those missing data)?
-    A per-protocol or completers analysis that excluded randomised people for
-    non-adherence: N.
+2.6 Was an appropriate analysis used to estimate the effect of assignment?
+    Y or PY: intention to treat, or an analysis of everyone with outcome data
+    in the group they were randomised to (leaving out only people whose outcome
+    is missing is appropriate here; missing data are judged in domain 3).
+    N: people with outcome data were excluded for non-adherence or protocol
+    deviations (per-protocol, as-treated).
 2.7 If N/PN/NI to 2.6: could failing to analyse participants in their
     randomised group have had a substantial impact on the result?
 
@@ -46,13 +57,25 @@ answer if not); give one for PY and PN when a passage supports it; null for NI.
 3.3 If N/PN to 3.2: could missingness depend on the outcome's true value?
 3.4 If Y/PY/NI to 3.3: is it likely that it did (reasons for dropout related to
     the outcome, differing between groups)?
-4.1 Was the method of measuring the outcome inappropriate?
-4.2 Could measurement or ascertainment have differed between groups?
+4.1 Was the method of measuring the outcome inappropriate? A standard or
+    validated measure used as intended (DXA, dynamometer, 1RM, a validated
+    questionnaire, confirmed events, deaths): N.
+4.2 Could measurement or ascertainment have differed between groups? Same
+    method, same schedule in both groups: N or PN.
 4.3 If N/PN/NI to 4.1 and 4.2: were outcome assessors aware of the
-    intervention received? (For a self-reported outcome the assessor is the
-    participant.)
+    intervention received? The assessor is whoever produces the value: for a
+    self-reported outcome the participant; for a performance test (strength,
+    jump, sprint) the participant who gives the effort AND the tester; for a
+    device or laboratory value the technician. Double-blind with a matched
+    placebo: N or PN. Open label or no placebo: Y for participant-produced
+    outcomes.
 4.4 If Y/PY/NI to 4.3: could assessment have been influenced by that knowledge?
-4.5 If Y/PY/NI to 4.4: is it likely that it was?
+    Deaths, laboratory values, DXA and other device measures that need no
+    judgement or effort: N. Effort-dependent performance tests and
+    self-reported symptoms: PY.
+4.5 If Y/PY/NI to 4.4: is it likely that it was? PY only when the text gives a
+    reason (strong expectations stated, large subjective component); otherwise
+    PN.
 5.1 Was the result analysed according to a pre-specified plan finalised before
     unblinded outcome data were available (a registered or published protocol
     or statistical analysis plan)?

@@ -24,6 +24,10 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   (missed measures, T2 vs T1, text values taken as figure-only); after it, numbers V3TF 90 %, V3TFR 94 %,
   reconciled 96 % (pass). One real pipeline error: a single- vs daily-dose trial pooled -> V3TF/V3TFR v3.2
   `control_gets_ingredient`. RoB 2 fails (reconciled 3/8 agree, coverage 8/27): founder decision opened.
+- Founder: option (c) now, (b) next, (a) when a human assessor joins. `rob2.v3_reads_in_grades = false`
+  (signed): v3 RoB recorded as `rob_v3`, no weight-bound reads, a large contradicting trial with unvalidated
+  RoB flagged only. V3RB/V3RBR v3.1 prompt (quotes; 1.1-1.3, 2.6, domain 4) and "..."-joined quotes accepted.
+  Re-score after the next run (optimistic: tuned on the gold set).
 
 ## 2026-11-21: vitamin D run with the full M4 layer (`20261121_083210`)
 

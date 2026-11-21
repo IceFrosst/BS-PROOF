@@ -697,6 +697,15 @@
       "signed_on": "2026-11-19",
       "signed_value": "rob2_2019_default_trees"
     },
+    "rob2.v3_reads_in_grades": {
+      "value": false,
+      "status": "signed",
+      "source": "Founder 2026-11-21 (option c: 'I'll go with your recommendation'). Trigger: the gold set (tests/v3_gold/, V3 §12): v3's RoB 2 readers agree with the gold on 3 of 8 assessed judgements (threshold validation.gold_rob_agreement 0.8), 8 of 27 assessed.",
+      "note": "false: the RoB 2 overall that v3's own readers (V3RB + V3RBR) give a trial is recorded in the run (rob_v3) but not used in any grade: not in the weight share, the weight bound (certainty.rob.weight_bound reads nothing; it decides only from the reviews' own per-trial judgements), the update re-pool's share, or the large-trial override (a large trial that contradicts the review is flagged, never an override, while its RoB is unvalidated). Set true only when the readers pass the gold set; a human assessor will adjudicate the gold RoB judgements later (founder).",
+      "signed_by": "founder (2026-11-21)",
+      "signed_on": "2026-11-21",
+      "signed_value": false
+    },
     "rob2.overall": {
       "value": "worst_domain",
       "status": "signed",

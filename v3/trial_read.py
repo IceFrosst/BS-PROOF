@@ -16,7 +16,7 @@ from __future__ import annotations
 import math
 from typing import Optional
 
-from v3 import rob2
+from v3 import rob2, rules
 from v3 import reviews as RV
 
 ARM_NUMBERS = ("mean", "sd", "se", "events")
@@ -125,7 +125,7 @@ def _answers(reading: Optional[dict], outcome_id: str, text: str) -> tuple[dict,
         q, ans, quote = a.get("q"), a.get("answer"), a.get("quote")
         if q is None or q in out:
             continue
-        if ans in ("Y", "N") and not (quote and RV.quote_in(quote, text)):
+        if ans in ("Y", "N") and not (quote and all(RV.quote_in(x, text) for x in RV._quote_parts(quote))):
             notes.append(f"RoB 2 {q} answer {ans} dropped: quote missing or not in the text")
             ans = None
         if ans == "NI" and q in rob2.NO_NI:
@@ -189,7 +189,10 @@ def trial_records(record: dict, facts_first: dict, facts_second: dict, text: str
                     "value_type": r.get("value_type"), "unit": r.get("unit"),
                     "supplement": _usable_arm(r.get("supplement") or {}),
                     "control": _usable_arm(r.get("control") or {}),
-                    "rob_overall": rb["overall"], "rob_domains": rb["domains"],
+                    # rules.json rob2.v3_reads_in_grades: v3's own RoB 2 is recorded (rob_v3)
+                    # and enters grades only once the readers pass the gold set
+                    "rob_overall": rb["overall"] if rules.rule("rob2.v3_reads_in_grades") else None,
+                    "rob_v3": rb["overall"], "rob_domains": rb["domains"],
                     "rob_disputed": rb["disputed"]})
     return out, {"id": record["id"], "results_kept": len(out), "design": design,
                  "ingredient_alone": alone, "notes": notes}

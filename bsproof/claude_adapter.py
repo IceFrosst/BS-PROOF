@@ -448,7 +448,9 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         # v3.2 (2026-11-21, gold set): whether the control arm also takes
                                         # the ingredient (a single-dose vs daily-dose trial was pooled)
                                         "V3TF": "v3.2", "V3TFR": "v3.2",
-                                        "V3RB": "v3.0", "V3RBR": "v3.0"}
+                                        # V3RB v3.1 (2026-11-21, gold set: RoB 2 agreement 3/8, coverage
+                                        # 8/27): quote rules, guidance for 1.1-1.3, 2.6 and domain 4
+                                        "V3RB": "v3.1", "V3RBR": "v3.1"}
 
 
 def prompt_version(agent: str) -> str:

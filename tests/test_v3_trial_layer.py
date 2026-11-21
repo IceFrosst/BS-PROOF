@@ -12,6 +12,16 @@ from tests.test_v3_reviews import RunEndToEnd, SignedOutcomes
 from v3 import reviews as RV
 from v3 import trial_read as TR
 
+
+def set_rule(vocab_dir, key, value):
+    """Change one signed rule in a test's temporary vocabulary copy."""
+    from v3 import rules
+    p = Path(vocab_dir) / "rules.json"
+    d = json.loads(p.read_text())
+    d["items"][key].update(value=value, signed_value=value)
+    p.write_text(json.dumps(d))
+    rules.clear_cache()
+
 TRIAL_TEXT = (
     "[ABSTRACT] Twenty resistance-trained men aged 20-30 years were randomised to creatine or placebo. "
     "[METHODS] This was a double-blind, placebo-controlled, parallel-group trial (NCT01234567). "
@@ -110,6 +120,14 @@ class Rob2FromTwoReaders(unittest.TestCase):
         self.assertIsNone(a["1.1"])
         self.assertTrue(notes)
 
+    def test_a_quote_of_two_passages_joined_by_an_ellipsis_counts(self):
+        ok = "computer-generated random sequence ... Sealed opaque envelopes were prepared by a third party"
+        a, _ = TR._answers({"trial": [ans("1.1", "Y", ok)]}, "x", TRIAL_TEXT)
+        self.assertEqual(a["1.1"], "Y")
+        bad = "computer-generated random sequence ... envelopes prepared by the PI"
+        a, _ = TR._answers({"trial": [ans("1.1", "Y", bad)]}, "x", TRIAL_TEXT)
+        self.assertIsNone(a["1.1"])
+
     def test_a_reader_that_did_not_run_leaves_rob_unknown(self):
         self.assertIsNone(TR.rob(ROB_LOW, None, "lean_body_mass", TRIAL_TEXT)["overall"])
 
@@ -130,9 +148,25 @@ class TrialsIntoGrades(SignedOutcomes):
 
     def test_record_carries_effect_inputs_and_rob(self):
         (rec,) = self.records()
-        self.assertEqual((rec["outcome_id"], rec["rob_overall"], rec["author_year"]),
-                         ("lean_body_mass", "low", "smith 2024"))
+        # rules.json rob2.v3_reads_in_grades = false (founder 2026-11-21): recorded, not graded
+        self.assertEqual((rec["outcome_id"], rec["rob_v3"], rec["rob_overall"], rec["author_year"]),
+                         ("lean_body_mass", "low", None, "smith 2024"))
         self.assertEqual(rec["population"]["sex"], "male")
+        set_rule(self.tmp, "rob2.v3_reads_in_grades", True)
+        (rec,) = self.records()
+        self.assertEqual(rec["rob_overall"], "low")
+
+    def test_a_large_contradicting_trial_with_unvalidated_rob_is_flagged_not_an_override(self):
+        # 10 000 participants vs a review of 1 000; +2.2 kg with a narrow CI excludes the review's +1.10
+        from tests.test_v3_reviews import OVERALL, RT
+        rv = RV.ReviewFacts("doi:10.1016/j.nut.2022.111791", "Delpino 2022", "full_text", "2022-05-31", 0,
+                            [OVERALL, {**RT, "n": 1000}])
+        recs = [{**r, "supplement": {**r["supplement"], "n": 5000}, "control": {**r["control"], "n": 5000}}
+                for r in self.records()]
+        g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [rv], date(2026, 11, 20), recs)
+        self.assertEqual(g.trials["override"], [])
+        self.assertNotEqual(g.record["status"], "human_review")
+        self.assertTrue(any("RoB 2 not validated" in f for f in g.record["flags"]))
 
     def test_without_a_review_table_the_trial_is_flagged_not_pooled(self):
         g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [self.review()], date(2026, 11, 20),

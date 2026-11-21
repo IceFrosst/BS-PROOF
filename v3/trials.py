@@ -204,6 +204,14 @@ def update(result: dict, check: Optional[TableCheck], new: Sequence[selection.Tr
         return u
     est = raw(result["estimate"], result["effect_type"])
     u.override = [t.id for t in new if selection.override_needed(t, est, result.get("n"), vocab_dir)]
+    # A large trial that contradicts the review but whose RoB is unknown (or v3's own RoB 2,
+    # not used while rules.json rob2.v3_reads_in_grades is false): flagged, never an override.
+    unvalidated = [t.id for t in new if t.rob_overall is None and t.id not in u.override
+                   and selection.override_needed(selection.Trial(t.id, t.effect, t.variance, t.n, "low"),
+                                                 est, result.get("n"), vocab_dir)]
+    if unvalidated:
+        u.flags.append(f"large trial(s) {', '.join(unvalidated)} contradict the review; RoB 2 not validated, "
+                       "so no override: a person should look")
     if check is not None and check.usable:
         u.mode, u.incorporated = "repooled", len(new)
         u.pool = selection.repool(list(check.trials) + list(new), vocab_dir)

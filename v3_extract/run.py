@@ -301,6 +301,11 @@ def read_rob_bound(ingredient: str, grades: list, facts: list, demo: bool, call)
     first, until the unknown weight cannot change the answer. The review's own per-trial
     judgement is never replaced. Returns (log, failed reads)."""
     from v3 import trials as TL
+    if not rules.rule("rob2.v3_reads_in_grades"):
+        # Founder 2026-11-21: v3's RoB 2 readers failed the gold set; their judgements do
+        # not enter grades, so the bound reads nothing (it still decides from the reviews'
+        # own per-trial judgements, in v3.trials.rob_share).
+        return [], []
     by_id = {f.id: f for f in facts}
     log, failed = [], []
     budget = 2 if demo else None

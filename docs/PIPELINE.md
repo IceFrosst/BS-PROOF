@@ -130,7 +130,8 @@ full-text index review and also copy its own GRADE risk-of-bias judgement (`RoB 
 review_grade`), and when the text gives no rows, V3PF/V3PFR read the review's forest plots
 and risk-of-bias figure as images (2 calls per such review; 7 of the 9 current index
 reviews; Frontiers figures come from the publisher at about 2.5× PMC's width). Since
-2026-11-21, for a usable table whose trials' RoB is not all known, the run reads RoB 2
+2026-11-21 (switched off while `rules.json rob2.v3_reads_in_grades` is false, founder
+2026-11-21: v3's RoB readers failed the gold set), for a usable table whose trials' RoB is not all known, the run reads RoB 2
 (V3RB + V3RBR) for those trials, heaviest first, until the unknown weight cannot change
 the risk-of-bias call (at most 12 per result; `RoB from: weight_bound`); the summary counts
 these reads. V3P/V3PR v3.2 also read whether the review pooled final values or change scores.

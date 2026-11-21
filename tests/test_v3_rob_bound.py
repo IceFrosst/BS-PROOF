@@ -164,7 +164,25 @@ class BoundPhaseEndToEnd(SignedOutcomes):
             return copy.deepcopy(ROB_LOW), {}
         return RunEndToEnd.stub_call(self, agent, payload)
 
+    def test_no_reads_while_v3_rob_is_not_validated(self):
+        data, ident = self.run_it()
+        ident.assert_not_called()                                   # rob2.v3_reads_in_grades false
+        self.assertEqual(data["rob_bound"], [])
+        used = [g for g in data["grades"] if (g.get("trials") or {}).get("table") == "used"]
+        self.assertEqual({g["trials"]["rob_source"] for g in used}, {None})
+
     def test_the_heaviest_trial_decides(self):
+        from tests.test_v3_trial_layer import set_rule
+        set_rule(self.tmp, "rob2.v3_reads_in_grades", True)
+        data, ident = self.run_it()
+        self.assertEqual(ident.call_count, 1)                       # 70 % of the weight decides it
+        (entry,) = data["rob_bound"]
+        self.assertEqual((entry["decided"], entry["reads"][0]["overall"]), (0.0, "low"))
+        self.assertEqual(data["census"]["rob_bound_decided"], 1)
+        used = [g for g in data["grades"] if (g.get("trials") or {}).get("table") == "used"]
+        self.assertEqual({g["trials"]["rob_source"] for g in used}, {"weight_bound"})
+
+    def run_it(self):
         from tests.test_v3_reviews import TEXT
         from v3 import primitives as P
         from v3_extract import retrieve, run
@@ -181,13 +199,7 @@ class BoundPhaseEndToEnd(SignedOutcomes):
                 mock.patch.object(TS, "text", return_value=(TRIAL_TEXT, "full_text")), \
                 mock.patch.object(run, "OUT", out):
             self.assertEqual(run.main(["creatine", "--as-of", "2026-11-21", "--no-trials"], call=self.stub), 0)
-        self.assertEqual(ident.call_count, 1)                       # 70 % of the weight decides it
-        data = json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text())
-        (entry,) = data["rob_bound"]
-        self.assertEqual((entry["decided"], entry["reads"][0]["overall"]), (0.0, "low"))
-        self.assertEqual(data["census"]["rob_bound_decided"], 1)
-        used = [g for g in data["grades"] if (g.get("trials") or {}).get("table") == "used"]
-        self.assertEqual({g["trials"]["rob_source"] for g in used}, {"weight_bound"})
+        return json.loads(next(p for p in out.iterdir() if p.suffix == ".json").read_text()), ident
 
 
 if __name__ == "__main__":
