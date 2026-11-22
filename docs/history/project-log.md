@@ -10,6 +10,20 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-22 — creatine re-run 20261122_164733 (cache only); missed plots checked by hand; RoB 1 overall
+
+- Re-run after `71e95c8`, as predicted: older lean mass left with total N only (I² 3 % from the table);
+  memory left with RoB only (k 12 from 36 lines; Egger p 0.494 now counts, no downgrade).
+- "No forest plot with per-trial lines" checked by hand for every case: all correct. nu18060909 is a
+  network meta-analysis; fnut.2026.1800546 prints the RT/non-RT subgroups (FFM RT 3.39 [1.77, 5.02],
+  k 12) as summaries only, per-trial plots only for all trials (FFM 2.32, 15 lines); BMJ 2025 hip
+  fracture and falls are in supplementary figure S7; BMJ 2019 mortality results are table subgroups
+  (baseline 25(OH)D, age). No prompt change.
+- RoB figures of the index reviews with a kept table: memory (fnut.2024.1424972) and vitamin D power
+  (fnut.2023.1163313) are RoB 1 traffic lights without an overall; BMJ 2025 and Lancet D&E print none.
+  Built: `rules.json rob1.overall` (Handbook 5.1 Table 8.7.a, every domain key; Claude per founder
+  rule), V3PF/V3PFR v3.2 copy each RoB 1 domain cell; code derives the overall from identical cells.
+
 ## 2026-11-22 — creatine re-run 20261122_163220 (cache only); a used table fills k, I², directions
 
 - Re-run after `2cf739d`: tables used 0 -> 2 (older lean mass, RoB from weights, share 0.44; memory,

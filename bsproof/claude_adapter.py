@@ -437,7 +437,7 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         "V3P": "v3.2", "V3PR": "v3.2",
                                         # M4 (2026-11-20): the index review's forest plots and RoB figure
                                         # v3.1 (2026-11-20): rob_* at the top level, not one object
-                                        "V3PF": "v3.1", "V3PFR": "v3.1",
+                                        "V3PF": "v3.2", "V3PFR": "v3.2",
                                         # M4 stage 4 (docs/V3.md §12): newer trials -- screen,
                                         # facts (per-arm numbers), RoB 2 signalling answers
                                         "V3TS": "v3.0", "V3TSR": "v3.0",

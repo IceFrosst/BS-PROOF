@@ -19,6 +19,7 @@ import re
 from typing import Optional
 
 from v3 import reviews as RV
+from v3 import rules
 from v3 import trials as T
 
 ROW_NUMBERS = ("n_supplement", "n_control", "events_supplement", "events_control", "mean_supplement",
@@ -104,24 +105,42 @@ def rob_reading(answer: Optional[dict]) -> Optional[dict]:
     return {k: answer.get("rob_" + k) for k in ("figure_index", "tool", "has_overall", "trials")}
 
 
+def rob1_overall(domains) -> str:
+    """rules.json rob1.overall (Cochrane Handbook 5.1 Table 8.7.a, every domain key)."""
+    if "high" in domains:
+        return "high"
+    return "low" if all(d == "low" for d in domains) else "some_concerns"
+
+
 def reconcile_rob(first: Optional[dict], second: Optional[dict]) -> tuple[dict, list]:
     """(trial key -> overall, notes). Only figures that print an overall judgement, read
     the same by both readers; a trial listed twice or read differently is unknown."""
     if not first or not second or first.get("figure_index") is None:
         return {}, []
+    derive = False
     if not (first.get("has_overall") and second.get("has_overall")):
-        return {}, ["the risk-of-bias figure prints no overall judgement per trial (both readers must say it does)"]
+        if not (first.get("tool") == second.get("tool") == "rob1" and rules.rule("rob1.overall")):
+            return {}, ["the risk-of-bias figure prints no overall judgement per trial (both readers must say it does)"]
+        derive = True                                       # rules.json rob1.overall
+
+    def judgement(t):
+        if not derive:
+            return t.get("overall")
+        d = t.get("domains") or []
+        # every domain, as both readers copied it (compared whole below)
+        return tuple(d) if d and None not in d else None
+
     def index(r):
         out = {}
         for t in r.get("trials") or []:
-            out.setdefault(_rob_key(t.get("trial"), t.get("year")), []).append(t.get("overall"))
+            out.setdefault(_rob_key(t.get("trial"), t.get("year")), []).append(judgement(t))
         return out
     a, b = index(first), index(second)
     out, notes = {}, []
     for k in set(a) | set(b):
         x, y = a.get(k, []), b.get(k, [])
         if len(x) == 1 and len(y) == 1 and x[0] is not None and x[0] == y[0]:
-            out[k] = x[0]
+            out[k] = rob1_overall(x[0]) if derive else x[0]
         elif x or y:
             notes.append(f"RoB {k[0]} {k[1]}{k[2]}: read {x} and {y}: unknown")
     return out, notes

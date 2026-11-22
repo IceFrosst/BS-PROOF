@@ -53,5 +53,10 @@ rob_trials      one entry per trial in the figure, in the printed order:
                 tells which is which. null when the figure has no overall
                 judgement or this one is not legible: never derive an overall
                 from the domains yourself.
+  domains       when rob_tool is rob1 and the figure prints no overall: the
+                trial's judgement in EVERY domain row or column, in the printed
+                order (low: green "+"; unclear: yellow "?"; high: red "-" or
+                "X"; the legend tells which), null for a cell not legible.
+                Otherwise [].
 
 Return JSON only, matching the schema.

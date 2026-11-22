@@ -715,6 +715,15 @@
       "signed_on": "2026-11-19",
       "signed_value": "worst_domain"
     },
+    "rob1.overall": {
+      "value": "any_domain_high",
+      "status": "signed",
+      "source": "Cochrane Handbook 5.1.0 (March 2011), section 8.7, Table 8.7.a: 'Low risk of bias: low risk of bias for all key domains'; 'Unclear risk of bias: unclear risk of bias for one or more key domains'; 'High risk of bias: high risk of bias for one or more key domains'. Trigger: 2026-11-22, the index reviews' risk-of-bias figures for creatine memory (fnut.2024.1424972) and vitamin D power (fnut.2023.1163313) are RoB 1 traffic lights with no overall column.",
+      "note": "When the index review's risk-of-bias figure uses the older Cochrane tool and prints no overall per trial, the trial's overall is derived from the domain judgements both figure readers copied identically: high if any domain is high; low if every domain is low; otherwise some_concerns (unclear). Every printed domain is a key domain (the Handbook leaves the choice to the review authors; taking all is the stricter reading). Any domain not legible or read differently: the trial's RoB stays unknown. Only 'high' enters certainty.rob.high_risk_weight_share, as for the count fallback.",
+      "signed_by": "Claude per founder rule 2026-10-28",
+      "signed_on": "2026-11-22",
+      "signed_value": "any_domain_high"
+    },
     "certainty.rob.weight_bound": {
       "value": true,
       "status": "signed",

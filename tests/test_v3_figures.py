@@ -263,3 +263,35 @@ class FigurePhaseEndToEnd(SignedOutcomes):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Rob1Overall(unittest.TestCase):
+    """rules.json rob1.overall (2026-11-22): a RoB 1 traffic light with no overall column;
+    the overall is derived from domains both readers copied identically."""
+    def fig(self, *trials):
+        return {"figure_index": 0, "tool": "rob1", "has_overall": False,
+                "trials": [{"trial": t, "year": None, "overall": None, "domains": list(d)} for t, d in trials]}
+
+    def test_any_high_is_high_all_low_is_low_else_some_concerns(self):
+        f = self.fig(("Alves 2013a", ["low", "low", "high"]), ("Li 2015", ["low", "low", "low"]),
+                     ("Turner 2015", ["unclear", "low", "low"]))
+        out, notes = FR.reconcile_rob(f, copy.deepcopy(f))
+        self.assertEqual(out, {("alves", 2013, "a"): "high", ("li", 2015, ""): "low",
+                               ("turner", 2015, ""): "some_concerns"})
+
+    def test_one_cell_read_differently_or_illegible_leaves_the_trial_unknown(self):
+        a = self.fig(("Li 2015", ["low", "low", "low"]), ("Pires 2020", ["low", None, "high"]))
+        b = self.fig(("Li 2015", ["low", "unclear", "low"]), ("Pires 2020", ["low", None, "high"]))
+        out, notes = FR.reconcile_rob(a, b)
+        self.assertEqual(out, {})
+        self.assertEqual(len(notes), 2)
+
+    def test_other_tools_without_an_overall_are_not_derived(self):
+        f = self.fig(("Li 2015", ["low", "low", "low"]))
+        f["tool"] = "other"
+        self.assertEqual(FR.reconcile_rob(f, copy.deepcopy(f))[0], {})
+
+    def test_the_rule_switched_off_derives_nothing(self):
+        f = self.fig(("Li 2015", ["low", "low", "low"]))
+        with mock.patch.object(FR.rules, "rule", return_value=False):
+            self.assertEqual(FR.reconcile_rob(f, copy.deepcopy(f))[0], {})

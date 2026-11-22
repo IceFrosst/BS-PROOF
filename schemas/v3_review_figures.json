@@ -207,7 +207,8 @@
     "required": [
      "trial",
      "year",
-     "overall"
+     "overall",
+     "domains"
     ],
     "properties": {
      "trial": {
@@ -230,6 +231,21 @@
        "high",
        null
       ]
+     },
+     "domains": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "enum": [
+        "low",
+        "unclear",
+        "high",
+        null
+       ]
+      }
      }
     }
    }
