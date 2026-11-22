@@ -114,9 +114,21 @@ def trial_key(label, year=None) -> tuple:
     return (words[0] if words else "", year or (int(m.group(1)) if m else None), m.group(2) if m else "")
 
 
+def distinct_trials(rows: Sequence[dict]) -> int:
+    return len({trial_key(r.get("trial"), r.get("year")) for r in rows})
+
+
 def several_lines_per_trial(rows: Sequence[dict]) -> bool:
-    keys = [trial_key(r.get("trial"), r.get("year")) for r in rows]
-    return len(set(keys)) < len(keys)
+    return distinct_trials(rows) < len(rows)
+
+
+def opposite_directions(ts: Sequence[selection.Trial]) -> bool:
+    """rules.json certainty.inconsistency.opposite_directions: at least one trial's 95 % CI
+    entirely above 0 and another's entirely below 0 (benefit-positive; log scale for ratios).
+    The CI is effect +/- 1.96 SE; a printed CI touching 0 (rounded to 6 places) is not 'entirely'."""
+    lo = [round(t.effect - 1.96 * math.sqrt(t.variance), 6) for t in ts]
+    hi = [round(t.effect + 1.96 * math.sqrt(t.variance), 6) for t in ts]
+    return any(x > 0 for x in lo) and any(x < 0 for x in hi)
 
 
 def check_table(result: dict, rows: Sequence[dict], vocab_dir=None) -> TableCheck:
@@ -142,7 +154,7 @@ def check_table(result: dict, rows: Sequence[dict], vocab_dir=None) -> TableChec
     # (fnut.2026.1919884), 8 lines from 6 trials, k = 6, re-pools to 0.370 vs 0.35 printed.
     # The re-pool below still decides; every line is pooled, as the review pooled it.
     k = result.get("k")
-    n_trials = len({trial_key(r.get("trial"), r.get("year")) for r in rows})
+    n_trials = distinct_trials(rows)
     if k is not None and k not in (len(rows), len(trials), n_trials):
         return TableCheck(False, f"table has {len(rows)} lines from {n_trials} trials, the result says k = {k}")
     pool = selection.repool(trials, vocab_dir)

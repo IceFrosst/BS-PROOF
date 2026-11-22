@@ -101,6 +101,22 @@ class LinesAreNotTrials(unittest.TestCase):
         self.assertIsNone(FR.reconcile_rows(a, b)[0])
 
 
+class OppositeDirections(unittest.TestCase):
+    """rules.json certainty.inconsistency.opposite_directions: one CI entirely above 0, another entirely below."""
+    def t(self, effect, se):
+        from v3.selection import Trial
+        return Trial("x", effect, se * se, 0)
+
+    def test_significant_both_ways(self):
+        self.assertTrue(T.opposite_directions([self.t(0.5, 0.1), self.t(-0.5, 0.1), self.t(0.0, 1)]))
+
+    def test_opposite_point_estimates_alone_do_not_count(self):
+        self.assertFalse(T.opposite_directions([self.t(0.5, 0.1), self.t(-0.1, 0.1)]))
+
+    def test_a_ci_touching_zero_is_not_entirely_above(self):
+        self.assertFalse(T.opposite_directions([self.t(1.96 * 0.1, 0.1), self.t(-0.5, 0.1)]))
+
+
 class TotalNAndValueType(SignedOutcomes):
     NODE = {"id": "adult_rt_male", "sex": "male", "training": "resistance_training", "age": [18, 54],
             "health": "healthy"}
@@ -128,6 +144,22 @@ class TotalNAndValueType(SignedOutcomes):
         self.assertEqual(g.trials["table"], "used")
         self.assertIsNone(g.record["total_n"])
         self.assertIn("a trial has several comparisons in the table; total N not summed", g.record["flags"])
+
+    def test_a_used_table_gives_k_i2_and_directions_the_review_does_not_print(self):
+        g = RV.grade_node("creatine", "lean_body_mass", self.NODE,
+                          [self.review(rows([33.3] * 3, ["low"] * 3), {"k": None, "i2_percent": None, "is_subgroup": False})],
+                          date(2026, 11, 22))
+        self.assertEqual(g.trials["table"], "used")
+        self.assertEqual(g.record["k"], 3)
+        self.assertIn("k 3 counted from the review's per-trial table", g.record["flags"])
+        self.assertTrue(any(f.startswith("I^2 ") and "computed from" in f for f in g.record["flags"]))
+        self.assertNotIn("inconsistency", [x[0] for x in g.record["certainty"]["not_assessed"]])
+
+    def test_a_printed_i2_is_never_replaced(self):
+        g = RV.grade_node("creatine", "lean_body_mass", self.NODE,
+                          [self.review(rows([33.3] * 3, ["low"] * 3), {"i2_percent": 70})], date(2026, 11, 22))
+        self.assertFalse(any("computed from" in f for f in g.record["flags"]))
+        self.assertIn("inconsistency", [x[0] for x in g.record["certainty"]["changes"]])
 
     def test_a_missing_arm_n_leaves_the_total_unknown(self):
         rr = rows([33.3] * 3, ["low"] * 3)

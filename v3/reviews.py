@@ -662,12 +662,25 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
             # The review prints no total N; its own per-trial table, used, prints every arm's n.
             r = {**r, "n": sum(a + b for a, b in ns)}
             n_flag = f"total N {r['n']} summed from the review's per-trial table"
-    upd, skipped = trials.Update("none"), []
+    table_flags = []
+    if check is not None and check.usable:
+        # The review's own table, used (it re-pools to the printed estimate), answers what the
+        # review does not print: k (distinct trials) and I^2 (q-based, as the rule defines it).
+        if r.get("k") is None:
+            r = {**r, "k": trials.distinct_trials(table_rows)}
+            table_flags.append(f"k {r['k']} counted from the review's per-trial table")
+        if r.get("i2_percent") is None and check.pool.i2 is not None:
+            r = {**r, "i2_percent": 100 * check.pool.i2}
+            table_flags.append(f"I^2 {check.pool.i2:.0%} computed from the review's per-trial table")
+    upd, skipped, kept = trials.Update("none"), [], []
     if new_trials is not None:
         kept, skipped = _newer_trials(outcome, node, r, rv, check, new_trials)
         upd = trials.update(r, check, kept, _benefit_sign(outcome, r))
         if upd.mode == "repooled":
             r = _repooled_result(r, upd.pool)
+    opposite = None
+    if check is not None and check.usable:
+        opposite = trials.opposite_directions(list(check.trials) + (list(kept) if upd.mode == "repooled" else []))
     share, share_src = trials.rob_share(r, check)
     if upd.mode == "repooled":
         share = upd.pool.rob_high_weight_share
@@ -684,6 +697,7 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
                   adopted_grade=r.get("grade") if sel.adopt_grade else None,
                   k=r.get("k"), total_n=r.get("n"),   # None = not reported, never 0 trials
                   i2=None if r.get("i2_percent") is None else r["i2_percent"] / 100,
+                  opposite_directions=opposite,
                   egger_p=r.get("egger_p"), form_rule=_form_rule(ingredient, r.get("forms") or []),
                   population_match=sel.index.node_match, review_quality_unknown=sel.quality_unknown,
                   rob_high_weight_share=share, rob_share_source=share_src, rob_review_grade=review_rob)
@@ -702,6 +716,7 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     rec["flags"].extend(upd.flags)
     if n_flag:
         rec["flags"].append(n_flag)
+    rec["flags"].extend(table_flags)
     if upd.override:
         rec["status"] = rules.rule("override.status")
     tinfo = {"table": None if check is None else ("used" if check.usable else check.reason),

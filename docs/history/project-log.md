@@ -10,6 +10,16 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-22 — creatine re-run 20261122_163220 (cache only); a used table fills k, I², directions
+
+- Re-run after `2cf739d`: tables used 0 -> 2 (older lean mass, RoB from weights, share 0.44; memory,
+  36 lines); no other grade changed. Both stay incomplete: older lean mass on inconsistency and N,
+  memory on RoB and publication bias (Egger printed, k not).
+- Fix: a used table gives k (distinct trials) and q-based I² when the review prints none, and decides
+  the signed opposite-directions test. Predicted from the stored rows: older lean mass I² 3 %, no
+  opposite directions (left: total N); memory k 12 (36 lines), Egger p 0.494 counts (left: RoB).
+  Tests + mutation check; gates green.
+
 ## 2026-11-22 — runs after option (c); RoB 2 v3.1 re-scored; two table fixes
 
 - Runs: creatine `20261121_194332`, vitamin D `20261122_153400` (both after `584c03b`), no errors.
