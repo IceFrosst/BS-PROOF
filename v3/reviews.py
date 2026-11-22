@@ -655,7 +655,10 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     n_flag = None
     if check is not None and check.usable and r.get("n") is None:
         ns = [(x.get("n_supplement"), x.get("n_control")) for x in table_rows]
-        if all(a is not None and b is not None for a, b in ns):
+        if trials.several_lines_per_trial(table_rows):
+            # A trial with two comparisons shares its control arm: summing counts it twice.
+            n_flag = "a trial has several comparisons in the table; total N not summed"
+        elif all(a is not None and b is not None for a, b in ns):
             # The review prints no total N; its own per-trial table, used, prints every arm's n.
             r = {**r, "n": sum(a + b for a, b in ns)}
             n_flag = f"total N {r['n']} summed from the review's per-trial table"

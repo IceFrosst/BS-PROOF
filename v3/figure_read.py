@@ -19,6 +19,7 @@ import re
 from typing import Optional
 
 from v3 import reviews as RV
+from v3 import trials as T
 
 ROW_NUMBERS = ("n_supplement", "n_control", "events_supplement", "events_control", "mean_supplement",
                "sd_supplement", "mean_control", "sd_control", "effect", "ci_low", "ci_high")
@@ -45,7 +46,9 @@ def total_matches(fig: dict, result: dict) -> bool:
 
 
 def _label(s: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", RV.norm(s or "")).strip()
+    """Compared folded: one reader copies 'SandKühler 2023 (BDS)', the other 'SandkUhler 2023
+    (BDS)' (measured 2026-11-22, creatine memory, the only difference in 36 lines)."""
+    return re.sub(r"[^a-z0-9]+", " ", T.fold(RV.norm(s or ""))).strip()
 
 
 EFFECT = ("effect", "ci_low", "ci_high")
@@ -91,11 +94,7 @@ def reconcile_rows(first: list, second: list) -> tuple[Optional[list], list]:
 
 def _rob_key(label: str, year) -> tuple:
     """(first word, year, letter): 'Alves 2013a (Delay Recall)' -> ('alves', 2013, 'a')."""
-    t = _label(label)
-    words = re.findall(r"[a-z]+", t)
-    m = re.search(r"\b(19\d{2}|20\d{2})([a-z]?)\b", t)
-    y = year or (int(m.group(1)) if m else None)
-    return (words[0] if words else "", y, m.group(2) if m else "")
+    return T.trial_key(_label(label), year)
 
 
 def rob_reading(answer: Optional[dict]) -> Optional[dict]:

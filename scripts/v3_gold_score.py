@@ -154,7 +154,7 @@ def main(argv=None) -> int:
             line["numbers"][name] = (eq, cmp)
         for gr in g["rob"]:
             rob_total += 1
-            got = {"reconciled": next((x["rob_overall"] for x in recs if x["outcome_id"] == gr["outcome_id"]), None),
+            got = {"reconciled": next((x["rob_v3"] for x in recs if x["outcome_id"] == gr["outcome_id"]), None),
                    "V3RB": reader_overall(r1, gr["outcome_id"], text) if r1 else None,
                    "V3RBR": reader_overall(r2, gr["outcome_id"], text) if r2 else None}
             for k, v in got.items():

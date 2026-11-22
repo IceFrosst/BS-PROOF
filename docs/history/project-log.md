@@ -10,6 +10,23 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-22 — runs after option (c); RoB 2 v3.1 re-scored; two table fixes
+
+- Runs: creatine `20261121_194332`, vitamin D `20261122_153400` (both after `584c03b`), no errors.
+  Complete grades: creatine 1 (lean mass women A), vitamin D 3. Tables read/used: creatine 5/0,
+  vitamin D 6/2 (fracture_any, respiratory infection deficient; neither review prints per-trial RoB).
+  Frontiers images fetched (19 figures) but made no further table usable. Newer trials: 19 and 138
+  read, 7 and 47 records; v3 RoB 2 disputed in most (kept out of grades, option c).
+- Gold re-score with V3RB/V3RBR v3.1 (cache only; scorer now scores `rob_v3`, since `rob_overall`
+  is null by rule): RoB 2 V3RB 5/14 (36 %), V3RBR 11/23 (48 %), reconciled 2/8 (25 %), coverage 8/27
+  (was 20 %, 52 %, 3/8, 8/27). No improvement even though tuned on this set; every reconciled miss is
+  v3 "high" vs gold "some concerns". Numbers: V3TF 83 %, V3TFR 92 %, reconciled 126/126 (100 %);
+  most single-reader misses are measures the gold does not list (gold gaps, not read errors).
+- Fixes (deterministic, no new calls): `check_table` k may count distinct trials (creatine older
+  lean mass, 8 lines / 6 trials, would be used with RoB from weights, share 0.44); forest labels
+  compared accent- and case-folded (creatine memory table dropped on 'SandKühler' vs 'SandkUhler').
+  Tests + two mutation checks; 534 passed. Expected effect needs a cache-only re-run.
+
 ## 2026-11-21: weight-bound RoB, N from tables, review value type, Frontiers figures (built)
 
 - Founder: "do 1 to 4 and the Frontiers images". Built and tested (not run): `certainty.rob.weight_bound`

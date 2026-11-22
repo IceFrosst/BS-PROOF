@@ -20,6 +20,8 @@ as the review prints it: MD or SMD as printed, ratios as natural logs.
 from __future__ import annotations
 
 import math
+import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Optional, Sequence
 
@@ -97,6 +99,26 @@ class TableCheck:
     matched_by: Optional[str] = None    # reml | printed_weights
 
 
+def fold(text) -> str:
+    """Lower case, accents stripped: 'SandKühler' and 'SandkUhler' -> 'sandkuhler'."""
+    t = unicodedata.normalize("NFKD", str(text or ""))
+    return "".join(c for c in t if not unicodedata.combining(c)).lower()
+
+
+def trial_key(label, year=None) -> tuple:
+    """One trial behind a forest line: (first word, year, letter). 'Pinto 2016' twice (two
+    comparisons of one trial) is one key; 'Alves 2013a' and 'Alves 2013b' are two."""
+    t = fold(label)
+    words = re.findall(r"[a-z]+", t)
+    m = re.search(r"\b(19\d{2}|20\d{2})([a-z]?)\b", t)
+    return (words[0] if words else "", year or (int(m.group(1)) if m else None), m.group(2) if m else "")
+
+
+def several_lines_per_trial(rows: Sequence[dict]) -> bool:
+    keys = [trial_key(r.get("trial"), r.get("year")) for r in rows]
+    return len(set(keys)) < len(keys)
+
+
 def check_table(result: dict, rows: Sequence[dict], vocab_dir=None) -> TableCheck:
     """A table is used only when it has one computable row per pooled trial and re-pools to
     the review's printed estimate (validation.repool_tolerance_sd; for a mean difference in
@@ -115,9 +137,14 @@ def check_table(result: dict, rows: Sequence[dict], vocab_dir=None) -> TableChec
     trials = [row_trial(r, et, result.get("convention")) for r in pooled]
     if any(t is None for t in trials):
         return TableCheck(False, "a per-trial row lacks an effect with its CI, or arm means and SDs")
+    # k counts trials; a forest plot can print one line per comparison (a trial with two
+    # supplement arms or two measures). Measured 2026-11-22: creatine older lean mass
+    # (fnut.2026.1919884), 8 lines from 6 trials, k = 6, re-pools to 0.370 vs 0.35 printed.
+    # The re-pool below still decides; every line is pooled, as the review pooled it.
     k = result.get("k")
-    if k is not None and k not in (len(rows), len(trials)):
-        return TableCheck(False, f"table has {len(rows)} trials, the result says k = {k}")
+    n_trials = len({trial_key(r.get("trial"), r.get("year")) for r in rows})
+    if k is not None and k not in (len(rows), len(trials), n_trials):
+        return TableCheck(False, f"table has {len(rows)} lines from {n_trials} trials, the result says k = {k}")
     pool = selection.repool(trials, vocab_dir)
     est = raw(result["estimate"], et)
     tol = rules.rule("validation.repool_tolerance_sd", vocab_dir)

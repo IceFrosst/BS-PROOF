@@ -66,6 +66,41 @@ class Bound(unittest.TestCase):
         self.assertTrue(any("weight_bound" in x[1] for x in r.notes))
 
 
+class LinesAreNotTrials(unittest.TestCase):
+    """2026-11-22: a forest plot prints one line per comparison; the review's k counts trials."""
+    def two_comparisons(self):
+        rr = fig_rows()
+        rr[2] = {**rr[2], "trial": rr[0]["trial"], "year": rr[0]["year"]}
+        return rr
+
+    def test_k_may_count_distinct_trials(self):
+        c = T.check_table({**RES, "k": 2}, self.two_comparisons())
+        self.assertTrue(c.usable, c.reason)
+        self.assertEqual(len(c.trials), 3)                          # every line pooled
+
+    def test_a_k_matching_neither_lines_nor_trials_is_refused(self):
+        c = T.check_table({**RES, "k": 1}, self.two_comparisons())
+        self.assertFalse(c.usable)
+        self.assertIn("3 lines from 2 trials", c.reason)
+        self.assertFalse(T.check_table({**RES, "k": 4}, fig_rows()).usable)
+
+    def test_trial_keys(self):
+        self.assertEqual(T.trial_key("SandKühler 2023 (BDS)"), T.trial_key("SandkUhler 2023"))
+        self.assertNotEqual(T.trial_key("Alves 2013a"), T.trial_key("Alves 2013b"))
+        self.assertNotEqual(T.trial_key("Smith 2010"), T.trial_key("Smyth 2010"))
+
+    def test_folded_labels_agree_in_reconcile(self):
+        from v3 import figure_read as FR
+        a, b = fig_rows(), fig_rows()
+        a[0]["trial"], b[0]["trial"] = "SandKühler 2023 (BDS)", "SandkUhler 2023 (BDS)"
+        rows, notes = FR.reconcile_rows(a, b)
+        self.assertIsNotNone(rows, notes)
+        self.assertEqual(rows[0]["trial"], "SandKühler 2023 (BDS)")
+        b[0]["trial"] = "Smyth 2023"
+        a[0]["trial"] = "Smith 2023"
+        self.assertIsNone(FR.reconcile_rows(a, b)[0])
+
+
 class TotalNAndValueType(SignedOutcomes):
     NODE = {"id": "adult_rt_male", "sex": "male", "training": "resistance_training", "age": [18, 54],
             "health": "healthy"}
@@ -85,6 +120,14 @@ class TotalNAndValueType(SignedOutcomes):
         self.assertEqual(g.record["total_n"], 120)
         self.assertTrue(any("total N 120 summed" in f for f in g.record["flags"]))
         self.assertNotIn("imprecision: participants", [x[0] for x in g.record["certainty"]["not_assessed"]])
+
+    def test_two_comparisons_of_one_trial_are_not_summed(self):
+        rr = rows([33.3] * 3, ["low"] * 3)
+        rr[2] = {**rr[2], "trial": rr[0]["trial"], "year": rr[0]["year"]}
+        g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [self.review(rr, {"k": 2})], date(2026, 11, 22))
+        self.assertEqual(g.trials["table"], "used")
+        self.assertIsNone(g.record["total_n"])
+        self.assertIn("a trial has several comparisons in the table; total N not summed", g.record["flags"])
 
     def test_a_missing_arm_n_leaves_the_total_unknown(self):
         rr = rows([33.3] * 3, ["low"] * 3)
