@@ -18,12 +18,13 @@ since removed; the capture flow and tokens are still current).
 ## 1. What the user gets
 
 One photo of a Supplement Facts panel — or a typed ingredient, form and dose —
-gives one page. **Evidence grading is not active yet (§4)**, so the page shows no
-grade, score or verdict; every block says where it came from:
+gives one page. **Evidence grades are an evidence method v3 draft (§4)**: an
+ingredient with a draft export gets draft grades under a warning; every other
+page shows no grade, score or verdict. Every block says where it came from:
 
 | Block | Answers | Basis |
 |---|---|---|
-| Evidence grades are not active yet | why there is no grade today | — (a notice, §4) |
+| Draft evidence grades (or "Evidence grades are a draft") | per outcome and population group: a letter with effect, CI, trials, people and certainty, or "?" with "at most X", with every warning; else why there is no grade | `evidence_run` (a draft, §4) |
 | What the label says / What you entered | ingredient, form, dose, servings, actives, seals, brand | `label` or `user_input` |
 | What the literature says | per outcome: direction, strength of the literature, effective dose range the model recalls, and the product's dose against it in words | `model_prior` |
 | Does the form and the mix hold up? | cited form notes and interactions among the actives | `curated_table`, `model_prior` |
@@ -85,7 +86,7 @@ POST /api/scan  (multipart: one image ≤ 12 MB)  or  (JSON: {source:"manual", i
   │  analyzeFromLabel — ONE implementation of the rest for both paths
   ├─ 1  identity + dose      vocab.resolveIngredientForm, elementalDoseRangeMg
   │                          daily dose = per serving × servings/day when stated, else per serving + caveat
-  ├─ 2  evidence grade       NOT ACTIVE → status "not_graded" (§4)
+  ├─ 2  evidence grade       lib/analyze/grade-v3.ts lookup → "graded_draft" | "not_graded" (§4)
   ├─ 2b literature           lib/analyze/evidence-prior.ts                  [MODEL text]
   ├─ 4  form & mix           lib/analyze/compatibility.ts: vocab/compatibility.json (cited) + model fill-in   [MODEL text]
   ├─ 5  company              lib/analyze/company.ts: label + openFDA enforcement + model profile            [MODEL text]
@@ -98,7 +99,7 @@ Stages 2b, 4, 5 and 5b run in parallel after stage 1, and each degrades to
 vision read takes 10–20 s; the text calls get the rest minus a 4 s margin (max
 25 s each) and are skipped with a caveat below 6 s.
 
-**Statuses:** `not_graded` (a supported ingredient), `ingredient_not_supported`
+**Statuses:** `graded_draft` (a v3 draft export exists, §4), `not_graded` (a supported ingredient without one), `ingredient_not_supported`
 (outside the vocabulary — still gets 2b, 4, 5, 5b), `not_a_supplement_label`,
 `label_unreadable`, `manual_input_invalid`, `analyzer_unavailable` (photo path
 without a model key, or the kill switch: 503). The route itself can also answer
@@ -112,33 +113,26 @@ without a model key, or the kill switch: 503). The route itself can also answer
 `GET /api/scan` reports availability, `grading_active: false`, the basis legend,
 the slim catalog and the manual body shape (never molar masses or formulae).
 
-## 4. Evidence grading — not active
+## 4. Evidence grading: evidence method v3, draft
 
-Removed 2026-10-15: the v14 score, its dose bars and the Evidence Ledger card
-(`docs/history/v14-scoring-model.md`). Evidence method v2 is not connected until
-it validates (`docs/METHOD.md` §16, `docs/DECISIONS.md`).
+Founder 2026-11-23: the app shows evidence method v3 grades before v3 is validated. They are a draft, and every grade carries its warnings (`docs/V3.md` §13). The v14 score was removed 2026-10-15. Evidence method v2 (`lib/analyze/grade-v2.ts`) stays built, parity-pinned and **not called**; it is deleted only after v3 passes M5.
 
-- **What the user sees:** `<GradingNotice>` ("Evidence grades are not active
-  yet…") on the landing screen and at the top of every result, and
-  `/methodology` explains why.
-- **What is built:** `lib/analyze/grade-v2.ts` re-matches a run's stored
-  `evidence_v2` block to the scanned product's form and daily elemental dose,
-  adding GRADE indirectness only. It is parity-pinned to Python
-  (`tests/grade-v2-parity.test.ts`) and **not called**.
-- **Which grades may show** (founder 2026-11-04): only those listed in
-  `vocab/grades_live.json`, one entry per ingredient pinning ONE retained run
-  and the outcomes of it that passed validation (METHOD §16). A newer run never
-  replaces a validated one by being newer; an unlisted ingredient or outcome
-  answers `not_assessed`; a missing or unreadable list shows nothing (fails
-  closed). `tests/test_grades_live.py` fails if a listed outcome does not pass
-  its benchmark in the pinned run. Adding an entry is a founder decision. The
-  list is empty today.
-- **To switch on:** call `gradeProductV2` in `analyzeFromLabel` stage 2, build a
-  grade card that shows each letter with its estimate, CI, k and certainty
-  (CLAUDE.md invariant 8) -- the letter at the outcome's threshold M only, with
-  a "borderline" marker when the M/2 or 2M letter differs (founder 2026-10-25), remove the notice, and trace the pinned run files into the
-  `/api/scan` bundle (`next.config.ts` `outputFileTracingIncludes`; the list
-  itself is traced already).
+- **Where grades come from.** `python -m v3.export` writes `data/v3/grades/<ingredient>.json` from ONE run pinned in `vocab/v3/display.json` (`live.<ingredient>`). It is committed, traced into `/api/scan` (`next.config.ts`), and `tests/test_v3_export.py` fails if it is stale. A newer run replaces it only by changing the pin.
+- **Stage 2** (`lib/analyze/scan.ts`). `gradeProductV3(ingredient, form)` (`lib/analyze/grade-v3.ts`) is a lookup with no grade maths; Python already re-graded every grade for every form id.
+  - An ingredient with an export ends in status `graded_draft`, with `evidence_v3`.
+  - Any other ingredient, or an unreadable export, ends in `not_graded` (fails closed).
+  - An unknown form takes `<ingredient>_unspecified`, whose grades say the form is not assessed.
+- **What the user sees** (`components/scan/evidence-v3.tsx`):
+  - `<DraftMethodNotice>`, always above the grades: draft, not validated; AI-read, not signed; risk of bias from the reviews; safety not assessed; dose not compared.
+  - Then one card, one block per outcome, one row per population node. Each row shows:
+    - the letter with effect [CI], trials, people and certainty (invariant 8);
+    - or "?" with "at most X" and what could not be assessed (incomplete);
+    - or "No review" / "Not graded", never a letter;
+    - the form mismatch, when there is one;
+    - the readiness flags;
+    - the source review (linked by DOI, with its search date).
+  - Results without a draft grade, and the landing screen, keep `<GradingNotice>` ("Evidence grades are a draft").
+- **Not yet.** No safety lane above the letter (M6). No claim field. No dose comparison: v3 extracts no trial doses yet. No user profile, so every node shows. `vocab/grades_live.json` (v2) stays empty.
 
 ## 5. The model boundary
 
@@ -200,8 +194,8 @@ every server store uses plain `fetch`. Unverified against a real project.
 
 ## 8. Source ranking, as shown to the user
 
-1. **Evidence run** — graded from extracted trials with quoted provenance (not
-   active yet)
+1. **Evidence run** — graded by code from published systematic reviews read by
+   two AI models, with quoted provenance (a v3 draft, §4)
 2. **Public registry** — a dated public record (openFDA)
 3. **Curated & cited** — `vocab/compatibility.json`, every entry citing an NIH
    ODS fact sheet or a position stand
@@ -234,6 +228,8 @@ lib/analyze/compatibility.ts   curated table + model fill-in
 lib/analyze/company.ts         label + openFDA + model profile
 lib/analyze/literature-warnings.ts, literature-disclosures.ts, business-model.ts   disclosures
 lib/analyze/catalog.ts, manual-dose.ts, vocab.ts, census.ts   catalog, units, dose conversion, census
+lib/analyze/grade-v3.ts        v3 draft grades: a lookup into data/v3/grades/ (§4)
+components/scan/evidence-v3.tsx the draft grade card and its method notice (§4)
 lib/analyze/grade-v2.ts        v2 product grade — built, not connected (§4)
 lib/scan-history/, lib/auth/, lib/camera/, lib/waitlist/
 components/scan/               scan-flow (state machine in flow-state.ts), capture-views,

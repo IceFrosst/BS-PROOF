@@ -724,6 +724,15 @@
       "signed_on": "2026-11-23",
       "signed_value": true
     },
+    "product.form_match": {
+      "value": "worse_of_product_and_evidence",
+      "status": "signed",
+      "source": "Claude per founder rule 2026-10-28; founder 2026-11-23 ('Make a plan ... until i can start wiring the v3 algo into the frontend'): a run grades the reference product, the app needs the scanned product's form. Applies forms.json rules a/b/c (ideal doc, form rules) to the product as well as to the evidence.",
+      "note": "For a scanned product, the form indirectness is the worse (order reference < same_molecule < rule_a < rule_c < unknown < rule_b) of the product form's own forms.json rule and the rule of the forms the evidence pooled (v3.reviews._form_rule). Exception: when every form the evidence names is the product's own form, no form penalty. A product form not in forms.json is unknown (grade incomplete); rule_b excludes the grade, as for evidence. An ingredient graded by its own active amount (reference_form null) keeps 'own'. The product dose is not assessed (no trial dose range is extracted yet). v3/product.py.",
+      "signed_by": "Claude per founder rule 2026-10-28",
+      "signed_on": "2026-11-23",
+      "signed_value": "worse_of_product_and_evidence"
+    },
     "rob1.overall": {
       "value": "any_domain_high",
       "status": "signed",

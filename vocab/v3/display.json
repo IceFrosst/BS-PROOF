@@ -1,0 +1,116 @@
+{
+  "vocab": "v3_display",
+  "version": "2026-11-23",
+  "doc": "What the app may show of v3 and with which warnings (docs/V3.md §13, docs/APP.md §4). Signed like the grading vocabularies, but outside the ruleset hash: nothing here changes a grade. 'live.<ingredient>' pins ONE run (never 'the newest run'); 'watch.<id>' is a hand-kept warning on a review's results, with its reason.",
+  "items": {
+    "display.policy": {
+      "value": {
+        "mode": "draft_with_flags",
+        "incomplete": "question_mark_with_cautious_letter"
+      },
+      "status": "signed",
+      "source": "Founder 2026-11-23: 'I don't need a perfect algorithm, i can make with something structuraly good but with flaged isues and warnings about the \"unreadines\" of the algo'; incomplete grades: '? + cautious letter' (plan question, 2026-11-23).",
+      "note": "v3 grades show before M5 validation, every response carrying the method flags (v3/readiness.py). An incomplete grade (certainty.not_assessed_policy) shows '?' with the letter it would have if every unknown domain counted against it ('at most X', GradeRecord.letter_if_unknowns_downgraded), the missing domains named and every number shown. This supersedes, for v3 in the app only, the rule that an incomplete grade is never published; the record itself still says 'incomplete'.",
+      "signed_by": "founder (2026-11-23)",
+      "signed_on": "2026-11-23",
+      "signed_value": {
+        "mode": "draft_with_flags",
+        "incomplete": "question_mark_with_cautious_letter"
+      }
+    },
+    "live.creatine": {
+      "value": {
+        "run": "reports/v3/20261123_035741_creatine.json"
+      },
+      "status": "signed",
+      "source": "Founder 2026-11-23 (plan approved: pin one creatine and one vitamin D run, minimum before wiring). Run 20261123_035741 is the cache-only re-run of 20261123_013155 (V3PF v3.3) with the grade inputs stored (V3 §13); its grades are identical.",
+      "signed_by": "founder (2026-11-23)",
+      "signed_on": "2026-11-23",
+      "signed_value": {
+        "run": "reports/v3/20261123_035741_creatine.json"
+      }
+    },
+    "live.vitamin_d": {
+      "value": {
+        "run": "reports/v3/20261123_053157_vitamin_d.json"
+      },
+      "status": "signed",
+      "source": "Founder 2026-11-23 (plan approved: pin one creatine and one vitamin D run, minimum before wiring). Run 20261123_053157 is the cache-only re-run of 20261123_033746 with the grade inputs stored and the review texts pinned (v3_extract.retrieve.text); its grades are identical.",
+      "signed_by": "founder (2026-11-23)",
+      "signed_on": "2026-11-23",
+      "signed_value": {
+        "run": "reports/v3/20261123_053157_vitamin_d.json"
+      }
+    },
+    "watch.creatine_rt_lean_mass_subgroup": {
+      "value": {
+        "review": "doi:10.3389/fnut.2026.1800546",
+        "outcomes": [
+          "lean_body_mass"
+        ],
+        "nodes": [
+          "adult_rt_male",
+          "adult_rt_female"
+        ],
+        "level": "warning",
+        "text": "This review's resistance-training subgroup (+3.39 kg) is about three times what other reviews report for trained adults (about 1.1-1.4 kg). The number is the review's own; it is not yet explained."
+      },
+      "status": "signed",
+      "source": "Measured 2026-11-22 (docs/history/project-log.md): fnut.2026.1800546 RT subgroup FFM 3.39 [1.77, 5.02], k 12, checked against the figure; other reviews' trained-adult lean mass 1.1-1.4 kg.",
+      "signed_by": "Claude per founder rule 2026-10-28",
+      "signed_on": "2026-11-23",
+      "signed_value": {
+        "review": "doi:10.3389/fnut.2026.1800546",
+        "outcomes": [
+          "lean_body_mass"
+        ],
+        "nodes": [
+          "adult_rt_male",
+          "adult_rt_female"
+        ],
+        "level": "warning",
+        "text": "This review's resistance-training subgroup (+3.39 kg) is about three times what other reviews report for trained adults (about 1.1-1.4 kg). The number is the review's own; it is not yet explained."
+      }
+    },
+    "watch.creatine_strength_network_meta_analysis": {
+      "value": {
+        "review": "doi:10.3390/nu18060909",
+        "outcomes": null,
+        "nodes": null,
+        "level": "warning",
+        "text": "The source review is a network meta-analysis: its creatine-versus-control estimate combines direct and indirect comparisons, which v3 does not yet assess."
+      },
+      "status": "signed",
+      "source": "Checked by hand 2026-11-22 (docs/history/project-log.md): nu18060909 is a network meta-analysis (no per-trial forest lines).",
+      "signed_by": "Claude per founder rule 2026-10-28",
+      "signed_on": "2026-11-23",
+      "signed_value": {
+        "review": "doi:10.3390/nu18060909",
+        "outcomes": null,
+        "nodes": null,
+        "level": "warning",
+        "text": "The source review is a network meta-analysis: its creatine-versus-control estimate combines direct and indirect comparisons, which v3 does not yet assess."
+      }
+    },
+    "watch.vitamin_d_respiratory_calcifediol": {
+      "value": {
+        "review": "doi:10.1016/s2213-8587(24)00348-6",
+        "outcomes": null,
+        "nodes": null,
+        "level": "warning",
+        "text": "This review pooled vitamin D3, vitamin D2 and 25(OH)D (calcifediol, another molecule) trials together; how much of the result comes from each form is not yet assessed."
+      },
+      "status": "signed",
+      "source": "Review text 2026-11-23: 'Double-blind, randomised controlled trials of supplementation with vitamin D3, vitamin D2, or 25(OH)D of any duration'.",
+      "signed_by": "Claude per founder rule 2026-10-28",
+      "signed_on": "2026-11-23",
+      "signed_value": {
+        "review": "doi:10.1016/s2213-8587(24)00348-6",
+        "outcomes": null,
+        "nodes": null,
+        "level": "warning",
+        "text": "This review pooled vitamin D3, vitamin D2 and 25(OH)D (calcifediol, another molecule) trials together; how much of the result comes from each form is not yet assessed."
+      }
+    }
+  }
+}

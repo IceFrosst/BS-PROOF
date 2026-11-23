@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "v3_grades_export/1",
+  "title": "Evidence method v3 grades for the app (v3/export.py -> data/v3/grades/<ingredient>.json; read by lib/analyze/grade-v3.ts)",
+  "type": "object",
+  "required": ["schema", "ingredient", "method", "nodes", "reviews", "forms"],
+  "additionalProperties": false,
+  "$defs": {
+    "flag": {
+      "type": "object",
+      "required": ["code", "level", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"type": "string", "minLength": 1},
+        "level": {"enum": ["info", "warning", "caution"]},
+        "text": {"type": "string", "minLength": 1}
+      }
+    },
+    "pair": {"type": "array", "minItems": 2, "maxItems": 2},
+    "record": {
+      "type": "object",
+      "required": ["node", "letter", "label", "status", "cautious_letter", "category", "certainty", "estimate", "ci",
+                   "scale", "k", "n", "effect_as_printed", "index_review", "concordance", "form", "record_flags",
+                   "flags", "ruleset"],
+      "additionalProperties": false,
+      "properties": {
+        "node": {"type": "string"},
+        "letter": {"type": ["string", "null"], "enum": ["A", "B", "C", "D", "F", "?", null]},
+        "label": {"type": ["string", "null"]},
+        "status": {"enum": ["complete", "incomplete", "human_review"]},
+        "cautious_letter": {"type": ["string", "null"]},
+        "category": {"type": ["string", "null"]},
+        "certainty": {
+          "type": ["object", "null"],
+          "required": ["level", "changes", "not_assessed", "notes"],
+          "properties": {
+            "level": {"type": ["string", "null"]},
+            "changes": {"type": "array", "items": {"type": "array", "minItems": 3, "maxItems": 3}},
+            "not_assessed": {"type": "array", "items": {"$ref": "#/$defs/pair"}},
+            "notes": {"type": "array", "items": {"$ref": "#/$defs/pair"}}
+          }
+        },
+        "estimate": {"type": ["number", "null"]},
+        "ci": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/pair"}]},
+        "scale": {"type": ["object", "null"]},
+        "k": {"type": ["integer", "null"]},
+        "n": {"type": ["integer", "null"]},
+        "effect_as_printed": {"type": ["object", "null"]},
+        "index_review": {"type": ["string", "null"]},
+        "concordance": {"type": "array"},
+        "form": {"type": ["object", "null"]},
+        "record_flags": {"type": "array", "items": {"type": "string"}},
+        "flags": {"type": "array", "items": {"$ref": "#/$defs/flag"}},
+        "ruleset": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "properties": {
+    "schema": {"const": "v3_grades_export/1"},
+    "ingredient": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "method": {
+      "type": "object",
+      "required": ["name", "status", "display", "run_id", "run_file", "as_of", "ruleset", "flags"],
+      "properties": {
+        "flags": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/flag"}}
+      }
+    },
+    "nodes": {"type": "object"},
+    "reviews": {"type": "object"},
+    "forms": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["product_rule", "outcomes"],
+        "additionalProperties": false,
+        "properties": {
+          "product_rule": {"type": "string"},
+          "outcomes": {"type": "object", "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/record"}}}
+        }
+      }
+    }
+  }
+}

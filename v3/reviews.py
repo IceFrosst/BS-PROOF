@@ -16,7 +16,7 @@ from __future__ import annotations
 import calendar
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import date
 from typing import Optional
 
@@ -438,6 +438,9 @@ class NodeGrade:
     refused: list
     notes: list
     trials: Optional[dict] = None   # per-trial table check, RoB source, newer trials (M4)
+    # What the record was computed from (V3 §13): the grade input (with its Evidence), the
+    # flags added after grading and the status override, so v3.product can re-grade offline.
+    inputs: Optional[dict] = None
 
 
 def _subgroup_usable(r: dict) -> bool:
@@ -710,6 +713,7 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
         refused.append((rv.id, why))
         return NodeGrade(outcome, node["id"], _no_grade(outcome, refused), rv.id, r, [], refused, notes)
     rec = grading.grade(inp).as_dict()
+    graded_flags = len(rec["flags"])
     if sel.age_label:
         rec["flags"].append(sel.age_label)
     unstated = nodes.unstated_axes({k: v for k, v in (r.get("population") or {}).items() if v}, node)
@@ -730,4 +734,6 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     conc = [{"review": c.id, "estimate": offers[c.id].get("estimate"),
              "ci": [offers[c.id].get("ci_low"), offers[c.id].get("ci_high")],
              "effect_type": offers[c.id].get("effect_type")} for c in sel.concordance if c.id in offers]
-    return NodeGrade(outcome, node["id"], rec, rv.id, r, conc, refused, notes, tinfo)
+    inputs = {"grade_input": asdict(inp), "extra_flags": rec["flags"][graded_flags:],
+              "status_override": rec["status"] if upd.override else None}
+    return NodeGrade(outcome, node["id"], rec, rv.id, r, conc, refused, notes, tinfo, inputs)

@@ -345,6 +345,24 @@ body:has(.scan-page) .footer-inner p:last-child { display: none; }
   .sc-shutter-ring, .sc-details > summary::after { transition: none; }
 }
 
-/* "Evidence grades are not active yet" (2026-10-15): landing and result. */
+/* "Evidence grades are a draft" (2026-11-23): landing and every result without a draft grade. */
 .sc-grading-notice { margin: 0 0 14px; }
 .scan-result .sc-grading-notice { margin: 14px 0; }
+
+/* Evidence method v3 draft grades (components/scan/evidence-v3.tsx, founder 2026-11-23). */
+.sc-v3-method-flags { margin: 6px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.45; }
+.sc-v3-method-flags li[data-level="caution"] { font-weight: 650; }
+.sc-v3 h3 { margin: 0 0 4px; font-size: 16px; }
+.sc-v3 h4 { margin: 14px 0 6px; font-size: 14px; }
+.sc-v3-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.sc-v3-row { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.sc-v3-row-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.sc-v3-parts, .sc-v3-source, .sc-v3-form { color: var(--ab-muted, #5f6b60); }
+.sc-v3-source a { color: var(--ab-accent, #2f5d45); text-decoration: underline; }
+.sc-v3-badge { flex: none; width: 52px; min-height: 44px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; border: 1px solid var(--ab-line, #d9dccc); background: var(--ab-soft, #eef0e3); text-align: center; }
+.sc-v3-badge small { font-size: 9.5px; font-weight: 650; line-height: 1.1; }
+.sc-v3-badge.is-none { font-size: 10.5px; font-weight: 650; color: var(--ab-muted, #5f6b60); background: transparent; border-style: dashed; }
+.sc-v3-badge.is-incomplete { border-style: dashed; }
+.sc-v3-flags { margin: 2px 0 0; padding-left: 16px; font-size: 11.5px; }
+.sc-v3-flags li[data-level="caution"], .sc-v3-flags li[data-level="warning"] { color: var(--ab-warn, #963d26); }
+.sc-v3-run { margin-top: 12px; font-size: 11px; }

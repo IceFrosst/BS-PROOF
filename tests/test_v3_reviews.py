@@ -664,6 +664,33 @@ class Retrieval(unittest.TestCase):
                 with self.assertRaises(P.SourceError):
                     retrieve.text({**rec, "open_access": "Y"})
 
+    def test_a_full_text_once_read_is_pinned_an_abstract_never(self):
+        # Measured 2026-11-23: one review flipped full text -> abstract between two
+        # cache-only runs (Europe PMC listed its free PDF link once, not the next time).
+        from unittest import mock
+        from v3 import primitives as P
+        from v3_extract import retrieve
+        tmp = Path(tempfile.mkdtemp())
+        rec = {"doi": "10.1/pin", "pmcid": "PMC1", "abstract": "A.", "open_access": "N"}
+        err = P.SourceError("http 500 for PMC1", status=500)
+        with mock.patch.object(P, "CACHE_DIR", tmp):
+            with mock.patch.object(P, "fetch_xml", side_effect=err), \
+                    mock.patch.object(P, "best_text", return_value=("", "abstract_only")):
+                self.assertEqual(retrieve.text(rec)[1], "abstract_only")
+            self.assertEqual(list(tmp.iterdir()), [])                     # an abstract is not pinned
+            with mock.patch.object(P, "fetch_xml", side_effect=err), \
+                    mock.patch.object(P, "best_text", return_value=("Body.", "full_text")):
+                first = retrieve.text(rec)
+            self.assertEqual(first, ("[ABSTRACT]\nA.\n\nBody.", "full_text"))
+            with mock.patch.object(P, "fetch_xml", side_effect=err), \
+                    mock.patch.object(P, "best_text", return_value=("", "abstract_only")) as ladder:
+                self.assertEqual(retrieve.text(rec), first)                 # the pin, not a fresh read
+                ladder.assert_not_called()
+            # a trial's sections are a different pin from a review's
+            with mock.patch.object(P, "fetch_xml", side_effect=err), \
+                    mock.patch.object(P, "best_text", return_value=("", "abstract_only")):
+                self.assertEqual(retrieve.text(rec, sections=("methods",))[1], "abstract_only")
+
 
 class CallBudget(unittest.TestCase):
     def test_review_readers_get_their_own_cap_others_keep_the_default(self):

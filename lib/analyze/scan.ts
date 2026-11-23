@@ -8,15 +8,19 @@
  *      -- or --
  *   0' manual entry          deterministic    -> what the user TYPED (no model)
  *   1  identity + dose       deterministic    -> ingredient, form, elemental mg
- *   2  evidence grade        NOT ACTIVE       -> status `not_graded` (see below)
+ *   2  evidence grade        v3 DRAFT lookup  -> status `graded_draft` (see below)
  *   2b evidence ORIENTATION  model            -> what the literature says    [MODEL]
  *   4  form & compatibility  curated + model  -> cited interactions + fill-in   [MODEL]
  *   5  company background    label + registry + model                         [MODEL]
  *
- * EVIDENCE GRADING IS NOT ACTIVE (2026-10-15). The v14 score and the Evidence
- * Ledger were removed; evidence method v2 (lib/analyze/grade-v2.ts) is built
- * but deliberately NOT called until it is validated. Every supported product
- * ends in status `not_graded`, and the UI says grading is not active yet.
+ * EVIDENCE GRADES ARE A v3 DRAFT (founder 2026-11-23, docs/APP.md §4). Stage 2
+ * looks the product's form up in the evidence method v3 export
+ * (lib/analyze/grade-v3.ts; data/v3/grades/, written by `python -m v3.export`):
+ * an ingredient with an export ends in status `graded_draft` and carries
+ * `evidence_v3`, every record with its readiness flags and the method flags
+ * (draft, not validated, AI-read, safety not assessed). Any other ingredient
+ * ends in `not_graded`. Evidence method v2 (grade-v2.ts) stays built and NOT
+ * called until v3 passes its validation (docs/V3.md §6).
  *
  * Stage 0 (or 0') gates everything. Stages 2b, 4 and 5 run IN PARALLEL after
  * stage 1 and each degrades to `unavailable` on its own.
@@ -61,6 +65,7 @@ import {
   type EvidenceFormFit,
 } from "./compatibility";
 import { evidencePriorSection, type EvidencePriorSection } from "./evidence-prior";
+import { gradeProductV3, type EvidenceV3Section } from "./grade-v3";
 import { literatureWarningsSection, type LiteratureWarningsSection } from "./literature-warnings";
 import { chatJson, providerConfigured, type ChatJsonFn } from "./llm";
 import type { AppVersionInfo, ScanHistoryOutcome } from "@/lib/scan-history/store";
@@ -85,6 +90,8 @@ export interface ScanDeps {
   /** Total wall clock the caller can spend, in ms. */
   budgetMs: number;
   now: () => number;
+  /** Stage 2: the v3 draft grades for (ingredient, form), or null. Absent = not graded. */
+  gradeV3?: (ingredient: string, formId: string | null) => EvidenceV3Section | null;
 }
 
 export function defaultDeps(): ScanDeps {
@@ -94,6 +101,7 @@ export function defaultDeps(): ScanDeps {
     fetch,
     budgetMs: 55_000,
     now: Date.now,
+    gradeV3: (ingredient, formId) => gradeProductV3(ingredient, formId),
   };
 }
 
@@ -112,7 +120,7 @@ export function scoredDose(perServing: number | null, servingsPerDay: number | n
 export const BASIS_LEGEND: Record<Basis, { label: string; means: string; rank: number }> = {
   evidence_run: {
     label: "Evidence run",
-    means: "Graded from extracted trials with quoted provenance. Not active yet: no product is graded today.",
+    means: "Graded by code from published systematic reviews read by AI, with quoted provenance. A draft: not yet validated.",
     rank: 1,
   },
   registry: {
@@ -206,6 +214,8 @@ export interface ScanAnalysis {
     is_multi_ingredient: boolean;
     other_actives: string[];
   };
+  /** Stage 2: evidence method v3 draft grades (lib/analyze/grade-v3.ts); absent when not graded. */
+  evidence_v3?: EvidenceV3Section;
   /** Stage 2b: the model's orientation on the literature, unverified. */
   evidence_prior?: EvidencePriorSection;
   compatibility?: CompatibilitySection;
@@ -516,9 +526,17 @@ export async function analyzeFromLabel(label: ProductFacts, run: ScanRun): Promi
     is_multi_ingredient: Boolean(label.is_multi_ingredient),
     other_actives: label.other_actives ?? [],
   };
-  // ---- stage 2: evidence grade -- NOT ACTIVE (see the header) ------------
-  // Nothing is graded, so the compatibility read is told no form was graded.
-  const formFit: EvidenceFormFit = { status: "ingredient_not_scored", scored_forms: [], form_strength: null, form_basis: null };
+  // ---- stage 2: evidence grade -- v3 draft lookup (see the header) --------
+  const v3 = deps.gradeV3 ? deps.gradeV3(ingredient, formId) : null;
+  if (v3) out.evidence_v3 = v3;
+  const formFit: EvidenceFormFit = v3
+    ? {
+        status: v3.product_rule === "unknown" ? "form_not_scored" : "exact_form_scored",
+        scored_forms: [],
+        form_strength: null,
+        form_basis: `evidence method v3 form rule: ${v3.product_rule}`,
+      }
+    : { status: "ingredient_not_scored", scored_forms: [], form_strength: null, form_basis: null };
 
   // ---- stage 4: compatibility (curated + model), in parallel with company --
   const compatPromise = (async () => {
@@ -639,5 +657,5 @@ export async function analyzeFromLabel(label: ProductFacts, run: ScanRun): Promi
   }
   if (caveats.length) out.caveats = caveats;
 
-  return run.finish("not_graded");
+  return run.finish(v3 ? "graded_draft" : "not_graded");
 }

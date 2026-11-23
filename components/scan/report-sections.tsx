@@ -13,16 +13,17 @@ import { BasisBadge, Facts, Notice, Section, type Basis, type Legend } from "./p
 type Mlm = ReturnType<typeof businessModelDisclosure>;
 type Disclosure = { title: string; body: string };
 
-/* Evidence grading is not active yet (2026-10-15). One plain notice, shown on
- * the landing screen and at the top of every result, so nobody reads the
- * unverified sections below as a grade. */
+/* Evidence grades are a v3 draft (founder 2026-11-23). This notice shows on the
+ * landing screen and on every result WITHOUT a draft grade, so nobody reads the
+ * unverified sections below as a grade; a graded result shows <DraftMethodNotice>
+ * (./evidence-v3.tsx) instead. */
 export function GradingNotice() {
   return (
-    <div className="la-alert la-alert-warn sc-grading-notice" role="note" aria-label="Evidence grading is not active yet">
-      <strong>Evidence grades are not active yet.</strong>
+    <div className="la-alert la-alert-warn sc-grading-notice" role="note" aria-label="Evidence grades are a draft">
+      <strong>Evidence grades are a draft.</strong>
       <span>
-        We are still validating how we grade the research behind each supplement, so no product gets a grade
-        today. What you see is what the label says and background marked &ldquo;unverified&rdquo;.
+        Only a few ingredients have draft grades so far, from a method that is still being validated. Products
+        without one show what the label says and background marked &ldquo;unverified&rdquo;.
       </span>
     </div>
   );
@@ -129,11 +130,11 @@ export function CompatibilitySection({ compat, legend, typed }: { compat: NonNul
       <p className="scan-formfit">
         <strong>
           {compat.evidence_form_fit.status === "exact_form_scored"
-            ? "Your form is the form the evidence run scored."
+            ? "Your form is graded in the draft evidence grades above (any form mismatch is shown in each grade)."
             : compat.evidence_form_fit.status === "form_not_scored"
-              ? "Your form has not been run; evidence about another form is not evidence about yours."
+              ? "Your form is not in the draft grades' form list; evidence about another form is not evidence about yours."
               : compat.evidence_form_fit.status === "ingredient_not_scored"
-                ? "Evidence grading is not active yet, so no form has been graded."
+                ? "This ingredient has no draft evidence grade yet, so no form has been graded."
                 : "Form fit unknown."}
         </strong>{" "}
         <span className="la-dim">

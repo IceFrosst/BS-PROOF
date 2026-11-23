@@ -55,7 +55,7 @@ from pipeline.meta_effects import (  # noqa: E402
 from pipeline.dedup import canonical_id, dedup, registry_id  # noqa: E402
 from sources.europepmc import normalise, search, search_term  # noqa: E402
 from sources.fulltext import abstract, best_text, extract_tables, fetch_xml, sections  # noqa: E402
-from sources.http import SourceError  # noqa: E402
+from sources.http import CACHE_DIR, SourceError  # noqa: E402
 from sources.figures import figures, image, publisher_image  # noqa: E402
 
 __all__ = [
@@ -65,5 +65,5 @@ __all__ = [
     "random_effects_meta_analysis", "reml_tau2",
     "canonical_id", "dedup", "registry_id", "figures", "image", "publisher_image",
     "normalise", "search", "search_term",
-    "abstract", "best_text", "extract_tables", "fetch_xml", "sections", "SourceError",
+    "abstract", "best_text", "extract_tables", "fetch_xml", "sections", "SourceError", "CACHE_DIR",
 ]

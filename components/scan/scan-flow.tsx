@@ -7,9 +7,10 @@
  * the literature, form and ingredient compatibility, and the company's
  * background -- every block stamped with the BASIS it rests on.
  *
- * EVIDENCE GRADING IS NOT ACTIVE (2026-10-15): the v14 score and the Evidence
- * Ledger were removed and evidence method v2 is not connected until it is
- * validated. <GradingNotice> says so on the landing screen and on every result.
+ * EVIDENCE GRADES ARE A v3 DRAFT (founder 2026-11-23): an ingredient with an
+ * evidence method v3 export shows <EvidenceV3Card> under <DraftMethodNotice>
+ * (draft, not validated, AI-read, safety not assessed); every other result and
+ * the landing screen keep <GradingNotice>. See docs/APP.md §4.
  *
  * Design: docs/APP.md §11 (full history in
  * docs/history/2026-09-16-scan-design-log.md). The page is a state machine
@@ -52,6 +53,7 @@ import type { ManualScanInput, ScanAnalysis } from "@/lib/analyze/scan";
 import { useSupabaseSession } from "@/lib/auth/use-supabase-session";
 
 import { LandingView, LoadingPanel, StagedView } from "./capture-views";
+import { DraftMethodNotice, EvidenceV3Card } from "./evidence-v3";
 import { MANUAL_STAGES, MAX_BYTES, PHOTO_STAGES, flowReducer, initialFlowState, receivedAction } from "./flow-state";
 import { mg, words } from "./format";
 import { SaveResultCard } from "./google-sign-in";
@@ -355,13 +357,18 @@ export function ScanFlow({ catalog }: { catalog: CatalogIngredient[] }) {
                   </div>
                 ) : null}
 
-                {data.status !== "analyzer_unavailable" && data.status !== "not_a_supplement_label" ? <GradingNotice /> : null}
+                {data.evidence_v3 ? (
+                  <DraftMethodNotice flags={data.evidence_v3.method.flags} />
+                ) : data.status !== "analyzer_unavailable" && data.status !== "not_a_supplement_label" ? (
+                  <GradingNotice />
+                ) : null}
                 {warningCount > 0 ? (
                   <section className="ab-card scan-lab-card">
                     <Warnings count={warningCount}>{warnings}</Warnings>
                   </section>
                 ) : null}
 
+                {data.evidence_v3 ? <EvidenceV3Card section={data.evidence_v3} /> : null}
                 <EntryDetails typed={typed} entry={entry} label={label} product={product} legend={legend} summaryParts={summaryParts} />
                 {/* Evidence orientation: the model's recollection, unverified. */}
                 {prior ? <PriorSection prior={prior} legend={legend} /> : null}

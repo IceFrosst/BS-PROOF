@@ -32,9 +32,11 @@ doesn't match the specific product as weaker (GRADE indirectness). Two parts:
    meta-analysis + GRADE + a letter per outcome) → immutable run artifacts in
    `reports/runs/`.
 2. **App** (Next.js 16 on Vercel): `/scan` reads a supplement label (photo or
-   typed). **Evidence grading is not active in the app yet**: it shows the
-   label facts and model-written background badged "unverified", plus a
-   notice that grades are not active.
+   typed). **Evidence grades are an evidence method v3 draft** (founder
+   2026-11-23): an ingredient with a pinned v3 export (creatine, vitamin D)
+   shows draft grades under a "not yet validated" notice, each with its
+   warnings; the rest shows the label facts and model-written background
+   badged "unverified".
 
 v2 replaced the v14 scoring model on 2026-10-15 (founder decision). v14 —
 its scorer, runs, `/runs` dashboard, TS ports and the Evidence Ledger — is
@@ -231,6 +233,7 @@ v3/         evidence method v3 (docs/V3.md), deterministic; reaches v2 ONLY via
   reviews.py                     review facts -> verified, reconciled -> grades per node (V3 §11)
   rob2.py effects.py trials.py   RoB 2 decision trees; a trial's effect; the trial layer (V3 §12)
   trial_read.py figure_read.py   a newer trial's two readings; an index review's figures -> rows
+  product.py readiness.py export.py   re-grade for a product form; warnings; the app export (V3 §13)
 v3_extract/ v3 model side: retrieve.py (reviews), trials.py (newer trials), agents.py (V3S/V3SR,
             V3F/V3FR, V3A, V3P/V3PR, V3PF/V3PFR, V3TS/V3TSR, V3TF/V3TFR, V3RB/V3RBR), run.py
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
@@ -242,6 +245,7 @@ lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, voca
 lib/scan-history/ lib/auth/   optional Supabase history + Google sign-in
 
 prompts/*.md  schemas/*.json  vocab/*.json   vocab/v3/*.json (v3 drafts, signed per item)
+data/v3/grades/        the app's v3 draft grades (python -m v3.export; committed, never hand-edited)
 reports/runs/          immutable run archive: <id>_summary.md, _full.md, _context.json
 docs/                  METHOD, PIPELINE, APP, DECISIONS, history/ (+ the Supabase SQL)
 scripts/               report writer, benchmark, replay_from_cache, goldens, helper checks, experiments/
@@ -256,6 +260,7 @@ python3 -m pipeline.invariants
 python3 -m pipeline.selftest          # ~180 checks, offline, ~0.5 s
 python3 -m v3.vocab                   # v3 vocab: validate, list unsigned items
 .venv/bin/python -m v3_extract.run creatine --demo   # v3 from reviews: census + 3 reviews, no report
+.venv/bin/python -m v3.export          # app export data/v3/grades/ from vocab/v3/display.json live pins (--check: stale?)
 .venv/bin/python -m pytest -q tests/  # Python tests
 
 # Pipeline (needs the .venv interpreter — bare python3 lacks httpx; a hook blocks it)
@@ -327,9 +332,10 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   never merge to or from `origin/main`, never resolve those conflicts.
 - **Binding limit:** readable open-access full text (295/386 creatine RCTs are
   abstract-only), then off-target populations and figure-only results.
-- **App:** `/scan` answers `not_graded` for every supported product and says
-  grades are not active yet; it shows label facts and model-written sections
-  badged unverified (`docs/APP.md`). Label reads: DeepSeek, thinking disabled,
+- **App:** `/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
+  grades from the export, with method and grade flags, `docs/APP.md` §4) and
+  `not_graded` for every other supported product; it also shows label facts
+  and model-written sections badged unverified. Label reads: DeepSeek, thinking disabled,
   prompt `label-v1.3`.
 - **Optional infra, unverified:** Supabase scan history, Google sign-in. PWA
   installable, no offline cache.
@@ -342,7 +348,10 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    expected grades in `tests/v3_goldens/`; M2 (the grader, `v3/grade.py`)
    is built; M3 (review extraction, `v3_extract/`) has run on creatine and
    vitamin D. M4 (the trial layer, V3 §12) is in progress: RoB 2 in code, the
-   index reviews' table and figure readers, the review-GRADE RoB fallback and the newer-trial layer are built. In v3, reviews become the primary source but invariant 6 still
+   index reviews' table and figure readers, the review-GRADE RoB fallback and the newer-trial layer are built.
+   M7-lite (2026-11-23, founder): v3 grades show in `/scan` as a draft with
+   readiness flags (`docs/V3.md` §13); the supplement RoB reader, the form
+   re-read, trial doses, gold-set RoB, M5 and M6 continue after. In v3, reviews become the primary source but invariant 6 still
    holds in spirit: a review is never pooled as a trial or with another review.
 1. The 2026-10-15 simplification is complete and merged into `Jans_attempt`
    (`docs/history/project-log.md`, 2026-10-15 entries).

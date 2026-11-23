@@ -36,7 +36,7 @@ def ruleset_hash(vocab_dir: Path | None = None) -> str:
     """sha256 of every SIGNED value (file, key, value), stored on each grade record
     so a grade can be traced to the exact rules that produced it."""
     rows = []
-    for name in vocab.FILES:
+    for name in vocab.GRADING_FILES:
         for key, it in sorted(vocab.load(name, vocab_dir)["items"].items()):
             if it.get("status") == "signed":
                 rows.append([name, key, it["value"]])

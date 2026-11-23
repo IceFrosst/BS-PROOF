@@ -15,7 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VOCAB_DIR = ROOT / "vocab" / "v3"
-FILES = ("rules", "nodes", "forms", "mids", "outcomes")
+FILES = ("rules", "nodes", "forms", "mids", "outcomes", "display")
+# What grades: the ruleset hash covers these only. display.json (which pinned run the app
+# shows, the watch list) is signed the same way but never changes a grade (V3 §13).
+GRADING_FILES = ("rules", "nodes", "forms", "mids", "outcomes")
 STATUSES = ("proposal", "open", "signed")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 

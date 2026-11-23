@@ -1,0 +1,284 @@
+{
+ "schema": "v3_grades_export/1",
+ "ingredient": "creatine",
+ "method": {
+  "name": "evidence method v3",
+  "status": "draft",
+  "display": {
+   "mode": "draft_with_flags",
+   "incomplete": "question_mark_with_cautious_letter"
+  },
+  "run_id": "fixture_run",
+  "run_file": "reports/v3/fixture.json",
+  "as_of": "2026-11-23",
+  "ruleset": "fixture",
+  "flags": [
+   {
+    "code": "method_draft",
+    "level": "caution",
+    "text": "Evidence method v3 is a draft: it has not passed its held-out validation."
+   },
+   {
+    "code": "safety_not_built",
+    "level": "warning",
+    "text": "Safety is not assessed in these grades."
+   }
+  ]
+ },
+ "nodes": {
+  "adult_cognition": {
+   "id": "adult_cognition",
+   "age": [
+    18,
+    54
+   ],
+   "health": "healthy"
+  },
+  "older_cognition": {
+   "id": "older_cognition",
+   "age": [
+    55,
+    null
+   ],
+   "health": "healthy"
+  },
+  "adult_rt_male": {
+   "id": "adult_rt_male",
+   "sex": "male",
+   "training": "resistance_training",
+   "age": [
+    18,
+    54
+   ]
+  }
+ },
+ "reviews": {
+  "doi:10.3389/fnut.2024.1424972": {
+   "title": "Creatine and cognition",
+   "search_date": "2024-06-05",
+   "text_tier": "full_text"
+  }
+ },
+ "forms": {
+  "creatine_monohydrate": {
+   "product_rule": "reference",
+   "outcomes": {
+    "memory": [
+     {
+      "node": "adult_cognition",
+      "letter": "D",
+      "label": null,
+      "status": "complete",
+      "cautious_letter": null,
+      "category": "small",
+      "certainty": {
+       "level": "low",
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "not_assessed": [],
+       "notes": []
+      },
+      "estimate": 0.31,
+      "ci": [
+       0.18,
+       0.44
+      ],
+      "scale": {
+       "kind": "smd",
+       "unit": "SD",
+       "half": 0.2,
+       "full": 0.5,
+       "harm": 0.5,
+       "source": "smd_fallback"
+      },
+      "k": 12,
+      "n": 1000,
+      "effect_as_printed": null,
+      "index_review": "doi:10.3389/fnut.2024.1424972",
+      "concordance": [],
+      "form": {
+       "product_form": "creatine_monohydrate",
+       "product_rule": "reference",
+       "evidence_rule": "reference",
+       "effective_rule": "reference"
+      },
+      "record_flags": [],
+      "flags": [],
+      "ruleset": "fixture"
+     },
+     {
+      "node": "older_cognition",
+      "letter": "C",
+      "label": null,
+      "status": "incomplete",
+      "cautious_letter": "D",
+      "category": "small",
+      "certainty": {
+       "level": "low",
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ]
+       ],
+       "notes": []
+      },
+      "estimate": 0.31,
+      "ci": [
+       0.18,
+       0.44
+      ],
+      "scale": {
+       "kind": "smd",
+       "unit": "SD",
+       "half": 0.2,
+       "full": 0.5,
+       "harm": 0.5,
+       "source": "smd_fallback"
+      },
+      "k": 12,
+      "n": 1000,
+      "effect_as_printed": null,
+      "index_review": "doi:10.3389/fnut.2024.1424972",
+      "concordance": [],
+      "form": {
+       "product_form": "creatine_monohydrate",
+       "product_rule": "reference",
+       "evidence_rule": "reference",
+       "effective_rule": "reference"
+      },
+      "record_flags": [],
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "ruleset": "fixture"
+     }
+    ],
+    "muscle_power": [
+     {
+      "node": "adult_rt_male",
+      "letter": "?",
+      "label": "not_gradable",
+      "status": "complete",
+      "cautious_letter": null,
+      "category": null,
+      "certainty": null,
+      "estimate": null,
+      "ci": null,
+      "scale": null,
+      "k": 0,
+      "n": null,
+      "effect_as_printed": null,
+      "index_review": null,
+      "concordance": [],
+      "form": {
+       "product_form": "creatine_monohydrate",
+       "product_rule": "reference",
+       "evidence_rule": "reference",
+       "effective_rule": "reference"
+      },
+      "record_flags": [],
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "ruleset": "fixture"
+     }
+    ]
+   }
+  },
+  "creatine_unspecified": {
+   "product_rule": "unknown",
+   "outcomes": {
+    "memory": [
+     {
+      "node": "adult_cognition",
+      "letter": "D",
+      "label": null,
+      "status": "incomplete",
+      "cautious_letter": "F",
+      "category": "small",
+      "certainty": {
+       "level": "low",
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ]
+       ],
+       "notes": []
+      },
+      "estimate": 0.31,
+      "ci": [
+       0.18,
+       0.44
+      ],
+      "scale": {
+       "kind": "smd",
+       "unit": "SD",
+       "half": 0.2,
+       "full": 0.5,
+       "harm": 0.5,
+       "source": "smd_fallback"
+      },
+      "k": 12,
+      "n": 1000,
+      "effect_as_printed": null,
+      "index_review": "doi:10.3389/fnut.2024.1424972",
+      "concordance": [],
+      "form": {
+       "product_form": "creatine_monohydrate",
+       "product_rule": "reference",
+       "evidence_rule": "reference",
+       "effective_rule": "reference"
+      },
+      "record_flags": [],
+      "flags": [],
+      "ruleset": "fixture"
+     }
+    ]
+   }
+  }
+ }
+}

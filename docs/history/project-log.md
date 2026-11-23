@@ -10,6 +10,28 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-23 — v3 wired into /scan as a draft (M7-lite); product-form re-grade; readiness flags; export
+
+- Founder: wire v3 into the frontend now, structurally sound with flagged issues; incomplete
+  grades show "?" with a cautious letter; minimum before wiring.
+- Built (V3 §13, APP §4): grade inputs stored per run grade (`NodeGrade.inputs`, exact
+  round-trip on every graded record of both runs); `v3/product.py` (`rules.json
+  product.form_match`, Claude per founder rule); `v3/readiness.py` (method and grade flags);
+  `vocab/v3/display.json` (policy, live pins, watch list; outside the ruleset hash);
+  `v3/export.py` -> `data/v3/grades/` (schema `schemas/v3_grades_export.json`, `--check` gate);
+  app: `lib/analyze/grade-v3.ts` (lookup only), scan status `graded_draft`, `<DraftMethodNotice>`
+  and `<EvidenceV3Card>`, methodology page rewritten.
+- Found while re-running: the same review (doi:10.1007/s11606-024-08933-1, not open access) read
+  as full text in run 20261123_033746 and as abstract only in 20261123_044017, because Europe
+  PMC's search response listed its free PDF link only once; four vitamin D grades changed source
+  review. Fix: `v3_extract.retrieve.text` pins a text once read in full (never an abstract); the
+  JGIM pin seeded from its cached PDF (identical, 31,955 chars). Re-run 20261123_053157: grades
+  identical to 033746; 166 texts pinned.
+- Pinned: creatine 20261123_035741, vitamin D 20261123_053157 (`reports/v3/INDEX.md`).
+- Vitest's three route tests now expect `graded_draft` for a typed creatine entry. One full
+  vitest run failed 2 route tests while a vitamin D re-run loaded the machine; two clean full runs
+  after (226/226).
+
 ## 2026-11-23 — runs 20261123_013155 / 20261123_022231 (V3PF v3.3, tier C); total N by exact range; re-run 20261123_033746 (cache only)
 
 - Creatine memory: figure readers now agree on 35 of 36 lines (was 7); the 2 cells left differing

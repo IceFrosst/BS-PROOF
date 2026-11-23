@@ -4,8 +4,9 @@
  *
  * The product's analysis: what the label says, an unverified orientation on
  * the literature, form and ingredient compatibility, and the company's
- * background — each section stamped with WHERE it came from. Evidence grading
- * is not active yet (2026-10-15). The
+ * background — each section stamped with WHERE it came from. Evidence grades
+ * are an evidence method v3 DRAFT for the ingredients with an export (founder
+ * 2026-11-23, docs/APP.md §4). The
  * orchestration and every stage live in lib/analyze/scan.ts; this file only
  * validates the request and maps the outcome to HTTP.
  *
@@ -300,8 +301,10 @@ export async function GET(): Promise<NextResponse> {
     {
       analyzer_available: analyzerEnabled() && !killSwitchOn(),
       manual_available: !killSwitchOn(),
-      // Evidence grading is not active yet (2026-10-15): no product is graded.
-      grading_active: false,
+      // Evidence method v3 draft grades (founder 2026-11-23): only the ingredients with
+      // an export in data/v3/grades/, every grade carrying its readiness flags.
+      grading_active: true,
+      grading_status: "v3_draft",
       sections: ["label", "evidence_prior", "compatibility", "company", "literature_warnings"],
       basis_legend: BASIS_LEGEND,
       catalog: ingredientCatalog(),

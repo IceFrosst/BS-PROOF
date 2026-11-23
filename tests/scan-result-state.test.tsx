@@ -56,7 +56,7 @@ describe("/scan result state", () => {
 
   it("says grading is not active, on the landing screen and on the result, and shows no grade", async () => {
     const el = await mount();
-    expect(el.querySelector(".sc-grading-notice")?.textContent).toContain("Evidence grades are not active yet");
+    expect(el.querySelector(".sc-grading-notice")?.textContent).toContain("Evidence grades are a draft");
     await photo(el);
     expect(el.querySelector(".scan-result .sc-grading-notice")).not.toBeNull();
     expect(el.querySelector(".ab-tabs, .ab-general-score, .ab-bars")).toBeNull();

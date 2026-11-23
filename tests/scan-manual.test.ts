@@ -341,7 +341,7 @@ describe("POST /api/scan with a JSON body", () => {
     expect(res.headers.get("cache-control")).toBe("no-store");
     const body = (await res.json()) as { source: string; status: string; input: { basis: string }; label?: unknown; meta: { provider_configured: boolean } };
     expect(body.source).toBe("manual");
-    expect(body.status).toBe("not_graded");
+    expect(body.status).toBe("graded_draft");   // creatine has a v3 draft export (docs/APP.md §4)
     expect(body.input.basis).toBe("user_input");
     expect(body.label).toBeUndefined();
     expect(body.meta.provider_configured).toBe(false);

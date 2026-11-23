@@ -1,6 +1,7 @@
 """Find systematic reviews / meta-analyses of one ingredient and read their text."""
 from __future__ import annotations
 
+import hashlib
 import re
 
 from v3 import primitives as P
@@ -72,7 +73,36 @@ def _tables_text(tables: list[dict]) -> str:
     return "\n\n".join(parts)
 
 
+def _pin_path(record: dict, sections: tuple[str, ...]):
+    key = record.get("doi") or record.get("pmid") or record.get("pmcid")
+    if not key:
+        return None
+    h = hashlib.sha256(f"{str(key).lower()}|{','.join(sections)}".encode()).hexdigest()[:24]
+    return P.CACHE_DIR / f"v3text_{h}.txt"
+
+
 def text(record: dict, sections: tuple[str, ...] = REVIEW_SECTIONS) -> tuple[str, str]:
+    """(text, tier) as _read gives it, pinned once read in full: a paper's full text,
+    once read, is what every later run reads.
+
+    Measured 2026-11-23 (vitamin D, cache-only re-runs 20261123_033746 and _044017): the
+    same review, doi:10.1007/s11606-024-08933-1 (Europe PMC isOpenAccess = N, fullTextXML
+    http 500), read as full text in one run (31,955 chars, its PDF from a free Europe PMC
+    link) and as abstract only in the next, because Europe PMC's search response listed
+    that link once and not the next time. Its AMSTAR and index-review choice flipped and
+    four grades changed source. An abstract-only read is never pinned (a later run may
+    still find the full text)."""
+    pin = _pin_path(record, sections)
+    if pin is not None and pin.exists():
+        return pin.read_text(encoding="utf-8"), "full_text"
+    body, tier = _read(record, sections)
+    if pin is not None and tier == "full_text":
+        pin.parent.mkdir(parents=True, exist_ok=True)
+        pin.write_text(body, encoding="utf-8")
+    return body, tier
+
+
+def _read(record: dict, sections: tuple[str, ...] = REVIEW_SECTIONS) -> tuple[str, str]:
     """(text, tier): abstract + the given sections (a review's by default; a trial's,
     v3_extract.trials.TRIAL_SECTIONS) + tables when open; else the ladder; else the
     abstract alone. A failed fetch raises SourceError (never 'no text')."""

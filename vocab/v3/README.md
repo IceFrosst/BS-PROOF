@@ -1,6 +1,6 @@
 # v3 vocabularies (drafts)
 
-The four files evidence method v3 grades with (`docs/V3.md` §4). Nothing in v2
+The files evidence method v3 grades with (and `display.json`, what the app shows) (`docs/V3.md` §4). Nothing in v2
 reads them, and v3 grades nothing until every item it uses is signed.
 
 | File | Holds |
@@ -9,6 +9,7 @@ reads them, and v3 grades nothing until every item it uses is signed.
 | `nodes.json` | population axes, node match rules, the starter nodes per ingredient |
 | `forms.json` | per ingredient: active basis, reference form, extrapolation rule per form, molar masses |
 | `mids.json` | per outcome: a natural-unit MID with its source, or the SMD fallback |
+| `display.json` | what the app may show (V3 §13): the draft display policy, the ONE run pinned per ingredient (`live.*`), the watch list of hand-kept warnings. Signed the same way, but outside the ruleset hash: it never changes a grade |
 
 ## Item format
 
