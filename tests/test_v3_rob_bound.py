@@ -117,6 +117,48 @@ class OppositeDirections(unittest.TestCase):
         self.assertFalse(T.opposite_directions([self.t(1.96 * 0.1, 0.1), self.t(-0.5, 0.1)]))
 
 
+class NBound(unittest.TestCase):
+    """rules.json certainty.imprecision.n_bound: an exact N range decides only when every N in it
+    gives the same imprecision level."""
+    def imp(self, lo, hi, crosses):
+        r = rate(Evidence(k=10, total_n_range=(lo, hi), i2=0.0, rob_high_weight_share=0.0,
+                          rob_share_source="weights"), crosses)
+        return [c for c in r.changes if c[0] == "imprecision"], [x[0] for x in r.not_assessed]
+
+    def test_bounds_count_each_trial_once_at_least_and_every_line_at_most(self):
+        rr = [{"trial": "Close 2013-1", "year": 2013, "n_supplement": 10, "n_control": 4},
+              {"trial": "Close 2013-2", "year": 2013, "n_supplement": 6, "n_control": 5},
+              {"trial": "Todd 2017", "year": 2017, "n_supplement": 22, "n_control": 20}]
+        self.assertEqual(T.n_bounds(rr), (14 + 42, 14 + 11 + 42))
+        rr[1]["n_control"] = None
+        self.assertIsNone(T.n_bounds(rr))
+
+    def test_range_below_400_without_ci_crossing_downgrades_once(self):
+        ch, na = self.imp(354, 365, False)
+        self.assertEqual(ch, [("imprecision", -1, "total N between 354 and 365 < 400")])
+        self.assertNotIn("imprecision: participants", na)
+
+    def test_range_across_400_is_not_decided_without_ci_crossing(self):
+        ch, na = self.imp(380, 420, False)
+        self.assertEqual(ch, [])
+        self.assertIn("imprecision: participants", na)
+
+    def test_ci_crossing_decides_a_range_across_400_and_keeps_its_reason(self):
+        ch, na = self.imp(380, 420, True)
+        self.assertEqual(ch, [("imprecision", -1, "CI crosses a magnitude boundary (0.5 M or M)")])
+        self.assertNotIn("imprecision: participants", na)
+
+    def test_range_across_100_is_not_decided_even_with_ci_crossing(self):
+        ch, na = self.imp(80, 120, True)   # the CI part stands; N could still make it -2
+        self.assertEqual(ch, [("imprecision", -1, "CI crosses a magnitude boundary (0.5 M or M)")])
+        self.assertIn("imprecision: participants", na)
+
+    def test_a_printed_n_wins_over_a_range(self):
+        r = rate(Evidence(k=10, total_n=500, total_n_range=(80, 120), i2=0.0, rob_high_weight_share=0.0,
+                          rob_share_source="weights"), False)
+        self.assertEqual([c for c in r.changes if c[0] == "imprecision"], [])
+
+
 class TotalNAndValueType(SignedOutcomes):
     NODE = {"id": "adult_rt_male", "sex": "male", "training": "resistance_training", "age": [18, 54],
             "health": "healthy"}
@@ -143,7 +185,9 @@ class TotalNAndValueType(SignedOutcomes):
         g = RV.grade_node("creatine", "lean_body_mass", self.NODE, [self.review(rr, {"k": 2})], date(2026, 11, 22))
         self.assertEqual(g.trials["table"], "used")
         self.assertIsNone(g.record["total_n"])
-        self.assertIn("a trial has several comparisons in the table; total N not summed", g.record["flags"])
+        self.assertIn("a trial has several comparisons in the table; total N not summed (between 80 and 120)",
+                      g.record["flags"])
+        self.assertIn("imprecision: participants", [x[0] for x in g.record["certainty"]["not_assessed"]])
 
     def test_a_used_table_gives_k_i2_and_directions_the_review_does_not_print(self):
         g = RV.grade_node("creatine", "lean_body_mass", self.NODE,

@@ -715,6 +715,15 @@
       "signed_on": "2026-11-19",
       "signed_value": "worst_domain"
     },
+    "certainty.imprecision.n_bound": {
+      "value": true,
+      "status": "signed",
+      "source": "Claude per founder rule 2026-10-28, on the model of certainty.rob.weight_bound (founder 2026-11-21). Trigger: vitamin D muscle power (fnut.2023.1163313, run 20261123_022231): the review prints no total N; its used table prints every arm's n but Close 2013 has two lines sharing a control, so the sum (365) double-counts; the exact range 354-365 is below 400 either way.",
+      "note": "When the review prints no total N and its used per-trial table has a trial with several lines (so a sum would count a shared arm twice), and every line prints both arms' n: total N lies between the sum over trials of each trial's largest line (low) and the sum over all lines (high). Exact, not an estimate. The participant rules (ois_participants, very_serious_participants, single_trial_levels) only fall as N rises, so they are applied at both ends: when both ends give the same penalty, or the CI rule already gives a level no end can exceed, the domain is decided; otherwise it stays not assessed. Never used when the review prints N or after a re-pool with newer trials.",
+      "signed_by": "Claude per founder rule 2026-10-28",
+      "signed_on": "2026-11-23",
+      "signed_value": true
+    },
     "rob1.overall": {
       "value": "any_domain_high",
       "status": "signed",

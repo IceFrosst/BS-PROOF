@@ -122,6 +122,23 @@ def several_lines_per_trial(rows: Sequence[dict]) -> bool:
     return distinct_trials(rows) < len(rows)
 
 
+def n_bounds(rows: Sequence[dict]) -> Optional[tuple]:
+    """rules.json certainty.imprecision.n_bound: exact bounds on the participants in a table
+    where a trial has several lines (a shared control arm would be counted twice by a sum).
+    Low: per trial, its largest line (every line is a subset of the trial's analysed arms).
+    High: every line summed (each analysed arm appears in at least one line).
+    None unless every line prints both arms' n."""
+    by: dict = {}
+    for x in rows:
+        a, b = x.get("n_supplement"), x.get("n_control")
+        if a is None or b is None:
+            return None
+        by.setdefault(trial_key(x.get("trial"), x.get("year")), []).append(a + b)
+    if not by:
+        return None
+    return sum(max(v) for v in by.values()), sum(sum(v) for v in by.values())
+
+
 def opposite_directions(ts: Sequence[selection.Trial]) -> bool:
     """rules.json certainty.inconsistency.opposite_directions: at least one trial's 95 % CI
     entirely above 0 and another's entirely below 0 (benefit-positive; log scale for ratios).

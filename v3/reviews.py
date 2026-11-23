@@ -652,12 +652,15 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
         r = {**r, "value_type": vt["value_type"]}
     table_rows = trials.rows_for(r, rv.trial_rows)
     check = trials.check_table(r, table_rows) if rv.trial_rows else None
-    n_flag = None
+    n_flag, n_range = None, None
     if check is not None and check.usable and r.get("n") is None:
         ns = [(x.get("n_supplement"), x.get("n_control")) for x in table_rows]
         if trials.several_lines_per_trial(table_rows):
             # A trial with two comparisons shares its control arm: summing counts it twice.
-            n_flag = "a trial has several comparisons in the table; total N not summed"
+            # certainty.imprecision.n_bound: the exact range may still decide the rule.
+            n_range = trials.n_bounds(table_rows) if rules.rule("certainty.imprecision.n_bound") else None
+            n_flag = ("a trial has several comparisons in the table; total N not summed"
+                      + (f" (between {n_range[0]} and {n_range[1]})" if n_range else ""))
         elif all(a is not None and b is not None for a, b in ns):
             # The review prints no total N; its own per-trial table, used, prints every arm's n.
             r = {**r, "n": sum(a + b for a, b in ns)}
@@ -696,6 +699,7 @@ def grade_node(ingredient: str, outcome: str, node: dict, reviews: list[ReviewFa
     ev = Evidence(design=design, design_disputed=bool(r.get("designs_disputed")),
                   adopted_grade=r.get("grade") if sel.adopt_grade else None,
                   k=r.get("k"), total_n=r.get("n"),   # None = not reported, never 0 trials
+                  total_n_range=n_range if r.get("n") is None and upd.mode != "repooled" else None,
                   i2=None if r.get("i2_percent") is None else r["i2_percent"] / 100,
                   opposite_directions=opposite,
                   egger_p=r.get("egger_p"), form_rule=_form_rule(ingredient, r.get("forms") or []),

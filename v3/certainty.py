@@ -20,6 +20,8 @@ class Evidence:
     adopted_grade: Optional[str] = None          # a review's GRADE, adopted (D3)
     k: Optional[int] = 0                         # None: the review does not report it (never 0)
     total_n: Optional[int] = None
+    total_n_range: Optional[tuple] = None        # (low, high), exact, when total_n is unknown
+                                                 # (certainty.imprecision.n_bound)
     i2: Optional[float] = None                   # fraction, (Q - df)/Q
     opposite_directions: Optional[bool] = None
     rob_high_weight_share: Optional[float] = None
@@ -122,17 +124,46 @@ def _imprecision(ev: Evidence, crosses: Optional[bool], r: Rating, vocab_dir) ->
         r.not_assessed.append(("imprecision: CI", "no CI"))
     elif crosses:
         penalties.append((1, "CI crosses a magnitude boundary (0.5 M or M)"))
-    if ev.total_n is None:
-        r.not_assessed.append(("imprecision: participants", "total N not reported"))
+    def by_n(n, said):
+        """The participant penalties for a total N of n, and the not-assessed notes."""
+        pens, na = [], []
+        if n < very:
+            pens.append((2, f"total N {said} < {very}"))
+        elif n < ois:
+            pens.append((1, f"total N {said} < {ois}"))
+        if ev.k == 1 and n < single["applies_when_total_n_below"]:
+            pens.append((-single["levels"], f"single trial of {said} participants"))
+        elif ev.k is None and n < single["applies_when_total_n_below"]:
+            na.append(("imprecision: single trial", "number of trials not reported"))
+        return pens, na
+
+    if ev.total_n is not None:
+        pens, na = by_n(ev.total_n, ev.total_n)
+        penalties += pens
+        r.not_assessed += na
+    elif ev.total_n_range is not None:
+        # certainty.imprecision.n_bound: the penalty only falls as N rises, so the two ends of
+        # the exact range bound every possible answer; decided when both ends give the same.
+        lo, hi = ev.total_n_range
+        said = f"between {lo} and {hi}"
+        (p_lo, na_lo), (p_hi, na_hi) = by_n(lo, said), by_n(hi, said)
+        worst = lambda ps: max([p[0] for p in penalties + ps], default=0)
+        n_only = lambda ps: max([p[0] for p in ps], default=0)
+        if bool(na_lo) != bool(na_hi):
+            r.not_assessed.append(("imprecision: participants",
+                                   f"total N {said} (a trial has several lines): not decided"))
+        elif n_only(p_lo) == n_only(p_hi):
+            # Same participant penalty at both ends: it holds for every N in the range.
+            penalties += [max(p_lo)] if p_lo else []
+            r.not_assessed += na_lo
+        elif worst(p_lo) == worst(p_hi):
+            # The ends differ, but the CI rule already gives the worse level: N cannot change it.
+            r.not_assessed += na_lo
+        else:
+            r.not_assessed.append(("imprecision: participants",
+                                   f"total N {said} (a trial has several lines): not decided"))
     else:
-        if ev.total_n < very:
-            penalties.append((2, f"total N {ev.total_n} < {very}"))
-        elif ev.total_n < ois:
-            penalties.append((1, f"total N {ev.total_n} < {ois}"))
-        if ev.k == 1 and ev.total_n < single["applies_when_total_n_below"]:
-            penalties.append((-single["levels"], f"single trial of {ev.total_n} participants"))
-        elif ev.k is None and ev.total_n < single["applies_when_total_n_below"]:
-            r.not_assessed.append(("imprecision: single trial", "number of trials not reported"))
+        r.not_assessed.append(("imprecision: participants", "total N not reported"))
     if not penalties:
         return 0
     worst = max(penalties)  # the worse applies, never the sum (ci_rule note)

@@ -10,6 +10,19 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-23 — runs 20261123_013155 / 20261123_022231 (V3PF v3.3, tier C); total N by exact range; re-run 20261123_033746 (cache only)
+
+- Creatine memory: figure readers now agree on 35 of 36 lines (was 7); the 2 cells left differing
+  (Levental 2015, McMorris 2007a) are each read right by one reader (checked by hand), so unknown
+  by rule. Weight bound decides RoB -1: memory **D, low, complete** for both cognition nodes, as
+  predicted. Every other figure result identical to the v3.2 run.
+- Built `rules.json certainty.imprecision.n_bound` (Claude per founder rule): a used table with a
+  trial on several lines and every arm's n gives total N exactly between the trials' largest lines
+  and all lines summed; the participant rules decide when both ends agree. Tests with mutation checks.
+- Re-run 20261123_033746 (cache only, failed calls 0): vitamin D muscle power N 354-365, all three
+  nodes now **complete**, letters unchanged (D, ?, ?). Nothing else changed.
+- Complete records now: creatine 7 of 14 (4 of them not_gradable, no review), vitamin D 11 of 27.
+
 ## 2026-11-23 — runs 20261122_231955 (creatine) and 20261123_000951 (vitamin D) with V3PF v3.2; first figure reader moved to effort high
 
 - Vitamin D power: the table is now used (11 lines, 10 trials: "Close 2013-1/-2" are one trial; k 10),
