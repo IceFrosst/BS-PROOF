@@ -437,7 +437,7 @@ AGENT_PROMPT_VERSION: dict[str, str] = {"S4": "v1.41", "S4R": "v1.41", "S5": "v1
                                         "V3P": "v3.2", "V3PR": "v3.2",
                                         # M4 (2026-11-20): the index review's forest plots and RoB figure
                                         # v3.1 (2026-11-20): rob_* at the top level, not one object
-                                        "V3PF": "v3.2", "V3PFR": "v3.2",
+                                        "V3PF": "v3.3", "V3PFR": "v3.3",
                                         # M4 stage 4 (docs/V3.md §12): newer trials -- screen,
                                         # facts (per-arm numbers), RoB 2 signalling answers
                                         "V3TS": "v3.0", "V3TSR": "v3.0",
@@ -648,7 +648,14 @@ AGENTS = {
     # figure, as images (the open texts print per-trial data nowhere else). Two readers;
     # code keeps a row only when both copy the same numbers and the figure's total equals
     # the result's printed estimate and CI.
-    "V3PF": ("B", "v3_review_figures.json", "v3_review_figures.md"),
+    # Tier C (sonnet, effort high), not B, since 2026-11-23. MEASURED, creatine run
+    # 20261122_231955, the memory review's RoB 1 traffic light (fnut.2024.1424972, 16
+    # trials x 7 domains, checked by hand): V3PF on B (sonnet, effort low) misread 6 of
+    # 16 trials -- one cell wrong in 4 (Gordji-Nejad, Moriarty, Borchio, McMorris 2006)
+    # and "2007a/2007b", "2013a/2013b" written without the letter -- while V3PFR (opus)
+    # read all 16 right. One figure: a small measurement. Still a different model from
+    # V3PFR, so the two readers stay two.
+    "V3PF": ("C", "v3_review_figures.json", "v3_review_figures.md"),
     "V3PFR": ("R", "v3_review_figures.json", "v3_review_figures.md"),
     # M4 stage 4 (docs/V3.md §12): trials published after the index review's search.
     # Screened by two models (excluded only when both exclude), then read twice for

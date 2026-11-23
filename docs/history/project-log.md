@@ -10,6 +10,20 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-23 — runs 20261122_231955 (creatine) and 20261123_000951 (vitamin D) with V3PF v3.2; first figure reader moved to effort high
+
+- Vitamin D power: the table is now used (11 lines, 10 trials: "Close 2013-1/-2" are one trial; k 10),
+  RoB from the RoB 1 domains via `rob1.overall` for 10 of 11 lines; weight bound decides no downgrade
+  (19 % high, Wyon 2018 16.8 % unknown). Left incomplete on total N only (several lines per trial).
+- Creatine memory: RoB known for 7 of 36 lines only, not enough for the bound. Checked the figure by
+  hand: V3PFR (Opus) read all 16 trials right; V3PF (Sonnet, effort low) misread one cell in 4 trials
+  and wrote "McMorris 2007"/"Alves 2013" twice without the a/b letter. With correct reads ~64 % of the
+  weight is high risk (Alves 2013a/b, Pires, Sandkühler, Moriarty): RoB -1, low certainty, letter D
+  (the run's own `letter_if_unknowns_downgraded`); Alves alone decides the bound.
+- Fix (new model calls; founder runs): V3PF/V3PFR v3.3 copy the letter after the year and read one
+  trial at a time; V3PF moved from tier B to C (Sonnet, effort high), still a different model from V3PFR.
+- Creatine grades otherwise unchanged from 20261122_164733.
+
 ## 2026-11-22 — creatine re-run 20261122_164733 (cache only); missed plots checked by hand; RoB 1 overall
 
 - Re-run after `71e95c8`, as predicted: older lean mass left with total N only (I² 3 % from the table);

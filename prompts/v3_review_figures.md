@@ -44,8 +44,12 @@ rob_tool        rob2, rob1 (the older Cochrane tool: low / unclear / high per
                 domain), robust_rct, or other.
 rob_has_overall true only when the figure prints an OVERALL judgement per trial
                 (an "Overall" column or row).
-rob_trials      one entry per trial in the figure, in the printed order:
-  trial         its label as printed.
+rob_trials      one entry per trial in the figure, in the printed order. Read
+                one trial at a time: follow its own column (or row) across
+                every domain before moving to the next trial.
+  trial         its label exactly as printed, with any letter after the year:
+                "McMorris 2007a" and "McMorris 2007b" are two entries, never
+                one label written twice.
   year          the year in the label, as a number, else null.
   overall       the OVERALL judgement printed for it: low, some_concerns
                 ("some concerns", "unclear", "moderate", a yellow "-" or "?"),
