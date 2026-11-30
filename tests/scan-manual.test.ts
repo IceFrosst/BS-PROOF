@@ -12,12 +12,11 @@
  *   - POST /api/scan takes a JSON body on the existing route: bad input is 400,
  *     the kill switch is 503 for both bodies, and a photo without a provider
  *     is 503 while a typed entry still answers
- *   - public/scan-mark.svg is exactly what scripts/write_scan_mark.mjs derives
  */
 import fs from "node:fs";
 import path from "node:path";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET, POST } from "@/app/api/scan/route";
 import { catalogForm, catalogIngredient, ingredientCatalog } from "@/lib/analyze/catalog";
@@ -35,7 +34,6 @@ import { analyzeManual, analyzeScan, validateManualInput, type ScanDeps } from "
 import type { LabelRead } from "@/lib/analyze/vision";
 import { elementalDoseRangeMg } from "@/lib/analyze/vocab";
 // @ts-expect-error -- plain ESM script, no declaration file; the test imports its one pure export.
-import { deriveScanMark } from "../scripts/write_scan_mark.mjs";
 
 const ROOT = process.cwd();
 
@@ -316,7 +314,14 @@ describe("analyzeManual (offline, zero model calls)", () => {
 
 describe("POST /api/scan with a JSON body", () => {
   const saved = { ...process.env };
+  // The route's default deps use the global fetch (Europe PMC census, openFDA). Measured
+  // 2026-11-30: with the real network these tests timed out at 5 s in most full runs, so
+  // they are offline like every other scan test.
+  beforeEach(() => {
+    vi.stubGlobal("fetch", (async () => new Response(JSON.stringify({ hitCount: 7 }), { status: 200 })) as typeof fetch);
+  });
   afterEach(() => {
+    vi.unstubAllGlobals();
     for (const key of ["LABEL_ANALYZER_ENABLED", "DEEPSEEK_API_KEY", "VISION_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"]) {
       if (saved[key] === undefined) delete process.env[key];
       else process.env[key] = saved[key];
@@ -457,16 +462,3 @@ describe("POST /api/scan with a JSON body", () => {
   });
 });
 
-describe("scan mark asset", () => {
-  it("public/scan-mark.svg is exactly what the generator derives from the app icon", () => {
-    const icon = fs.readFileSync(path.join(ROOT, "public", "pwa-icon.svg"), "utf8");
-    const committed = fs.readFileSync(path.join(ROOT, "public", "scan-mark.svg"), "utf8");
-    const derived = deriveScanMark(icon) as string;
-    expect(committed).toBe(derived);
-    // Transparent ground, green frame, white bottle (outlined so it reads on white), blue pixels.
-    expect(committed).not.toContain('<rect width="512" height="512"');
-    expect(committed).toContain("#12B76A");
-    expect(committed).toContain('fill="#FFFFFF" stroke="#0B0F14"');
-    expect(committed).toContain("#1A73F0");
-  });
-});

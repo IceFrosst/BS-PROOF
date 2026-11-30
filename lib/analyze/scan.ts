@@ -173,14 +173,6 @@ export interface ProductFacts {
   product_name: string | null;
 }
 
-/** The JSON body POST /api/scan accepts in place of an image. */
-export interface ManualScanInput {
-  ingredient: string;
-  form: string;
-  dose: { value: number; unit: ManualDoseUnit } | null;
-  servings_per_day: number | null;
-}
-
 /** What the user typed, echoed back under its own basis. */
 export interface ManualEntry {
   basis: "user_input";

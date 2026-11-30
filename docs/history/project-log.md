@@ -10,6 +10,27 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-30 — frontend scrapped to a bare page (branch `new-frontend`)
+
+- Founder: redesign the whole frontend in Claude Design, scrap everything that exists, start
+  from a bare page and bring features back one at a time when asked; define frontend vs
+  backend; backend stays working ("needs redesign"). Branch `new-frontend` from `v3` @ e24b31a
+  ("New Frontend" requested; git names cannot hold spaces). `integration` dropped as a base.
+- Deleted (recover with `git show e24b31a:<path>`): `app/scan/`, `app/methodology/`,
+  `app/not-found.tsx`, `app/manifest.ts`, `app/globals.css`, `app/styles/*`, all of
+  `components/`, `lib/camera/`, `lib/auth/supabase-browser.ts` and `use-supabase-session.ts`,
+  `public/` except the favicon, `scripts/design_shots.mjs` and `write_scan_mark.mjs`, the UI
+  tests (scan-result-state, scan-search, scan-mlm-warning, scan-signin,
+  literature-warnings-render, camera-capture, pwa, scan-client-boundary, the grade-card block of
+  grade-v3, the scan-mark test) and both e2e specs; `@supabase/supabase-js` (only the browser
+  client used it); the unused `ManualScanInput` type.
+- Kept (backend): `app/api/*`, `lib/analyze/*`, `lib/scan-history/`, `lib/auth/claim.ts`,
+  `lib/waitlist/`, all Python. New: bare `app/layout.tsx` + `app/page.tsx`,
+  `tests/e2e/bare.spec.ts` (renders, axe clean). `docs/APP.md` rewritten as API + bare
+  frontend; its §11 is now the display rules every rebuilt screen must keep.
+- Route tests made offline: three `POST /api/scan` tests reached the real Europe PMC and timed
+  out at 5 s in most full runs (measured today); they now stub `fetch` like the other scan tests.
+
 ## 2026-11-23 — v3 wired into /scan as a draft (M7-lite); product-form re-grade; readiness flags; export
 
 - Founder: wire v3 into the frontend now, structurally sound with flagged issues; incomplete

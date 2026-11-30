@@ -23,7 +23,7 @@
  *
  * The TYPE and the pure rendering decision (`literatureDisclosures`) live in
  * ./literature-disclosures.ts, which imports neither `node:fs` nor this file,
- * so components/scan/scan-flow.tsx -- a client component -- never pulls a
+ * so a client component (the frontend, rebuilt from 2026-11-30) never pulls a
  * filesystem import into the browser bundle. This file imports and re-exports
  * that type, the same split as business-model.ts / company.ts.
  */

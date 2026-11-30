@@ -16,6 +16,7 @@
  * auto-refreshing Supabase session (`signInWithIdToken`) is not one fetch.
  * This module and `lib/scan-history/store.ts` stay on plain fetch because
  * their job has not changed shape.
+ * (The browser client and the dependency were removed with the frontend, 2026-11-30.)
  *
  * CLAUDE.md said "Supabase is deliberately unused. Do not attach the unrelated
  * existing project." That line was about the evidence dashboard, which must

@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { POST } from "@/app/api/scan/route";
 
@@ -35,6 +35,7 @@ const ENV_KEYS = [
 ] as const;
 const saved = { ...process.env };
 afterEach(() => {
+  vi.unstubAllGlobals();
   for (const key of ENV_KEYS) {
     if (saved[key] === undefined) delete process.env[key];
     else process.env[key] = saved[key];
@@ -66,6 +67,9 @@ describe("run_id and app_version are attached after analysis, regardless of pers
   it("a manual run with no Supabase project configured still answers, honestly unavailable", async () => {
     noProvider();
     noSupabase();
+    // Offline: the route's census and registry calls would otherwise reach the real network
+    // (measured 2026-11-30: 5 s timeouts in full runs).
+    vi.stubGlobal("fetch", (async () => new Response(JSON.stringify({ hitCount: 7 }), { status: 200 })) as typeof fetch);
     const res = await POST(manualRequest());
     expect(res.status).toBe(200);
     const body = (await res.json()) as { run_id: string; app_version: { package_version: string }; persistence: { status: string; image: { status: string } } };

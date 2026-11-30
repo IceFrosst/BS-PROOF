@@ -1,41 +1,20 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { SiteFooter, SiteHeader } from "@/components/site-shell";
-import "./globals.css";
-
+/* The frontend was scrapped 2026-11-30 (founder): a bare page, rebuilt feature by feature
+ * from Claude Design on request (docs/APP.md, "Frontend"). The API routes under app/api
+ * are the backend and keep working. */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bs-proof-dashboard.vercel.app"),
-  applicationName: "BS Proof",
-  title: { default: "BS Proof", template: "%s · BS Proof" },
-  description: "What the research says about a supplement, at its form and dose: scan a label or search by ingredient.",
-  manifest: "/manifest.webmanifest",
-  icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-  },
-  appleWebApp: {
-    capable: true,
-    title: "BS Proof",
-    statusBarStyle: "default",
-  },
-  formatDetection: { telephone: false },
+  title: "BS Proof",
+  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
+  // Not for search engines yet (kept from the previous site).
   robots: { index: false, follow: false, nocache: true },
-};
-
-export const viewport: Viewport = {
-  themeColor: "#0B0F14",
-  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

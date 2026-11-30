@@ -7,7 +7,7 @@
  * purpose: server-only `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (no
  * `NEXT_PUBLIC_` prefix), plain `fetch` against Supabase's Auth and
  * PostgREST REST APIs, no `@supabase/supabase-js` — the browser client
- * (`lib/auth/supabase-browser.ts`) is a different module for a different
+ * (`lib/auth/supabase-browser.ts`, deleted with the frontend 2026-11-30) was a different module for a different
  * job (holding a session), and importing the SDK here would pull it into a
  * route that only ever needs three HTTP calls.
  *

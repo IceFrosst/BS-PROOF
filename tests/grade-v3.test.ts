@@ -1,15 +1,12 @@
-/* Evidence method v3 draft grades in /scan (lib/analyze/grade-v3.ts, components/scan/evidence-v3.tsx;
- * docs/APP.md §4, founder 2026-11-23). The lookup fails closed, the scan says `graded_draft`
- * only with an export, and the card never shows a letter without its parts or "no review"
- * like an F. */
+/* Evidence method v3 draft grades in the scan API (lib/analyze/grade-v3.ts; docs/APP.md §4,
+ * founder 2026-11-23). The lookup fails closed, the scan says `graded_draft` only with an
+ * export, and the committed export never carries a letter without its parts. (The grade
+ * card and its tests went with the frontend, 2026-11-30.) */
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { DraftMethodNotice, EvidenceV3Card } from "@/components/scan/evidence-v3";
 import { gradeProductV3, loadV3Export, V3_DATA_DIR } from "@/lib/analyze/grade-v3";
 import { analyzeManual, type ScanDeps } from "@/lib/analyze/scan";
 
@@ -68,42 +65,6 @@ describe("scan stage 2", () => {
     const out = await analyzeManual(CREATINE, offlineDeps({ gradeV3: () => null }));
     expect(out.status).toBe("not_graded");
     expect(out.evidence_v3).toBeUndefined();
-  });
-});
-
-describe("the draft grade card", () => {
-  const section = gradeProductV3("creatine", "creatine_monohydrate", FIXTURES)!;
-  const html = renderToStaticMarkup(createElement(EvidenceV3Card, { section }));
-
-  it("a complete letter travels with its parts (invariant 8)", () => {
-    expect(html).toContain('aria-label="Grade D"');
-    expect(html).toMatch(/SMD 0\.31 SD \[0\.18, 0\.44\] · 12 trials · 1,000 people · certainty Low/);
-  });
-
-  it("an incomplete grade shows ? with 'at most' and what is missing", () => {
-    expect(html).toContain("?<small>at most D</small>");
-    expect(html).not.toContain('aria-label="Grade C"');
-    expect(html).toContain("could not assess risk of bias");
-  });
-
-  it("a cautious '?' never reads 'at most ?'", () => {
-    const s2 = structuredClone(section);
-    s2.outcomes[0].records[1].cautious_letter = "?";
-    const h = renderToStaticMarkup(createElement(EvidenceV3Card, { section: s2 }));
-    expect(h).toContain("?<small>may be too uncertain</small>");
-    expect(h).not.toContain("at most ?");
-  });
-
-  it("no review is never shown like a letter", () => {
-    expect(html).toContain("No review");
-    expect(html).not.toMatch(/aria-label="Grade \?"/);
-    expect(html).toContain("not the same as &#x27;does not work&#x27;");
-  });
-
-  it("the method flags always show above a v3 grade", () => {
-    const notice = renderToStaticMarkup(createElement(DraftMethodNotice, { flags: section.method.flags }));
-    expect(notice).toContain("Draft evidence grades, not yet validated.");
-    expect(notice).toContain("has not passed its held-out validation");
   });
 });
 

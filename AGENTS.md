@@ -46,7 +46,7 @@ python3 -m pipeline.selftest      # deterministic checks, no model, no network
 .venv/bin/python -m pytest -q tests/
 ```
 
-After any change to the app (`app/`, `components/`, `lib/`, TS tests):
+After any change to the app (`app/`, `lib/`, TS tests):
 
 ```bash
 npm run typecheck && npm run lint && npm test && npm run build

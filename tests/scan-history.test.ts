@@ -309,11 +309,14 @@ describe("no-secret, no-browser-leakage", () => {
   it("is imported only from server code, never from a client component", () => {
     const source = fs.readFileSync(path.join(ROOT, "lib", "scan-history", "store.ts"), "utf8");
     expect(source).not.toMatch(/^"use client"/m);
-    const componentFiles = (fs.readdirSync(path.join(ROOT, "components"), { recursive: true }) as string[]).filter((f) => f.endsWith(".tsx"));
-    expect(componentFiles).toContain(path.join("scan", "scan-flow.tsx"));
-    for (const file of componentFiles) {
-      const text = fs.readFileSync(path.join(ROOT, "components", file), "utf8");
-      expect(text, file).not.toMatch(/scan-history/);
+    // Every client module in the app (the frontend is rebuilt from 2026-11-30; there may be none).
+    const files = ["app", "lib", "components"]
+      .filter((d) => fs.existsSync(path.join(ROOT, d)))
+      .flatMap((d) => (fs.readdirSync(path.join(ROOT, d), { recursive: true }) as string[]).map((f) => path.join(d, f)))
+      .filter((f) => /\.(ts|tsx)$/.test(f));
+    for (const file of files) {
+      const text = fs.readFileSync(path.join(ROOT, file), "utf8");
+      if (/^["']use client["']/m.test(text)) expect(text, file).not.toMatch(/scan-history/);
     }
   });
 

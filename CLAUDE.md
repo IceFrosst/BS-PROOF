@@ -31,12 +31,13 @@ doesn't match the specific product as weaker (GRADE indirectness). Two parts:
    model "subagents" → deterministic **evidence method v2** (random-effects
    meta-analysis + GRADE + a letter per outcome) → immutable run artifacts in
    `reports/runs/`.
-2. **App** (Next.js 16 on Vercel): `/scan` reads a supplement label (photo or
-   typed). **Evidence grades are an evidence method v3 draft** (founder
-   2026-11-23): an ingredient with a pinned v3 export (creatine, vitamin D)
-   shows draft grades under a "not yet validated" notice, each with its
-   warnings; the rest shows the label facts and model-written background
-   badged "unverified".
+2. **App** (Next.js 16 on Vercel) = **backend API + a bare frontend**
+   (founder 2026-11-30, `docs/APP.md`). The API (`POST /api/scan`) reads a
+   supplement label (photo or typed) and answers with v3 draft grades
+   (`graded_draft`, creatine and vitamin D) or `not_graded`, plus label facts
+   and model-written background (basis `model_prior`). The frontend is one bare
+   page; the old UI was deleted and is rebuilt feature by feature from Claude
+   Design only when the founder asks, keeping the display rules (APP §11).
 
 v2 replaced the v14 scoring model on 2026-10-15 (founder decision). v14 —
 its scorer, runs, `/runs` dashboard, TS ports and the Evidence Ledger — is
@@ -238,11 +239,10 @@ v3_extract/ v3 model side: retrieve.py (reviews), trials.py (newer trials), agen
             V3F/V3FR, V3A, V3P/V3PR, V3PF/V3PFR, V3TS/V3TSR, V3TF/V3TFR, V3RB/V3RBR), run.py
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
-app/        Next.js routes: /scan (product), /api/scan, /methodology, / (waitlist)
-components/ scan/ (the /scan UI), site shell, waitlist form
+app/        api/ (scan, scan/claim, waitlist: the backend) + the bare frontend (layout.tsx, page.tsx)
 lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, vocab.ts,
-                    grade-v2.ts (built, not connected), model-written sections
-lib/scan-history/ lib/auth/   optional Supabase history + Google sign-in
+                    grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected), model-written sections
+lib/scan-history/ lib/auth/claim.ts lib/waitlist/   optional Supabase stores (server only)
 
 prompts/*.md  schemas/*.json  vocab/*.json   vocab/v3/*.json (v3 drafts, signed per item)
 data/v3/grades/        the app's v3 draft grades (python -m v3.export; committed, never hand-edited)
@@ -273,7 +273,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
 
 # App
 npm ci && cp .env.example .env.local   # set DEEPSEEK_API_KEY for photo reads
-npm run dev                            # http://localhost:3000/scan
+npm run dev                            # http://localhost:3000 (bare page; the API is /api/scan)
 npm run typecheck && npm run lint && npm test && npm run build
 npm run test:e2e                       # Playwright (slow)
 ```
@@ -324,21 +324,20 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   creatine still C−. Creatine re-pooled offline with B4 and the new
   "Possible" row (2026-11-02), strength, lean mass and power are all **C−,
   Moderate**; the stored run still shows the letters above.
-- **Working baseline: `Jans_attempt`, not `main`** (founder, 2026-10-15).
-  `origin/main` has diverged (68 commits since `d9cedc4`, 2026-09-22: live
-  research worker, live result card, research-jobs SQL, scan-history UI,
-  localisation) and conflicts with this line. Until the founder schedules the
-  "big merge", treat `Jans_attempt` as main: branch from it, merge into it,
-  never merge to or from `origin/main`, never resolve those conflicts.
+- **Working branch: `new-frontend`** (founder 2026-11-30), from `v3`, which
+  descends from `Jans_attempt`. `origin/main` (production) has diverged and is
+  never merged to or from without the founder; the local `integration` merge of
+  main is dropped as a base. Merging the new line into `main` is the founder's
+  call, when the new frontend is worth shipping.
 - **Binding limit:** readable open-access full text (295/386 creatine RCTs are
   abstract-only), then off-target populations and figure-only results.
-- **App:** `/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
+- **App:** branch `new-frontend` (2026-11-30): the frontend is a bare page;
+  `POST /api/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
   grades from the export, with method and grade flags, `docs/APP.md` §4) and
-  `not_graded` for every other supported product; it also shows label facts
-  and model-written sections badged unverified. Label reads: DeepSeek, thinking disabled,
-  prompt `label-v1.3`.
-- **Optional infra, unverified:** Supabase scan history, Google sign-in. PWA
-  installable, no offline cache.
+  `not_graded` for every other supported product. Label reads: DeepSeek,
+  thinking disabled, prompt `label-v1.3`. Backend: working, needs redesign.
+- **Optional infra, unverified:** Supabase scan history and the sign-in claim
+  route (server side; no browser sign-in since 2026-11-30).
 
 ## Next
 
@@ -349,16 +348,17 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    is built; M3 (review extraction, `v3_extract/`) has run on creatine and
    vitamin D. M4 (the trial layer, V3 §12) is in progress: RoB 2 in code, the
    index reviews' table and figure readers, the review-GRADE RoB fallback and the newer-trial layer are built.
-   M7-lite (2026-11-23, founder): v3 grades show in `/scan` as a draft with
+   M7-lite (2026-11-23, founder): v3 grades are returned by the API as a draft with
    readiness flags (`docs/V3.md` §13); the supplement RoB reader, the form
    re-read, trial doses, gold-set RoB, M5 and M6 continue after. In v3, reviews become the primary source but invariant 6 still
    holds in spirit: a review is never pooled as a trial or with another review.
-1. The 2026-10-15 simplification is complete and merged into `Jans_attempt`
-   (`docs/history/project-log.md`, 2026-10-15 entries).
-2. **v2 work list** (`docs/DECISIONS.md`), then connect `grade-v2.ts` in
-   `lib/analyze/scan.ts`, build the grade card and remove the notice.
-3. Verify on a real phone (live camera, busy-label read, PWA install) and
-   against real Supabase / Google projects.
+1. **Frontend rebuild** (founder 2026-11-30, branch `new-frontend`): next
+   `docs/API.md` (the API contract, with contract tests), then each feature
+   from a Claude Design handoff, only when asked (APP §1, §11).
+2. **Backend redesign** (later): repo structure, retiring v2/v14 leftovers,
+   the v3 continuation above.
+3. Verify on a real phone and against real Supabase / Google projects once
+   the matching features are rebuilt.
 
 ## Conventions
 

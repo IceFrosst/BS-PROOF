@@ -7,9 +7,9 @@
  * access them if you have them, but even if you don't, do the analysis through
  * the system prompt of the API itself."
  *
- * While evidence grading is not active (2026-10-15, docs/APP.md §4) this runs
- * for every supported product. When grading is switched on, a graded run will
- * take precedence over it.
+ * It runs for every supported product, graded or not. Where a v3 draft grade
+ * exists (docs/APP.md §4) the grade is the evidence; this stays model knowledge,
+ * unverified, beside it.
  *
  * WHAT THIS DELIBERATELY DOES NOT PRODUCE: a grade. A grade means "computed
  * from extracted trials, each number checked against its quoted source", and
