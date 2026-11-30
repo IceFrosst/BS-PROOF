@@ -1,0 +1,9 @@
+{
+ "http_status": 400,
+ "schema": "ScanError",
+ "body": {
+  "status": "manual_input_invalid",
+  "error": "Pick a form of Creatine from the catalog.",
+  "source": "manual"
+ }
+}

@@ -184,12 +184,26 @@ export interface ManualEntry {
   servings_per_day: number | null;
 }
 
+/**
+ * Every status a ScanAnalysis can end in (docs/API.md). `pending` only while a run is
+ * being built; `analyzer_failed` is set by the route when the analysis throws (HTTP 500).
+ */
+export type ScanStatus =
+  | "pending"
+  | "graded_draft"
+  | "not_graded"
+  | "ingredient_not_supported"
+  | "not_a_supplement_label"
+  | "label_unreadable"
+  | "manual_input_invalid"
+  | "analyzer_failed";
+
 export interface ScanAnalysis {
   schema_version: typeof SCAN_SCHEMA_VERSION;
   analyzed_at: string;
   /** Where the product facts came from. Photo = a vision read; manual = typed. */
   source: ScanSource;
-  status: string;
+  status: ScanStatus;
   error?: string;
   /** Present on the photo path only. */
   label?: LabelRead;
@@ -261,7 +275,7 @@ export interface ScanRun {
   t0: number;
   stages: Record<string, number | null>;
   out: ScanAnalysis;
-  finish: (status: string) => ScanAnalysis;
+  finish: (status: ScanStatus) => ScanAnalysis;
 }
 
 export function startRun(source: ScanSource, deps: ScanDeps): ScanRun {
@@ -287,7 +301,7 @@ export function startRun(source: ScanSource, deps: ScanDeps): ScanRun {
       prompt_versions: {},
     },
   };
-  const finish = (status: string): ScanAnalysis => {
+  const finish = (status: ScanStatus): ScanAnalysis => {
     out.status = status;
     out.meta.timing_s = seconds(deps.now() - t0);
     return out;

@@ -28,6 +28,7 @@
  */
 import { NextResponse } from "next/server";
 
+import type { WaitlistCapabilities, WaitlistResponse } from "@/lib/api/contract";
 import { checkEmail } from "@/lib/waitlist/email";
 import { addToWaitlist, waitlistConfigured } from "@/lib/waitlist/store";
 
@@ -40,7 +41,7 @@ const MAX_BODY_BYTES = 2_000;
 /** Source tags we set ourselves. Anything else is recorded as null. */
 const KNOWN_SOURCES = new Set(["qr", "web", "stand"]);
 
-function noStore(payload: Record<string, unknown>, status = 200): NextResponse {
+function noStore(payload: WaitlistResponse | WaitlistCapabilities, status = 200): NextResponse {
   return NextResponse.json(payload, { status, headers: { "Cache-Control": "no-store" } });
 }
 

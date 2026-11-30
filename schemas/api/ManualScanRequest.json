@@ -1,0 +1,69 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/ManualScanRequest",
+ "definitions": {
+  "ManualScanRequest": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "type": "string",
+     "const": "manual"
+    },
+    "ingredient": {
+     "type": "string",
+     "description": "A catalog ingredient id (GET /api/scan `catalog[].id`)."
+    },
+    "form": {
+     "type": "string",
+     "description": "One of that ingredient's form ids (`catalog[].forms[].id`); required."
+    },
+    "dose": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "unit": {
+         "$ref": "#/definitions/ManualDoseUnit"
+        }
+       },
+       "required": [
+        "value",
+        "unit"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Per serving; IU is refused. Omit or null when not known."
+    },
+    "servings_per_day": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Whole servings per day; omit or null when not known."
+    }
+   },
+   "required": [
+    "source",
+    "ingredient",
+    "form"
+   ],
+   "additionalProperties": false,
+   "description": "POST /api/scan with `content-type: application/json`: a typed product."
+  },
+  "ManualDoseUnit": {
+   "type": "string",
+   "enum": [
+    "mg",
+    "g",
+    "mcg"
+   ]
+  }
+ }
+}

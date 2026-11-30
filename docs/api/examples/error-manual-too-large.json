@@ -1,0 +1,9 @@
+{
+ "http_status": 413,
+ "schema": "ScanError",
+ "body": {
+  "status": "payload_too_large",
+  "error": "That request is too large. A typed entry is at most 16 KiB.",
+  "source": "manual"
+ }
+}

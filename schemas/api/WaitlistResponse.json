@@ -1,0 +1,30 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/WaitlistResponse",
+ "definitions": {
+  "WaitlistResponse": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "joined",
+      "already_joined",
+      "bad_request",
+      "invalid_email",
+      "waitlist_unavailable",
+      "failed"
+     ]
+    },
+    "error": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "status"
+   ],
+   "additionalProperties": false,
+   "description": "200 joined / already_joined; 400 bad_request / invalid_email; 413 bad_request; 503 waitlist_unavailable; 502 failed."
+  }
+ }
+}

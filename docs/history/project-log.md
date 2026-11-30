@@ -10,6 +10,23 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-11-30 — the API contract (`docs/API.md`)
+
+- `lib/api/contract.ts`: every request and response of `/api/scan`, `/api/scan/claim` and
+  `/api/waitlist` as named types; the routes declare them (`NextResponse.json<Type>`). Scan
+  statuses narrowed from `string` to `ScanStatus`. No behaviour change, except that a
+  `manual_input_invalid` refusal always carries an `error` sentence.
+- `schemas/api/*.json` generated from the types (devDependency `ts-json-schema-generator`
+  2.9.0, installed by the founder; `npm run api:schemas` / `api:check`), with unknown fields
+  rejected.
+- `tests/api-contract.test.ts`: 18 cases through the real route handlers (only the model,
+  label read and network faked; shared fakes moved to `tests/fixtures/scan-fakes.ts`), each
+  validated against its schema and pinned to `docs/api/examples/<case>.json`. Mutation checks:
+  a renamed type field makes `api:check` stale; an extra route field and a wrong type fail the
+  test.
+- `docs/API.md`: routes, HTTP codes, every block of a scan answer, the draft-grade record and its
+  states, and the display rules (moved from APP §11, which now points there).
+
 ## 2026-11-30 — frontend scrapped to a bare page (branch `new-frontend`)
 
 - Founder: redesign the whole frontend in Claude Design, scrap everything that exists, start

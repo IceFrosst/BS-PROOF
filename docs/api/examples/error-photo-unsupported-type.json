@@ -1,0 +1,8 @@
+{
+ "http_status": 415,
+ "schema": "ScanError",
+ "body": {
+  "status": "bad_request",
+  "error": "Unsupported image type image/tiff. Use PNG, JPEG, WebP or GIF."
+ }
+}

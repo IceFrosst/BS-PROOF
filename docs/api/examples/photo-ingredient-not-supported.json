@@ -1,0 +1,328 @@
+{
+ "http_status": 200,
+ "schema": "ScanResponse",
+ "body": {
+  "schema_version": "ScanAnalysisV1",
+  "analyzed_at": "2026-01-01T00:00:00Z",
+  "source": "photo",
+  "status": "ingredient_not_supported",
+  "basis_legend": {
+   "evidence_run": {
+    "label": "Evidence run",
+    "means": "Graded by code from published systematic reviews read by AI, with quoted provenance. A draft: not yet validated.",
+    "rank": 1
+   },
+   "registry": {
+    "label": "Public registry",
+    "means": "A dated public record (FDA enforcement reports via openFDA).",
+    "rank": 2
+   },
+   "curated_table": {
+    "label": "Curated & cited",
+    "means": "A maintained table where every entry cites a regulator fact sheet or a position stand.",
+    "rank": 3
+   },
+   "label": {
+    "label": "As printed",
+    "means": "Read off the label. A claim the product makes about itself, not a verification.",
+    "rank": 4
+   },
+   "user_input": {
+    "label": "Typed by you",
+    "means": "Entered by hand, not read from a label. Nothing here checked that the product contains what was typed.",
+    "rank": 5
+   },
+   "model_prior": {
+    "label": "Model knowledge",
+    "means": "What the model recalls from training data. Unverified; shown for orientation only and never scored.",
+    "rank": 6
+   }
+  },
+  "meta": {
+   "timing_s": 0,
+   "stages": {
+    "label": 0,
+    "evidence_prior": 0,
+    "compatibility": null,
+    "company": 0,
+    "literature_warnings": 0
+   },
+   "provider_configured": true,
+   "models": {
+    "vision": "fake-vision",
+    "text": "fake-text"
+   },
+   "prompt_versions": {
+    "label": "label-v1.1",
+    "evidence_prior": "evidence-prior-v1.1",
+    "compatibility": "compat-v1.1",
+    "company": "company-v1.2",
+    "literature_warnings": "literature-warnings-v1.1"
+   }
+  },
+  "label": {
+   "ingredient_vocab_id": null,
+   "ingredient_label_text": "Shilajit",
+   "form_vocab_id": null,
+   "compound_dose_mg": 5000,
+   "dose_unit_as_printed": "5 g",
+   "servings_per_day": 1,
+   "is_multi_ingredient": false,
+   "other_actives": [],
+   "actives": [],
+   "certifications": [
+    "Informed Sport"
+   ],
+   "manufacturer": "Testbrand Labs Ltd",
+   "country_of_origin": null,
+   "warnings_printed": [],
+   "claims_printed": [
+    "Supports muscle strength"
+   ],
+   "brand": "Testbrand",
+   "product_name": "Testbrand Creatine",
+   "is_supplement_label": true,
+   "confidence": "high",
+   "unreadable_reason": null,
+   "evidence_spans": [
+    "Shilajit 500 mg"
+   ],
+   "_meta": {
+    "model": "fake-vision",
+    "prompt_version": "label-v1.1",
+    "elapsed_s": 0,
+    "backend": "fake",
+    "input_tokens": null,
+    "output_tokens": null
+   }
+  },
+  "ingredient_label_text": "Shilajit",
+  "supported_ingredients": [
+   "ashwagandha",
+   "beta_carotene",
+   "caffeine",
+   "collagen",
+   "creatine",
+   "curcumin",
+   "folic_acid",
+   "ginkgo_biloba",
+   "glucosamine",
+   "iron",
+   "magnesium",
+   "melatonin",
+   "omega_3",
+   "probiotics",
+   "selenium",
+   "vitamin_c",
+   "vitamin_d",
+   "vitamin_e",
+   "zinc"
+  ],
+  "evidence_prior": {
+   "status": "ok",
+   "basis": "model_prior",
+   "reason": null,
+   "data": {
+    "ingredient": "Shilajit",
+    "recognised": true,
+    "summary": "Illustrative model text for Shilajit (a test fixture, not a real model answer).",
+    "evidence_landscape": {
+     "syntheses_exist": "many",
+     "note": "Multiple meta-analyses exist."
+    },
+    "outcomes": [
+     {
+      "outcome": "sleep quality",
+      "direction": "benefit",
+      "evidence_strength": "limited",
+      "effective_daily_dose_low_mg": 200,
+      "effective_daily_dose_high_mg": 400,
+      "pooled_effect_recalled": "SMD 0.30 [0.10, 0.50]",
+      "population": "older adults with insomnia",
+      "note": "A few small RCTs, heterogeneous.",
+      "confidence": "medium",
+      "dose_in_range": false,
+      "dose_reading": "5 g/day is above the range the model recalls as effective (200 mg–400 mg); more is not evidence of more effect."
+     },
+     {
+      "outcome": "migraine frequency",
+      "direction": "insufficient",
+      "evidence_strength": "limited",
+      "effective_daily_dose_low_mg": null,
+      "effective_daily_dose_high_mg": null,
+      "pooled_effect_recalled": null,
+      "population": null,
+      "note": "Mixed trials.",
+      "confidence": "low",
+      "dose_in_range": null,
+      "dose_reading": "No effective dose range was recalled for this outcome, so there is nothing to compare against."
+     }
+    ],
+    "form_assessment": {
+     "form": "magnesium glycinate",
+     "verdict": "well_absorbed",
+     "note": "Chelated forms are better tolerated."
+    },
+    "safety_notes": [
+     "Supplemental magnesium above 350 mg/day can cause diarrhoea."
+    ],
+    "confidence": "medium",
+    "caveats": []
+   },
+   "scored_dose_mg": 5000,
+   "prompt_version": "evidence-prior-v1.1",
+   "model": "fake-text",
+   "elapsed_s": 0,
+   "disclaimer": "This section is the model's own recollection of the literature — not trials we read, checked and can quote. Treat it as orientation. It carries no grade, because a grade means 'computed from extracted trials', and the two must not look alike."
+  },
+  "compatibility": {
+   "status": "single_active",
+   "basis_used": [],
+   "actives": [
+    {
+     "printed": "Shilajit",
+     "canonical": null,
+     "compound_dose_mg": null,
+     "form_text": null
+    }
+   ],
+   "evidence_form_fit": {
+    "status": "ingredient_not_scored",
+    "scored_forms": [],
+    "form_strength": null,
+    "form_basis": null
+   },
+   "form_notes": [],
+   "interactions": [],
+   "model": {
+    "status": "skipped_no_uncovered_pairs",
+    "reason": null,
+    "overall": null,
+    "prompt_version": "compat-v1.1",
+    "model": null,
+    "elapsed_s": null
+   }
+  },
+  "company": {
+   "status": "ok",
+   "basis_used": [
+    "label",
+    "model_prior"
+   ],
+   "brand": "Testbrand",
+   "manufacturer": "Testbrand Labs Ltd",
+   "country_of_origin": null,
+   "certifications_printed": [
+    {
+     "text": "Informed Sport",
+     "basis": "label",
+     "note": "As printed on the label. A seal is a claim until the certifier's registry confirms it."
+    }
+   ],
+   "registry": {
+    "status": "no_matches",
+    "queried": [
+     "Testbrand",
+     "Testbrand Labs Ltd"
+    ],
+    "recalls": [],
+    "reason": null,
+    "source": "openFDA food enforcement reports",
+    "note": "Dietary supplements are regulated as food, so recalls appear in FDA's food enforcement reports. No match means no recall is on file under this exact firm name — not that the company has a clean history."
+   },
+   "profile": {
+    "status": "ok",
+    "reason": null,
+    "data": {
+     "brand": "Testbrand",
+     "known": true,
+     "summary": "A sports nutrition brand.",
+     "founded_year": 2010,
+     "headquarters_country": "United Kingdom",
+     "parent_company": null,
+     "ownership_type": "private",
+     "third_party_testing": {
+      "program": "Informed Sport",
+      "status": "claimed"
+     },
+     "transparency": {
+      "coa_published": "unknown"
+     },
+     "regulatory_history": [
+      {
+       "kind": "recall",
+       "year": 2019,
+       "summary": "A voluntary recall of one lot.",
+       "confidence": "low",
+       "registry_corroborated": false
+      }
+     ],
+     "reputation_notes": [],
+     "business_model": {
+      "status": "no_evidence",
+      "basis": "sold only through retail and its own website",
+      "confidence": "medium"
+     },
+     "confidence": "medium",
+     "caveats": [
+      "Recall details not confirmed."
+     ]
+    },
+    "basis": "model_prior",
+    "prompt_version": "company-v1.2",
+    "model": "fake-text",
+    "elapsed_s": 0
+   }
+  },
+  "literature_warnings": {
+   "status": "ok",
+   "basis": "model_prior",
+   "reason": null,
+   "data": {
+    "funding_independence": {
+     "status": "no_concern",
+     "basis": "Independently funded across multiple countries.",
+     "confidence": "medium",
+     "notable_funders": []
+    },
+    "publication_bias": {
+     "status": "unknown",
+     "basis": "No specific asymmetry analysis recalled.",
+     "confidence": "low",
+     "signals": []
+    },
+    "caveats": []
+   },
+   "prompt_version": "literature-warnings-v1.1",
+   "model": "fake-text",
+   "elapsed_s": 0
+  },
+  "queue": {
+   "queued": true,
+   "durable": true,
+   "note": "recorded for a future run; nothing runs automatically"
+  },
+  "run_id": "00000000-0000-4000-8000-000000000000",
+  "app_version": {
+   "package_version": "0.0.0",
+   "git_sha": null,
+   "git_ref": null,
+   "deployment_id": null,
+   "vercel_env": null,
+   "url": null
+  },
+  "persistence": {
+   "status": "unavailable",
+   "run_id": "00000000-0000-4000-8000-000000000000",
+   "detail": "scan history is not configured on this deployment: set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY",
+   "image": {
+    "status": "unavailable",
+    "bucket": null,
+    "path": null,
+    "mime_type": "image/png",
+    "bytes": 64,
+    "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+   }
+  }
+ }
+}

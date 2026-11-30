@@ -53,6 +53,7 @@ import { NextResponse } from "next/server";
 
 import { ingredientCatalog } from "@/lib/analyze/catalog";
 import { MANUAL_DOSE_UNITS } from "@/lib/analyze/manual-dose";
+import type { ScanCapabilities, ScanError, ScanResponse } from "@/lib/api/contract";
 import { BASIS_LEGEND, analyzeManual, analyzeScan, type ScanAnalysis } from "@/lib/analyze/scan";
 import {
   appVersionInfo,
@@ -87,7 +88,7 @@ function killSwitchOn(): boolean {
 }
 
 function tooLarge(): NextResponse {
-  return NextResponse.json(
+  return NextResponse.json<ScanError>(
     { status: "payload_too_large", error: `That request is too large. A typed entry is at most ${MAX_JSON_BYTES / 1024} KiB.`, source: "manual" },
     { status: 413, headers: NO_STORE },
   );
@@ -100,7 +101,7 @@ function tooLarge(): NextResponse {
  */
 function historyRequiredButUnavailable(): NextResponse | null {
   if (!scanHistoryRequired() || scanHistoryConfigured()) return null;
-  return NextResponse.json(
+  return NextResponse.json<ScanError>(
     {
       status: "scan_history_required_unavailable",
       error:
@@ -137,7 +138,7 @@ async function finishAndRecord(args: {
     image: image ?? null,
   });
   if (scanHistoryRequired() && !scanHistorySatisfies(outcome, source)) {
-    return NextResponse.json(
+    return NextResponse.json<ScanError>(
       {
         status: "scan_history_required_failed",
         run_id: runId,
@@ -147,8 +148,8 @@ async function finishAndRecord(args: {
       { status: 500, headers: NO_STORE },
     );
   }
-  const withHistory: ScanAnalysis = { ...analysis, run_id: runId, app_version: appVersionInfo(), persistence: outcome };
-  return NextResponse.json(withHistory, { status: responseInit?.status, headers: NO_STORE });
+  const withHistory: ScanResponse = { ...analysis, run_id: runId, app_version: appVersionInfo(), persistence: outcome };
+  return NextResponse.json<ScanResponse>(withHistory, { status: responseInit?.status, headers: NO_STORE });
 }
 
 async function manualPost(request: Request): Promise<NextResponse> {
@@ -159,17 +160,17 @@ async function manualPost(request: Request): Promise<NextResponse> {
   try {
     text = await request.text();
   } catch {
-    return NextResponse.json({ status: "bad_request", error: "Could not read the request body." }, { status: 400, headers: NO_STORE });
+    return NextResponse.json<ScanError>({ status: "bad_request", error: "Could not read the request body." }, { status: 400, headers: NO_STORE });
   }
   if (Buffer.byteLength(text, "utf8") > MAX_JSON_BYTES) return tooLarge();
   let body: unknown;
   try {
     body = JSON.parse(text);
   } catch {
-    return NextResponse.json({ status: "bad_request", error: "Expected a JSON object." }, { status: 400, headers: NO_STORE });
+    return NextResponse.json<ScanError>({ status: "bad_request", error: "Expected a JSON object." }, { status: 400, headers: NO_STORE });
   }
   if (!body || typeof body !== "object" || (body as { source?: unknown }).source !== "manual") {
-    return NextResponse.json(
+    return NextResponse.json<ScanError>(
       { status: "bad_request", error: 'A JSON body must carry source: "manual" with ingredient, form and an optional dose.' },
       { status: 400, headers: NO_STORE },
     );
@@ -184,7 +185,7 @@ async function manualPost(request: Request): Promise<NextResponse> {
   try {
     const analysis = await analyzeManual(body);
     if (analysis.status === "manual_input_invalid") {
-      return NextResponse.json({ status: analysis.status, error: analysis.error, source: "manual" }, { status: 400, headers: NO_STORE });
+      return NextResponse.json<ScanError>({ status: "manual_input_invalid", error: analysis.error ?? "Invalid input.", source: "manual" }, { status: 400, headers: NO_STORE });
     }
     return await finishAndRecord({ runId, source: "manual", analysis, request: body as Record<string, unknown> });
   } catch (err) {
@@ -203,7 +204,7 @@ async function manualPost(request: Request): Promise<NextResponse> {
 
 export async function POST(request: Request): Promise<NextResponse> {
   if (killSwitchOn()) {
-    return NextResponse.json(
+    return NextResponse.json<ScanError>(
       { status: "analyzer_unavailable", error: "Scanning is switched off on this deployment (LABEL_ANALYZER_ENABLED=0)." },
       { status: 503, headers: NO_STORE },
     );
@@ -213,7 +214,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (contentType.toLowerCase().includes("application/json")) return manualPost(request);
 
   if (!analyzerEnabled()) {
-    return NextResponse.json(
+    return NextResponse.json<ScanError>(
       {
         status: "analyzer_unavailable",
         error:
@@ -227,23 +228,23 @@ export async function POST(request: Request): Promise<NextResponse> {
   try {
     form = await request.formData();
   } catch {
-    return NextResponse.json({ status: "bad_request", error: "Expected a multipart form upload or a JSON body." }, { status: 400 });
+    return NextResponse.json<ScanError>({ status: "bad_request", error: "Expected a multipart form upload or a JSON body." }, { status: 400 });
   }
   const file = form.get("image");
   if (!(file instanceof File)) {
-    return NextResponse.json({ status: "bad_request", error: "No image field in the upload." }, { status: 400 });
+    return NextResponse.json<ScanError>({ status: "bad_request", error: "No image field in the upload." }, { status: 400 });
   }
   if (file.size === 0) {
-    return NextResponse.json({ status: "bad_request", error: "That image is empty." }, { status: 400 });
+    return NextResponse.json<ScanError>({ status: "bad_request", error: "That image is empty." }, { status: 400 });
   }
   if (file.size > MAX_BYTES) {
-    return NextResponse.json(
+    return NextResponse.json<ScanError>(
       { status: "bad_request", error: `That image is ${(file.size / 1e6).toFixed(1)} MB. The limit is ${(MAX_BYTES / 1e6).toFixed(0)} MB.` },
       { status: 413 },
     );
   }
   if (!ALLOWED_TYPES.has(file.type)) {
-    return NextResponse.json(
+    return NextResponse.json<ScanError>(
       { status: "bad_request", error: `Unsupported image type ${file.type || "(none)"}. Use PNG, JPEG, WebP or GIF.` },
       { status: 415 },
     );
@@ -297,7 +298,7 @@ export async function POST(request: Request): Promise<NextResponse> {
  * labels, aliases and conversion behaviour, never molar-mass internals.
  */
 export async function GET(): Promise<NextResponse> {
-  return NextResponse.json(
+  return NextResponse.json<ScanCapabilities>(
     {
       analyzer_available: analyzerEnabled() && !killSwitchOn(),
       manual_available: !killSwitchOn(),

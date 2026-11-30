@@ -9,6 +9,7 @@ The current docs, one per topic and none duplicating another:
 | `docs/METHOD.md` | the evidence method, section-numbered (code cites `METHOD §N`) |
 | `docs/PIPELINE.md` | running the pipeline, flags, switches, checking a run |
 | `docs/APP.md` | the app, section-numbered (code cites `APP §N`) |
+| `docs/API.md` | the API contract the frontend is built against: routes, fields, states, display rules, real examples |
 | `docs/DECISIONS.md` | open founder decisions, the v2 work list, decided items |
 | `docs/PAPERS_APIs.md` | where full text comes from, which keys/accounts would add papers, measured per supplement |
 | `docs/V3.md` | v2 vs the target method (`docs/Supplement grading method.md`), what is wrong with v2, the v3 plan (planned, not built) |
@@ -243,6 +244,7 @@ app/        api/ (scan, scan/claim, waitlist: the backend) + the bare frontend (
 lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, vocab.ts,
                     grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected), model-written sections
 lib/scan-history/ lib/auth/claim.ts lib/waitlist/   optional Supabase stores (server only)
+lib/api/contract.ts the API contract types -> schemas/api/ (generated) + docs/api/examples/ (real answers)
 
 prompts/*.md  schemas/*.json  vocab/*.json   vocab/v3/*.json (v3 drafts, signed per item)
 data/v3/grades/        the app's v3 draft grades (python -m v3.export; committed, never hand-edited)
@@ -261,6 +263,7 @@ python3 -m pipeline.selftest          # ~180 checks, offline, ~0.5 s
 python3 -m v3.vocab                   # v3 vocab: validate, list unsigned items
 .venv/bin/python -m v3_extract.run creatine --demo   # v3 from reviews: census + 3 reviews, no report
 .venv/bin/python -m v3.export          # app export data/v3/grades/ from vocab/v3/display.json live pins (--check: stale?)
+npm run api:check                     # API schemas (schemas/api/) fresh against lib/api/contract.ts
 .venv/bin/python -m pytest -q tests/  # Python tests
 
 # Pipeline (needs the .venv interpreter — bare python3 lacks httpx; a hook blocks it)
@@ -352,9 +355,9 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    readiness flags (`docs/V3.md` §13); the supplement RoB reader, the form
    re-read, trial doses, gold-set RoB, M5 and M6 continue after. In v3, reviews become the primary source but invariant 6 still
    holds in spirit: a review is never pooled as a trial or with another review.
-1. **Frontend rebuild** (founder 2026-11-30, branch `new-frontend`): next
-   `docs/API.md` (the API contract, with contract tests), then each feature
-   from a Claude Design handoff, only when asked (APP §1, §11).
+1. **Frontend rebuild** (founder 2026-11-30, branch `new-frontend`): the API
+   contract is done (`docs/API.md`, enforced by `tests/api-contract.test.ts`);
+   next, each feature from a Claude Design handoff, only when asked (APP §1).
 2. **Backend redesign** (later): repo structure, retiring v2/v14 leftovers,
    the v3 continuation above.
 3. Verify on a real phone and against real Supabase / Google projects once

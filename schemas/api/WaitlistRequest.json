@@ -1,0 +1,22 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/WaitlistRequest",
+ "definitions": {
+  "WaitlistRequest": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "email"
+   ],
+   "additionalProperties": false,
+   "description": "POST /api/waitlist. `source` is a tag (qr, web, stand); anything else is stored as null."
+  }
+ }
+}

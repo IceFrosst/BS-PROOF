@@ -1,0 +1,335 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/ScanCapabilities",
+ "definitions": {
+  "ScanCapabilities": {
+   "type": "object",
+   "properties": {
+    "analyzer_available": {
+     "type": "boolean"
+    },
+    "manual_available": {
+     "type": "boolean"
+    },
+    "grading_active": {
+     "type": "boolean"
+    },
+    "grading_status": {
+     "type": "string",
+     "const": "v3_draft"
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "label",
+       "evidence_prior",
+       "compatibility",
+       "company",
+       "literature_warnings"
+      ]
+     }
+    },
+    "basis_legend": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "user_input": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "evidence_run": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "registry": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "curated_table": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "model_prior": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "label",
+      "user_input",
+      "evidence_run",
+      "registry",
+      "curated_table",
+      "model_prior"
+     ],
+     "additionalProperties": false
+    },
+    "catalog": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/CatalogIngredient"
+     }
+    },
+    "manual_input": {
+     "type": "object",
+     "properties": {
+      "body": {
+       "type": "object",
+       "properties": {
+        "source": {
+         "type": "string",
+         "const": "manual"
+        },
+        "ingredient": {
+         "type": "string"
+        },
+        "form": {
+         "type": "string"
+        },
+        "dose": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": "number"
+          },
+          "unit": {
+           "$ref": "#/definitions/ManualDoseUnit"
+          }
+         },
+         "required": [
+          "value",
+          "unit"
+         ],
+         "additionalProperties": false
+        },
+        "servings_per_day": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "source",
+        "ingredient",
+        "form",
+        "dose",
+        "servings_per_day"
+       ],
+       "additionalProperties": false
+      },
+      "dose_units": {
+       "type": "array",
+       "items": {
+        "$ref": "#/definitions/ManualDoseUnit"
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "body",
+      "dose_units",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "analyzer_available",
+    "manual_available",
+    "grading_active",
+    "grading_status",
+    "sections",
+    "basis_legend",
+    "catalog",
+    "manual_input"
+   ],
+   "additionalProperties": false,
+   "description": "GET /api/scan: what this deployment can answer, and the catalog for a typed entry."
+  },
+  "CatalogIngredient": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "dose_basis_kind": {
+     "type": "string",
+     "description": "From the vocabulary: elemental, active_moiety, extract or cfu."
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "forms": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/CatalogForm"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "dose_basis_kind",
+    "aliases",
+    "forms"
+   ],
+   "additionalProperties": false
+  },
+  "CatalogForm": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "unspecified": {
+     "type": "boolean",
+     "description": "The vocabulary's one \"form not stated\" entry for this ingredient."
+    },
+    "dose_conversion": {
+     "$ref": "#/definitions/DoseConversion",
+     "description": "What happens to a typed compound dose: exact, bounded interval, or no number."
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "aliases",
+    "unspecified",
+    "dose_conversion"
+   ],
+   "additionalProperties": false
+  },
+  "DoseConversion": {
+   "type": "string",
+   "enum": [
+    "exact",
+    "bounded",
+    "refused"
+   ]
+  },
+  "ManualDoseUnit": {
+   "type": "string",
+   "enum": [
+    "mg",
+    "g",
+    "mcg"
+   ]
+  }
+ }
+}

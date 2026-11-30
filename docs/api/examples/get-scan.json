@@ -1,0 +1,1156 @@
+{
+ "http_status": 200,
+ "schema": "ScanCapabilities",
+ "body": {
+  "analyzer_available": true,
+  "manual_available": true,
+  "grading_active": true,
+  "grading_status": "v3_draft",
+  "sections": [
+   "label",
+   "evidence_prior",
+   "compatibility",
+   "company",
+   "literature_warnings"
+  ],
+  "basis_legend": {
+   "evidence_run": {
+    "label": "Evidence run",
+    "means": "Graded by code from published systematic reviews read by AI, with quoted provenance. A draft: not yet validated.",
+    "rank": 1
+   },
+   "registry": {
+    "label": "Public registry",
+    "means": "A dated public record (FDA enforcement reports via openFDA).",
+    "rank": 2
+   },
+   "curated_table": {
+    "label": "Curated & cited",
+    "means": "A maintained table where every entry cites a regulator fact sheet or a position stand.",
+    "rank": 3
+   },
+   "label": {
+    "label": "As printed",
+    "means": "Read off the label. A claim the product makes about itself, not a verification.",
+    "rank": 4
+   },
+   "user_input": {
+    "label": "Typed by you",
+    "means": "Entered by hand, not read from a label. Nothing here checked that the product contains what was typed.",
+    "rank": 5
+   },
+   "model_prior": {
+    "label": "Model knowledge",
+    "means": "What the model recalls from training data. Unverified; shown for orientation only and never scored.",
+    "rank": 6
+   }
+  },
+  "catalog": [
+   {
+    "id": "ashwagandha",
+    "label": "Ashwagandha",
+    "dose_basis_kind": "extract",
+    "aliases": [
+     "Withania somnifera",
+     "ashwagandha supplementation"
+    ],
+    "forms": [
+     {
+      "id": "ashwagandha_ksm66",
+      "label": "KSM-66 root extract",
+      "aliases": [
+       "KSM-66",
+       "KSM66"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ashwagandha_sensoril",
+      "label": "Sensoril root and leaf extract",
+      "aliases": [
+       "Sensoril"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ashwagandha_shoden",
+      "label": "Shoden extract",
+      "aliases": [
+       "Shoden"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ashwagandha_root_extract_generic",
+      "label": "Root extract, unbranded",
+      "aliases": [
+       "Withania somnifera root extract"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ashwagandha_root_powder",
+      "label": "Whole root powder",
+      "aliases": [
+       "churna",
+       "root powder"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ashwagandha_leaf_extract",
+      "label": "Leaf extract",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ashwagandha_unspecified",
+      "label": "Ashwagandha, preparation not stated",
+      "aliases": [
+       "Withania somnifera",
+       "ashwagandha supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "refused"
+     }
+    ]
+   },
+   {
+    "id": "beta_carotene",
+    "label": "Beta-carotene",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [
+     "beta carotene"
+    ],
+    "forms": [
+     {
+      "id": "beta_carotene_synthetic",
+      "label": "Beta-carotene, synthetic",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "beta_carotene_natural",
+      "label": "Beta-carotene from algae or palm",
+      "aliases": [
+       "D. salina"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "beta_carotene_unspecified",
+      "label": "Beta-carotene, source not stated",
+      "aliases": [
+       "beta-carotene"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "caffeine",
+    "label": "Caffeine",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [],
+    "forms": [
+     {
+      "id": "caffeine_anhydrous",
+      "label": "Caffeine anhydrous",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "caffeine_citrate",
+      "label": "Caffeine citrate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "caffeine_from_coffee",
+      "label": "Caffeine from coffee or tea",
+      "aliases": [
+       "coffee",
+       "green tea"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "caffeine_unspecified",
+      "label": "Caffeine, source not stated",
+      "aliases": [
+       "caffeine"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "collagen",
+    "label": "Collagen",
+    "dose_basis_kind": "extract",
+    "aliases": [],
+    "forms": [
+     {
+      "id": "collagen_peptides_bovine",
+      "label": "Hydrolysed bovine collagen peptides",
+      "aliases": [
+       "bovine collagen hydrolysate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "collagen_peptides_marine",
+      "label": "Hydrolysed marine collagen peptides",
+      "aliases": [
+       "fish collagen"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "collagen_uc2",
+      "label": "Undenatured type II collagen",
+      "aliases": [
+       "UC-II"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "gelatin",
+      "label": "Gelatin",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "collagen_unspecified",
+      "label": "Collagen, form not stated",
+      "aliases": [
+       "collagen"
+      ],
+      "unspecified": true,
+      "dose_conversion": "refused"
+     }
+    ]
+   },
+   {
+    "id": "creatine",
+    "label": "Creatine",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [
+     "creatine supplementation"
+    ],
+    "forms": [
+     {
+      "id": "creatine_monohydrate",
+      "label": "Creatine monohydrate",
+      "aliases": [
+       "CrM",
+       "creatine monohydrate",
+       "Creapure"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "creatine_anhydrous",
+      "label": "Creatine anhydrous",
+      "aliases": [
+       "creatine base"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "creatine_hcl",
+      "label": "Creatine hydrochloride",
+      "aliases": [
+       "creatine HCl"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "creatine_citrate",
+      "label": "Creatine citrate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "creatine_malate",
+      "label": "Creatine malate",
+      "aliases": [
+       "tri-creatine malate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "creatine_nitrate",
+      "label": "Creatine nitrate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "creatine_ethyl_ester",
+      "label": "Creatine ethyl ester",
+      "aliases": [
+       "CEE"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "creatine_buffered",
+      "label": "Buffered creatine (Kre-Alkalyn)",
+      "aliases": [
+       "Kre-Alkalyn"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "creatine_unspecified",
+      "label": "Creatine, form not stated",
+      "aliases": [
+       "creatine supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "curcumin",
+    "label": "Curcumin",
+    "dose_basis_kind": "extract",
+    "aliases": [
+     "turmeric"
+    ],
+    "forms": [
+     {
+      "id": "curcumin_unformulated",
+      "label": "Curcumin / turmeric extract, unformulated",
+      "aliases": [
+       "curcuminoids"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "curcumin_piperine",
+      "label": "Curcumin with piperine",
+      "aliases": [
+       "BioPerine",
+       "curcumin + black pepper"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "curcumin_phytosome",
+      "label": "Curcumin phytosome",
+      "aliases": [
+       "Meriva"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "curcumin_longvida",
+      "label": "Longvida solid lipid curcumin",
+      "aliases": [
+       "Longvida"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "turmeric_powder",
+      "label": "Turmeric root powder",
+      "aliases": [
+       "Curcuma longa powder"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "curcumin_unspecified",
+      "label": "Curcumin, formulation not stated",
+      "aliases": [
+       "curcumin",
+       "turmeric"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "folic_acid",
+    "label": "Folate",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [
+     "folic acid",
+     "folic acid supplementation"
+    ],
+    "forms": [
+     {
+      "id": "folic_acid",
+      "label": "Folic acid",
+      "aliases": [
+       "pteroylglutamic acid"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "l_methylfolate",
+      "label": "L-5-methyltetrahydrofolate",
+      "aliases": [
+       "5-MTHF",
+       "Metafolin"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "folate_unspecified",
+      "label": "Folate, form not stated",
+      "aliases": [
+       "folate",
+       "folic acid supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "ginkgo_biloba",
+    "label": "Ginkgo",
+    "dose_basis_kind": "extract",
+    "aliases": [
+     "ginkgo biloba"
+    ],
+    "forms": [
+     {
+      "id": "ginkgo_egb761",
+      "label": "EGb 761 standardised leaf extract",
+      "aliases": [
+       "EGb761",
+       "Tanakan",
+       "Tebonin"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ginkgo_extract_generic",
+      "label": "Standardised leaf extract, unbranded",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ginkgo_leaf_powder",
+      "label": "Crude leaf powder",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ginkgo_unspecified",
+      "label": "Ginkgo, preparation not stated",
+      "aliases": [
+       "ginkgo biloba",
+       "ginkgo"
+      ],
+      "unspecified": true,
+      "dose_conversion": "refused"
+     }
+    ]
+   },
+   {
+    "id": "glucosamine",
+    "label": "Glucosamine",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [],
+    "forms": [
+     {
+      "id": "glucosamine_hcl",
+      "label": "Glucosamine hydrochloride",
+      "aliases": [
+       "glucosamine HCl"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "glucosamine_sulfate",
+      "label": "Glucosamine sulfate",
+      "aliases": [
+       "glucosamine sulphate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "glucosamine_unspecified",
+      "label": "Glucosamine, form not stated",
+      "aliases": [
+       "glucosamine"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "iron",
+    "label": "Iron",
+    "dose_basis_kind": "elemental",
+    "aliases": [
+     "iron supplementation"
+    ],
+    "forms": [
+     {
+      "id": "ferrous_sulfate",
+      "label": "Ferrous sulfate",
+      "aliases": [
+       "ferrous sulphate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ferrous_fumarate",
+      "label": "Ferrous fumarate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "ferrous_gluconate",
+      "label": "Ferrous gluconate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "ferrous_bisglycinate",
+      "label": "Ferrous bisglycinate",
+      "aliases": [
+       "iron bisglycinate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "iron_polysaccharide",
+      "label": "Iron polysaccharide complex",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "iron_unspecified",
+      "label": "Iron, form not stated",
+      "aliases": [
+       "iron supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "magnesium",
+    "label": "Magnesium",
+    "dose_basis_kind": "elemental",
+    "aliases": [
+     "magnesium supplementation",
+     "Mg"
+    ],
+    "forms": [
+     {
+      "id": "magnesium_oxide",
+      "label": "Magnesium oxide",
+      "aliases": [
+       "MgO",
+       "magnesia"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "magnesium_hydroxide",
+      "label": "Magnesium hydroxide",
+      "aliases": [
+       "milk of magnesia"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "magnesium_carbonate",
+      "label": "Magnesium carbonate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "magnesium_chloride",
+      "label": "Magnesium chloride",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "bounded"
+     },
+     {
+      "id": "magnesium_sulfate",
+      "label": "Magnesium sulfate",
+      "aliases": [
+       "Epsom salt"
+      ],
+      "unspecified": false,
+      "dose_conversion": "bounded"
+     },
+     {
+      "id": "magnesium_citrate",
+      "label": "Magnesium citrate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "bounded"
+     },
+     {
+      "id": "magnesium_malate",
+      "label": "Magnesium malate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "bounded"
+     },
+     {
+      "id": "magnesium_lactate",
+      "label": "Magnesium lactate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "bounded"
+     },
+     {
+      "id": "magnesium_orotate",
+      "label": "Magnesium orotate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "bounded"
+     },
+     {
+      "id": "magnesium_glycinate",
+      "label": "Magnesium glycinate (bisglycinate)",
+      "aliases": [
+       "magnesium bisglycinate",
+       "magnesium diglycinate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "magnesium_threonate",
+      "label": "Magnesium L-threonate",
+      "aliases": [
+       "Magtein",
+       "magnesium L-threonate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "magnesium_taurate",
+      "label": "Magnesium taurate",
+      "aliases": [
+       "magnesium ditaurate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "magnesium_aspartate",
+      "label": "Magnesium aspartate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "bounded"
+     },
+     {
+      "id": "magnesium_unspecified",
+      "label": "Magnesium, form not stated",
+      "aliases": [
+       "magnesium supplementation",
+       "Mg"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "melatonin",
+    "label": "Melatonin",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [],
+    "forms": [
+     {
+      "id": "melatonin_immediate",
+      "label": "Melatonin, immediate release",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "melatonin_prolonged",
+      "label": "Melatonin, prolonged release",
+      "aliases": [
+       "Circadin",
+       "slow release"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "melatonin_unspecified",
+      "label": "Melatonin, release profile not stated",
+      "aliases": [
+       "melatonin"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "omega_3",
+    "label": "Omega-3",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [
+     "omega 3",
+     "fish oil",
+     "EPA/DHA"
+    ],
+    "forms": [
+     {
+      "id": "fish_oil_triglyceride",
+      "label": "Fish oil, triglyceride form",
+      "aliases": [
+       "rTG",
+       "natural triglyceride"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "fish_oil_ethyl_ester",
+      "label": "Fish oil, ethyl ester form",
+      "aliases": [
+       "EE",
+       "Lovaza",
+       "Omacor"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "krill_oil",
+      "label": "Krill oil",
+      "aliases": [
+       "Neptune krill oil"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "algal_oil",
+      "label": "Algal oil",
+      "aliases": [
+       "DHA algae oil"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "omega_3_unspecified",
+      "label": "Omega-3, form not stated",
+      "aliases": [
+       "omega-3",
+       "fish oil",
+       "EPA/DHA"
+      ],
+      "unspecified": true,
+      "dose_conversion": "refused"
+     }
+    ]
+   },
+   {
+    "id": "probiotics",
+    "label": "Probiotic",
+    "dose_basis_kind": "cfu",
+    "aliases": [
+     "probiotics"
+    ],
+    "forms": [
+     {
+      "id": "lactobacillus_rhamnosus_gg",
+      "label": "Lactobacillus rhamnosus GG",
+      "aliases": [
+       "LGG",
+       "ATCC 53103"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "saccharomyces_boulardii",
+      "label": "Saccharomyces boulardii",
+      "aliases": [
+       "S. boulardii CNCM I-745"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "bifidobacterium_longum_1714",
+      "label": "Bifidobacterium longum 1714",
+      "aliases": [
+       "B. longum 1714"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "multi_strain_blend",
+      "label": "Multi-strain blend",
+      "aliases": [
+       "VSL#3",
+       "probiotic blend"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "probiotic_unspecified",
+      "label": "Probiotic, strain not stated",
+      "aliases": [
+       "probiotics"
+      ],
+      "unspecified": true,
+      "dose_conversion": "refused"
+     }
+    ]
+   },
+   {
+    "id": "selenium",
+    "label": "Selenium",
+    "dose_basis_kind": "elemental",
+    "aliases": [
+     "selenium supplementation"
+    ],
+    "forms": [
+     {
+      "id": "sodium_selenite",
+      "label": "Sodium selenite",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "sodium_selenate",
+      "label": "Sodium selenate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "selenomethionine",
+      "label": "Selenomethionine",
+      "aliases": [
+       "L-selenomethionine"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "selenium_yeast",
+      "label": "Selenium-enriched yeast",
+      "aliases": [
+       "Se-yeast"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "selenium_unspecified",
+      "label": "Selenium, form not stated",
+      "aliases": [
+       "selenium supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "vitamin_c",
+    "label": "Vitamin C",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [
+     "vitamin C supplementation"
+    ],
+    "forms": [
+     {
+      "id": "ascorbic_acid",
+      "label": "Ascorbic acid",
+      "aliases": [
+       "vitamin C",
+       "L-ascorbic acid"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "sodium_ascorbate",
+      "label": "Sodium ascorbate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "calcium_ascorbate",
+      "label": "Calcium ascorbate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "liposomal_vitamin_c",
+      "label": "Liposomal vitamin C",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "vitamin_c_unspecified",
+      "label": "Vitamin C, form not stated",
+      "aliases": [
+       "vitamin C supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "vitamin_d",
+    "label": "Vitamin D",
+    "dose_basis_kind": "elemental",
+    "aliases": [
+     "vitamin D supplementation"
+    ],
+    "forms": [
+     {
+      "id": "vitamin_d3_cholecalciferol",
+      "label": "Vitamin D3 (cholecalciferol)",
+      "aliases": [
+       "cholecalciferol",
+       "D3"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "vitamin_d2_ergocalciferol",
+      "label": "Vitamin D2 (ergocalciferol)",
+      "aliases": [
+       "ergocalciferol",
+       "D2"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "calcifediol",
+      "label": "Calcifediol (25-OH-D3)",
+      "aliases": [
+       "25-hydroxyvitamin D3"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "vitamin_d_unspecified",
+      "label": "Vitamin D, form not stated",
+      "aliases": [
+       "vitamin D supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "vitamin_e",
+    "label": "Vitamin E",
+    "dose_basis_kind": "active_moiety",
+    "aliases": [
+     "vitamin E supplementation"
+    ],
+    "forms": [
+     {
+      "id": "d_alpha_tocopherol",
+      "label": "d-alpha-tocopherol (natural)",
+      "aliases": [
+       "RRR-alpha-tocopherol"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "d_alpha_tocopheryl_acetate",
+      "label": "d-alpha-tocopheryl acetate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "dl_alpha_tocopherol",
+      "label": "dl-alpha-tocopherol (synthetic)",
+      "aliases": [
+       "all-rac-alpha-tocopherol"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "mixed_tocopherols",
+      "label": "Mixed tocopherols",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "vitamin_e_unspecified",
+      "label": "Vitamin E, form not stated",
+      "aliases": [
+       "vitamin E supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   },
+   {
+    "id": "zinc",
+    "label": "Zinc",
+    "dose_basis_kind": "elemental",
+    "aliases": [
+     "zinc supplementation"
+    ],
+    "forms": [
+     {
+      "id": "zinc_oxide",
+      "label": "Zinc oxide",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "zinc_sulfate",
+      "label": "Zinc sulfate",
+      "aliases": [
+       "zinc sulphate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "zinc_gluconate",
+      "label": "Zinc gluconate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "zinc_citrate",
+      "label": "Zinc citrate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "zinc_acetate",
+      "label": "Zinc acetate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "refused"
+     },
+     {
+      "id": "zinc_picolinate",
+      "label": "Zinc picolinate",
+      "aliases": [],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "zinc_bisglycinate",
+      "label": "Zinc bisglycinate",
+      "aliases": [
+       "zinc glycinate"
+      ],
+      "unspecified": false,
+      "dose_conversion": "exact"
+     },
+     {
+      "id": "zinc_unspecified",
+      "label": "Zinc, form not stated",
+      "aliases": [
+       "zinc supplementation"
+      ],
+      "unspecified": true,
+      "dose_conversion": "bounded"
+     }
+    ]
+   }
+  ],
+  "manual_input": {
+   "body": {
+    "source": "manual",
+    "ingredient": "<catalog id>",
+    "form": "<form id>",
+    "dose": {
+     "value": 0,
+     "unit": "mg"
+    },
+    "servings_per_day": 1
+   },
+   "dose_units": [
+    "mg",
+    "g",
+    "mcg"
+   ],
+   "note": "dose and servings_per_day are optional; IU is not accepted"
+  }
+ }
+}

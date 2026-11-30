@@ -25,7 +25,8 @@ is `docs/history/2026-09-16-scan-design-log.md`.
 `app/layout.tsx` (title, favicon, `noindex`) and `app/page.tsx`
 (`<main id="main-content"><p>Hi, this is BSProof</p></main>`). Nothing else. Each feature
 returns only when the founder asks for it, implemented from a Claude Design handoff against
-the API (this file, and `docs/API.md` once written), and it keeps the display rules (§11).
+the API contract (`docs/API.md`: routes, every field and state, real example answers,
+enforced by `tests/api-contract.test.ts`), and it keeps the display rules (§11).
 `tests/e2e/bare.spec.ts` checks that the page renders and has no axe violations.
 
 ### 1a. The typed body (API)
@@ -226,23 +227,10 @@ vocab/compatibility.json, docs/scan-history.sql, docs/waitlist.sql
 
 ## 11. Display rules every future screen must keep
 
-The deleted UI enforced these, and each rebuilt feature must too, with a test:
-
-- **A letter never travels without its parts** (CLAUDE.md invariant 8): the estimate, CI,
-  number of trials (or "not reported") and certainty.
-- **No data is not a bad grade.** "No review" (`label: "not_gradable"`) and "not graded"
-  (excluded, with its reason) are never shown like a letter, least of all an F.
-- **Incomplete:** "?" with "at most X" (`cautious_letter`; "may be too uncertain" when it
-  is itself "?") and the parts that could not be assessed (founder 2026-11-23).
-- **Draft:** v3 grades always sit under the method flags (`evidence_v3.method.flags`):
-  draft, not validated, AI-read and unsigned, safety not assessed, dose not compared. Each
-  grade's own `flags` are shown with it.
-- **Basis:** every block says where it came from (§8). Model text (`model_prior`) always
-  carries "Model knowledge — unverified" and never looks like a measurement.
-- **Typed is not read:** a `source: "manual"` answer never shows a read confidence, quoted
-  spans or a vision model, and keeps the `typed_not_verified` caveat.
-- **Disclosures** (§1b, §1c) use the wording of their helpers: never "fraud" or "fabricated",
-  never a claim that a result is wrong.
+They live in `docs/API.md` ("The display rules every screen must keep"), next to the data
+they govern: a letter with its parts, no data is not a bad grade, incomplete as "?" with
+"at most X", draft method flags above v3 grades, the basis on every block, typed is not
+read, the disclosures' wording.
 
 ## 12. Installable PWA
 

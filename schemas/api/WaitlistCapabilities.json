@@ -1,0 +1,19 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/WaitlistCapabilities",
+ "definitions": {
+  "WaitlistCapabilities": {
+   "type": "object",
+   "properties": {
+    "waitlist_available": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "waitlist_available"
+   ],
+   "additionalProperties": false,
+   "description": "GET /api/waitlist."
+  }
+ }
+}

@@ -1,0 +1,190 @@
+# The API — what the frontend can ask, and what it gets back
+
+The backend's contract with any frontend (founder 2026-11-30: the UI is rebuilt from
+Claude Design against this). Written for three readers: the founder and Claude Design
+(what data exists, in which states), and whoever implements a screen (the exact JSON).
+
+**Where the truth lives, and how it is kept true:**
+
+| What | Where | Kept true by |
+|---|---|---|
+| Request and response types | `lib/api/contract.ts` (+ the types it reaches, e.g. `ScanAnalysis` in `lib/analyze/scan.ts`, `EvidenceV3Section` in `lib/analyze/grade-v3.ts`) | the routes declare them (`NextResponse.json<Type>`); typecheck |
+| JSON Schemas | `schemas/api/<Type>.json`, **generated** from the types (`npm run api:schemas`) | `npm run api:check` fails when a schema is stale |
+| Real example answers | `docs/api/examples/<case>.json`, produced by the real route handlers | `tests/api-contract.test.ts`: every case validates against its schema (unknown fields are errors) and must equal its example |
+
+The examples are real backend output with only the edges faked: the model, the label
+photo and the network. **The grades in them are the real committed v3 export.** The
+model-written text ("What the literature says", the company profile, the disclosures) is
+canned test text, marked "illustrative". Volatile values are fixed placeholders: run ids
+(`00000000-…`), timestamps (`2026-01-01T00:00:00Z`), timings (0) and the package version.
+
+**Changing the contract.** Change the types, then run `npm run api:schemas` and
+`UPDATE_API_EXAMPLES=1 npx vitest run tests/api-contract.test.ts`, review the diff, and
+update this file, all in one commit. Removing or renaming a field also bumps
+`schema_version` (`ScanAnalysisV1`, `SCAN_SCHEMA_VERSION` in `lib/analyze/scan.ts`).
+
+The backend behind this API works but is marked "needs redesign" (`docs/APP.md`); this
+contract is what must survive that redesign.
+
+---
+
+## Routes
+
+| Route | Purpose | Request | Answers |
+|---|---|---|---|
+| `GET /api/scan` | what the deployment can do, and the catalog for a typed entry | — | `ScanCapabilities` |
+| `POST /api/scan` (multipart) | scan a label photo: one `image` field, PNG/JPEG/WebP/GIF, ≤ 12 MB | form data | `ScanResponse` or `ScanError` |
+| `POST /api/scan` (JSON) | grade a typed product | `ManualScanRequest` | `ScanResponse` or `ScanError` |
+| `POST /api/scan/claim` | attach a signed-in user to a scan run (no caller today) | `ClaimRequest` + `Authorization: Bearer <Supabase token>` | `ClaimResponse` |
+| `POST /api/waitlist` | join the waitlist (no caller today) | `WaitlistRequest` | `WaitlistResponse` |
+| `GET /api/waitlist` | is the waitlist configured? | — | `WaitlistCapabilities` |
+
+Next.js answers `/api/scan` with a 308 redirect to `/api/scan/` (trailing slash); a client
+follows it or calls `/api/scan/` directly. Every answer carries `Cache-Control: no-store`.
+
+### `GET /api/scan`
+
+Example: `get-scan.json`. `analyzer_available` (photo scanning switched on, a model key
+set) and `manual_available` (typing switched on) say which inputs to offer.
+`grading_status: "v3_draft"` means every grade is a draft (below). `catalog` is the list a
+typed entry picks from: per ingredient, an `id`, a `label`, its `aliases` (search matches
+them), its `dose_basis_kind`, and its `forms` (`id`, `label`, `aliases`, `unspecified`,
+`dose_conversion`). `manual_input` shows the body to send.
+
+### `POST /api/scan` — typed (`ManualScanRequest`)
+
+```json
+{ "source": "manual", "ingredient": "creatine", "form": "creatine_monohydrate",
+  "dose": { "value": 5, "unit": "g" }, "servings_per_day": 1 }
+```
+
+`form` is required: a preselected salt would be a guess. `dose` is per serving, in `mg`,
+`g` or `mcg`; **IU is refused**, because its mass depends on the substance. `dose` and
+`servings_per_day` may be omitted. A typed answer never needs a model key: without one,
+the model-written blocks come back `unavailable` (example `manual-no-model-provider.json`).
+
+### `POST /api/scan` — HTTP codes
+
+| HTTP | `status` | When | Example |
+|---|---|---|---|
+| 200 | `graded_draft` | the ingredient has v3 draft grades (creatine, vitamin D today) | `manual-creatine-monohydrate.json`, `manual-vitamin-d3.json`, `manual-creatine-hcl.json`, `photo-creatine-label.json` |
+| 200 | `not_graded` | a supported ingredient with no grades yet | `manual-magnesium-not-graded.json` |
+| 200 | `ingredient_not_supported` | the photo's ingredient is outside the vocabulary (still gets the model-written blocks) | `photo-ingredient-not-supported.json` |
+| 200 | `not_a_supplement_label` | the photo is not a Supplement Facts panel (only `label` comes back) | `photo-not-a-supplement-label.json` |
+| 200 | `label_unreadable` | the label read failed | — |
+| 400 | `manual_input_invalid` | the typed entry is invalid (e.g. a form of another ingredient) | `error-manual-input-invalid.json` |
+| 400 | `bad_request` | not a usable body | `error-bad-request.json` |
+| 413 | `payload_too_large` / `bad_request` | a typed body over 16 KiB / an image over 12 MB | `error-manual-too-large.json` |
+| 415 | `bad_request` | an image type other than PNG, JPEG, WebP or GIF | `error-photo-unsupported-type.json` |
+| 503 | `analyzer_unavailable` | a photo without a model key, or the kill switch | `error-photo-analyzer-unavailable.json` |
+| 503 / 500 | `scan_history_required_unavailable` / `_failed` | only when the deployment requires durable history | — |
+| 500 | `analyzer_failed` | the analysis threw (a `ScanResponse` with `error`) | — |
+
+Every `ScanError` has `status` and `error` (a sentence a person can read).
+
+---
+
+## What a scan answer contains (`ScanResponse`)
+
+Every block says where it came from (`basis`); `basis_legend` gives each basis a label and a
+meaning, ranked from most to least trustworthy: `evidence_run`, `registry`,
+`curated_table`, `label`, `user_input`, `model_prior`.
+
+| Block | What it is | Present | Basis |
+|---|---|---|---|
+| `status`, `source`, `schema_version`, `analyzed_at`, `error?` | the outcome and whether it was a `photo` or a typed (`manual`) entry | always | — |
+| `label` | what the photo's label prints: ingredient, form, dose as printed, servings, actives, seals, claims, brand, the read confidence and the quoted spans it read | photo only | `label` |
+| `input` | what was typed, echoed back | typed only | `user_input` |
+| `product` | the resolved product: ingredient id, form id, compound dose, active-ingredient (elemental) dose range, servings, the daily dose compared | a supported ingredient | — |
+| `evidence_v3` | **the draft grades** (next section) | `graded_draft` only | `evidence_run` |
+| `evidence_prior` | "What the literature says": per outcome, a direction, a strength and the dose range the model recalls, plus the product's dose in words | every supplement label, also an unsupported ingredient | `model_prior` |
+| `compatibility` | form notes and interactions between actives: cited table entries, then the model's fill-in; `evidence_form_fit` says whether the form is graded | every supplement label, also an unsupported ingredient | `curated_table`, `model_prior` |
+| `company` | who makes it: printed seals, FDA recalls on record (openFDA), the model's company profile with a conservative MLM read | every supplement label, also an unsupported ingredient | `label`, `registry`, `model_prior` |
+| `literature_warnings` | funding-independence and publication-bias disclosures | every supplement label, also an unsupported ingredient | `model_prior` |
+| `caveats` | plain-language warnings about this answer (`typed_not_verified`, `multi_ingredient_product`, `dose_not_convertible`, `servings_not_stated`, `model_sections_skipped`) | when any applies | — |
+| `census` | how many trials and reviews Europe PMC indexes (never a score) | a supported ingredient | — |
+| `queue` | whether the request was queued for a future evidence run | every supplement label | — |
+| `supported_ingredients`, `ingredient_label_text` | for `ingredient_not_supported` | then | — |
+| `run_id`, `app_version`, `persistence` | the run's id, the release that answered, whether history was stored (`stored` / `unavailable` / `failed`) | accepted runs | — |
+| `meta` | timings, models and prompt versions | always | — |
+
+**Model-written blocks degrade on their own.** `evidence_prior`, `literature_warnings` and
+`company.profile` are `ok`, `skipped` or `unavailable`, and `compatibility.model` can also
+be `skipped_no_uncovered_pairs`. One failing never fails the scan. `company` is
+`no_brand_on_label` when nothing names a brand.
+
+### The draft grades (`evidence_v3`)
+
+| Field | Meaning |
+|---|---|
+| `form`, `product_rule` | the form graded (an unknown form falls back to `<ingredient>_unspecified`) and its form rule |
+| `method` | the run behind the grades (`run_id`, `as_of`, `ruleset`) and **`flags`**: the method-wide warnings (draft, not validated; AI-read, unsigned; risk of bias from the reviews; safety not assessed; dose not compared) |
+| `nodes` | the population groups, by id: `sex`, `age` [min, max], `training`, `nutrient_status`, `health` |
+| `reviews` | the source reviews, by id (`doi:…`): `title`, `search_date` |
+| `outcomes[]` | one per outcome (`lean_body_mass`, `memory`, `fracture_any`, …), each with `records[]`: one per population group |
+
+**One record** (`outcomes[].records[]`), i.e. one grade for one outcome and one group:
+
+| Field | Meaning |
+|---|---|
+| `node` | the group (key into `nodes`) |
+| `letter`, `status`, `label` | the grade, read with the table below |
+| `cautious_letter` | when incomplete: the letter it would have if every missing part counted against it ("at most X"); `"?"` means it may be too uncertain for a letter |
+| `estimate`, `ci`, `scale` | the effect, benefit-positive, with its 95 % CI and its scale (`kind`: `smd`, `ratio` or natural units, with `unit`) |
+| `k`, `n` | trials and participants (`null` = the review does not report it) |
+| `certainty` | `level` (high, moderate, low, very_low), every `changes` entry with its reason, what was `not_assessed` and why, `notes` |
+| `effect_as_printed` | the review's own number and the quote it came from |
+| `index_review`, `concordance` | the review the grade comes from (key into `reviews`) and the other reviews compared |
+| `form` | how the product's form matches the evidence (`effective_rule`) |
+| `flags` | this grade's warnings: `{code, level: info / warning / caution, text}` |
+| `record_flags` | the grader's own notes (technical) |
+
+**Reading a record** — the states a grade row can be in:
+
+| `status` | `label` | Means | Example |
+|---|---|---|---|
+| `complete` | `null` | a real draft grade: `letter` A, B, C, D or F | creatine memory D |
+| `incomplete` | `null` | part of the rating could not be assessed: show "?", `cautious_letter` and the `incomplete` flag | most vitamin D rows |
+| `complete` | `not_gradable` | **no usable review** for this group: not graded, which is **not** "does not work" | creatine muscle power |
+| `complete` | `no_evidence` (and `certainty: null`) | not graded for this product, with the reason in `flags` (e.g. creatine HCl: another molecule, graded only on its own trials) | `manual-creatine-hcl.json` |
+| `human_review` | `null` | a large, low-risk newer trial contradicts the review; waiting for a person | — |
+
+In the last three states `letter` is `"?"`, and it must never be shown as a grade.
+
+---
+
+## The display rules every screen must keep
+
+These are the rules the deleted UI enforced (`docs/APP.md` §11). Each rebuilt feature keeps
+them, with a test:
+
+1. **A letter never travels without its parts:** the estimate, CI, number of trials (or
+   "not reported") and certainty (CLAUDE.md invariant 8).
+2. **No data is not a bad grade.** "No review" (`not_gradable`) and "not graded"
+   (`no_evidence`, with its reason) never look like a letter, least of all an F.
+3. **Incomplete:** "?" with "at most X" (or "may be too uncertain") and what could not be
+   assessed.
+4. **Draft:** v3 grades always sit under the method flags, and each grade's own flags are
+   shown with it.
+5. **Basis:** every block shows where it came from. `model_prior` text always carries
+   "Model knowledge — unverified" and never looks like a measurement.
+6. **Typed is not read:** a `source: "manual"` answer never shows a read confidence, quoted
+   spans or a vision model, and keeps the `typed_not_verified` caveat.
+7. **Disclosures** use their helpers' wording (`lib/analyze/business-model.ts`,
+   `lib/analyze/literature-disclosures.ts`): never "fraud", never a claim that a result is
+   wrong.
+
+---
+
+## `POST /api/scan/claim` and `/api/waitlist`
+
+Kept working for a future sign-in and waitlist; nothing calls them since 2026-11-30.
+
+- **Claim** (`ClaimRequest {run_id}` + bearer token): 200 `claimed`; 400 `bad_request`; 401
+  `unauthorized` (example `claim-unauthorized.json`); 404 `not_found`; 503 `unavailable`
+  (sign-in not configured); 502 `failed`.
+- **Waitlist** (`WaitlistRequest {email, source?}`): 200 `joined` / `already_joined`; 400
+  `bad_request` / `invalid_email` (example `waitlist-invalid-email.json`, whose `error` is
+  written for the person); 413 `bad_request`; 503 `waitlist_unavailable` (example
+  `waitlist-unavailable.json`); 502 `failed`. `GET` answers `{waitlist_available}`
+  (`get-waitlist.json`).

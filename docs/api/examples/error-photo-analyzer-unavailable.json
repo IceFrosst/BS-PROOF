@@ -1,0 +1,8 @@
+{
+ "http_status": 503,
+ "schema": "ScanError",
+ "body": {
+  "status": "analyzer_unavailable",
+  "error": "Photo scanning is not enabled on this deployment — no model API key is set (DEEPSEEK_API_KEY or VISION_API_KEY). Searching for a supplement by name still works."
+ }
+}

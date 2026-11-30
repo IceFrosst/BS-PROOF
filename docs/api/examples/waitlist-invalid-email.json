@@ -1,0 +1,8 @@
+{
+ "http_status": 400,
+ "schema": "WaitlistResponse",
+ "body": {
+  "status": "invalid_email",
+  "error": "That address is missing an @."
+ }
+}

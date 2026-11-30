@@ -13,6 +13,7 @@
  */
 import { NextResponse } from "next/server";
 
+import type { ClaimResponse } from "@/lib/api/contract";
 import { claimScanRun } from "@/lib/auth/claim";
 
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -27,33 +28,33 @@ function bearerToken(request: Request): string | null {
 export async function POST(request: Request): Promise<NextResponse> {
   const token = bearerToken(request);
   if (!token) {
-    return NextResponse.json({ status: "unauthorized", error: "Missing Authorization: Bearer <token> header." }, { status: 401, headers: NO_STORE });
+    return NextResponse.json<ClaimResponse>({ status: "unauthorized", error: "Missing Authorization: Bearer <token> header." }, { status: 401, headers: NO_STORE });
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ status: "bad_request", error: "Expected a JSON body." }, { status: 400, headers: NO_STORE });
+    return NextResponse.json<ClaimResponse>({ status: "bad_request", error: "Expected a JSON body." }, { status: 400, headers: NO_STORE });
   }
   const runId = body && typeof body === "object" ? (body as { run_id?: unknown }).run_id : undefined;
   if (typeof runId !== "string" || !runId.trim()) {
-    return NextResponse.json({ status: "bad_request", error: "run_id is required." }, { status: 400, headers: NO_STORE });
+    return NextResponse.json<ClaimResponse>({ status: "bad_request", error: "run_id is required." }, { status: 400, headers: NO_STORE });
   }
 
   const outcome = await claimScanRun({ runId: runId.trim(), accessToken: token });
 
   switch (outcome.status) {
     case "claimed":
-      return NextResponse.json({ status: "claimed" }, { headers: NO_STORE });
+      return NextResponse.json<ClaimResponse>({ status: "claimed" }, { headers: NO_STORE });
     case "unauthorized":
-      return NextResponse.json({ status: "unauthorized", error: "Invalid or expired session." }, { status: 401, headers: NO_STORE });
+      return NextResponse.json<ClaimResponse>({ status: "unauthorized", error: "Invalid or expired session." }, { status: 401, headers: NO_STORE });
     case "not_found":
-      return NextResponse.json({ status: "not_found", error: "No scan run with that id." }, { status: 404, headers: NO_STORE });
+      return NextResponse.json<ClaimResponse>({ status: "not_found", error: "No scan run with that id." }, { status: 404, headers: NO_STORE });
     case "unavailable":
-      return NextResponse.json({ status: "unavailable", error: "Sign-in is not configured on this deployment." }, { status: 503, headers: NO_STORE });
+      return NextResponse.json<ClaimResponse>({ status: "unavailable", error: "Sign-in is not configured on this deployment." }, { status: 503, headers: NO_STORE });
     case "failed":
     default:
-      return NextResponse.json({ status: "failed", error: "Could not record sign-in for this run. Nothing about your result was affected." }, { status: 502, headers: NO_STORE });
+      return NextResponse.json<ClaimResponse>({ status: "failed", error: "Could not record sign-in for this run. Nothing about your result was affected." }, { status: 502, headers: NO_STORE });
   }
 }

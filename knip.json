@@ -1,12 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
+    "scripts/*.mjs",
     "tests/**/*.{ts,tsx}"
   ],
   "project": [
     "app/**/*.{ts,tsx}",
     "lib/**/*.{ts,tsx}",
-    "tests/**/*.{ts,tsx}"
+    "tests/**/*.{ts,tsx}",
+    "scripts/*.mjs"
   ],
   "ignoreExportsUsedInFile": true,
   "ignoreDependencies": [

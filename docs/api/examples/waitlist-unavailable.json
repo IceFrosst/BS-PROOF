@@ -1,0 +1,8 @@
+{
+ "http_status": 503,
+ "schema": "WaitlistResponse",
+ "body": {
+  "status": "waitlist_unavailable",
+  "error": "The waitlist is not configured on this deployment. The rest of the site is unaffected."
+ }
+}

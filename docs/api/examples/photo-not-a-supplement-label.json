@@ -1,0 +1,125 @@
+{
+ "http_status": 200,
+ "schema": "ScanResponse",
+ "body": {
+  "schema_version": "ScanAnalysisV1",
+  "analyzed_at": "2026-01-01T00:00:00Z",
+  "source": "photo",
+  "status": "not_a_supplement_label",
+  "basis_legend": {
+   "evidence_run": {
+    "label": "Evidence run",
+    "means": "Graded by code from published systematic reviews read by AI, with quoted provenance. A draft: not yet validated.",
+    "rank": 1
+   },
+   "registry": {
+    "label": "Public registry",
+    "means": "A dated public record (FDA enforcement reports via openFDA).",
+    "rank": 2
+   },
+   "curated_table": {
+    "label": "Curated & cited",
+    "means": "A maintained table where every entry cites a regulator fact sheet or a position stand.",
+    "rank": 3
+   },
+   "label": {
+    "label": "As printed",
+    "means": "Read off the label. A claim the product makes about itself, not a verification.",
+    "rank": 4
+   },
+   "user_input": {
+    "label": "Typed by you",
+    "means": "Entered by hand, not read from a label. Nothing here checked that the product contains what was typed.",
+    "rank": 5
+   },
+   "model_prior": {
+    "label": "Model knowledge",
+    "means": "What the model recalls from training data. Unverified; shown for orientation only and never scored.",
+    "rank": 6
+   }
+  },
+  "meta": {
+   "timing_s": 0,
+   "stages": {
+    "label": 0,
+    "evidence_prior": null,
+    "compatibility": null,
+    "company": null,
+    "literature_warnings": null
+   },
+   "provider_configured": true,
+   "models": {
+    "vision": "fake-vision",
+    "text": null
+   },
+   "prompt_versions": {
+    "label": "label-v1.1"
+   }
+  },
+  "label": {
+   "ingredient_vocab_id": null,
+   "ingredient_label_text": null,
+   "form_vocab_id": null,
+   "compound_dose_mg": 5000,
+   "dose_unit_as_printed": "5 g",
+   "servings_per_day": 1,
+   "is_multi_ingredient": false,
+   "other_actives": [],
+   "actives": [
+    {
+     "name": "Creatine Monohydrate",
+     "compound_dose_mg": 5000,
+     "dose_unit_as_printed": "5 g",
+     "form_text": "monohydrate"
+    }
+   ],
+   "certifications": [
+    "Informed Sport"
+   ],
+   "manufacturer": "Testbrand Labs Ltd",
+   "country_of_origin": null,
+   "warnings_printed": [],
+   "claims_printed": [
+    "Supports muscle strength"
+   ],
+   "brand": "Testbrand",
+   "product_name": "Testbrand Creatine",
+   "is_supplement_label": false,
+   "confidence": "high",
+   "unreadable_reason": null,
+   "evidence_spans": [
+    "Creatine Monohydrate 5 g"
+   ],
+   "_meta": {
+    "model": "fake-vision",
+    "prompt_version": "label-v1.1",
+    "elapsed_s": 0,
+    "backend": "fake",
+    "input_tokens": null,
+    "output_tokens": null
+   }
+  },
+  "run_id": "00000000-0000-4000-8000-000000000000",
+  "app_version": {
+   "package_version": "0.0.0",
+   "git_sha": null,
+   "git_ref": null,
+   "deployment_id": null,
+   "vercel_env": null,
+   "url": null
+  },
+  "persistence": {
+   "status": "unavailable",
+   "run_id": "00000000-0000-4000-8000-000000000000",
+   "detail": "scan history is not configured on this deployment: set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY",
+   "image": {
+    "status": "unavailable",
+    "bucket": null,
+    "path": null,
+    "mime_type": "image/png",
+    "bytes": 64,
+    "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+   }
+  }
+ }
+}

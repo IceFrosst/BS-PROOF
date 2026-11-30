@@ -1,0 +1,134 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/ScanError",
+ "definitions": {
+  "ScanError": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "bad_request",
+      "payload_too_large",
+      "manual_input_invalid",
+      "analyzer_unavailable",
+      "scan_history_required_unavailable",
+      "scan_history_required_failed"
+     ]
+    },
+    "error": {
+     "type": "string",
+     "description": "A sentence a person can read."
+    },
+    "source": {
+     "type": "string",
+     "const": "manual",
+     "description": "Present on refusals of a typed entry."
+    },
+    "run_id": {
+     "type": "string",
+     "description": "scan_history_required_failed only."
+    },
+    "persistence": {
+     "$ref": "#/definitions/ScanHistoryOutcome"
+    }
+   },
+   "required": [
+    "status",
+    "error"
+   ],
+   "additionalProperties": false,
+   "description": "Every refusal of POST /api/scan that is not an analysis. HTTP status by `status`: bad_request 400 (or 413 for an oversize image, 415 for an unsupported image type), payload_too_large 413, manual_input_invalid 400, analyzer_unavailable 503, scan_history_required_unavailable 503, scan_history_required_failed 500."
+  },
+  "ScanHistoryOutcome": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "$ref": "#/definitions/ScanPersistStatus",
+     "description": "Whether the RUN ROW was durably written. Independent of `image.status`."
+    },
+    "run_id": {
+     "type": "string"
+    },
+    "detail": {
+     "type": "string"
+    },
+    "image": {
+     "$ref": "#/definitions/ScanImageRecord"
+    }
+   },
+   "required": [
+    "status",
+    "run_id",
+    "image"
+   ],
+   "additionalProperties": false
+  },
+  "ScanPersistStatus": {
+   "type": "string",
+   "enum": [
+    "stored",
+    "unavailable",
+    "failed"
+   ]
+  },
+  "ScanImageRecord": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "anyOf": [
+      {
+       "$ref": "#/definitions/ScanPersistStatus"
+      },
+      {
+       "type": "string",
+       "const": "not_applicable"
+      }
+     ]
+    },
+    "bucket": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "path": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mime_type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "bytes": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "detail": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "status",
+    "bucket",
+    "path",
+    "mime_type",
+    "bytes",
+    "sha256"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

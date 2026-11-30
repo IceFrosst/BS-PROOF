@@ -1,0 +1,8 @@
+{
+ "http_status": 400,
+ "schema": "ScanError",
+ "body": {
+  "status": "bad_request",
+  "error": "A JSON body must carry source: \"manual\" with ingredient, form and an optional dose."
+ }
+}
