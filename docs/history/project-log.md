@@ -10,6 +10,25 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-01 — UI checkpoint 1: Scan and List (`docs/ui/UPDATES-01.md`)
+
+- Founder handoff committed as `docs/ui/` (brief, four design files, two logos). Founder
+  answers: §2's rule as written (list every graded form, citrate/malate/nitrate included);
+  real catalog labels; light by default with no saved preference; both screens on `/`,
+  switched in place; profile and How it works stay placeholders.
+- Backend: `GET /api/graded` (`GradedCatalog`, `lib/analyze/graded.ts`), derived from the
+  committed export; lists creatine monohydrate, anhydrous, citrate, malate, nitrate and
+  vitamin D3, D2 (not HCl, buffered, ethyl ester, calcifediol, unspecified). Schema, example
+  `get-graded.json`, unit tests (`tests/graded.test.ts`), API.md.
+- Frontend: `components/` (shell, header, menu, Scan with the live camera, List with two
+  custom pickers), tokens in `app/globals.css`, text in `lib/ui/strings.ts`, Manrope via
+  `next/font`. The shutter captures but sends and keeps nothing; search only says
+  "Searching…".
+- Verified: typecheck, lint, vitest 197, `api:check` (10 schemas), knip, build, Playwright
+  28/28 (both screens, every hint state, menu, theme, axe in both themes, no `/api/scan` call,
+  no overlap at four phone sizes), and screenshots compared with the design files by eye.
+  Not verified: a real phone camera (HTTPS or `adb reverse` needed; the founder tests).
+
 ## 2026-11-30 — the API contract (`docs/API.md`)
 
 - `lib/api/contract.ts`: every request and response of `/api/scan`, `/api/scan/claim` and

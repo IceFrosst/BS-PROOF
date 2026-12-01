@@ -1,0 +1,49 @@
+{
+ "http_status": 200,
+ "schema": "GradedCatalog",
+ "body": {
+  "grading_status": "v3_draft",
+  "ingredients": [
+   {
+    "id": "creatine",
+    "label": "Creatine",
+    "forms": [
+     {
+      "id": "creatine_monohydrate",
+      "label": "Creatine monohydrate"
+     },
+     {
+      "id": "creatine_anhydrous",
+      "label": "Creatine anhydrous"
+     },
+     {
+      "id": "creatine_citrate",
+      "label": "Creatine citrate"
+     },
+     {
+      "id": "creatine_malate",
+      "label": "Creatine malate"
+     },
+     {
+      "id": "creatine_nitrate",
+      "label": "Creatine nitrate"
+     }
+    ]
+   },
+   {
+    "id": "vitamin_d",
+    "label": "Vitamin D",
+    "forms": [
+     {
+      "id": "vitamin_d3_cholecalciferol",
+      "label": "Vitamin D3 (cholecalciferol)"
+     },
+     {
+      "id": "vitamin_d2_ergocalciferol",
+      "label": "Vitamin D2 (ergocalciferol)"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
   // cost little on CI, where 226 mostly-I/O pages do not saturate 4 workers.
   experimental: { cpus: 4 },
   staticPageGenerationTimeout: 180,
-  // /api/scan reads these at REQUEST time via fs, so they must be traced into
-  // its serverless bundle -- on Vercel nothing outside the traced set exists at
+  // /api/scan and /api/graded read these at REQUEST time via fs, so they must be traced into
+  // their serverless bundles -- on Vercel nothing outside the traced set exists at
   // runtime. Static pages read the same files at BUILD time and need no tracing.
   outputFileTracingIncludes: {
     "/api/scan": [
@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
       "./schemas/evidence_prior.json",
       "./schemas/literature_warnings.json",
     ],
+    // /api/graded lists what the export grades and labels it from the catalog.
+    "/api/graded": ["./vocab/form.json", "./data/v3/grades/*.json"],
   },
 };
 

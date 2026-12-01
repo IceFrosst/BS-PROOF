@@ -33,14 +33,16 @@ contract is what must survive that redesign.
 | Route | Purpose | Request | Answers |
 |---|---|---|---|
 | `GET /api/scan` | what the deployment can do, and the catalog for a typed entry | — | `ScanCapabilities` |
+| `GET /api/graded` | the supplements and forms that have draft grades (the List screen) | — | `GradedCatalog` |
 | `POST /api/scan` (multipart) | scan a label photo: one `image` field, PNG/JPEG/WebP/GIF, ≤ 12 MB | form data | `ScanResponse` or `ScanError` |
 | `POST /api/scan` (JSON) | grade a typed product | `ManualScanRequest` | `ScanResponse` or `ScanError` |
 | `POST /api/scan/claim` | attach a signed-in user to a scan run (no caller today) | `ClaimRequest` + `Authorization: Bearer <Supabase token>` | `ClaimResponse` |
 | `POST /api/waitlist` | join the waitlist (no caller today) | `WaitlistRequest` | `WaitlistResponse` |
 | `GET /api/waitlist` | is the waitlist configured? | — | `WaitlistCapabilities` |
 
-Next.js answers `/api/scan` with a 308 redirect to `/api/scan/` (trailing slash); a client
-follows it or calls `/api/scan/` directly. Every answer carries `Cache-Control: no-store`.
+Next.js answers every route without its trailing slash with a 308 redirect (`/api/scan` →
+`/api/scan/`, `/api/graded` → `/api/graded/`); a client follows it or calls the slashed path
+directly (the frontend does). Every answer carries `Cache-Control: no-store`.
 
 ### `GET /api/scan`
 
@@ -50,6 +52,32 @@ set) and `manual_available` (typing switched on) say which inputs to offer.
 typed entry picks from: per ingredient, an `id`, a `label`, its `aliases` (search matches
 them), its `dose_basis_kind`, and its `forms` (`id`, `label`, `aliases`, `unspecified`,
 `dose_conversion`). `manual_input` shows the body to send.
+
+### `GET /api/graded`
+
+Example: `get-graded.json`. What the List screen may offer (founder 2026-12-01,
+`docs/ui/UPDATES-01.md` §2): only ingredients and forms with draft grades.
+
+```json
+{ "grading_status": "v3_draft",
+  "ingredients": [ { "id": "creatine", "label": "Creatine",
+                     "forms": [ { "id": "creatine_monohydrate", "label": "Creatine monohydrate" } ] } ] }
+```
+
+- A form is listed when typing it would give at least one record that is a letter
+  (`status: "complete"`, `label: null`) or a "?" (`status: "incomplete"`). Records that are
+  only `not_gradable`, `no_evidence` or `human_review` do not count, so a form graded
+  nowhere (creatine HCl, today) is left out.
+- A catalog form flagged `unspecified` is never listed; an ingredient left with no form is
+  left out. Ids, labels and order are the `GET /api/scan` catalog's.
+- **Derived from the committed export** (`data/v3/grades/`, `lib/analyze/graded.ts`) on
+  every request, never hard-coded: new supplements appear when their grades are committed.
+- An empty `ingredients` is a valid 200.
+- Today (2026-12-01): creatine monohydrate, anhydrous, citrate, malate and nitrate; vitamin
+  D3 and D2. Citrate, malate and nitrate are listed because their grades exist, though every
+  one is "?" (the form is not in the form vocabulary, so it is not assessed).
+- It lists names only, never a grade; a screen that shows grades follows the display rules
+  below.
 
 ### `POST /api/scan` — typed (`ManualScanRequest`)
 

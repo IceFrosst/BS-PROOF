@@ -1,0 +1,66 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/GradedCatalog",
+ "definitions": {
+  "GradedCatalog": {
+   "type": "object",
+   "properties": {
+    "grading_status": {
+     "type": "string",
+     "const": "v3_draft"
+    },
+    "ingredients": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/GradedIngredient"
+     }
+    }
+   },
+   "required": [
+    "grading_status",
+    "ingredients"
+   ],
+   "additionalProperties": false,
+   "description": "GET /api/graded: what the List screen may offer. Only ingredients and forms with at least one draft grade (a letter, or \"?\" with a partial rating) in the committed v3 export; never a form flagged `unspecified`. Labels are the GET /api/scan catalog's. An empty `ingredients` is a valid answer."
+  },
+  "GradedIngredient": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "forms": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/GradedForm"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "forms"
+   ],
+   "additionalProperties": false
+  },
+  "GradedForm": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "label"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

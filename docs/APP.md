@@ -1,4 +1,4 @@
-# The app — API (backend) and a bare frontend
+# The app — API (backend) and the frontend
 
 The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separate halves:
 
@@ -6,28 +6,46 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
   modules they call (`lib/analyze/`, `lib/scan-history/`, `lib/auth/claim.ts`,
   `lib/waitlist/`). `POST /api/scan` reads a supplement label (photo or typed) and says
   what can be said about the product.
-- **Frontend**: one bare page. The previous UI (the `/scan` flow, landing and waitlist form,
-  methodology page, sign-in, PWA) was deleted; it is rebuilt feature by feature from Claude
-  Design, only when the founder asks (§1, §11).
+- **Frontend**: rebuilt feature by feature from Claude Design, only when the founder asks
+  (§1, §11). The previous UI (the `/scan` flow, landing and waitlist form, methodology page,
+  sign-in, PWA) was deleted 2026-11-30. Checkpoint 1 (2026-12-01): the Scan and List screens.
 
 Rules are in `CLAUDE.md`; the evidence method is `docs/METHOD.md` (v2) and `docs/V3.md`.
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
 end. The old UI is recoverable from git (`git show e24b31a:<path>`), and its design history
 is `docs/history/2026-09-16-scan-design-log.md`.
 
-**Routes:** `/` (the bare page), `GET`/`POST /api/scan`, `POST /api/scan/claim`,
-`POST /api/waitlist`, `/robots.txt` (noindex).
+**Routes:** `/` (the Scan and List screens), `GET`/`POST /api/scan`, `GET /api/graded`,
+`POST /api/scan/claim`, `POST /api/waitlist`, `/robots.txt` (noindex).
 
 ---
 
-## 1. Frontend: a bare page
+## 1. Frontend
 
-`app/layout.tsx` (title, favicon, `noindex`) and `app/page.tsx`
-(`<main id="main-content"><p>Hi, this is BSProof</p></main>`). Nothing else. Each feature
-returns only when the founder asks for it, implemented from a Claude Design handoff against
-the API contract (`docs/API.md`: routes, every field and state, real example answers,
-enforced by `tests/api-contract.test.ts`), and it keeps the display rules (§11).
-`tests/e2e/bare.spec.ts` checks that the page renders and has no axe violations.
+Each feature returns only when the founder asks for it, implemented from a Claude Design
+handoff (`docs/ui/`: the brief `UPDATES-NN.md` and the design files, a visual reference
+only) against the API contract (`docs/API.md`: routes, every field and state, real example
+answers, enforced by `tests/api-contract.test.ts`), and it keeps the display rules (§11).
+
+**Checkpoint 1** (founder 2026-12-01, `docs/ui/UPDATES-01.md`), phone first, on `/`:
+
+- **Shell** (`components/AppShell.tsx`): a header (menu, the Scan/List switch, a profile
+  placeholder), a left menu drawer ("How it works" placeholder, the Light/Dark switch,
+  "Powered by" Lithuania BIO). Both screens live on `/`, switched in place; Scan first.
+  Light by default; the switch holds for the visit only (no saved preference yet).
+- **Scan** (`ScanScreen.tsx`, `useCamera.ts`): the live rear camera behind a frame that
+  shrinks to fit the phone. The shutter captures a frame, flashes and says "Photo taken";
+  **the photo is neither sent nor kept** until the Grading screen exists. The camera runs
+  only while Scan is shown and the tab is visible; refused or missing, the hint says so and
+  the shutter is disabled. Camera access needs HTTPS or localhost.
+- **List** (`ListScreen.tsx`, `Dropdown.tsx`): Supplement and Form pickers over
+  `GET /api/graded/` (names only, no grades), never preselecting a form; the search button
+  only shows "Searching…" (no request yet).
+- **Text** in one file, `lib/ui/strings.ts` (Lithuanian and Catalan planned). Tokens and
+  themes in `app/globals.css`; Manrope via `next/font` (served from this site).
+- **Tests:** `tests/e2e/checkpoint1.spec.ts` (Playwright, Chromium's fake camera): both
+  screens, every hint state, the menu and theme, axe in both themes, no `/api/scan` call, and
+  no overlap at 360×640, 375×667, 390×844 and 430×932.
 
 ### 1a. The typed body (API)
 
@@ -208,8 +226,10 @@ model omits still appears from the registry.
 ## 10. Files
 
 ```
-app/layout.tsx, app/page.tsx   the bare frontend (§1)
-app/api/scan/route.ts, app/api/scan/claim/route.ts, app/api/waitlist/route.ts
+app/layout.tsx, app/page.tsx, app/globals.css   the frontend shell (§1)
+components/                    the checkpoint 1 screens (§1); lib/ui/strings.ts, their text
+app/api/scan/route.ts, app/api/graded/route.ts, app/api/scan/claim/route.ts, app/api/waitlist/route.ts
+lib/analyze/graded.ts          what GET /api/graded lists
 lib/analyze/scan.ts            the orchestrator, ScanAnalysisV1
 lib/analyze/llm.ts             the one model boundary
 lib/analyze/vision.ts          label prompt + contract

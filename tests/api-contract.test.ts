@@ -139,6 +139,7 @@ interface Case {
 const scanRoute = () => import("@/app/api/scan/route");
 const claimRoute = () => import("@/app/api/scan/claim/route");
 const waitlistRoute = () => import("@/app/api/waitlist/route");
+const gradedRoute = () => import("@/app/api/graded/route");
 
 const CASES: Case[] = [
   { name: "get-scan", schema: "ScanCapabilities", http: 200, run: async () => (await scanRoute()).GET() },
@@ -240,6 +241,7 @@ const CASES: Case[] = [
     },
   },
   { name: "get-waitlist", schema: "WaitlistCapabilities", http: 200, run: async () => (await waitlistRoute()).GET() },
+  { name: "get-graded", schema: "GradedCatalog", http: 200, run: async () => (await gradedRoute()).GET() },
 ];
 
 /* -------------------------------------------------------------------- tests */

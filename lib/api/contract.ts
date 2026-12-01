@@ -12,6 +12,7 @@
  */
 import type { CatalogIngredient } from "@/lib/analyze/catalog";
 import type { ManualDoseUnit } from "@/lib/analyze/manual-dose";
+import type { GradedIngredient } from "@/lib/analyze/graded";
 import type { BASIS_LEGEND, ScanAnalysis } from "@/lib/analyze/scan";
 
 /* ---------------------------------------------------------------- /api/scan */
@@ -76,6 +77,19 @@ export interface ScanError {
   /** scan_history_required_failed only. */
   run_id?: string;
   persistence?: ScanAnalysis["persistence"];
+}
+
+/* ------------------------------------------------------------- /api/graded */
+
+/**
+ * GET /api/graded: what the List screen may offer. Only ingredients and forms with at
+ * least one draft grade (a letter, or "?" with a partial rating) in the committed v3
+ * export; never a form flagged `unspecified`. Labels are the GET /api/scan catalog's.
+ * An empty `ingredients` is a valid answer.
+ */
+export interface GradedCatalog {
+  grading_status: "v3_draft";
+  ingredients: GradedIngredient[];
 }
 
 /* ---------------------------------------------------------- /api/scan/claim */

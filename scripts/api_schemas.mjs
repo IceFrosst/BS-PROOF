@@ -14,6 +14,7 @@ export const TYPES = [
   "ScanResponse",
   "ScanCapabilities",
   "ScanError",
+  "GradedCatalog",
   "ClaimRequest",
   "ClaimResponse",
   "WaitlistRequest",

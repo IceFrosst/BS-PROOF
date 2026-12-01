@@ -1,0 +1,6 @@
+.app,
+.page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}

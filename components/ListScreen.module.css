@@ -1,0 +1,23 @@
+.screen {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+/* Between the header and the bottom band; scrolls when an open panel needs the room. */
+.fields {
+  position: absolute;
+  left: calc(20px + var(--safe-left));
+  right: calc(20px + var(--safe-right));
+  top: var(--header-bottom);
+  bottom: var(--bottom-band);
+  padding: 32px 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}

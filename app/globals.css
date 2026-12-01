@@ -1,0 +1,73 @@
+/* Design tokens (docs/ui/UPDATES-01.md §3). The theme is set on <html data-theme>. */
+:root,
+:root[data-theme="light"] {
+  --surface: #f4f0e7;
+  --ink: #10201a;
+  --muted: #4c5a53;
+  --line: rgba(16, 32, 26, 0.14);
+  --field: #ffffff;
+  --thumb: #10201a;
+  --onthumb: #d9ef73;
+  --accent: #d9ef73;
+  --partner-bg: transparent;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --surface: #10201a;
+  --ink: #f4f0e7;
+  --muted: #b4c0b8;
+  --line: rgba(244, 240, 231, 0.18);
+  --field: #1a2e26;
+  --thumb: #d9ef73;
+  --onthumb: #10201a;
+  --accent: #d9ef73;
+  --partner-bg: #f4f0e7;
+  color-scheme: dark;
+}
+
+:root {
+  /* Fixed layout bands, from the 390x844 design: header 24 + 48; bottom 32 + button 84 + gap + hint. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --header-bottom: calc(72px + var(--safe-top));
+  --bottom-band: calc(174px + var(--safe-bottom));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

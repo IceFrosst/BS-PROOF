@@ -32,13 +32,14 @@ doesn't match the specific product as weaker (GRADE indirectness). Two parts:
    model "subagents" → deterministic **evidence method v2** (random-effects
    meta-analysis + GRADE + a letter per outcome) → immutable run artifacts in
    `reports/runs/`.
-2. **App** (Next.js 16 on Vercel) = **backend API + a bare frontend**
-   (founder 2026-11-30, `docs/APP.md`). The API (`POST /api/scan`) reads a
+2. **App** (Next.js 16 on Vercel) = **backend API + a frontend rebuilt from
+   Claude Design** (founder 2026-11-30, `docs/APP.md`). The API (`POST /api/scan`) reads a
    supplement label (photo or typed) and answers with v3 draft grades
    (`graded_draft`, creatine and vitamin D) or `not_graded`, plus label facts
-   and model-written background (basis `model_prior`). The frontend is one bare
-   page; the old UI was deleted and is rebuilt feature by feature from Claude
-   Design only when the founder asks, keeping the display rules (APP §11).
+   and model-written background (basis `model_prior`). The old UI was deleted;
+   the frontend is rebuilt feature by feature from Claude Design handoffs
+   (`docs/ui/`) only when the founder asks, keeping the display rules (APP §11).
+   Checkpoint 1: the Scan (camera) and List screens, which send nothing yet.
 
 v2 replaced the v14 scoring model on 2026-10-15 (founder decision). v14 —
 its scorer, runs, `/runs` dashboard, TS ports and the Evidence Ledger — is
@@ -240,7 +241,9 @@ v3_extract/ v3 model side: retrieve.py (reviews), trials.py (newer trials), agen
             V3F/V3FR, V3A, V3P/V3PR, V3PF/V3PFR, V3TS/V3TSR, V3TF/V3TFR, V3RB/V3RBR), run.py
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
-app/        api/ (scan, scan/claim, waitlist: the backend) + the bare frontend (layout.tsx, page.tsx)
+app/        api/ (scan, graded, scan/claim, waitlist: the backend) + the frontend shell (layout.tsx, page.tsx, globals.css)
+components/ the frontend screens (checkpoint 1: Scan, List, header, menu); lib/ui/strings.ts holds their text
+docs/ui/    the Claude Design handoffs: UPDATES-NN.md briefs + design files (reference only, never run)
 lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, vocab.ts,
                     grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected), model-written sections
 lib/scan-history/ lib/auth/claim.ts lib/waitlist/   optional Supabase stores (server only)
@@ -276,7 +279,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
 
 # App
 npm ci && cp .env.example .env.local   # set DEEPSEEK_API_KEY for photo reads
-npm run dev                            # http://localhost:3000 (bare page; the API is /api/scan)
+npm run dev                            # http://localhost:3000 (Scan and List; the API is /api/*)
 npm run typecheck && npm run lint && npm test && npm run build
 npm run test:e2e                       # Playwright (slow)
 ```
@@ -334,7 +337,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   call, when the new frontend is worth shipping.
 - **Binding limit:** readable open-access full text (295/386 creatine RCTs are
   abstract-only), then off-target populations and figure-only results.
-- **App:** branch `new-frontend` (2026-11-30): the frontend is a bare page;
+- **App:** branch `new-frontend`: UI checkpoint 1 (2026-12-01), the Scan and
+  List screens (nothing sent to `/api/scan` yet; `GET /api/graded` feeds the List);
   `POST /api/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
   grades from the export, with method and grade flags, `docs/APP.md` §4) and
   `not_graded` for every other supported product. Label reads: DeepSeek,
@@ -357,7 +361,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    holds in spirit: a review is never pooled as a trial or with another review.
 1. **Frontend rebuild** (founder 2026-11-30, branch `new-frontend`): the API
    contract is done (`docs/API.md`, enforced by `tests/api-contract.test.ts`);
-   next, each feature from a Claude Design handoff, only when asked (APP §1).
+   checkpoint 1 (Scan, List) is built; next, checkpoints 2 and 3 (Loading, How it
+   works, Grading, Grades) from their handoffs, only when asked (APP §1).
 2. **Backend redesign** (later): repo structure, retiring v2/v14 leftovers,
    the v3 continuation above.
 3. Verify on a real phone and against real Supabase / Google projects once
