@@ -1,8 +1,8 @@
 "use client";
 /*
  * Pick a graded supplement and its form (docs/ui/UPDATES-01.md §5). The options come
- * from GET /api/graded/ (only what has draft grades); no names or grades are shown here.
- * Searching only shows "Searching…": no scan request in checkpoint 1.
+ * from GET /api/graded/ (only what has draft grades); no grades are shown here. Search
+ * starts the Grading flow with the choice (docs/ui/UPDATES-02.md §2, §6).
  */
 import { useEffect, useState } from "react";
 
@@ -27,12 +27,20 @@ async function loadGraded(signal?: AbortSignal): Promise<Load> {
   }
 }
 
-export function ListScreen({ hidden = false }: { hidden?: boolean }) {
+interface Props {
+  hidden?: boolean;
+  /** Search: grade this ingredient and form (a typed scan, no dose). */
+  onSearch: (choice: { ingredient: string; form: string }) => void;
+  /** Why the last search could not be graded, shown in the hint pill until the next choice. */
+  notice: string | null;
+  onClearNotice: () => void;
+}
+
+export function ListScreen({ hidden = false, onSearch, notice, onClearNotice }: Props) {
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [supplement, setSupplement] = useState<string | null>(null);
   const [form, setForm] = useState<string | null>(null);
   const [open, setOpen] = useState<"supplement" | "form" | null>(null);
-  const [searching, setSearching] = useState(false);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -50,7 +58,7 @@ export function ListScreen({ hidden = false }: { hidden?: boolean }) {
   if (load.state === "loading") hint = strings.list.loading;
   else if (load.state === "failed") hint = strings.list.failed;
   else if (!ingredients.length) hint = strings.list.empty;
-  else if (searching) hint = strings.list.searching;
+  else if (notice) hint = notice;
   else if (!chosen) hint = strings.list.chooseSupplement;
   else if (!form) hint = strings.list.chooseForm;
   else hint = strings.list.ready;
@@ -72,7 +80,7 @@ export function ListScreen({ hidden = false }: { hidden?: boolean }) {
             if (id !== supplement) setForm(null);
             setSupplement(id);
             setOpen(null);
-            setSearching(false);
+            onClearNotice();
           }}
         />
         <Dropdown
@@ -87,7 +95,7 @@ export function ListScreen({ hidden = false }: { hidden?: boolean }) {
           onPick={(id) => {
             setForm(id);
             setOpen(null);
-            setSearching(false);
+            onClearNotice();
           }}
         />
       </div>
@@ -115,8 +123,9 @@ export function ListScreen({ hidden = false }: { hidden?: boolean }) {
           aria-label={strings.list.search}
           disabled={!ready}
           onClick={() => {
-            setSearching(true);
+            if (!chosen || !form) return;
             setOpen(null);
+            onSearch({ ingredient: chosen.id, form });
           }}
         >
           <span className={controls.roundFill}>

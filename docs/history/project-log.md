@@ -10,6 +10,26 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-02 — UI checkpoint 2, frontend: Grading and Grades (`docs/ui/UPDATES-02.md`)
+
+- The flow Scan or List → Grading (at least 2 s) → Grades → "Scan another supplement"
+  (`docs/APP.md` §1). Photo: a JPEG at the camera's resolution, multipart; List: a typed
+  scan without a dose. Scan no longer says "Photo taken", the List no longer "Searching…".
+- Grades: about the photo or selection, the product-grade placeholder, the draft banner
+  from the API's method flags, one section per `ingredients[]` entry with a card pile or
+  the "Not graded yet" notice. Founder answers to §7: Back = "Scan another supplement";
+  refresh starts on Scan; no deep link; `queue` not shown; errors are a hint-pill message
+  until checkpoint 3's screens. Decided here, under the brief: the pile takes the height of
+  its tallest card (min 424 px); a tap during a slide finishes it and starts the next (the
+  design's script drops it); a `complete` record whose letter is "?" (very low certainty,
+  or a result from another group) shows a dashed "?" headed "No letter for this group",
+  with its numbers (`docs/API.md` "Reading a record" now lists that state).
+- Verified: typecheck, lint, vitest, `api:check`, knip, build, Playwright (checkpoints 1
+  and 2, desktop and Pixel 7 Chromium), and screenshots in both themes at 360, 390 and 430
+  px, compared with the design markup by eye. The test server ran with a dummy key and the
+  model URL on a closed local port, so no test reached a model. **Not verified:** a real
+  phone, and a real photo read (`label-v1.4`); both are the founder's.
+
 ## 2026-12-02 — UI checkpoint 2, backend: one answer per ingredient (`docs/ui/UPDATES-02.md` §3)
 
 - Founder handoff committed (`docs/ui/UPDATES-02.md`, eight design files replacing the

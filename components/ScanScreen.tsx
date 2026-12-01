@@ -3,33 +3,47 @@ import { useEffect, useRef, useState } from "react";
 
 import controls from "./controls.module.css";
 import styles from "./ScanScreen.module.css";
-import { captureFrame, useCamera } from "./useCamera";
+import { captureFrame, toJpeg, useCamera } from "./useCamera";
 import { strings } from "@/lib/ui/strings";
 
-const FLASH_MS = 140;
-const TAKEN_MS = 1600;
+/** The flash before the Grading screen (docs/ui/UPDATES-02.md §2). */
+const FLASH_MS = 180;
 
-/** Live rear camera behind a lime-cornered frame; the shutter captures and flashes. */
-export function ScanScreen() {
+interface Props {
+  /** The captured photo, after the flash: starts the Grading flow. */
+  onPhoto: (photo: Blob) => void;
+  /** Why the last scan could not be graded, shown in the hint pill until the next shot. */
+  notice: string | null;
+}
+
+/** Live rear camera behind a lime-cornered frame; the shutter captures, flashes and grades. */
+export function ScanScreen({ onPhoto, notice }: Props) {
   const { videoRef, status } = useCamera();
   const [flash, setFlash] = useState(false);
-  const [taken, setTaken] = useState(false);
-  const timers = useRef<number[]>([]);
+  const busy = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function shoot() {
+  async function shoot() {
     const video = videoRef.current;
-    if (!video || !captureFrame(video)) return;
-    timers.current.forEach(clearTimeout);
+    if (busy.current || !video) return;
+    const frame = captureFrame(video);
+    if (!frame) return;
+    busy.current = true;
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    setTaken(true);
     if (!still) setFlash(true);
-    timers.current = [window.setTimeout(() => setFlash(false), FLASH_MS), window.setTimeout(() => setTaken(false), TAKEN_MS)];
+    const flashed = new Promise<void>((done) => {
+      timer.current = window.setTimeout(done, still ? 0 : FLASH_MS);
+    });
+    const [photo] = await Promise.all([toJpeg(frame), flashed]);
+    busy.current = false;
+    setFlash(false);
+    if (photo) onPhoto(photo);
   }
 
   const unavailable = status === "unavailable";
-  const hint = unavailable ? strings.scan.cameraNeeded : taken ? strings.scan.taken : strings.scan.hint;
+  const hint = unavailable ? strings.scan.cameraNeeded : (notice ?? strings.scan.hint);
 
   return (
     <main className={styles.screen}>
@@ -47,7 +61,7 @@ export function ScanScreen() {
         <p className={controls.hint} aria-live="polite">
           {hint}
         </p>
-        <button type="button" className={controls.round} aria-label={strings.scan.shutter} disabled={status !== "live"} onClick={shoot}>
+        <button type="button" className={controls.round} aria-label={strings.scan.shutter} disabled={status !== "live"} onClick={() => void shoot()}>
           <span className={controls.roundFill} />
         </button>
       </div>

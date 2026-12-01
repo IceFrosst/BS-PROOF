@@ -1,0 +1,181 @@
+/*
+ * The Grades screen's view logic (lib/ui/grades.ts) against the REAL example answers in
+ * docs/api/examples/ (the committed v3 export behind them). Pins the display rules
+ * (docs/API.md): a letter never without its parts; no data never looks like a grade;
+ * incomplete is "?" with "at most X"; typed answers show no read confidence.
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import type { ScanResponse } from "@/lib/api/contract";
+import { aboutView, cardsFor, effectView, groupLabel, methodFlags, readScanAnswer, sectionTitle, typedCaveat } from "@/lib/ui/grades";
+import { strings } from "@/lib/ui/strings";
+
+const example = (name: string) =>
+  (JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs", "api", "examples", `${name}.json`), "utf8")) as { body: ScanResponse }).body;
+
+const vitaminD = example("manual-vitamin-d3");
+const creatine = example("manual-creatine-monohydrate");
+const twoIngredients = example("photo-two-ingredients");
+const hcl = example("manual-creatine-hcl");
+
+const allCards = [vitaminD, creatine].flatMap((r) => r.ingredients!.flatMap(cardsFor));
+
+describe("cards: the display rules", () => {
+  it("one card per record, in API order", () => {
+    const ev = vitaminD.ingredients![0].evidence_v3!;
+    const cards = cardsFor(vitaminD.ingredients![0]);
+    expect(cards).toHaveLength(ev.outcomes.reduce((n, o) => n + o.records.length, 0));
+    expect(cards[0].outcome).toBe(ev.outcomes[0].outcome_label);
+  });
+
+  it("a letter or '?' always travels with effect, CI, trials · people and certainty", () => {
+    for (const card of allCards.filter((c) => c.kind !== "unrated")) {
+      expect(card.tile).toMatch(/^[ABCDF?]$/);
+      expect(card.facts).toBeDefined();
+      for (const value of Object.values(card.facts!)) expect(value).toBeTruthy();
+    }
+  });
+
+  it("no review and not graded have no tile and no numbers: never a grade, never an F", () => {
+    const unrated = allCards.filter((c) => c.kind === "unrated");
+    expect(unrated.length).toBeGreaterThan(0);
+    for (const card of unrated) {
+      expect(card.tile).toBeUndefined();
+      expect(card.facts).toBeUndefined();
+      expect([strings.card.noReview, strings.card.notGraded]).toContain(card.headline);
+    }
+  });
+
+  it("an incomplete grade is a dashed '?' with 'at most X' or 'may be too uncertain'", () => {
+    const ev = vitaminD.ingredients![0].evidence_v3!;
+    const records = ev.outcomes.flatMap((o) => o.records);
+    const cards = cardsFor(vitaminD.ingredients![0]);
+    records.forEach((r, i) => {
+      if (r.status !== "incomplete") return;
+      expect(cards[i].kind).toBe("question");
+      expect(cards[i].tile).toBe("?");
+      expect(cards[i].headline).toBe(r.cautious_letter && r.cautious_letter !== "?" ? `At most ${r.cautious_letter}` : strings.card.tooUncertain);
+      for (const [domain] of r.certainty!.not_assessed) expect(cards[i].sub).toContain(domain);
+    });
+  });
+
+  it("a complete letter reads 'Grade X'", () => {
+    const card = cardsFor(creatine.ingredients![0]).find((c) => c.kind === "letter")!;
+    expect(card.headline).toBe(`Grade ${card.tile}`);
+  });
+
+  it("every card has its warning strip, led by 'Draft grade.', then the grade's own flags", () => {
+    for (const card of allCards) expect(card.flags[0]).toBe(strings.card.draft);
+    const ev = vitaminD.ingredients![0].evidence_v3!;
+    const falls = ev.outcomes.find((o) => o.outcome === "falls")!.records[0];
+    const card = cardsFor(vitaminD.ingredients![0]).find((c) => c.key === `falls|${falls.node}`)!;
+    expect(card.flags.slice(1)).toEqual(falls.flags.map((f) => f.text));
+  });
+
+  it("the outcome title is the API's plain name", () => {
+    expect(cardsFor(creatine.ingredients![0]).map((c) => c.outcome)).toContain("Lean / fat-free mass");
+  });
+});
+
+describe("effect: the review's printed number", () => {
+  const records = (r: ScanResponse, outcome: string) => r.ingredients![0].evidence_v3!.outcomes.find((o) => o.outcome === outcome)!.records;
+
+  it("a ratio shows the printed RR, not the benefit-positive log ratio", () => {
+    const fracture = records(vitaminD, "fracture_any").find((r) => r.effect_as_printed?.estimate === 1.03)!;
+    expect(effectView(fracture)).toEqual({ label: "Effect (RR)", effect: "1.03", ci: "0.93 to 1.14" });
+  });
+
+  it("a mean difference shows its unit, signed", () => {
+    const lean = records(creatine, "lean_body_mass").find((r) => r.effect_as_printed?.estimate === 1.39)!;
+    expect(effectView(lean)).toEqual({ label: "Effect (kg)", effect: "+1.39", ci: "1.07 to 1.7" });
+  });
+
+  it("an SMD is signed, negatives with a minus sign", () => {
+    const strength = records(vitaminD, "muscle_strength")[0];
+    expect(effectView(strength)).toEqual({ label: "Effect (SMD)", effect: "+0.05", ci: "−0.11 to 0.2" });
+  });
+});
+
+describe("group chip", () => {
+  it("in plain words, leaving out mixed and not applicable", () => {
+    const creatineNodes = creatine.ingredients![0].evidence_v3!.nodes;
+    expect(groupLabel(creatineNodes.adult_rt_male, "Creatine")).toBe("Men · 18–54 · resistance training");
+    expect(groupLabel(creatineNodes.adult_rt_female, "Creatine")).toBe("Women · 18–54 · resistance training");
+    expect(groupLabel(creatineNodes.adult_no_rt, "Creatine")).toBe("Adults 18–54 · no resistance training");
+    expect(groupLabel(creatineNodes.older_cognition, "Creatine")).toBe("Adults 55+");
+    const dNodes = vitaminD.ingredients![0].evidence_v3!.nodes;
+    expect(groupLabel(dNodes.adult_deficient, "Vitamin D")).toBe("Adults 18–54 · low vitamin D");
+    expect(groupLabel(dNodes.older_replete, "Vitamin D")).toBe("Adults 65+ · enough vitamin D");
+  });
+});
+
+describe("sections, banner and about", () => {
+  it("a graded and an ungraded ingredient: one pile, one notice", () => {
+    const [c, m] = twoIngredients.ingredients!;
+    expect(sectionTitle(c)).toBe("Creatine monohydrate");
+    expect(cardsFor(c).length).toBeGreaterThan(0);
+    expect(sectionTitle(m)).toBe("Magnesium citrate");
+    expect(cardsFor(m)).toEqual([]);
+  });
+
+  it("creatine HCl typed: the notice, not cards", () => {
+    expect(hcl.ingredients![0].status).toBe("not_graded");
+    expect(cardsFor(hcl.ingredients![0])).toEqual([]);
+  });
+
+  it("the banner is the API's method flags, once each; none when nothing is graded", () => {
+    const flags = methodFlags([...twoIngredients.ingredients!, ...vitaminD.ingredients!]);
+    expect(flags.map((f) => f.code)).toEqual(vitaminD.ingredients![0].evidence_v3!.method.flags.map((f) => f.code));
+    expect(methodFlags(hcl.ingredients!)).toEqual([]);
+  });
+
+  it("the typed caveat comes from the API, on typed answers only", () => {
+    expect(typedCaveat(vitaminD)).toBe(vitaminD.caveats!.find((c) => c.code === "typed_not_verified")!.text);
+    expect(typedCaveat(twoIngredients)).toBeNull();
+  });
+
+  it("about a photo: the label's facts as printed", () => {
+    const about = aboutView(twoIngredients);
+    expect(about.title).toBe("About your photo");
+    expect(Object.fromEntries(about.rows.map((r) => [r.k, r.v]))).toEqual({
+      Brand: "Testbrand",
+      "Active ingredients": "Creatine Monohydrate, Magnesium (as magnesium citrate)",
+      "Amount per serving": "5 g · 200 mg",
+      "Serving size": "1 scoop (5 g)",
+      "Servings per container": "100",
+      Seals: "Informed Sport",
+      Claims: "“Supports muscle strength”",
+      "Read confidence": "High",
+    });
+  });
+
+  it("about a selection: what was chosen, never a read confidence (display rule 6)", () => {
+    const about = aboutView(vitaminD);
+    expect(about).toMatchObject({ title: "About your selection", badge: "Your input", photo: false, note: strings.grades.notVerified });
+    expect(about.rows).toEqual([
+      { k: "Supplement", v: "Vitamin D" },
+      { k: "Form", v: "Vitamin D3 (cholecalciferol)" },
+    ]);
+  });
+});
+
+describe("the answer of POST /api/scan", () => {
+  const e = strings.errors;
+  it("shows graded, not graded and unsupported answers", () => {
+    expect(readScanAnswer(200, vitaminD)).toEqual({ ok: true, result: vitaminD });
+    expect(readScanAnswer(200, example("manual-magnesium-not-graded")).ok).toBe(true);
+    expect(readScanAnswer(200, example("photo-ingredient-not-supported")).ok).toBe(true);
+  });
+
+  it("goes back with a message otherwise", () => {
+    expect(readScanAnswer(200, example("photo-not-a-supplement-label"))).toEqual({ ok: false, notice: e.notALabel });
+    expect(readScanAnswer(200, { status: "label_unreadable" })).toEqual({ ok: false, notice: e.unreadable });
+    expect(readScanAnswer(503, example("error-photo-analyzer-unavailable"))).toEqual({ ok: false, notice: e.photoOff });
+    expect(readScanAnswer(400, { status: "bad_request" })).toEqual({ ok: false, notice: e.request });
+    expect(readScanAnswer(500, { status: "analyzer_failed" })).toEqual({ ok: false, notice: e.failed });
+    expect(readScanAnswer(502, null)).toEqual({ ok: false, notice: e.failed });
+  });
+});

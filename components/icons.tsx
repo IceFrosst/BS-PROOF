@@ -1,4 +1,4 @@
-/* The line icons of the checkpoint 1 design (docs/ui/design/*.dc.html), all decorative. */
+/* The line icons of the design files (docs/ui/design/*.dc.html), all decorative. */
 import type { ReactNode } from "react";
 
 function Icon({ size = 22, width = 2, children }: { size?: number; width?: number; children: ReactNode }) {
@@ -52,9 +52,22 @@ export const CloseIcon = () => (
   </Icon>
 );
 
-export const ChevronRightIcon = () => (
-  <Icon size={20}>
+export const ChevronRightIcon = ({ size = 20 }: { size?: number }) => (
+  <Icon size={size}>
     <path d="M9 6l6 6-6 6" />
+  </Icon>
+);
+
+export const ChevronLeftIcon = () => (
+  <Icon>
+    <path d="M15 6l-6 6 6 6" />
+  </Icon>
+);
+
+export const WarningIcon = ({ size = 24 }: { size?: number }) => (
+  <Icon size={size} width={2.2}>
+    <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+    <path d="M12 9v4M12 17h.01" />
   </Icon>
 );
 

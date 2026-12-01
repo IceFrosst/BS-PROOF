@@ -63,10 +63,7 @@ export function useCamera(): { videoRef: RefObject<HTMLVideoElement | null>; sta
   return { videoRef, status };
 }
 
-/**
- * Captures the current video frame. Checkpoint 1 keeps nothing and sends nothing
- * (UPDATES-01 §4: the photo is not posted to /api/scan until the Grading screen exists).
- */
+/** Captures the current video frame at the camera's own resolution. */
 export function captureFrame(video: HTMLVideoElement): HTMLCanvasElement | null {
   if (!video.videoWidth || !video.videoHeight) return null;
   const canvas = document.createElement("canvas");
@@ -74,4 +71,12 @@ export function captureFrame(video: HTMLVideoElement): HTMLCanvasElement | null 
   canvas.height = video.videoHeight;
   canvas.getContext("2d")?.drawImage(video, 0, 0);
   return canvas;
+}
+
+/**
+ * The frame as the JPEG that POST /api/scan receives (UPDATES-02 §2). The camera's own
+ * resolution (about 1-3 MB) is well under the route's 12 MB limit.
+ */
+export function toJpeg(canvas: HTMLCanvasElement): Promise<Blob | null> {
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
 }

@@ -1,4 +1,4 @@
-/* Design tokens (docs/ui/UPDATES-01.md §3). The theme is set on <html data-theme>. */
+/* Design tokens (docs/ui/UPDATES-01.md §3, UPDATES-02.md §5). The theme is set on <html data-theme>. */
 :root,
 :root[data-theme="light"] {
   --surface: #f4f0e7;
@@ -34,6 +34,10 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --header-bottom: calc(72px + var(--safe-top));
   --bottom-band: calc(174px + var(--safe-bottom));
+  /* Warnings, the same in both themes (UPDATES-02 §5; contrast about 12:1). */
+  --warn-bg: #ffe58a;
+  --warn-border: #b58900;
+  --warn-ink: #2b2200;
 }
 
 *,

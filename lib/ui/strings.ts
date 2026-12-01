@@ -1,6 +1,8 @@
 /*
  * Every UI string, in one place (docs/ui/UPDATES-01.md §3: English only for now;
  * Lithuanian and Catalan are planned). Components read text from here, never inline.
+ * Text that comes from the API (grade flags, method flags, caveats, labels) is shown as the
+ * API sends it and never copied here.
  */
 export const strings = {
   appName: "BSProof",
@@ -24,7 +26,6 @@ export const strings = {
   scan: {
     preview: "Live camera preview",
     hint: "Fit the back label in the frame",
-    taken: "Photo taken",
     shutter: "Take a picture",
     cameraNeeded: "Camera access is needed to scan",
   },
@@ -39,9 +40,97 @@ export const strings = {
     chooseSupplement: "Choose a supplement",
     chooseForm: "Now choose its form",
     ready: "Ready to search",
-    searching: "Searching…",
     loading: "Loading supplements…",
     failed: "Couldn't load the list. Tap to retry",
     empty: "No graded supplements yet",
+  },
+  grading: {
+    status: "Grading your supplement…",
+  },
+  /*
+   * A scan that could not be graded returns to the screen it started from and says why in
+   * its hint pill. A stop-gap (founder 2026-12-02): proper error screens come in checkpoint 3.
+   */
+  errors: {
+    failed: "Couldn't grade that. Try again",
+    photoOff: "Photo scanning is off right now. Use the list",
+    unreadable: "Couldn't read the label. Try a sharper photo",
+    notALabel: "That doesn't look like a supplement label",
+    request: "Something went wrong. Try again",
+  },
+  grades: {
+    label: "Your grades",
+    aboutPhoto: "About your photo",
+    aboutSelection: "About your selection",
+    photoAlt: "Your photo of the label",
+    fromLabel: "Read from your label",
+    yourInput: "Your input",
+    brand: "Brand",
+    actives: "Active ingredients",
+    amount: "Amount per serving",
+    servingSize: "Serving size",
+    servingsPerContainer: "Servings per container",
+    seals: "Seals",
+    claims: "Claims",
+    readConfidence: "Read confidence",
+    supplement: "Supplement",
+    form: "Form",
+    notPrinted: "Not printed",
+    nonePrinted: "None printed",
+    confidence: { high: "High", medium: "Medium", low: "Low" },
+    checkBottle: "Check these against your bottle.",
+    notVerified: "Chosen from the list, not read from a label, so your product was not verified.",
+    productTitle: "Your Product Grade",
+    productText:
+      "This feature is still in development. In here you would find the grade assigned to your product based on current literature and an analysis of your label.",
+    ingredients: "Ingredients",
+    notGradedTitle: "Not graded yet",
+    notGradedText:
+      "This ingredient or form hasn't been graded yet. We are analysing more supplements, so it may appear here in the future. Not being graded does not mean it doesn't work.",
+    again: "Scan another supplement",
+    previous: "Previous card",
+    next: "Next card",
+    counter: (n: number, total: number) => `${n} of ${total}`,
+    pile: (title: string) => `${title} grades`,
+  },
+  card: {
+    grade: (letter: string) => `Grade ${letter}`,
+    gradeSub: "Draft grade for this effect and group",
+    atMost: (letter: string) => `At most ${letter}`,
+    tooUncertain: "May be too uncertain",
+    couldNotAssess: (parts: string) => `Incomplete: could not assess ${parts}.`,
+    // A complete record without a letter (very low certainty, or a result from another group).
+    noLetter: "No letter for this group",
+    noLetterSub: "The evidence does not support a letter for this group. This does not mean it does not work.",
+    noReview: "No usable review",
+    noReviewSub: "Not graded for this group. This does not mean it does not work.",
+    notGraded: "Not graded",
+    notGradedSub: "Not graded for this group.",
+    // human_review: none exist today; provisional wording, waiting for the founder (UPDATES-02 §7).
+    review: "Waiting for review",
+    reviewSub: "A newer large trial disagrees with the review. Not graded until a person checks it.",
+    effect: (what: string) => `Effect (${what})`,
+    ci: "95% CI",
+    ciRange: (low: string, high: string) => `${low} to ${high}`,
+    trialsPeople: "Trials · people",
+    notReported: "not reported",
+    certainty: "Certainty",
+    certaintyLevel: { high: "High", moderate: "Moderate", low: "Low", very_low: "Very low" } as Record<string, string>,
+    notAssessed: "Not assessed",
+    draft: "Draft grade.",
+    basis: "Basis: evidence run",
+  },
+  group: {
+    men: "Men",
+    women: "Women",
+    adults: "Adults",
+    ageRange: (low: number, high: number) => `${low}–${high}`,
+    ageFrom: (low: number) => `${low}+`,
+    ageTo: (high: number) => `up to ${high}`,
+    resistance: "resistance training",
+    noResistance: "no resistance training",
+    deficient: (ingredient: string) => `low ${ingredient}`,
+    replete: (ingredient: string) => `enough ${ingredient}`,
+    condition: "with a health condition",
   },
 } as const;

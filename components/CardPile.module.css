@@ -1,0 +1,42 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Every card sits in the same grid cell, so the pile is as tall as its tallest card; the
+ * bottom padding is room for the two cards peeking below (2 x 14 px). */
+.pile {
+  display: grid;
+  padding-bottom: 28px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.counter {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}

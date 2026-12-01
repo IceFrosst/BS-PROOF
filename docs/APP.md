@@ -8,7 +8,8 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
   what can be said about the product.
 - **Frontend**: rebuilt feature by feature from Claude Design, only when the founder asks
   (§1, §11). The previous UI (the `/scan` flow, landing and waitlist form, methodology page,
-  sign-in, PWA) was deleted 2026-11-30. Checkpoint 1 (2026-12-01): the Scan and List screens.
+  sign-in, PWA) was deleted 2026-11-30. Checkpoint 1 (2026-12-01): the Scan and List screens;
+  checkpoint 2 (2026-12-02): Grading and Grades.
 
 Rules are in `CLAUDE.md`; the evidence method is `docs/METHOD.md` (v2) and `docs/V3.md`.
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
@@ -34,18 +35,46 @@ answers, enforced by `tests/api-contract.test.ts`), and it keeps the display rul
   "Powered by" Lithuania BIO). Both screens live on `/`, switched in place; Scan first.
   Light by default; the switch holds for the visit only (no saved preference yet).
 - **Scan** (`ScanScreen.tsx`, `useCamera.ts`): the live rear camera behind a frame that
-  shrinks to fit the phone. The shutter captures a frame, flashes and says "Photo taken";
-  **the photo is neither sent nor kept** until the Grading screen exists. The camera runs
-  only while Scan is shown and the tab is visible; refused or missing, the hint says so and
-  the shutter is disabled. Camera access needs HTTPS or localhost.
+  shrinks to fit the phone. The camera runs only while Scan is shown and the tab is
+  visible; refused or missing, the hint says so and the shutter is disabled. Camera access
+  needs HTTPS or localhost.
 - **List** (`ListScreen.tsx`, `Dropdown.tsx`): Supplement and Form pickers over
-  `GET /api/graded/` (names only, no grades), never preselecting a form; the search button
-  only shows "Searching…" (no request yet).
+  `GET /api/graded/` (names only, no grades), never preselecting a form.
 - **Text** in one file, `lib/ui/strings.ts` (Lithuanian and Catalan planned). Tokens and
   themes in `app/globals.css`; Manrope via `next/font` (served from this site).
 - **Tests:** `tests/e2e/checkpoint1.spec.ts` (Playwright, Chromium's fake camera): both
-  screens, every hint state, the menu and theme, axe in both themes, no `/api/scan` call, and
-  no overlap at 360×640, 375×667, 390×844 and 430×932.
+  screens, every hint state, the menu and theme, axe in both themes, and no overlap at
+  360×640, 375×667, 390×844 and 430×932.
+
+**Checkpoint 2** (founder 2026-12-02, `docs/ui/UPDATES-02.md`): the flow
+Scan or List → Grading → Grades → "Scan another supplement" → Scan (`AppShell.tsx`).
+
+- **Requests:** the shutter flashes (180 ms) and sends the frame as a JPEG, multipart, to
+  `POST /api/scan/`; the List's search sends `ManualScanRequest` (no dose). The photo is
+  kept in the browser only, for "About your photo".
+- **Grading** (`GradingScreen.tsx`): no header; at least 2 s, and until the answer
+  arrives; still with reduced motion.
+- **Grades** (`GradesScreen.tsx`, `CardPile.tsx`, `GradeCard.tsx`; view logic and its
+  tests in `lib/ui/grades.ts`, `tests/ui-grades.test.ts`): the header without the
+  Scan/List switch; "About your photo" (or "About your selection"), "Your Product Grade",
+  the draft banner from the API's method flags (once each; none when nothing is graded)
+  plus the typed caveat, then one section per entry of `ingredients[]`: a card pile, or
+  the "Not graded yet" notice. One card per record, in API order: the outcome's
+  `outcome_label`, the group in plain words, the tile and headline by record state
+  (`docs/API.md` "Reading a record"), the review's printed effect (`effect_as_printed`)
+  with its CI, trials · people and certainty, and the grade's own flags. The pile is as
+  tall as its tallest card (at least 424 px), swipes past 60 px or uses the arrows, wraps,
+  and exposes only its top card.
+- **Founder decisions (2026-12-02, UPDATES-02 §7):** Back on Grading or Grades does what
+  "Scan another supplement" does (a history entry is pushed when grading starts); a
+  refresh starts on Scan; no link to a Grades screen; the `queue` block is not shown. A scan
+  that cannot be graded returns to its screen with a message in the hint pill, a stop-gap
+  until the error screens of checkpoint 3. `human_review` cards use provisional wording
+  (none exist today).
+- **Tests:** `tests/e2e/checkpoint2.spec.ts`: typed scans against the real backend
+  (creatine, vitamin D3), photo scans with the committed example answers, every error
+  message, the 2 s minimum, swipes, Back, reduced motion, axe in both themes, and no
+  sideways scroll at 360×640, 390×844 and 430×932.
 
 ### 1a. The typed body (API)
 
@@ -233,7 +262,7 @@ model omits still appears from the registry.
 
 ```
 app/layout.tsx, app/page.tsx, app/globals.css   the frontend shell (§1)
-components/                    the checkpoint 1 screens (§1); lib/ui/strings.ts, their text
+components/                    the screens (§1); lib/ui/strings.ts, their text; lib/ui/grades.ts, the Grades view logic
 app/api/scan/route.ts, app/api/graded/route.ts, app/api/scan/claim/route.ts, app/api/waitlist/route.ts
 lib/analyze/graded.ts          what GET /api/graded lists
 lib/analyze/scan.ts            the orchestrator, ScanAnalysisV1

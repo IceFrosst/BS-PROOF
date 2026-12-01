@@ -1,0 +1,184 @@
+.card {
+  grid-area: 1 / 1;
+  min-height: 424px;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform-origin: bottom center;
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.card[data-dragging] {
+  transition: none;
+}
+
+/* Beyond the two peeking cards: kept in the grid (so the pile keeps its height), not painted. */
+.card[data-pos="back"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.group {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tile {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  border: 3px solid var(--thumb);
+  background: var(--thumb);
+  color: var(--onthumb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  font-weight: 800;
+}
+
+.tile[data-question] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.headline {
+  font-size: 16px;
+}
+
+.sub {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.facts dt {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* "No usable review" and "Not graded": no tile, a centred box (never a grade). */
+.unrated {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.unratedHeadline {
+  font-size: 20px;
+}
+
+.unratedSub {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.strip {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.strip svg {
+  flex: none;
+}
+
+.stripText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stripText p {
+  margin: 0;
+}
+
+.basis {
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}

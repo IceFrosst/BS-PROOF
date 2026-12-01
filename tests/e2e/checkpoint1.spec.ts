@@ -1,7 +1,8 @@
 /*
  * UI checkpoint 1 (docs/ui/UPDATES-01.md): the Scan and List screens, the header and the
  * menu, both themes, phone sizes. The camera is Chromium's fake device (playwright.config.ts).
- * Neither screen may call POST /api/scan in this checkpoint.
+ * Opening and using either screen sends nothing to POST /api/scan until the shutter or search
+ * starts the Grading flow (checkpoint 2, tests/e2e/checkpoint2.spec.ts).
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
@@ -37,15 +38,12 @@ async function toList(page: Page) {
 }
 
 test.describe("Scan", () => {
-  test("opens on Scan with the live camera; the shutter says Photo taken", async ({ page }) => {
+  test("opens on Scan with the live camera, sending nothing", async ({ page }) => {
     const calls = recordScanRequests(page);
     await page.goto("/");
     await expect(scanTab(page)).toHaveAttribute("aria-pressed", "true");
     await expect(hint(page)).toHaveText("Fit the back label in the frame");
     await expect(shutter(page)).toBeEnabled();
-    await shutter(page).click();
-    await expect(hint(page)).toHaveText("Photo taken");
-    await expect(hint(page)).toHaveText("Fit the back label in the frame", { timeout: 4000 });
     expect(calls).toEqual([]);
   });
 
@@ -122,8 +120,6 @@ test.describe("List", () => {
     await page.getByRole("button", { name: "Creatine monohydrate" }).click();
     await expect(hint(page)).toHaveText("Ready to search");
     await expect(search(page)).toBeEnabled();
-    await search(page).click();
-    await expect(hint(page)).toHaveText("Searching…");
 
     // Choices survive a trip to Scan and back.
     await scanTab(page).click();
