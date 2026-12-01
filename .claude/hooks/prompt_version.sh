@@ -31,6 +31,17 @@ for n in ast.parse(open('bsproof/claude_adapter.py').read()).body:
         print(ast.literal_eval(n.value)); break
 " 2>/dev/null)
 
+# prompts/label.md is the app's label read, versioned by LABEL_PROMPT_VERSION in
+# lib/analyze/vision.ts (CLAUDE.md invariant 3 table), not by the Python adapter.
+case "$FILE" in
+  *prompts/label.md)
+    if git diff HEAD -- lib/analyze/vision.ts 2>/dev/null | grep -qE "^[+-].*LABEL_PROMPT_VERSION = "; then
+      exit 0
+    fi
+    echo "invariant 3: you edited label.md but LABEL_PROMPT_VERSION (lib/analyze/vision.ts) did not change." >&2
+    exit 2 ;;
+esac
+
 # Either the release-wide PROMPT_VERSION or the agent's own entry in
 # AGENT_PROMPT_VERSION (founder 2026-10-25) counts as a bump.
 if git diff HEAD -- bsproof/claude_adapter.py 2>/dev/null | grep -qE "^[+-].*(PROMPT_VERSION|\"S[0-9][A-Z0-9]*\": \"v)"; then

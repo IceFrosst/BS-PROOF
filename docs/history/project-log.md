@@ -10,6 +10,32 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-02 — UI checkpoint 2, backend: one answer per ingredient (`docs/ui/UPDATES-02.md` §3)
+
+- Founder handoff committed (`docs/ui/UPDATES-02.md`, eight design files replacing the
+  four of checkpoint 1). Founder answers to the plan: an additive `ingredients[]`; per-active
+  vocabulary ids from the label read (`label-v1.4`) rather than alias matching in code; the
+  serving size and servings per container read too; cards show the review's printed effect
+  (`effect_as_printed`), not the benefit-positive log ratio; outcome names from
+  `vocab/v3/outcomes.json`; no flag to skip the model-written sections for now (revisit
+  after phone tests).
+- `ScanAnalysis.ingredients[]` (`IngredientResult`, `ingredientResults` in
+  `lib/analyze/scan.ts`): one entry per active, each with its own status (`graded_draft`
+  only under the `GET /api/graded` rule) and `evidence_v3`; the main active is
+  `primary: true` and agrees with the top-level fields. `evidence_v3.outcomes[].outcome_label`
+  added. No field removed or renamed, so `schema_version` stays `ScanAnalysisV1`. The
+  `form_graded` flag proposed in the plan was dropped: it always equalled
+  `status === "graded_draft"`.
+- `prompts/label.md` → `label-v1.4` (`LABEL_PROMPT_VERSION`): each active gets
+  `ingredient_vocab_id` / `form_vocab_id`; `serving_size_as_printed` and
+  `servings_per_container` added (`schemas/label.json`). The `prompt_version.sh` hook now
+  accepts a `LABEL_PROMPT_VERSION` bump for `label.md` (it only knew the Python constants).
+- Verified: unit tests (`tests/scan-ingredients.test.ts`: a label with graded, ungraded and
+  unsupported actives, a second graded ingredient, an unstated form, creatine HCl, invented
+  ids, a missing main active, duplicates, an unsupported main active, typed scans), new
+  example `photo-two-ingredients.json`, `api:check`. **Not verified:** `label-v1.4` on a real
+  photo (needs the model key; the founder's phone test is the first real read).
+
 ## 2026-12-01 — UI checkpoint 1: Scan and List (`docs/ui/UPDATES-01.md`)
 
 - Founder handoff committed as `docs/ui/` (brief, four design files, two logos). Founder

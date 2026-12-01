@@ -36,6 +36,16 @@
       "type": ["number", "null"],
       "minimum": 0
     },
+    "serving_size_as_printed": {
+      "description": "label-v1.4: the serving size exactly as printed ('1 scoop (5 g)', '2 capsules'). Null when not printed.",
+      "type": ["string", "null"],
+      "maxLength": 60
+    },
+    "servings_per_container": {
+      "description": "label-v1.4: servings per container as printed. Null when it is not printed as a number.",
+      "type": ["number", "null"],
+      "minimum": 0
+    },
     "is_multi_ingredient": {
       "description": "True when more than one active is dosed (a blend/MIPS/stack). Decisive: invariant 7 refuses trials whose ingredient arm co-administers another active, so a blend is a different question from the isolated ingredient.",
       "type": "boolean"
@@ -58,7 +68,15 @@
           "name": {"type": "string", "maxLength": 120},
           "compound_dose_mg": {"type": ["number", "null"], "minimum": 0},
           "dose_unit_as_printed": {"type": ["string", "null"], "maxLength": 60},
-          "form_text": {"type": ["string", "null"], "maxLength": 120}
+          "form_text": {"type": ["string", "null"], "maxLength": 120},
+          "ingredient_vocab_id": {
+            "description": "label-v1.4: this active's ingredient id from the allowed list, or null when it is not in the list or you are unsure.",
+            "type": ["string", "null"], "maxLength": 40
+          },
+          "form_vocab_id": {
+            "description": "label-v1.4: this active's form id from its ingredient's own form list, or null. Never guessed.",
+            "type": ["string", "null"], "maxLength": 60
+          }
         }
       }
     },

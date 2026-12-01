@@ -45,6 +45,12 @@ the number on the Supplement Facts line for that ingredient.
 - A proprietary blend that gives only a total mass, not this ingredient's own
   mass → null. You cannot see this ingredient's dose.
 
+`serving_size_as_printed` (label-v1.4) — the serving size exactly as printed
+("Serving size 1 scoop (5 g)" → `"1 scoop (5 g)"`, "2 capsules"). Null when not
+printed. `servings_per_container` — the number printed as servings per container
+("Servings per container: 60" → 60, "about 60" → 60). Null when not printed.
+Neither changes `servings_per_day`, which comes only from the directions.
+
 `is_multi_ingredient` — true when the panel doses more than one active. List
 them in `other_actives`. This is not cosmetic: evidence about an ingredient on
 its own does not transfer to a blend, and the caller must be able to say so.
@@ -77,6 +83,20 @@ the form or salt as printed ("as magnesium bisglycinate", "as ferrous sulfate")
 or null. An active inside a proprietary blend with no mass of its own has
 `compound_dose_mg: null`. Do not list excipients, flavours or "other
 ingredients".
+
+Each active also carries its own ids (label-v1.4), chosen exactly like the
+main active's: `ingredient_vocab_id` from the allowed list below, or null when
+the active is not in the list or you are unsure; `form_vocab_id` from that
+ingredient's own form list, the `*_unspecified` id when the panel names the
+ingredient with no form, or null when you cannot tell. Never pick an id because
+it is close: "Vitamin K2" is not `vitamin_d`. The main active's entry repeats the
+main ids. One entry has exactly these keys:
+
+{"name": "Vitamin D3 (as cholecalciferol)", "compound_dose_mg": 0.05,
+ "dose_unit_as_printed": "50 mcg", "form_text": "as cholecalciferol",
+ "ingredient_vocab_id": "vitamin_d", "form_vocab_id": "vitamin_d3_cholecalciferol"}
+
+(An example of the shape only. Copy what this panel prints.)
 
 `certifications` — third-party seals and testing statements AS PRINTED: "NSF
 Certified for Sport", "Informed Sport", "USP Verified", "cGMP", "Third-party
@@ -132,6 +152,8 @@ or numbers are `null`; lists are JSON arrays. Do not omit a key.
   "compound_dose_mg": null,
   "dose_unit_as_printed": null,
   "servings_per_day": null,
+  "serving_size_as_printed": null,
+  "servings_per_container": null,
   "is_multi_ingredient": false,
   "other_actives": [],
   "actives": [],

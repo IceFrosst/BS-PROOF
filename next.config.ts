@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       "./vocab/compatibility.json",
       "./vocab/grades_live.json",
       "./data/v3/grades/*.json",
+      "./vocab/v3/outcomes.json",
       "./prompts/label.md",
       "./prompts/company.md",
       "./prompts/compatibility.md",

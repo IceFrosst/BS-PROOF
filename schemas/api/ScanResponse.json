@@ -125,6 +125,13 @@
      "$ref": "#/definitions/EvidenceV3Section",
      "description": "Stage 2: evidence method v3 draft grades (lib/analyze/grade-v3.ts); absent when not graded."
     },
+    "ingredients": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/IngredientResult"
+     },
+     "description": "Every active on the label (or the one typed), each with its own status and grades. See IngredientResult."
+    },
     "evidence_prior": {
      "$ref": "#/definitions/EvidencePriorSection",
      "description": "Stage 2b: the model's orientation on the literature, unverified."
@@ -449,6 +456,20 @@
       "null"
      ]
     },
+    "serving_size_as_printed": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "label-v1.4: the serving size as printed (\"1 scoop (5 g)\"), or null."
+    },
+    "servings_per_container": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "label-v1.4: servings per container as printed, or null."
+    },
     "is_multi_ingredient": {
      "type": "boolean"
     },
@@ -577,6 +598,8 @@
     "compound_dose_mg",
     "dose_unit_as_printed",
     "servings_per_day",
+    "serving_size_as_printed",
+    "servings_per_container",
     "is_multi_ingredient",
     "other_actives",
     "actives",
@@ -618,13 +641,28 @@
       "string",
       "null"
      ]
+    },
+    "ingredient_vocab_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "label-v1.4: this active's vocabulary ids, or null (outside the vocabulary, or unsure). Checked again by the scan."
+    },
+    "form_vocab_id": {
+     "type": [
+      "string",
+      "null"
+     ]
     }
    },
    "required": [
     "name",
     "compound_dose_mg",
     "dose_unit_as_printed",
-    "form_text"
+    "form_text",
+    "ingredient_vocab_id",
+    "form_vocab_id"
    ],
    "additionalProperties": false
   },
@@ -825,6 +863,9 @@
        "outcome": {
         "type": "string"
        },
+       "outcome_label": {
+        "type": "string"
+       },
        "records": {
         "type": "array",
         "items": {
@@ -834,10 +875,12 @@
       },
       "required": [
        "outcome",
+       "outcome_label",
        "records"
       ],
       "additionalProperties": false
-     }
+     },
+     "description": "`outcome_label`: the signed plain name from vocab/v3/outcomes.json (\"Lean / fat-free mass\"); the id, humanised, when the vocabulary has none."
     }
    },
    "required": [
@@ -1281,6 +1324,137 @@
     "record_flags",
     "flags",
     "ruleset"
+   ],
+   "additionalProperties": false
+  },
+  "IngredientResult": {
+   "type": "object",
+   "properties": {
+    "ingredient": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Vocabulary ingredient id, or null when the active is outside the vocabulary."
+    },
+    "ingredient_label": {
+     "type": "string",
+     "description": "The catalog's label for a vocabulary ingredient; otherwise the name as printed."
+    },
+    "form": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Vocabulary form id of that ingredient, or null (not stated, unreadable, or unsupported ingredient)."
+    },
+    "form_label": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The catalog's label for `form`; otherwise the form as printed; null when neither exists."
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "graded_draft",
+      "not_graded",
+      "ingredient_not_supported"
+     ]
+    },
+    "evidence_v3": {
+     "$ref": "#/definitions/EvidenceV3Section",
+     "description": "This ingredient's own draft grades; present only when `status` is `graded_draft`."
+    },
+    "dose": {
+     "type": "object",
+     "properties": {
+      "compound_mg": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "unit_as_printed": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "elemental_mg": {
+       "anyOf": [
+        {
+         "$ref": "#/definitions/ElementalRange"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "compound_mg",
+      "unit_as_printed",
+      "elemental_mg"
+     ],
+     "additionalProperties": false,
+     "description": "Per serving: the compound as printed (or typed) and, for a vocabulary ingredient, the active (elemental) range."
+    },
+    "basis": {
+     "type": "string",
+     "enum": [
+      "label",
+      "user_input"
+     ]
+    },
+    "primary": {
+     "type": "boolean",
+     "description": "The main active: the one the top-level `product`, `evidence_v3` and `status` describe."
+    }
+   },
+   "required": [
+    "ingredient",
+    "ingredient_label",
+    "form",
+    "form_label",
+    "status",
+    "dose",
+    "basis",
+    "primary"
+   ],
+   "additionalProperties": false,
+   "description": "ONE ANSWER PER INGREDIENT (UI checkpoint 2, docs/ui/UPDATES-02.md §3, founder 2026-12-02). One entry per active on the label, in panel order (a typed scan has exactly one). Additive: the top-level fields keep describing the main active, which is the entry with `primary: true`.\n\n`status` is per ingredient: `graded_draft` only when the grades looked up for its form hold at least one record that counts as graded (a letter, or \"?\" with a partial rating: the GET /api/graded rule, `countsAsGraded`); a supported ingredient otherwise is `not_graded` and carries no `evidence_v3`; an ingredient outside the vocabulary is `ingredient_not_supported`. A form the label does not state is looked up as the ingredient's \"form not stated\" grades, exactly like the top-level `evidence_v3`."
+  },
+  "ElementalRange": {
+   "type": "object",
+   "properties": {
+    "low": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "high": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "basis": {
+     "type": "string",
+     "enum": [
+      "converted",
+      "bounded",
+      "compound_only",
+      "unstated"
+     ]
+    }
+   },
+   "required": [
+    "low",
+    "high",
+    "basis"
    ],
    "additionalProperties": false
   },

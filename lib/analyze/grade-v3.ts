@@ -96,10 +96,32 @@ export interface EvidenceV3Section {
   method: V3Export["method"];
   nodes: V3Export["nodes"];
   reviews: V3Export["reviews"];
-  outcomes: Array<{ outcome: string; records: V3Record[] }>;
+  /** `outcome_label`: the signed plain name from vocab/v3/outcomes.json ("Lean / fat-free mass"); the id, humanised, when the vocabulary has none. */
+  outcomes: Array<{ outcome: string; outcome_label: string; records: V3Record[] }>;
 }
 
 export const V3_DATA_DIR = path.join(process.cwd(), "data", "v3", "grades");
+const V3_OUTCOMES_FILE = path.join(process.cwd(), "vocab", "v3", "outcomes.json");
+
+let outcomeLabels: Record<string, string> | null = null;
+
+/** The outcome's plain name (vocab/v3/outcomes.json `items[id].value.label`), else the id humanised. */
+export function outcomeLabel(id: string): string {
+  if (!outcomeLabels) {
+    try {
+      const doc = JSON.parse(fs.readFileSync(V3_OUTCOMES_FILE, "utf8")) as { items?: Record<string, { value?: { label?: unknown } }> };
+      outcomeLabels = Object.fromEntries(
+        Object.entries(doc.items ?? {})
+          .filter(([, item]) => typeof item.value?.label === "string")
+          .map(([key, item]) => [key, item.value!.label as string]),
+      );
+    } catch {
+      outcomeLabels = {};
+    }
+  }
+  const words = id.replace(/_/g, " ").trim();
+  return outcomeLabels[id] ?? words.charAt(0).toUpperCase() + words.slice(1);
+}
 
 /** The export for an ingredient, or null (missing, unreadable, wrong schema). */
 export function loadV3Export(ingredient: string, dir: string = V3_DATA_DIR): V3Export | null {
@@ -134,6 +156,6 @@ export function gradeProductV3(ingredient: string, formId: string | null, dir: s
     reviews: doc.reviews,
     outcomes: Object.keys(entry.outcomes)
       .sort()
-      .map((outcome) => ({ outcome, records: entry.outcomes[outcome] })),
+      .map((outcome) => ({ outcome, outcome_label: outcomeLabel(outcome), records: entry.outcomes[outcome] })),
   };
 }

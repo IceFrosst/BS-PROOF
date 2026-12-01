@@ -30,6 +30,7 @@ import type { ChatJsonFn } from "@/lib/analyze/llm";
 import type { LabelRead } from "@/lib/analyze/vision";
 
 import {
+  active,
   compatFixture,
   companyFixture,
   fakeChatJson,
@@ -187,10 +188,27 @@ const CASES: Case[] = [
     },
   },
   {
+    // One graded and one ungraded ingredient on the same label: ingredients[] answers each.
+    name: "photo-two-ingredients", schema: "ScanResponse", http: 200,
+    run: async () => {
+      edge.chat = modelAnswers("Creatine");
+      edge.label = label({
+        is_multi_ingredient: true,
+        other_actives: ["Magnesium (as magnesium citrate)"],
+        actives: [
+          active("Creatine Monohydrate", 5000, "5 g", "monohydrate", "creatine", "creatine_monohydrate"),
+          active("Magnesium (as magnesium citrate)", 200, "200 mg", "as magnesium citrate", "magnesium", "magnesium_citrate"),
+        ],
+        evidence_spans: ["Creatine Monohydrate 5 g", "Magnesium (as magnesium citrate) 200 mg"],
+      });
+      return (await scanRoute()).POST(photo());
+    },
+  },
+  {
     name: "photo-ingredient-not-supported", schema: "ScanResponse", http: 200,
     run: async () => {
       edge.chat = modelAnswers("Shilajit");
-      edge.label = label({ ingredient_vocab_id: null, ingredient_label_text: "Shilajit", form_vocab_id: null, actives: [], evidence_spans: ["Shilajit 500 mg"] });
+      edge.label = label({ ingredient_vocab_id: null, ingredient_label_text: "Shilajit", form_vocab_id: null, compound_dose_mg: 500, dose_unit_as_printed: "500 mg", actives: [], evidence_spans: ["Shilajit 500 mg"] });
       return (await scanRoute()).POST(photo());
     },
   },

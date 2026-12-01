@@ -198,7 +198,7 @@ describe("model boundary helpers", () => {
       actives: ["Creatine Monohydrate"],
       certifications: null,
     });
-    expect(read.actives).toEqual([{ name: "Creatine Monohydrate", compound_dose_mg: null, dose_unit_as_printed: null, form_text: null }]);
+    expect(read.actives).toEqual([{ name: "Creatine Monohydrate", compound_dose_mg: null, dose_unit_as_printed: null, form_text: null, ingredient_vocab_id: null, form_vocab_id: null }]);
     expect(read.certifications).toEqual([]);
     expect(read.other_actives).toEqual([]);
   });
@@ -215,7 +215,7 @@ describe("analyzeScan end to end (fakes only)", () => {
     expect(ok.company?.profile.status).toBe("ok");
     expect(ok.company?.profile.basis).toBe("model_prior");
     expect(Object.keys(ok.basis_legend)).toEqual(expect.arrayContaining(["evidence_run", "model_prior", "registry", "curated_table", "label"]));
-    expect(ok.meta.prompt_versions.label).toBe("label-v1.1");
+    expect(ok.meta.prompt_versions.label).toBe("label-v1.4");
     expect(ok.literature_warnings?.status).toBe("ok");
     expect(ok.literature_warnings?.basis).toBe("model_prior");
     expect(ok.meta.prompt_versions.literature_warnings).toBe("literature-warnings-v1.1");

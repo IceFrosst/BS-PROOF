@@ -53,7 +53,7 @@
     "text": "fake-text"
    },
    "prompt_versions": {
-    "label": "label-v1.1",
+    "label": "label-v1.4",
     "evidence_prior": "evidence-prior-v1.1",
     "compatibility": "compat-v1.1",
     "company": "company-v1.2",
@@ -64,9 +64,11 @@
    "ingredient_vocab_id": null,
    "ingredient_label_text": "Shilajit",
    "form_vocab_id": null,
-   "compound_dose_mg": 5000,
-   "dose_unit_as_printed": "5 g",
+   "compound_dose_mg": 500,
+   "dose_unit_as_printed": "500 mg",
    "servings_per_day": 1,
+   "serving_size_as_printed": "1 scoop (5 g)",
+   "servings_per_container": 100,
    "is_multi_ingredient": false,
    "other_actives": [],
    "actives": [],
@@ -89,13 +91,29 @@
    ],
    "_meta": {
     "model": "fake-vision",
-    "prompt_version": "label-v1.1",
+    "prompt_version": "label-v1.4",
     "elapsed_s": 0,
     "backend": "fake",
     "input_tokens": null,
     "output_tokens": null
    }
   },
+  "ingredients": [
+   {
+    "ingredient": null,
+    "ingredient_label": "Shilajit",
+    "form": null,
+    "form_label": null,
+    "status": "ingredient_not_supported",
+    "dose": {
+     "compound_mg": 500,
+     "unit_as_printed": "500 mg",
+     "elemental_mg": null
+    },
+    "basis": "label",
+    "primary": true
+   }
+  ],
   "ingredient_label_text": "Shilajit",
   "supported_ingredients": [
    "ashwagandha",
@@ -142,7 +160,7 @@
       "note": "A few small RCTs, heterogeneous.",
       "confidence": "medium",
       "dose_in_range": false,
-      "dose_reading": "5 g/day is above the range the model recalls as effective (200 mg–400 mg); more is not evidence of more effect."
+      "dose_reading": "500 mg/day is above the range the model recalls as effective (200 mg–400 mg); more is not evidence of more effect."
      },
      {
       "outcome": "migraine frequency",
@@ -169,7 +187,7 @@
     "confidence": "medium",
     "caveats": []
    },
-   "scored_dose_mg": 5000,
+   "scored_dose_mg": 500,
    "prompt_version": "evidence-prior-v1.1",
    "model": "fake-text",
    "elapsed_s": 0,

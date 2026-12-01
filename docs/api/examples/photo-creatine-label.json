@@ -53,7 +53,7 @@
     "text": "fake-text"
    },
    "prompt_versions": {
-    "label": "label-v1.1",
+    "label": "label-v1.4",
     "evidence_prior": "evidence-prior-v1.1",
     "compatibility": "compat-v1.1",
     "company": "company-v1.2",
@@ -67,6 +67,8 @@
    "compound_dose_mg": 5000,
    "dose_unit_as_printed": "5 g",
    "servings_per_day": 1,
+   "serving_size_as_printed": "1 scoop (5 g)",
+   "servings_per_container": 100,
    "is_multi_ingredient": false,
    "other_actives": [],
    "actives": [
@@ -74,7 +76,9 @@
      "name": "Creatine Monohydrate",
      "compound_dose_mg": 5000,
      "dose_unit_as_printed": "5 g",
-     "form_text": "monohydrate"
+     "form_text": "monohydrate",
+     "ingredient_vocab_id": "creatine",
+     "form_vocab_id": "creatine_monohydrate"
     }
    ],
    "certifications": [
@@ -96,13 +100,2053 @@
    ],
    "_meta": {
     "model": "fake-vision",
-    "prompt_version": "label-v1.1",
+    "prompt_version": "label-v1.4",
     "elapsed_s": 0,
     "backend": "fake",
     "input_tokens": null,
     "output_tokens": null
    }
   },
+  "ingredients": [
+   {
+    "ingredient": "creatine",
+    "ingredient_label": "Creatine",
+    "form": "creatine_monohydrate",
+    "form_label": "Creatine monohydrate",
+    "status": "graded_draft",
+    "evidence_v3": {
+     "status": "graded_draft",
+     "ingredient": "creatine",
+     "form": "creatine_monohydrate",
+     "product_rule": "reference",
+     "method": {
+      "as_of": "2026-11-23",
+      "display": {
+       "incomplete": "question_mark_with_cautious_letter",
+       "mode": "draft_with_flags"
+      },
+      "flags": [
+       {
+        "code": "method_draft",
+        "level": "caution",
+        "text": "Evidence method v3 is a draft: it has not passed its held-out validation."
+       },
+       {
+        "code": "ai_assessed",
+        "level": "warning",
+        "text": "Papers are read by AI models and graded by code; no human has signed these grades."
+       },
+       {
+        "code": "rob_partial",
+        "level": "warning",
+        "text": "Risk of bias comes from the reviews' own judgements; our own trial-by-trial risk-of-bias reading is not yet accurate enough to use."
+       },
+       {
+        "code": "safety_not_built",
+        "level": "warning",
+        "text": "Safety (upper limits, interactions, who should avoid it) is not assessed in these grades."
+       },
+       {
+        "code": "dose_generic",
+        "level": "info",
+        "text": "Grades are for the ingredient and form, not for this product's dose: trial doses are not compared yet."
+       }
+      ],
+      "name": "evidence method v3",
+      "ruleset": "cfb7246d4d527205",
+      "run_file": "reports/v3/20261123_035741_creatine.json",
+      "run_id": "20261123_035741",
+      "status": "draft"
+     },
+     "nodes": {
+      "adult_cognition": {
+       "age": [
+        18,
+        54
+       ],
+       "health": "healthy",
+       "id": "adult_cognition",
+       "outcomes": [
+        "memory"
+       ]
+      },
+      "adult_no_rt": {
+       "age": [
+        18,
+        54
+       ],
+       "health": "healthy",
+       "id": "adult_no_rt",
+       "outcomes": [
+        "lean_body_mass",
+        "muscle_strength",
+        "muscle_power"
+       ],
+       "sex": "mixed",
+       "training": "no_resistance_training"
+      },
+      "adult_rt_female": {
+       "age": [
+        18,
+        54
+       ],
+       "health": "healthy",
+       "id": "adult_rt_female",
+       "outcomes": [
+        "lean_body_mass",
+        "muscle_strength",
+        "muscle_power"
+       ],
+       "sex": "female",
+       "training": "resistance_training"
+      },
+      "adult_rt_male": {
+       "age": [
+        18,
+        54
+       ],
+       "health": "healthy",
+       "id": "adult_rt_male",
+       "outcomes": [
+        "lean_body_mass",
+        "muscle_strength",
+        "muscle_power"
+       ],
+       "sex": "male",
+       "training": "resistance_training"
+      },
+      "older_cognition": {
+       "age": [
+        55,
+        null
+       ],
+       "health": "healthy",
+       "id": "older_cognition",
+       "outcomes": [
+        "memory"
+       ]
+      },
+      "older_rt": {
+       "age": [
+        55,
+        null
+       ],
+       "health": "healthy",
+       "id": "older_rt",
+       "outcomes": [
+        "lean_body_mass",
+        "muscle_strength",
+        "muscle_power"
+       ],
+       "sex": "mixed",
+       "training": "resistance_training"
+      }
+     },
+     "reviews": {
+      "doi:10.1002/jpen.2607": {
+       "search_date": "2022-11-30",
+       "text_tier": "abstract_only",
+       "title": "Creatine supplementation for optimization of physical function in the patient at risk of functional disability: A systematic review and meta-analysis."
+      },
+      "doi:10.1007/s40279-015-0337-4": {
+       "search_date": null,
+       "text_tier": "abstract_only",
+       "title": "Creatine Supplementation and Lower Limb Strength Performance: A Systematic Review and Meta-Analyses."
+      },
+      "doi:10.1016/j.nut.2022.111791": {
+       "search_date": "2022-05-31",
+       "text_tier": "abstract_only",
+       "title": "Influence of age, sex, and type of exercise on the efficacy of creatine supplementation on lean body mass: A systematic review and meta-analysis of randomized clinical trials."
+      },
+      "doi:10.1080/15502783.2024.2380058": {
+       "search_date": "2023-07-31",
+       "text_tier": "full_text",
+       "title": "Creatine supplementation protocols with or without training interventions on body composition: a GRADE-assessed systematic review and dose-response meta-analysis."
+      },
+      "doi:10.1080/15502783.2025.2586523": {
+       "search_date": "2025-03-31",
+       "text_tier": "full_text",
+       "title": "Creatine supplementation and resistance training: a comparison between novice and experienced lifters - a systematic review and dose-response meta-analysis."
+      },
+      "doi:10.1080/15502783.2026.2668435": {
+       "search_date": "2025-08-28",
+       "text_tier": "full_text",
+       "title": "Creatine monohydrate for lean mass, strength, and bone density in postmenopausal women: a systematic review and meta-analysis."
+      },
+      "doi:10.1080/15502783.2026.2718316": {
+       "search_date": "2025-04-21",
+       "text_tier": "full_text",
+       "title": "Resistance training combined with creatine supplementation: a three-level meta-analysis of multidimensional outcomes from strength enhancement to body composition remodeling."
+      },
+      "doi:10.1093/nutrit/nuac064": {
+       "search_date": "2021-09-30",
+       "text_tier": "full_text",
+       "title": "Effects of creatine supplementation on memory in healthy individuals: a systematic review and meta-analysis of randomized controlled trials."
+      },
+      "doi:10.1186/s11556-025-00392-9": {
+       "search_date": "2025-02-27",
+       "text_tier": "full_text",
+       "title": "The impact of creatine supplementation associated with resistance training on muscular strength and lean tissue mass in the aged: a systematic review and meta-analysis."
+      },
+      "doi:10.2147/oajsm.s123529": {
+       "search_date": null,
+       "text_tier": "full_text",
+       "title": "Effect of creatine supplementation during resistance training on lean tissue mass and muscular strength in older adults: a meta-analysis."
+      },
+      "doi:10.3389/fnut.2024.1424972": {
+       "search_date": "2024-06-05",
+       "text_tier": "full_text",
+       "title": "The effects of creatine supplementation on cognitive function in adults: a systematic review and meta-analysis."
+      },
+      "doi:10.3389/fnut.2026.1800546": {
+       "search_date": "2025-10-01",
+       "text_tier": "full_text",
+       "title": "Creatine supplementation in young men under resistance versus non-resistance training: a systematic review and meta-analysis of strength, performance, and lean mass."
+      },
+      "doi:10.3389/fnut.2026.1919884": {
+       "search_date": "2026-05-20",
+       "text_tier": "full_text",
+       "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis."
+      },
+      "doi:10.3390/nu13061912": {
+       "search_date": "2021-02-01",
+       "text_tier": "full_text",
+       "title": "Meta-Analysis Examining the Importance of Creatine Ingestion Strategies on Lean Tissue Mass and Strength in Older Adults."
+      },
+      "doi:10.3390/nu13113757": {
+       "search_date": "2021-05-31",
+       "text_tier": "full_text",
+       "title": "Efficacy of Creatine Supplementation Combined with Resistance Training on Muscle Strength and Muscle Mass in Older Females: A Systematic Review and Meta-Analysis."
+      },
+      "doi:10.3390/nu15092116": {
+       "search_date": "2023-02-28",
+       "text_tier": "full_text",
+       "title": "The Effects of Creatine Supplementation Combined with Resistance Training on Regional Measures of Muscle Hypertrophy: A Systematic Review with Meta-Analysis."
+      },
+      "doi:10.3390/nu18060909": {
+       "search_date": "2025-10-31",
+       "text_tier": "full_text",
+       "title": "Comparative Effects of Dietary Protein, Creatine, and Omega-3 Supplementation on Muscle Strength, Endurance, and Recovery in Trained Athletes: A Systematic Review and Network Meta-Analysis."
+      },
+      "doi:10.7717/peerj.20380": {
+       "search_date": null,
+       "text_tier": "full_text",
+       "title": "Effects of creatine supplementation on muscle strength gains-a meta-analysis and systematic review."
+      }
+     },
+     "outcomes": [
+      {
+       "outcome": "lean_body_mass",
+       "outcome_label": "Lean / fat-free mass",
+       "records": [
+        {
+         "category": "trivial",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -2,
+            "total N 65 < 100"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -1.75,
+          0.68
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.05,
+            0.69
+           ],
+           "effect_type": "MD",
+           "estimate": 0.37,
+           "review": "doi:10.1080/15502783.2026.2668435"
+          },
+          {
+           "ci": [
+            0.18,
+            0.41
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.3,
+           "review": "doi:10.1080/15502783.2026.2718316"
+          },
+          {
+           "ci": [
+            -0.09,
+            0.78
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.3389/fnut.2026.1919884"
+          },
+          {
+           "ci": [
+            1.07,
+            1.7
+           ],
+           "effect_type": "MD",
+           "estimate": 1.39,
+           "review": "doi:10.1080/15502783.2025.2586523"
+          },
+          {
+           "ci": [
+            0.02,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.27,
+           "review": "doi:10.1186/s11556-025-00392-9"
+          },
+          {
+           "ci": [
+            -0.26,
+            0.75
+           ],
+           "effect_type": "MD",
+           "estimate": 0.24,
+           "review": "doi:10.1080/15502783.2024.2380058"
+          },
+          {
+           "ci": [
+            0.77,
+            1.38
+           ],
+           "effect_type": "MD",
+           "estimate": 1.08,
+           "review": "doi:10.1002/jpen.2607"
+          },
+          {
+           "ci": [
+            -0.02,
+            0.25
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.11,
+           "review": "doi:10.3390/nu15092116"
+          },
+          {
+           "ci": [
+            0.26,
+            1.11
+           ],
+           "effect_type": "MD",
+           "estimate": 0.68,
+           "review": "doi:10.1016/j.nut.2022.111791"
+          },
+          {
+           "ci": [
+            -0.1,
+            0.59
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.24,
+           "review": "doi:10.3390/nu13113757"
+          },
+          {
+           "ci": [
+            0.93,
+            1.72
+           ],
+           "effect_type": "MD",
+           "estimate": 1.32,
+           "review": "doi:10.3390/nu13061912"
+          },
+          {
+           "ci": [
+            0.97,
+            1.76
+           ],
+           "effect_type": "MD",
+           "estimate": 1.37,
+           "review": "doi:10.2147/oajsm.s123529"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           -1.75,
+           0.68
+          ],
+          "estimate": -0.54,
+          "outcome_text": "Lean body mass (LBM)",
+          "quote": "non-RT studies (four studies, N = 65; MD = −0.54 kg, 95% CI −1.75 to 0.68; p = 0.39; I2 = 0%)",
+          "type": "MD",
+          "unit": "kg"
+         },
+         "estimate": -0.54,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "subgroup_index",
+           "level": "info",
+           "text": "The estimate is a subgroup of the source review, not its main result."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "4 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2026.1800546",
+         "k": 4,
+         "label": null,
+         "letter": "D",
+         "n": 65,
+         "node": "adult_no_rt",
+         "record_flags": [
+          "incomplete: 1 domain(s) not assessed; not publishable"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 1,
+          "half": 0.5,
+          "harm": 1,
+          "kind": "natural",
+          "source": "mids.json lean_body_mass",
+          "unit": "kg"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "large",
+         "cautious_letter": null,
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "adopted the review's GRADE (high)"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          1.07,
+          1.7
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.08,
+            0.56
+           ],
+           "effect_type": "MD",
+           "estimate": 0.32,
+           "review": "doi:10.1080/15502783.2026.2668435"
+          },
+          {
+           "ci": [
+            0.18,
+            0.41
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.3,
+           "review": "doi:10.1080/15502783.2026.2718316"
+          },
+          {
+           "ci": [
+            -0.09,
+            0.78
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.3389/fnut.2026.1919884"
+          },
+          {
+           "ci": [
+            1.77,
+            5.02
+           ],
+           "effect_type": "MD",
+           "estimate": 3.39,
+           "review": "doi:10.3389/fnut.2026.1800546"
+          },
+          {
+           "ci": [
+            0.02,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.27,
+           "review": "doi:10.1186/s11556-025-00392-9"
+          },
+          {
+           "ci": [
+            0.64,
+            1.35
+           ],
+           "effect_type": "MD",
+           "estimate": 0.99,
+           "review": "doi:10.1080/15502783.2024.2380058"
+          },
+          {
+           "ci": [
+            0.77,
+            1.38
+           ],
+           "effect_type": "MD",
+           "estimate": 1.08,
+           "review": "doi:10.1002/jpen.2607"
+          },
+          {
+           "ci": [
+            -0.02,
+            0.25
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.11,
+           "review": "doi:10.3390/nu15092116"
+          },
+          {
+           "ci": [
+            0.26,
+            1.11
+           ],
+           "effect_type": "MD",
+           "estimate": 0.68,
+           "review": "doi:10.1016/j.nut.2022.111791"
+          },
+          {
+           "ci": [
+            -0.1,
+            0.59
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.24,
+           "review": "doi:10.3390/nu13113757"
+          },
+          {
+           "ci": [
+            0.93,
+            1.72
+           ],
+           "effect_type": "MD",
+           "estimate": 1.32,
+           "review": "doi:10.3390/nu13061912"
+          },
+          {
+           "ci": [
+            0.97,
+            1.76
+           ],
+           "effect_type": "MD",
+           "estimate": 1.37,
+           "review": "doi:10.2147/oajsm.s123529"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           1.07,
+           1.7
+          ],
+          "estimate": 1.39,
+          "outcome_text": "Fat-free mass (FFM)",
+          "quote": "Overall effect54 1.39 (1.07,1.70) <0.001 0.376 47",
+          "type": "MD",
+          "unit": "kg"
+         },
+         "estimate": 1.39,
+         "flags": [
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1080/15502783.2025.2586523",
+         "k": 44,
+         "label": null,
+         "letter": "A",
+         "n": null,
+         "node": "adult_rt_female",
+         "record_flags": [
+          "population: the review does not state sex, health, age; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 1,
+          "half": 0.5,
+          "harm": 1,
+          "kind": "natural",
+          "source": "mids.json lean_body_mass",
+          "unit": "kg"
+         },
+         "status": "complete"
+        },
+        {
+         "category": "large",
+         "cautious_letter": "C",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -1,
+            "total N 228 < 400"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          1.77,
+          5.02
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.08,
+            0.56
+           ],
+           "effect_type": "MD",
+           "estimate": 0.32,
+           "review": "doi:10.1080/15502783.2026.2668435"
+          },
+          {
+           "ci": [
+            0.18,
+            0.41
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.3,
+           "review": "doi:10.1080/15502783.2026.2718316"
+          },
+          {
+           "ci": [
+            -0.09,
+            0.78
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.3389/fnut.2026.1919884"
+          },
+          {
+           "ci": [
+            1.07,
+            1.7
+           ],
+           "effect_type": "MD",
+           "estimate": 1.39,
+           "review": "doi:10.1080/15502783.2025.2586523"
+          },
+          {
+           "ci": [
+            0.02,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.27,
+           "review": "doi:10.1186/s11556-025-00392-9"
+          },
+          {
+           "ci": [
+            0.8,
+            1.6
+           ],
+           "effect_type": "MD",
+           "estimate": 1.2,
+           "review": "doi:10.1080/15502783.2024.2380058"
+          },
+          {
+           "ci": [
+            0.77,
+            1.38
+           ],
+           "effect_type": "MD",
+           "estimate": 1.08,
+           "review": "doi:10.1002/jpen.2607"
+          },
+          {
+           "ci": [
+            -0.02,
+            0.25
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.11,
+           "review": "doi:10.3390/nu15092116"
+          },
+          {
+           "ci": [
+            0.26,
+            1.11
+           ],
+           "effect_type": "MD",
+           "estimate": 0.68,
+           "review": "doi:10.1016/j.nut.2022.111791"
+          },
+          {
+           "ci": [
+            -0.1,
+            0.59
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.24,
+           "review": "doi:10.3390/nu13113757"
+          },
+          {
+           "ci": [
+            0.93,
+            1.72
+           ],
+           "effect_type": "MD",
+           "estimate": 1.32,
+           "review": "doi:10.3390/nu13061912"
+          },
+          {
+           "ci": [
+            0.97,
+            1.76
+           ],
+           "effect_type": "MD",
+           "estimate": 1.37,
+           "review": "doi:10.2147/oajsm.s123529"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           1.77,
+           5.02
+          ],
+          "estimate": 3.39,
+          "outcome_text": "Fat-free mass (FFM)",
+          "quote": "FFM in RT studies (12 studies, N = 228; MD = 3.39 kg, 95% CI 1.77 to 5.02; p < 0.001; I2 = 0%)",
+          "type": "MD",
+          "unit": "kg"
+         },
+         "estimate": 3.39,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available). Counting every missing part against it, the grade would be at most C."
+          },
+          {
+           "code": "subgroup_index",
+           "level": "info",
+           "text": "The estimate is a subgroup of the source review, not its main result."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "7 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          },
+          {
+           "code": "watch.creatine_rt_lean_mass_subgroup",
+           "level": "warning",
+           "text": "This review's resistance-training subgroup (+3.39 kg) is about three times what other reviews report for trained adults (about 1.1-1.4 kg). The number is the review's own; it is not yet explained."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2026.1800546",
+         "k": 12,
+         "label": null,
+         "letter": "A",
+         "n": 228,
+         "node": "adult_rt_male",
+         "record_flags": [
+          "incomplete: 1 domain(s) not assessed; not publishable"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 1,
+          "half": 0.5,
+          "harm": 1,
+          "kind": "natural",
+          "source": "mids.json lean_body_mass",
+          "unit": "kg"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "uncertain",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -1,
+            "CI crosses a magnitude boundary (0.5 M or M)"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.09,
+          0.78
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.08,
+            0.56
+           ],
+           "effect_type": "MD",
+           "estimate": 0.32,
+           "review": "doi:10.1080/15502783.2026.2668435"
+          },
+          {
+           "ci": [
+            0.18,
+            0.41
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.3,
+           "review": "doi:10.1080/15502783.2026.2718316"
+          },
+          {
+           "ci": [
+            1.77,
+            5.02
+           ],
+           "effect_type": "MD",
+           "estimate": 3.39,
+           "review": "doi:10.3389/fnut.2026.1800546"
+          },
+          {
+           "ci": [
+            1.07,
+            1.7
+           ],
+           "effect_type": "MD",
+           "estimate": 1.39,
+           "review": "doi:10.1080/15502783.2025.2586523"
+          },
+          {
+           "ci": [
+            0.02,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.27,
+           "review": "doi:10.1186/s11556-025-00392-9"
+          },
+          {
+           "ci": [
+            0.64,
+            1.35
+           ],
+           "effect_type": "MD",
+           "estimate": 0.99,
+           "review": "doi:10.1080/15502783.2024.2380058"
+          },
+          {
+           "ci": [
+            0.77,
+            1.38
+           ],
+           "effect_type": "MD",
+           "estimate": 1.08,
+           "review": "doi:10.1002/jpen.2607"
+          },
+          {
+           "ci": [
+            -0.02,
+            0.25
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.11,
+           "review": "doi:10.3390/nu15092116"
+          },
+          {
+           "ci": [
+            0.26,
+            1.11
+           ],
+           "effect_type": "MD",
+           "estimate": 0.68,
+           "review": "doi:10.1016/j.nut.2022.111791"
+          },
+          {
+           "ci": [
+            -0.1,
+            0.59
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.24,
+           "review": "doi:10.3390/nu13113757"
+          },
+          {
+           "ci": [
+            0.93,
+            1.72
+           ],
+           "effect_type": "MD",
+           "estimate": 1.32,
+           "review": "doi:10.3390/nu13061912"
+          },
+          {
+           "ci": [
+            0.97,
+            1.76
+           ],
+           "effect_type": "MD",
+           "estimate": 1.37,
+           "review": "doi:10.2147/oajsm.s123529"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           -0.09,
+           0.78
+          ],
+          "estimate": 0.35,
+          "outcome_text": "muscle mass",
+          "quote": "g = 0.35, 95% CI −0.09 to 0.78",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.35,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2026.1919884",
+         "k": 6,
+         "label": null,
+         "letter": "?",
+         "n": null,
+         "node": "older_rt",
+         "record_flags": [
+          "incomplete: 1 domain(s) not assessed; not publishable",
+          "a trial has several comparisons in the table; total N not summed",
+          "I^2 3% computed from the review's per-trial table"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "incomplete"
+        }
+       ]
+      },
+      {
+       "outcome": "memory",
+       "outcome_label": "Memory",
+       "records": [
+        {
+         "category": "small",
+         "cautious_letter": null,
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "risk of bias",
+            -1,
+            "64% of the weight (the heaviest trials' RoB known; the rest cannot change the answer, certainty.rob.weight_bound) at high risk"
+           ],
+           [
+            "imprecision",
+            -1,
+            "CI crosses a magnitude boundary (0.5 M or M)"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [],
+          "notes": [
+           [
+            "risk of bias",
+            "64% of the weight (the heaviest trials' RoB known; the rest cannot change the answer, certainty.rob.weight_bound) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          0.18,
+          0.44
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.04,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.29,
+           "review": "doi:10.1093/nutrit/nuac064"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.18,
+           0.44
+          ],
+          "estimate": 0.31,
+          "outcome_text": "Memory function",
+          "quote": "Twenty-four studies, encompassing a total of 1,000 participants, assessed the potential effects of creatine supplementation on memory function. The combined analysis shows an overall SMD of 0.31 (95% CI: 0.18–0.44), with a heterogeneity (I2) of 21% and a Z-value for the overall effect test of 4.72 (p < 0.00001).",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.31,
+         "flags": [],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2024.1424972",
+         "k": 12,
+         "label": null,
+         "letter": "D",
+         "n": 1000,
+         "node": "adult_cognition",
+         "record_flags": [
+          "k 12 counted from the review's per-trial table"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "complete"
+        },
+        {
+         "category": "small",
+         "cautious_letter": null,
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "risk of bias",
+            -1,
+            "64% of the weight (the heaviest trials' RoB known; the rest cannot change the answer, certainty.rob.weight_bound) at high risk"
+           ],
+           [
+            "imprecision",
+            -1,
+            "CI crosses a magnitude boundary (0.5 M or M)"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [],
+          "notes": [
+           [
+            "risk of bias",
+            "64% of the weight (the heaviest trials' RoB known; the rest cannot change the answer, certainty.rob.weight_bound) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          0.18,
+          0.44
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.04,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.29,
+           "review": "doi:10.1093/nutrit/nuac064"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.18,
+           0.44
+          ],
+          "estimate": 0.31,
+          "outcome_text": "Memory function",
+          "quote": "Twenty-four studies, encompassing a total of 1,000 participants, assessed the potential effects of creatine supplementation on memory function. The combined analysis shows an overall SMD of 0.31 (95% CI: 0.18–0.44), with a heterogeneity (I2) of 21% and a Z-value for the overall effect test of 4.72 (p < 0.00001).",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.31,
+         "flags": [],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2024.1424972",
+         "k": 12,
+         "label": null,
+         "letter": "D",
+         "n": 1000,
+         "node": "older_cognition",
+         "record_flags": [
+          "k 12 counted from the review's per-trial table"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "complete"
+        }
+       ]
+      },
+      {
+       "outcome": "muscle_power",
+       "outcome_label": "Muscle power",
+       "records": [
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "not_gradable",
+         "letter": "?",
+         "n": null,
+         "node": "adult_no_rt",
+         "record_flags": [
+          "4 review(s) report this outcome; none gradable (reasons in 'refused')"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        },
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "not_gradable",
+         "letter": "?",
+         "n": null,
+         "node": "adult_rt_female",
+         "record_flags": [
+          "4 review(s) report this outcome; none gradable (reasons in 'refused')"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        },
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "not_gradable",
+         "letter": "?",
+         "n": null,
+         "node": "adult_rt_male",
+         "record_flags": [
+          "4 review(s) report this outcome; none gradable (reasons in 'refused')"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        },
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "not_gradable",
+         "letter": "?",
+         "n": null,
+         "node": "older_rt",
+         "record_flags": [
+          "4 review(s) report this outcome; none gradable (reasons in 'refused')"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        }
+       ]
+      },
+      {
+       "outcome": "muscle_strength",
+       "outcome_label": "Muscle strength",
+       "records": [
+        {
+         "category": "small",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -1,
+            "CI crosses a magnitude boundary (0.5 M or M)"
+           ],
+           [
+            "publication / funding bias",
+            -1,
+            "Egger p = 0.08"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "risk of bias",
+            "the index review's own GRADE: risk of bias not serious (no per-trial RoB printed in text or figures)"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          0.29,
+          0.63
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.04,
+            0.63
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.33,
+           "review": "doi:10.7717/peerj.20380"
+          },
+          {
+           "ci": [
+            0.47,
+            0.85
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.66,
+           "review": "doi:10.1080/15502783.2026.2718316"
+          },
+          {
+           "ci": [
+            0.18,
+            0.45
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.31,
+           "review": "doi:10.3389/fnut.2026.1919884"
+          },
+          {
+           "ci": [
+            -0.03,
+            0.54
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.25,
+           "review": "doi:10.1186/s11556-025-00392-9"
+          },
+          {
+           "ci": [
+            0.06,
+            0.44
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.25,
+           "review": "doi:10.1002/jpen.2607"
+          },
+          {
+           "ci": [
+            0.02,
+            0.69
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.3390/nu13113757"
+          },
+          {
+           "ci": [
+            0.09,
+            0.47
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.28,
+           "review": "doi:10.3390/nu13061912"
+          },
+          {
+           "ci": [
+            0.15,
+            0.381
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.266,
+           "review": "doi:10.1007/s40279-015-0337-4"
+          },
+          {
+           "ci": [
+            0.16,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.2147/oajsm.s123529"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.29,
+           0.63
+          ],
+          "estimate": 0.46,
+          "outcome_text": "Muscle strength",
+          "quote": "The highest treatment effect (SMD = 0.46, 95% CI: 0.29 to 0.63, p < 0.001) was found for creatine supplementation.",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.46,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "watch.creatine_strength_network_meta_analysis",
+           "level": "warning",
+           "text": "The source review is a network meta-analysis: its creatine-versus-control estimate combines direct and indirect comparisons, which v3 does not yet assess."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3390/nu18060909",
+         "k": 11,
+         "label": null,
+         "letter": "D",
+         "n": null,
+         "node": "adult_no_rt",
+         "record_flags": [
+          "incomplete: 1 domain(s) not assessed; not publishable"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "small",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -1,
+            "CI crosses a magnitude boundary (0.5 M or M)"
+           ],
+           [
+            "publication / funding bias",
+            -1,
+            "Egger p = 0.08"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "risk of bias",
+            "the index review's own GRADE: risk of bias not serious (no per-trial RoB printed in text or figures)"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          0.29,
+          0.63
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.04,
+            1.06
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.51,
+           "review": "doi:10.7717/peerj.20380"
+          },
+          {
+           "ci": [
+            0.47,
+            0.85
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.66,
+           "review": "doi:10.1080/15502783.2026.2718316"
+          },
+          {
+           "ci": [
+            0.18,
+            0.45
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.31,
+           "review": "doi:10.3389/fnut.2026.1919884"
+          },
+          {
+           "ci": [
+            -0.03,
+            0.54
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.25,
+           "review": "doi:10.1186/s11556-025-00392-9"
+          },
+          {
+           "ci": [
+            0.06,
+            0.44
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.25,
+           "review": "doi:10.1002/jpen.2607"
+          },
+          {
+           "ci": [
+            0.02,
+            0.69
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.3390/nu13113757"
+          },
+          {
+           "ci": [
+            0.09,
+            0.47
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.28,
+           "review": "doi:10.3390/nu13061912"
+          },
+          {
+           "ci": [
+            0.15,
+            0.381
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.266,
+           "review": "doi:10.1007/s40279-015-0337-4"
+          },
+          {
+           "ci": [
+            0.16,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.2147/oajsm.s123529"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.29,
+           0.63
+          ],
+          "estimate": 0.46,
+          "outcome_text": "Muscle strength",
+          "quote": "The highest treatment effect (SMD = 0.46, 95% CI: 0.29 to 0.63, p < 0.001) was found for creatine supplementation.",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.46,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "watch.creatine_strength_network_meta_analysis",
+           "level": "warning",
+           "text": "The source review is a network meta-analysis: its creatine-versus-control estimate combines direct and indirect comparisons, which v3 does not yet assess."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3390/nu18060909",
+         "k": 11,
+         "label": null,
+         "letter": "D",
+         "n": null,
+         "node": "adult_rt_female",
+         "record_flags": [
+          "incomplete: 1 domain(s) not assessed; not publishable"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "small",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -1,
+            "CI crosses a magnitude boundary (0.5 M or M)"
+           ],
+           [
+            "publication / funding bias",
+            -1,
+            "Egger p = 0.08"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "risk of bias",
+            "the index review's own GRADE: risk of bias not serious (no per-trial RoB printed in text or figures)"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          0.29,
+          0.63
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.04,
+            1.06
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.51,
+           "review": "doi:10.7717/peerj.20380"
+          },
+          {
+           "ci": [
+            0.47,
+            0.85
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.66,
+           "review": "doi:10.1080/15502783.2026.2718316"
+          },
+          {
+           "ci": [
+            0.18,
+            0.45
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.31,
+           "review": "doi:10.3389/fnut.2026.1919884"
+          },
+          {
+           "ci": [
+            -0.03,
+            0.54
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.25,
+           "review": "doi:10.1186/s11556-025-00392-9"
+          },
+          {
+           "ci": [
+            0.06,
+            0.44
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.25,
+           "review": "doi:10.1002/jpen.2607"
+          },
+          {
+           "ci": [
+            0.02,
+            0.69
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.3390/nu13113757"
+          },
+          {
+           "ci": [
+            0.09,
+            0.47
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.28,
+           "review": "doi:10.3390/nu13061912"
+          },
+          {
+           "ci": [
+            0.15,
+            0.381
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.266,
+           "review": "doi:10.1007/s40279-015-0337-4"
+          },
+          {
+           "ci": [
+            0.16,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.2147/oajsm.s123529"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.29,
+           0.63
+          ],
+          "estimate": 0.46,
+          "outcome_text": "Muscle strength",
+          "quote": "The highest treatment effect (SMD = 0.46, 95% CI: 0.29 to 0.63, p < 0.001) was found for creatine supplementation.",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.46,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "watch.creatine_strength_network_meta_analysis",
+           "level": "warning",
+           "text": "The source review is a network meta-analysis: its creatine-versus-control estimate combines direct and indirect comparisons, which v3 does not yet assess."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3390/nu18060909",
+         "k": 11,
+         "label": null,
+         "letter": "D",
+         "n": null,
+         "node": "adult_rt_male",
+         "record_flags": [
+          "incomplete: 1 domain(s) not assessed; not publishable"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "small",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "risk of bias",
+            -1,
+            "55% of the trials (by count; no per-trial weights printed) at high risk"
+           ],
+           [
+            "imprecision",
+            -1,
+            "CI crosses a magnitude boundary (0.5 M or M)"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [
+           [
+            "inconsistency",
+            "I^2 / per-trial directions not reported"
+           ],
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "risk of bias",
+            "55% of the trials (by count; no per-trial weights printed) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          0.18,
+          0.45
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.04,
+            1.06
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.51,
+           "review": "doi:10.7717/peerj.20380"
+          },
+          {
+           "ci": [
+            0.47,
+            0.85
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.66,
+           "review": "doi:10.1080/15502783.2026.2718316"
+          },
+          {
+           "ci": [
+            0.29,
+            0.63
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.46,
+           "review": "doi:10.3390/nu18060909"
+          },
+          {
+           "ci": [
+            -0.03,
+            0.54
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.25,
+           "review": "doi:10.1186/s11556-025-00392-9"
+          },
+          {
+           "ci": [
+            0.06,
+            0.44
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.25,
+           "review": "doi:10.1002/jpen.2607"
+          },
+          {
+           "ci": [
+            0.02,
+            0.69
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.3390/nu13113757"
+          },
+          {
+           "ci": [
+            0.09,
+            0.47
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.28,
+           "review": "doi:10.3390/nu13061912"
+          },
+          {
+           "ci": [
+            0.15,
+            0.381
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.266,
+           "review": "doi:10.1007/s40279-015-0337-4"
+          },
+          {
+           "ci": [
+            0.16,
+            0.53
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.35,
+           "review": "doi:10.2147/oajsm.s123529"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.18,
+           0.45
+          ],
+          "estimate": 0.31,
+          "outcome_text": "muscle strength",
+          "quote": "g = 0.31, 95% CI 0.18 to 0.45",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.31,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "creatine_monohydrate",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2026.1919884",
+         "k": 11,
+         "label": null,
+         "letter": "D",
+         "n": null,
+         "node": "older_rt",
+         "record_flags": [
+          "incomplete: 2 domain(s) not assessed; not publishable"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "incomplete"
+        }
+       ]
+      }
+     ]
+    },
+    "dose": {
+     "compound_mg": 5000,
+     "unit_as_printed": "5 g",
+     "elemental_mg": {
+      "low": 4396.062,
+      "high": 4396.062,
+      "basis": "converted"
+     }
+    },
+    "basis": "label",
+    "primary": true
+   }
+  ],
   "product": {
    "ingredient": "creatine",
    "form": "creatine_monohydrate",
@@ -341,6 +2385,7 @@
    "outcomes": [
     {
      "outcome": "lean_body_mass",
+     "outcome_label": "Lean / fat-free mass",
      "records": [
       {
        "category": "trivial",
@@ -1119,6 +3164,7 @@
     },
     {
      "outcome": "memory",
+     "outcome_label": "Memory",
      "records": [
       {
        "category": "small",
@@ -1300,6 +3346,7 @@
     },
     {
      "outcome": "muscle_power",
+     "outcome_label": "Muscle power",
      "records": [
       {
        "category": null,
@@ -1421,6 +3468,7 @@
     },
     {
      "outcome": "muscle_strength",
+     "outcome_label": "Muscle strength",
      "records": [
       {
        "category": "small",

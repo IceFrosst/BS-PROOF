@@ -72,6 +72,26 @@
    },
    "servings_per_day": 1
   },
+  "ingredients": [
+   {
+    "ingredient": "magnesium",
+    "ingredient_label": "Magnesium",
+    "form": "magnesium_citrate",
+    "form_label": "Magnesium citrate",
+    "status": "not_graded",
+    "dose": {
+     "compound_mg": 200,
+     "unit_as_printed": null,
+     "elemental_mg": {
+      "low": 23.78,
+      "high": 32.327,
+      "basis": "bounded"
+     }
+    },
+    "basis": "user_input",
+    "primary": true
+   }
+  ],
   "product": {
    "ingredient": "magnesium",
    "form": "magnesium_citrate",

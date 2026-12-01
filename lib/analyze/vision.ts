@@ -42,7 +42,11 @@ const ROOT = process.cwd();
  * whole read failed "must NOT have more than 12 items" because the prompt never
  * mentioned the cap. Wording only: the schema, the fail-closed validation and
  * every field's meaning are unchanged. */
-export const LABEL_PROMPT_VERSION = "label-v1.3";
+/* label-v1.4 (2026-12-02, UI checkpoint 2, docs/ui/UPDATES-02.md §3-4): each active also
+ * names its own vocabulary ids (`ingredient_vocab_id`, `form_vocab_id`, null when unsure), so
+ * the scan can answer per ingredient; and the panel's serving size and servings per container
+ * are read as printed. Additive: every v1.3 field keeps its meaning. */
+export const LABEL_PROMPT_VERSION = "label-v1.4";
 
 /** One read's wall clock. The route's maxDuration is 60s; leave headroom. */
 const TIMEOUT_MS = 50_000;
@@ -56,6 +60,9 @@ export interface LabelActive {
   compound_dose_mg: number | null;
   dose_unit_as_printed: string | null;
   form_text: string | null;
+  /** label-v1.4: this active's vocabulary ids, or null (outside the vocabulary, or unsure). Checked again by the scan. */
+  ingredient_vocab_id: string | null;
+  form_vocab_id: string | null;
 }
 
 export interface LabelRead {
@@ -65,6 +72,10 @@ export interface LabelRead {
   compound_dose_mg: number | null;
   dose_unit_as_printed: string | null;
   servings_per_day: number | null;
+  /** label-v1.4: the serving size as printed ("1 scoop (5 g)"), or null. */
+  serving_size_as_printed: string | null;
+  /** label-v1.4: servings per container as printed, or null. */
+  servings_per_container: number | null;
   is_multi_ingredient: boolean;
   other_actives: string[];
   /** Every dosed active as printed (label-v1.1). Feeds the compatibility check. */
@@ -109,6 +120,8 @@ const OPTIONAL_DEFAULTS: Record<string, unknown> = {
   ingredient_label_text: null,
   dose_unit_as_printed: null,
   servings_per_day: null,
+  serving_size_as_printed: null,
+  servings_per_container: null,
   other_actives: [],
   actives: [],
   certifications: [],
@@ -132,7 +145,7 @@ export function validateLabel(obj: Record<string, unknown>): LabelRead {
     obj.actives = obj.actives
       .map((a) => {
         if (typeof a === "string") {
-          return { name: a, compound_dose_mg: null, dose_unit_as_printed: null, form_text: null };
+          return { name: a, compound_dose_mg: null, dose_unit_as_printed: null, form_text: null, ingredient_vocab_id: null, form_vocab_id: null };
         }
         if (a && typeof a === "object") {
           const row = a as Record<string, unknown>;
@@ -141,6 +154,8 @@ export function validateLabel(obj: Record<string, unknown>): LabelRead {
             compound_dose_mg: typeof row.compound_dose_mg === "number" ? row.compound_dose_mg : null,
             dose_unit_as_printed: row.dose_unit_as_printed == null ? null : String(row.dose_unit_as_printed).slice(0, 60),
             form_text: row.form_text == null ? null : String(row.form_text).slice(0, 120),
+            ingredient_vocab_id: typeof row.ingredient_vocab_id === "string" && row.ingredient_vocab_id ? row.ingredient_vocab_id.slice(0, 40) : null,
+            form_vocab_id: typeof row.form_vocab_id === "string" && row.form_vocab_id ? row.form_vocab_id.slice(0, 60) : null,
           };
         }
         return null;

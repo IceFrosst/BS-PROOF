@@ -96,6 +96,7 @@ POST /api/scan  (multipart: one image ≤ 12 MB)  or  (JSON: {source:"manual", i
   ├─ 1  identity + dose      vocab.resolveIngredientForm, elementalDoseRangeMg
   │                          daily dose = per serving × servings/day when stated, else per serving + caveat
   ├─ 2  evidence grade       lib/analyze/grade-v3.ts lookup → "graded_draft" | "not_graded" (§4)
+  │                          + per ingredient: ingredients[], one answer per active on the label (§4)
   ├─ 2b literature           lib/analyze/evidence-prior.ts                  [MODEL text]
   ├─ 4  form & mix           lib/analyze/compatibility.ts: vocab/compatibility.json (cited) + model fill-in   [MODEL text]
   ├─ 5  company              lib/analyze/company.ts: label + openFDA enforcement + model profile            [MODEL text]
@@ -145,6 +146,11 @@ parity-pinned and **not called**; it is deleted only after v3 passes M5.
   - Any other ingredient, or an unreadable export, ends in `not_graded` (fails closed).
   - An unknown form takes `<ingredient>_unspecified`, whose grades say the form is not
     assessed.
+- **Per ingredient** (2026-12-02, UI checkpoint 2): `ingredients[]` answers every active on
+  the label (one for a typed scan), each with its own status and grades; an entry is
+  `graded_draft` only under the `GET /api/graded` rule (`countsAsGraded`). The label read
+  (`label-v1.4`) names each active's vocabulary ids, which the scan checks again
+  (`ingredientResults` in `lib/analyze/scan.ts`; `docs/API.md`).
 - **What a screen must show:** §11.
 - **Not yet:** no safety lane (M6), no claim field, no dose comparison (v3 extracts no
   trial doses yet), no user profile (every node is returned). `vocab/grades_live.json`

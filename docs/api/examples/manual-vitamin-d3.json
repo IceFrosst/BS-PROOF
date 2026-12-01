@@ -72,6 +72,4529 @@
    },
    "servings_per_day": 1
   },
+  "ingredients": [
+   {
+    "ingredient": "vitamin_d",
+    "ingredient_label": "Vitamin D",
+    "form": "vitamin_d3_cholecalciferol",
+    "form_label": "Vitamin D3 (cholecalciferol)",
+    "status": "graded_draft",
+    "evidence_v3": {
+     "status": "graded_draft",
+     "ingredient": "vitamin_d",
+     "form": "vitamin_d3_cholecalciferol",
+     "product_rule": "reference",
+     "method": {
+      "as_of": "2026-11-23",
+      "display": {
+       "incomplete": "question_mark_with_cautious_letter",
+       "mode": "draft_with_flags"
+      },
+      "flags": [
+       {
+        "code": "method_draft",
+        "level": "caution",
+        "text": "Evidence method v3 is a draft: it has not passed its held-out validation."
+       },
+       {
+        "code": "ai_assessed",
+        "level": "warning",
+        "text": "Papers are read by AI models and graded by code; no human has signed these grades."
+       },
+       {
+        "code": "rob_partial",
+        "level": "warning",
+        "text": "Risk of bias comes from the reviews' own judgements; our own trial-by-trial risk-of-bias reading is not yet accurate enough to use."
+       },
+       {
+        "code": "safety_not_built",
+        "level": "warning",
+        "text": "Safety (upper limits, interactions, who should avoid it) is not assessed in these grades."
+       },
+       {
+        "code": "dose_generic",
+        "level": "info",
+        "text": "Grades are for the ingredient and form, not for this product's dose: trial doses are not compared yet."
+       }
+      ],
+      "name": "evidence method v3",
+      "ruleset": "cfb7246d4d527205",
+      "run_file": "reports/v3/20261123_053157_vitamin_d.json",
+      "run_id": "20261123_053157",
+      "status": "draft"
+     },
+     "nodes": {
+      "adult_deficient": {
+       "age": [
+        18,
+        54
+       ],
+       "health": "healthy",
+       "id": "adult_deficient",
+       "nutrient_status": "deficient"
+      },
+      "adult_replete": {
+       "age": [
+        18,
+        54
+       ],
+       "health": "healthy",
+       "id": "adult_replete",
+       "nutrient_status": "replete"
+      },
+      "older_replete": {
+       "age": [
+        65,
+        null
+       ],
+       "health": "healthy",
+       "id": "older_replete",
+       "nutrient_status": "replete"
+      }
+     },
+     "reviews": {
+      "doi:10.1001/archinte.167.16.1730": {
+       "search_date": "2006-11-30",
+       "text_tier": "abstract_only",
+       "title": "Vitamin D supplementation and total mortality: a meta-analysis of randomized controlled trials."
+      },
+      "doi:10.1001/archinternmed.2008.600": {
+       "search_date": null,
+       "text_tier": "abstract_only",
+       "title": "Prevention of nonvertebral fractures with oral vitamin D and dose dependency: a meta-analysis of randomized controlled trials."
+      },
+      "doi:10.1001/jama.2017.19344": {
+       "search_date": "2017-07-16",
+       "text_tier": "abstract_only",
+       "title": "Association Between Calcium or Vitamin D Supplementation and Fracture Incidence in Community-Dwelling Older Adults: A Systematic Review and Meta-analysis."
+      },
+      "doi:10.1001/jama.291.16.1999": {
+       "search_date": "2004-02-29",
+       "text_tier": "abstract_only",
+       "title": "Effect of Vitamin D on falls: a meta-analysis."
+      },
+      "doi:10.1001/jama.293.18.2257": {
+       "search_date": "2005-12-31",
+       "text_tier": "abstract_only",
+       "title": "Fracture prevention with vitamin D supplementation: a meta-analysis of randomized controlled trials."
+      },
+      "doi:10.1001/jamacardio.2019.1870": {
+       "search_date": "2018-12-15",
+       "text_tier": "abstract_only",
+       "title": "Vitamin D Supplementation and Cardiovascular Disease Risks in More Than 83 000 Individuals in 21 Randomized Clinical Trials: A Meta-analysis."
+      },
+      "doi:10.1001/jamanetworkopen.2019.17789": {
+       "search_date": "2019-01-01",
+       "text_tier": "full_text",
+       "title": "Vitamin D and Calcium for the Prevention of Fracture: A Systematic Review and Meta-analysis."
+      },
+      "doi:10.1002/jcsm.12976": {
+       "search_date": "2021-03-31",
+       "text_tier": "full_text",
+       "title": "Effect of vitamin D monotherapy on indices of sarcopenia in community-dwelling older adults: a systematic review and meta-analysis."
+      },
+      "doi:10.1007/s00198-023-06761-3": {
+       "search_date": "2022-05-25",
+       "text_tier": "abstract_only",
+       "title": "Effects of intermittent or single high-dose vitamin D supplementation on risk of falls and fractures: a systematic review and meta-analysis."
+      },
+      "doi:10.1007/s00223-008-9102-0": {
+       "search_date": "2007-05-31",
+       "text_tier": "abstract_only",
+       "title": "Differential effects of D-hormone analogs and native vitamin D on the risk of falls: a comparative meta-analysis."
+      },
+      "doi:10.1007/s00394-023-03124-w": {
+       "search_date": "2022-10-31",
+       "text_tier": "full_text",
+       "title": "Long-term supplementation with 3200 to 4000 IU of vitamin D daily and adverse events: a systematic review and meta-analysis of randomized controlled trials."
+      },
+      "doi:10.1007/s11606-024-08933-1": {
+       "search_date": "2023-11-30",
+       "text_tier": "full_text",
+       "title": "Vitamin D Supplementation and the Incidence of Fractures in the Elderly Healthy Population: A Meta-analysis of Randomized Controlled Trials."
+      },
+      "doi:10.1016/j.clnu.2022.01.029": {
+       "search_date": null,
+       "text_tier": "abstract_only",
+       "title": "Current opinion on the role of vitamin D supplementation in respiratory infections and asthma/COPD exacerbations: A need to establish publication guidelines for overcoming the unpublished data."
+      },
+      "doi:10.1016/j.clnu.2023.09.008": {
+       "search_date": "2023-04-17",
+       "text_tier": "abstract_only",
+       "title": "The role of vitamin D in the prevention and treatment of SARS-CoV-2 infection: A meta-analysis of randomized controlled trials."
+      },
+      "doi:10.1016/j.heliyon.2022.e11290": {
+       "search_date": "2022-04-30",
+       "text_tier": "full_text",
+       "title": "Vitamin D supplementation for the prevention of total cancer incidence and mortality: An updated systematic review and meta-analysis."
+      },
+      "doi:10.1016/s2213-8587(18)30265-1": {
+       "search_date": "2018-02-26",
+       "text_tier": "full_text",
+       "title": "Effects of vitamin D supplementation on musculoskeletal health: a systematic review, meta-analysis, and trial sequential analysis."
+      },
+      "doi:10.1016/s2213-8587(21)00051-6": {
+       "search_date": "2020-05-01",
+       "text_tier": "abstract_only",
+       "title": "Vitamin D supplementation to prevent acute respiratory infections: a systematic review and meta-analysis of aggregate data from randomised controlled trials."
+      },
+      "doi:10.1016/s2213-8587(24)00348-6": {
+       "search_date": "2024-04-30",
+       "text_tier": "full_text",
+       "title": "Vitamin D supplementation to prevent acute respiratory infections: systematic review and meta-analysis of stratified aggregate data."
+      },
+      "doi:10.1017/s000711451500207x": {
+       "search_date": null,
+       "text_tier": "abstract_only",
+       "title": "Vitamin D supplementation for the prevention of childhood acute respiratory infections: a systematic review of randomised controlled trials."
+      },
+      "doi:10.1080/09637486.2020.1830264": {
+       "search_date": null,
+       "text_tier": "abstract_only",
+       "title": "Comparisons of different vitamin D supplementation for prevention of osteoporotic fractures: a Bayesian network meta-analysis and meta-regression of randomised controlled trials."
+      },
+      "doi:10.1093/nutrit/nuad082": {
+       "search_date": "2022-11-30",
+       "text_tier": "full_text",
+       "title": "High-dose oral vitamin D supplementation for prevention of infections in children aged 0 to 59 months: a systematic review and meta-analysis."
+      },
+      "doi:10.1097/md.0000000000021506": {
+       "search_date": "2019-01-31",
+       "text_tier": "full_text",
+       "title": "Vitamin D supplement on prevention of fall and fracture: A Meta-analysis of Randomized Controlled Trials."
+      },
+      "doi:10.1097/ms9.0000000000002458": {
+       "search_date": "2023-09-01",
+       "text_tier": "full_text",
+       "title": "Effect of vitamin D supplementation on cardiovascular outcomes: an updated meta-analysis of RCTs."
+      },
+      "doi:10.1111/fcp.70112": {
+       "search_date": "2022-03-03",
+       "text_tier": "full_text",
+       "title": "Vitamin D Supplementation and Mortality in the Elderly: A Review of a Meta-Analysis of Randomized Controlled Trials Using the REB Method."
+      },
+      "doi:10.1111/j.1532-5415.2010.02949.x": {
+       "search_date": "2009-02-28",
+       "text_tier": "abstract_only",
+       "title": "Vitamin D treatment for the prevention of falls in older adults: systematic review and meta-analysis."
+      },
+      "doi:10.1111/j.1532-5415.2011.03733.x": {
+       "search_date": "2010-11-30",
+       "text_tier": "abstract_only",
+       "title": "Effect of vitamin D supplementation on muscle strength, gait and balance in older adults: a systematic review and meta-analysis."
+      },
+      "doi:10.1136/bmj-2025-088050": {
+       "search_date": "2025-02-19",
+       "text_tier": "full_text",
+       "title": "Calcium, vitamin D, or combined supplementation to prevent fractures and falls: systematic review and meta-analysis."
+      },
+      "doi:10.1136/bmj.g1903": {
+       "search_date": "2013-08-01",
+       "text_tier": "full_text",
+       "title": "Vitamin D and risk of cause specific death: systematic review and meta-analysis of observational cohort and randomised intervention studies."
+      },
+      "doi:10.1136/bmj.l4673": {
+       "search_date": "2018-12-26",
+       "text_tier": "full_text",
+       "title": "Association between vitamin D supplementation and mortality: systematic review and meta-analysis."
+      },
+      "doi:10.1136/ip.2009.021576": {
+       "search_date": null,
+       "text_tier": "full_text",
+       "title": "Update of a systematic review of vitamin D for preventing osteoporotic fractures."
+      },
+      "doi:10.1186/1471-2458-10-331": {
+       "search_date": "2009-04-30",
+       "text_tier": "full_text",
+       "title": "Hip fracture risk in relation to vitamin D supplementation and serum 25-hydroxyvitamin D levels: a systematic review and meta-analysis of randomised controlled trials and observational studies."
+      },
+      "doi:10.1186/1471-2474-8-26": {
+       "search_date": null,
+       "text_tier": "full_text",
+       "title": "Fracture prevention with vitamin D supplementation: considering the inconsistent results."
+      },
+      "doi:10.1186/s12887-025-06361-6": {
+       "search_date": "2025-04-30",
+       "text_tier": "full_text",
+       "title": "The role of vitamin D in the prevention and treatment of acute respiratory infections in pediatric populations: a systematic review and meta-analysis of randomized controlled trials."
+      },
+      "doi:10.1186/s12937-024-00990-w": {
+       "search_date": "2023-07-13",
+       "text_tier": "full_text",
+       "title": "Optimal methods of vitamin D supplementation to prevent acute respiratory infections: a systematic review, dose-response and pairwise meta-analysis of randomized controlled trials."
+      },
+      "doi:10.1210/jc.2006-1404": {
+       "search_date": null,
+       "text_tier": "abstract_only",
+       "title": "Need for additional calcium to reduce the risk of hip fracture with vitamin d supplementation: evidence from a comparative metaanalysis of randomized controlled trials."
+      },
+      "doi:10.1210/jc.2011-0398": {
+       "search_date": "2010-08-31",
+       "text_tier": "abstract_only",
+       "title": "Vitamin D and cardiovascular outcomes: a systematic review and meta-analysis."
+      },
+      "doi:10.1210/jc.2011-3328": {
+       "search_date": null,
+       "text_tier": "abstract_only",
+       "title": "Vitamin D with calcium reduces mortality: patient level pooled analysis of 70,528 patients from eight major vitamin D trials."
+      },
+      "doi:10.1371/journal.pone.0082109": {
+       "search_date": "2013-01-31",
+       "text_tier": "full_text",
+       "title": "Meta-analysis of long-term vitamin D supplementation on overall mortality."
+      },
+      "doi:10.1371/journal.pone.0115850": {
+       "search_date": "2013-01-31",
+       "text_tier": "full_text",
+       "title": "A meta-analysis of high dose, intermittent vitamin D supplementation among older adults."
+      },
+      "doi:10.1371/journal.pone.0215826": {
+       "search_date": "2017-10-17",
+       "text_tier": "full_text",
+       "title": "Effect of vitamin D supplementation on upper and lower limb muscle strength and muscle power in athletes: A meta-analysis."
+      },
+      "doi:10.1371/journal.pone.0303316": {
+       "search_date": null,
+       "text_tier": "full_text",
+       "title": "Vitamin D, acute respiratory infections, and Covid-19: The curse of small-size randomised trials. A critical review with meta-analysis of randomised trials."
+      },
+      "doi:10.1371/journal.pone.0303495": {
+       "search_date": "2024-02-01",
+       "text_tier": "full_text",
+       "title": "Vitamin D supplementation for prevention of acute respiratory infections in older adults: A systematic review and meta-analysis."
+      },
+      "doi:10.3310/hta23020": {
+       "search_date": "2015-12-31",
+       "text_tier": "full_text",
+       "title": "Vitamin D supplementation to prevent acute respiratory infections: individual participant data meta-analysis."
+      },
+      "doi:10.3389/fendo.2022.919839": {
+       "search_date": "2020-05-10",
+       "text_tier": "full_text",
+       "title": "Association Between Vitamin D Supplementation and Fall Prevention."
+      },
+      "doi:10.3389/fendo.2024.1327623": {
+       "search_date": "2023-08-31",
+       "text_tier": "full_text",
+       "title": "Effects of active vitamin D analogues on muscle strength and falls in elderly people: an updated meta-analysis."
+      },
+      "doi:10.3389/fnut.2023.1132528": {
+       "search_date": "2022-12-31",
+       "text_tier": "full_text",
+       "title": "The effects of vitamin D on all-cause mortality in different diseases: an evidence-map and umbrella review of 116 randomized controlled trials."
+      },
+      "doi:10.3389/fnut.2023.1163313": {
+       "search_date": "2023-05-10",
+       "text_tier": "full_text",
+       "title": "Effects of vitamin D supplementation on maximal strength and power in athletes: a systematic review and meta-analysis of randomized controlled trials."
+      },
+      "doi:10.3390/nu14040818": {
+       "search_date": "2021-06-30",
+       "text_tier": "full_text",
+       "title": "Efficacy of Vitamin D Supplements in Prevention of Acute Respiratory Infection: A Meta-Analysis for Randomized Controlled Trials."
+      },
+      "doi:10.3390/nu14102134": {
+       "search_date": "2022-01-31",
+       "text_tier": "full_text",
+       "title": "Effects of Vitamin D Supplementation on COVID-19 Related Outcomes: A Systematic Review and Meta-Analysis."
+      },
+      "doi:10.3390/nu15081810": {
+       "search_date": "2022-12-31",
+       "text_tier": "full_text",
+       "title": "Vitamin D Supplementation and Its Impact on Mortality and Cardiovascular Outcomes: Systematic Review and Meta-Analysis of 80 Randomized Clinical Trials."
+      },
+      "doi:10.3390/nu16050679": {
+       "search_date": "2023-05-15",
+       "text_tier": "full_text",
+       "title": "Preventive Vitamin D Supplementation and Risk for COVID-19 Infection: A Systematic Review and Meta-Analysis."
+      },
+      "doi:10.3803/enm.2021.1374": {
+       "search_date": "2021-03-30",
+       "text_tier": "full_text",
+       "title": "Effect of Vitamin D Supplementation on Risk of Fractures and Falls According to Dosage and Interval: A Meta-Analysis."
+      },
+      "doi:10.4103/ijmr.ijmr_1946_21": {
+       "search_date": "2021-02-28",
+       "text_tier": "full_text",
+       "title": "Role of calcium &/or vitamin D supplementation in preventing osteoporotic fracture in the elderly: A systematic review & meta-analysis."
+      },
+      "doi:10.4235/agmr.23.0047": {
+       "search_date": "2022-12-12",
+       "text_tier": "full_text",
+       "title": "Effectiveness of Vitamin D Supplements in Reducing the Risk of Falls among Older Adults: A Meta-Analysis of Randomized Controlled Trials."
+      },
+      "doi:10.5770/cgj.27.694": {
+       "search_date": "2021-12-10",
+       "text_tier": "full_text",
+       "title": "The Effect of Vitamin D Supplementation to Parameter of Sarcopenia in Elderly People: a Systematic Review and Meta-Analysis."
+      },
+      "doi:10.7326/m14-1659": {
+       "search_date": "2014-08-31",
+       "text_tier": "abstract_only",
+       "title": "Screening for vitamin D deficiency: a systematic review for the U.S. Preventive Services Task Force."
+      }
+     },
+     "outcomes": [
+      {
+       "outcome": "blood_pressure_systolic",
+       "outcome_label": "Systolic blood pressure",
+       "records": [
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "not_gradable",
+         "letter": "?",
+         "n": null,
+         "node": "adult_deficient",
+         "record_flags": [
+          "1 review(s) report this outcome; none gradable (reasons in 'refused')"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        },
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "not_gradable",
+         "letter": "?",
+         "n": null,
+         "node": "adult_replete",
+         "record_flags": [
+          "1 review(s) report this outcome; none gradable (reasons in 'refused')"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        },
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "not_gradable",
+         "letter": "?",
+         "n": null,
+         "node": "older_replete",
+         "record_flags": [
+          "1 review(s) report this outcome; none gradable (reasons in 'refused')"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        }
+       ]
+      },
+      {
+       "outcome": "depressive_symptoms",
+       "outcome_label": "Depressive symptoms",
+       "records": [
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "no_evidence",
+         "letter": "?",
+         "n": null,
+         "node": "adult_deficient",
+         "record_flags": [
+          "no graded evidence: not the same as 'does not work'"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        },
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "no_evidence",
+         "letter": "?",
+         "n": null,
+         "node": "adult_replete",
+         "record_flags": [
+          "no graded evidence: not the same as 'does not work'"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        },
+        {
+         "category": null,
+         "cautious_letter": null,
+         "certainty": null,
+         "ci": null,
+         "concordance": [],
+         "effect_as_printed": null,
+         "estimate": null,
+         "flags": [
+          {
+           "code": "not_gradable",
+           "level": "info",
+           "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+          }
+         ],
+         "form": null,
+         "index_review": null,
+         "k": 0,
+         "label": "no_evidence",
+         "letter": "?",
+         "n": null,
+         "node": "older_replete",
+         "record_flags": [
+          "no graded evidence: not the same as 'does not work'"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": null,
+         "status": "complete"
+        }
+       ]
+      },
+      {
+       "outcome": "falls",
+       "outcome_label": "Falls",
+       "records": [
+        {
+         "category": "null",
+         "cautious_letter": "D",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "indirectness: population",
+            -1,
+            "evidence borrowed from a neighbouring node"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "risk of bias",
+            "29% of the trials (by count; no per-trial weights printed) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.03922071315328133,
+          0.030459207484708574
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.98,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 1.01,
+           "review": "doi:10.1136/bmj-2025-088050"
+          },
+          {
+           "ci": [
+            0.67,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.81,
+           "review": "doi:10.3389/fendo.2024.1327623"
+          },
+          {
+           "ci": [
+            0.98,
+            1.09
+           ],
+           "effect_type": "RR",
+           "estimate": 1.03,
+           "review": "doi:10.1007/s00198-023-06761-3"
+          },
+          {
+           "ci": [
+            0.85,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.92,
+            1.11
+           ],
+           "effect_type": "OR",
+           "estimate": 1.01,
+           "review": "doi:10.4235/agmr.23.0047"
+          },
+          {
+           "ci": [
+            1.01,
+            1.55
+           ],
+           "effect_type": "RR",
+           "estimate": 1.25,
+           "review": "doi:10.1007/s00394-023-03124-w"
+          },
+          {
+           "ci": [
+            0.914,
+            0.984
+           ],
+           "effect_type": "RR",
+           "estimate": 0.948,
+           "review": "doi:10.1097/md.0000000000021506"
+          },
+          {
+           "ci": [
+            0.93,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.97,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.79,
+            0.96
+           ],
+           "effect_type": "RR",
+           "estimate": 0.87,
+           "review": "doi:10.3389/fendo.2022.919839"
+          },
+          {
+           "ci": [
+            0.96,
+            1.08
+           ],
+           "effect_type": "RR",
+           "estimate": 1.02,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.79,
+            0.93
+           ],
+           "effect_type": "RR",
+           "estimate": 0.86,
+           "review": "doi:10.1111/j.1532-5415.2010.02949.x"
+          },
+          {
+           "ci": [
+            0.69,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.84,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.87,
+            1.01
+           ],
+           "effect_type": "RR",
+           "estimate": 0.94,
+           "review": "doi:10.1007/s00223-008-9102-0"
+          },
+          {
+           "ci": [
+            0.64,
+            0.92
+           ],
+           "effect_type": "OR",
+           "estimate": 0.78,
+           "review": "doi:10.1001/jama.291.16.1999"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.97,
+           1.04
+          ],
+          "estimate": 1.01,
+          "outcome_text": "Falls",
+          "quote": "Falls were not significantly different between partici - pants who received vitamin D or placebo (RR 1.01; 95% CI 0.97–1.04; p = 0.66; I2 = 55%; Supplemental Fig. 4A",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.009950330853168092,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess imprecision: participants (total N not reported). Counting every missing part against it, the grade would be at most D."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1007/s11606-024-08933-1",
+         "k": null,
+         "label": null,
+         "letter": "?",
+         "n": null,
+         "node": "adult_deficient",
+         "record_flags": [
+          "null result borrowed from another population: not shown in this one",
+          "incomplete: 1 domain(s) not assessed; not publishable",
+          "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "inconsistency",
+            "I^2 / per-trial directions not reported"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.03922071315328133,
+          0.020202707317519466
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.97,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 1.01,
+           "review": "doi:10.1007/s11606-024-08933-1"
+          },
+          {
+           "ci": [
+            0.67,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.81,
+           "review": "doi:10.3389/fendo.2024.1327623"
+          },
+          {
+           "ci": [
+            0.98,
+            1.09
+           ],
+           "effect_type": "RR",
+           "estimate": 1.03,
+           "review": "doi:10.1007/s00198-023-06761-3"
+          },
+          {
+           "ci": [
+            0.85,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.92,
+            1.11
+           ],
+           "effect_type": "OR",
+           "estimate": 1.01,
+           "review": "doi:10.4235/agmr.23.0047"
+          },
+          {
+           "ci": [
+            1.01,
+            1.55
+           ],
+           "effect_type": "RR",
+           "estimate": 1.25,
+           "review": "doi:10.1007/s00394-023-03124-w"
+          },
+          {
+           "ci": [
+            0.914,
+            0.984
+           ],
+           "effect_type": "RR",
+           "estimate": 0.948,
+           "review": "doi:10.1097/md.0000000000021506"
+          },
+          {
+           "ci": [
+            0.93,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.97,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.79,
+            0.96
+           ],
+           "effect_type": "RR",
+           "estimate": 0.87,
+           "review": "doi:10.3389/fendo.2022.919839"
+          },
+          {
+           "ci": [
+            0.96,
+            1.08
+           ],
+           "effect_type": "RR",
+           "estimate": 1.02,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.79,
+            0.93
+           ],
+           "effect_type": "RR",
+           "estimate": 0.86,
+           "review": "doi:10.1111/j.1532-5415.2010.02949.x"
+          },
+          {
+           "ci": [
+            0.69,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.84,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.87,
+            1.01
+           ],
+           "effect_type": "RR",
+           "estimate": 0.94,
+           "review": "doi:10.1007/s00223-008-9102-0"
+          },
+          {
+           "ci": [
+            0.64,
+            0.92
+           ],
+           "effect_type": "OR",
+           "estimate": 0.78,
+           "review": "doi:10.1001/jama.291.16.1999"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.98,
+           1.04
+          ],
+          "estimate": 1.01,
+          "outcome_text": "Risk of falling",
+          "quote": "risk of falling (32 trials, 65 234 participants; 1.01, 0.98 to 1.04; high certainty)",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.009950330853168092,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1136/bmj-2025-088050",
+         "k": 32,
+         "label": null,
+         "letter": "F",
+         "n": 65234,
+         "node": "adult_replete",
+         "record_flags": [
+          "incomplete: 3 domain(s) not assessed; not publishable",
+          "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "F",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "risk of bias",
+            "29% of the trials (by count; no per-trial weights printed) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.03922071315328133,
+          0.030459207484708574
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.98,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 1.01,
+           "review": "doi:10.1136/bmj-2025-088050"
+          },
+          {
+           "ci": [
+            0.67,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.81,
+           "review": "doi:10.3389/fendo.2024.1327623"
+          },
+          {
+           "ci": [
+            0.98,
+            1.09
+           ],
+           "effect_type": "RR",
+           "estimate": 1.03,
+           "review": "doi:10.1007/s00198-023-06761-3"
+          },
+          {
+           "ci": [
+            0.85,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.92,
+            1.11
+           ],
+           "effect_type": "OR",
+           "estimate": 1.01,
+           "review": "doi:10.4235/agmr.23.0047"
+          },
+          {
+           "ci": [
+            1.01,
+            1.55
+           ],
+           "effect_type": "RR",
+           "estimate": 1.25,
+           "review": "doi:10.1007/s00394-023-03124-w"
+          },
+          {
+           "ci": [
+            0.914,
+            0.984
+           ],
+           "effect_type": "RR",
+           "estimate": 0.948,
+           "review": "doi:10.1097/md.0000000000021506"
+          },
+          {
+           "ci": [
+            0.93,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.97,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.79,
+            0.96
+           ],
+           "effect_type": "RR",
+           "estimate": 0.87,
+           "review": "doi:10.3389/fendo.2022.919839"
+          },
+          {
+           "ci": [
+            0.96,
+            1.08
+           ],
+           "effect_type": "RR",
+           "estimate": 1.02,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.79,
+            0.93
+           ],
+           "effect_type": "RR",
+           "estimate": 0.86,
+           "review": "doi:10.1111/j.1532-5415.2010.02949.x"
+          },
+          {
+           "ci": [
+            0.69,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.84,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.87,
+            1.01
+           ],
+           "effect_type": "RR",
+           "estimate": 0.94,
+           "review": "doi:10.1007/s00223-008-9102-0"
+          },
+          {
+           "ci": [
+            0.64,
+            0.92
+           ],
+           "effect_type": "OR",
+           "estimate": 0.78,
+           "review": "doi:10.1001/jama.291.16.1999"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.97,
+           1.04
+          ],
+          "estimate": 1.01,
+          "outcome_text": "Falls",
+          "quote": "Falls were not significantly different between partici - pants who received vitamin D or placebo (RR 1.01; 95% CI 0.97–1.04; p = 0.66; I2 = 55%; Supplemental Fig. 4A",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.009950330853168092,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess imprecision: participants (total N not reported). Counting every missing part against it, the grade would be at most F."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1007/s11606-024-08933-1",
+         "k": null,
+         "label": null,
+         "letter": "F",
+         "n": null,
+         "node": "older_replete",
+         "record_flags": [
+          "incomplete: 1 domain(s) not assessed; not publishable",
+          "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        }
+       ]
+      },
+      {
+       "outcome": "fracture_any",
+       "outcome_label": "Any fracture",
+       "records": [
+        {
+         "category": "null",
+         "cautious_letter": null,
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "indirectness: population",
+            -1,
+            "evidence borrowed from a neighbouring node"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [],
+          "notes": [
+           [
+            "risk of bias",
+            "29% of the trials (by count; no per-trial weights printed) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.131028262406404,
+          0.07257069283483537
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.95,
+            1.06
+           ],
+           "effect_type": "RR",
+           "estimate": 1,
+           "review": "doi:10.1136/bmj-2025-088050"
+          },
+          {
+           "ci": [
+            0.87,
+            1.14
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.1007/s00198-023-06761-3"
+          },
+          {
+           "ci": [
+            0.98,
+            1.14
+           ],
+           "effect_type": "RR",
+           "estimate": 1.06,
+           "review": "doi:10.1001/jamanetworkopen.2019.17789"
+          },
+          {
+           "ci": [
+            0.86,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 0.95,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.9,
+            1.35
+           ],
+           "effect_type": "OR",
+           "estimate": 1.1,
+           "review": "doi:10.4235/agmr.23.0047"
+          },
+          {
+           "ci": [
+            0.846,
+            1.064
+           ],
+           "effect_type": "RR",
+           "estimate": 0.949,
+           "review": "doi:10.1097/md.0000000000021506"
+          },
+          {
+           "ci": [
+            0.87,
+            1.05
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1080/09637486.2020.1830264"
+          },
+          {
+           "ci": [
+            0.93,
+            1.07
+           ],
+           "effect_type": "RR",
+           "estimate": 1,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.77,
+            0.96
+           ],
+           "effect_type": "RR",
+           "estimate": 0.86,
+           "review": "doi:10.1001/archinternmed.2008.600"
+          },
+          {
+           "ci": [
+            0.68,
+            0.87
+           ],
+           "effect_type": "RR",
+           "estimate": 0.77,
+           "review": "doi:10.1001/jama.293.18.2257"
+          },
+          {
+           "ci": [
+            0.82,
+            1.16
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.89,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.94,
+           "review": "doi:10.1186/1471-2474-8-26"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.93,
+           1.14
+          ],
+          "estimate": 1.03,
+          "outcome_text": "Total fractures",
+          "quote": "There was no significant difference in total fracture incidence (RR 1.03; 95% CI 0.93-1.14; p = 0.56; I 2 = 58%) between groups or subgroups.",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.02955880224154443,
+         "flags": [
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1007/s11606-024-08933-1",
+         "k": 7,
+         "label": null,
+         "letter": "?",
+         "n": 71899,
+         "node": "adult_deficient",
+         "record_flags": [
+          "null result borrowed from another population: not shown in this one",
+          "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "complete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "D",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.058268908123975824,
+          0.05129329438755058
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.93,
+            1.14
+           ],
+           "effect_type": "RR",
+           "estimate": 1.03,
+           "review": "doi:10.1007/s11606-024-08933-1"
+          },
+          {
+           "ci": [
+            0.87,
+            1.14
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.1007/s00198-023-06761-3"
+          },
+          {
+           "ci": [
+            0.98,
+            1.14
+           ],
+           "effect_type": "RR",
+           "estimate": 1.06,
+           "review": "doi:10.1001/jamanetworkopen.2019.17789"
+          },
+          {
+           "ci": [
+            0.86,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 0.95,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.9,
+            1.35
+           ],
+           "effect_type": "OR",
+           "estimate": 1.1,
+           "review": "doi:10.4235/agmr.23.0047"
+          },
+          {
+           "ci": [
+            0.846,
+            1.064
+           ],
+           "effect_type": "RR",
+           "estimate": 0.949,
+           "review": "doi:10.1097/md.0000000000021506"
+          },
+          {
+           "ci": [
+            0.87,
+            1.05
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1080/09637486.2020.1830264"
+          },
+          {
+           "ci": [
+            0.93,
+            1.07
+           ],
+           "effect_type": "RR",
+           "estimate": 1,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.77,
+            0.96
+           ],
+           "effect_type": "RR",
+           "estimate": 0.86,
+           "review": "doi:10.1001/archinternmed.2008.600"
+          },
+          {
+           "ci": [
+            0.68,
+            0.87
+           ],
+           "effect_type": "RR",
+           "estimate": 0.77,
+           "review": "doi:10.1001/jama.293.18.2257"
+          },
+          {
+           "ci": [
+            0.82,
+            1.16
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.89,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.94,
+           "review": "doi:10.1186/1471-2474-8-26"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.95,
+           1.06
+          ],
+          "estimate": 1,
+          "outcome_text": "Risk of any fracture",
+          "quote": "Vitamin D supplementation has little to no effect on the risk of any fracture (36 trials, 92 415 participants; risk ratio 1.00, 95% CI 0.95 to 1.06; high certainty of evidence).",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": 0,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the grade would be at most D."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1136/bmj-2025-088050",
+         "k": 36,
+         "label": null,
+         "letter": "F",
+         "n": 92415,
+         "node": "adult_replete",
+         "record_flags": [
+          "incomplete: 2 domain(s) not assessed; not publishable",
+          "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)",
+          "I^2 0% computed from the review's per-trial table"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": null,
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [],
+          "notes": [
+           [
+            "risk of bias",
+            "29% of the trials (by count; no per-trial weights printed) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.131028262406404,
+          0.07257069283483537
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.95,
+            1.06
+           ],
+           "effect_type": "RR",
+           "estimate": 1,
+           "review": "doi:10.1136/bmj-2025-088050"
+          },
+          {
+           "ci": [
+            0.87,
+            1.14
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.1007/s00198-023-06761-3"
+          },
+          {
+           "ci": [
+            0.98,
+            1.14
+           ],
+           "effect_type": "RR",
+           "estimate": 1.06,
+           "review": "doi:10.1001/jamanetworkopen.2019.17789"
+          },
+          {
+           "ci": [
+            0.86,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 0.95,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.9,
+            1.35
+           ],
+           "effect_type": "OR",
+           "estimate": 1.1,
+           "review": "doi:10.4235/agmr.23.0047"
+          },
+          {
+           "ci": [
+            0.846,
+            1.064
+           ],
+           "effect_type": "RR",
+           "estimate": 0.949,
+           "review": "doi:10.1097/md.0000000000021506"
+          },
+          {
+           "ci": [
+            0.87,
+            1.05
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1080/09637486.2020.1830264"
+          },
+          {
+           "ci": [
+            0.93,
+            1.07
+           ],
+           "effect_type": "RR",
+           "estimate": 1,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.77,
+            0.96
+           ],
+           "effect_type": "RR",
+           "estimate": 0.86,
+           "review": "doi:10.1001/archinternmed.2008.600"
+          },
+          {
+           "ci": [
+            0.68,
+            0.87
+           ],
+           "effect_type": "RR",
+           "estimate": 0.77,
+           "review": "doi:10.1001/jama.293.18.2257"
+          },
+          {
+           "ci": [
+            0.82,
+            1.16
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.89,
+            0.98
+           ],
+           "effect_type": "RR",
+           "estimate": 0.94,
+           "review": "doi:10.1186/1471-2474-8-26"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.93,
+           1.14
+          ],
+          "estimate": 1.03,
+          "outcome_text": "Total fractures",
+          "quote": "There was no significant difference in total fracture incidence (RR 1.03; 95% CI 0.93-1.14; p = 0.56; I 2 = 58%) between groups or subgroups.",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.02955880224154443,
+         "flags": [
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "reference",
+          "evidence_rule": "reference",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1007/s11606-024-08933-1",
+         "k": 7,
+         "label": null,
+         "letter": "F",
+         "n": 71899,
+         "node": "older_replete",
+         "record_flags": [
+          "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "complete"
+        }
+       ]
+      },
+      {
+       "outcome": "hip_fracture",
+       "outcome_label": "Hip fracture",
+       "records": [
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "indirectness: population",
+            -1,
+            "evidence borrowed from a neighbouring node"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "inconsistency",
+            "I^2 / per-trial directions not reported"
+           ],
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.23901690047049992,
+          0
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.91,
+            1.53
+           ],
+           "effect_type": "RR",
+           "estimate": 1.18,
+           "review": "doi:10.4103/ijmr.ijmr_1946_21"
+          },
+          {
+           "ci": [
+            0.98,
+            1.32
+           ],
+           "effect_type": "RR",
+           "estimate": 1.14,
+           "review": "doi:10.1001/jamanetworkopen.2019.17789"
+          },
+          {
+           "ci": [
+            0.81,
+            1.1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.95,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.97,
+            1.26
+           ],
+           "effect_type": "RR",
+           "estimate": 1.11,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.99,
+            1.47
+           ],
+           "effect_type": "RR",
+           "estimate": 1.21,
+           "review": "doi:10.1001/jama.2017.19344"
+          },
+          {
+           "ci": [
+            0.97,
+            1.41
+           ],
+           "effect_type": "RR",
+           "estimate": 1.17,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.98,
+            1.29
+           ],
+           "effect_type": "RR",
+           "estimate": 1.13,
+           "review": "doi:10.1186/1471-2458-10-331"
+          },
+          {
+           "ci": [
+            0.78,
+            1.05
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.1001/archinternmed.2008.600"
+          },
+          {
+           "ci": [
+            0.61,
+            0.88
+           ],
+           "effect_type": "RR",
+           "estimate": 0.74,
+           "review": "doi:10.1001/jama.293.18.2257"
+          },
+          {
+           "ci": [
+            0.59,
+            0.88
+           ],
+           "effect_type": "RR",
+           "estimate": 0.72,
+           "review": "doi:10.1186/1471-2474-8-26"
+          },
+          {
+           "ci": [
+            0.89,
+            1.36
+           ],
+           "effect_type": "RR",
+           "estimate": 1.1,
+           "review": "doi:10.1210/jc.2006-1404"
+          },
+          {
+           "ci": [
+            0.99,
+            1.33
+           ],
+           "effect_type": "RR",
+           "estimate": 1.15,
+           "review": "doi:10.1136/ip.2009.021576"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           1,
+           1.27
+          ],
+          "estimate": 1.13,
+          "outcome_text": "Risk of hip fracture",
+          "quote": "Vitamin D has little to no effect on the risk of hip fracture (15 trials; 72 344 participants; 1.13, 1.00 to 1.27; high certainty)",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.12221763272424911,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1136/bmj-2025-088050",
+         "k": 15,
+         "label": null,
+         "letter": "?",
+         "n": null,
+         "node": "adult_deficient",
+         "record_flags": [
+          "null result borrowed from another population: not shown in this one",
+          "incomplete: 4 domain(s) not assessed; not publishable",
+          "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "inconsistency",
+            "I^2 / per-trial directions not reported"
+           ],
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.23901690047049992,
+          0
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.91,
+            1.53
+           ],
+           "effect_type": "RR",
+           "estimate": 1.18,
+           "review": "doi:10.4103/ijmr.ijmr_1946_21"
+          },
+          {
+           "ci": [
+            0.98,
+            1.32
+           ],
+           "effect_type": "RR",
+           "estimate": 1.14,
+           "review": "doi:10.1001/jamanetworkopen.2019.17789"
+          },
+          {
+           "ci": [
+            0.81,
+            1.1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.95,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.97,
+            1.26
+           ],
+           "effect_type": "RR",
+           "estimate": 1.11,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.99,
+            1.47
+           ],
+           "effect_type": "RR",
+           "estimate": 1.21,
+           "review": "doi:10.1001/jama.2017.19344"
+          },
+          {
+           "ci": [
+            0.97,
+            1.41
+           ],
+           "effect_type": "RR",
+           "estimate": 1.17,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.98,
+            1.29
+           ],
+           "effect_type": "RR",
+           "estimate": 1.13,
+           "review": "doi:10.1186/1471-2458-10-331"
+          },
+          {
+           "ci": [
+            0.78,
+            1.05
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.1001/archinternmed.2008.600"
+          },
+          {
+           "ci": [
+            0.61,
+            0.88
+           ],
+           "effect_type": "RR",
+           "estimate": 0.74,
+           "review": "doi:10.1001/jama.293.18.2257"
+          },
+          {
+           "ci": [
+            0.59,
+            0.88
+           ],
+           "effect_type": "RR",
+           "estimate": 0.72,
+           "review": "doi:10.1186/1471-2474-8-26"
+          },
+          {
+           "ci": [
+            0.89,
+            1.36
+           ],
+           "effect_type": "RR",
+           "estimate": 1.1,
+           "review": "doi:10.1210/jc.2006-1404"
+          },
+          {
+           "ci": [
+            0.99,
+            1.33
+           ],
+           "effect_type": "RR",
+           "estimate": 1.15,
+           "review": "doi:10.1136/ip.2009.021576"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           1,
+           1.27
+          ],
+          "estimate": 1.13,
+          "outcome_text": "Risk of hip fracture",
+          "quote": "Vitamin D has little to no effect on the risk of hip fracture (15 trials; 72 344 participants; 1.13, 1.00 to 1.27; high certainty)",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.12221763272424911,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1136/bmj-2025-088050",
+         "k": 15,
+         "label": null,
+         "letter": "F",
+         "n": null,
+         "node": "adult_replete",
+         "record_flags": [
+          "incomplete: 4 domain(s) not assessed; not publishable",
+          "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "inconsistency",
+            "I^2 / per-trial directions not reported"
+           ],
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.23901690047049992,
+          0
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.91,
+            1.53
+           ],
+           "effect_type": "RR",
+           "estimate": 1.18,
+           "review": "doi:10.4103/ijmr.ijmr_1946_21"
+          },
+          {
+           "ci": [
+            0.98,
+            1.32
+           ],
+           "effect_type": "RR",
+           "estimate": 1.14,
+           "review": "doi:10.1001/jamanetworkopen.2019.17789"
+          },
+          {
+           "ci": [
+            0.81,
+            1.1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.95,
+           "review": "doi:10.3803/enm.2021.1374"
+          },
+          {
+           "ci": [
+            0.97,
+            1.26
+           ],
+           "effect_type": "RR",
+           "estimate": 1.11,
+           "review": "doi:10.1016/s2213-8587(18)30265-1"
+          },
+          {
+           "ci": [
+            0.99,
+            1.47
+           ],
+           "effect_type": "RR",
+           "estimate": 1.21,
+           "review": "doi:10.1001/jama.2017.19344"
+          },
+          {
+           "ci": [
+            0.97,
+            1.41
+           ],
+           "effect_type": "RR",
+           "estimate": 1.17,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.98,
+            1.29
+           ],
+           "effect_type": "RR",
+           "estimate": 1.13,
+           "review": "doi:10.1186/1471-2458-10-331"
+          },
+          {
+           "ci": [
+            0.78,
+            1.05
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.1001/archinternmed.2008.600"
+          },
+          {
+           "ci": [
+            0.61,
+            0.88
+           ],
+           "effect_type": "RR",
+           "estimate": 0.74,
+           "review": "doi:10.1001/jama.293.18.2257"
+          },
+          {
+           "ci": [
+            0.59,
+            0.88
+           ],
+           "effect_type": "RR",
+           "estimate": 0.72,
+           "review": "doi:10.1186/1471-2474-8-26"
+          },
+          {
+           "ci": [
+            0.89,
+            1.36
+           ],
+           "effect_type": "RR",
+           "estimate": 1.1,
+           "review": "doi:10.1210/jc.2006-1404"
+          },
+          {
+           "ci": [
+            0.99,
+            1.33
+           ],
+           "effect_type": "RR",
+           "estimate": 1.15,
+           "review": "doi:10.1136/ip.2009.021576"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           1,
+           1.27
+          ],
+          "estimate": 1.13,
+          "outcome_text": "Risk of hip fracture",
+          "quote": "Vitamin D has little to no effect on the risk of hip fracture (15 trials; 72 344 participants; 1.13, 1.00 to 1.27; high certainty)",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.12221763272424911,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1136/bmj-2025-088050",
+         "k": 15,
+         "label": null,
+         "letter": "F",
+         "n": null,
+         "node": "older_replete",
+         "record_flags": [
+          "incomplete: 4 domain(s) not assessed; not publishable",
+          "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        }
+       ]
+      },
+      {
+       "outcome": "mortality_all_cause",
+       "outcome_label": "All-cause mortality",
+       "records": [
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct assumed (designs not stated)"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "study design",
+            "the review does not state that it pooled only randomised trials"
+           ],
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.009950330853168092,
+          0.10536051565782628
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.6,
+            1.28
+           ],
+           "effect_type": "RR",
+           "estimate": 0.88,
+           "review": "doi:10.1186/s12887-025-06361-6"
+          },
+          {
+           "ci": [
+            0.92,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1111/fcp.70112"
+          },
+          {
+           "ci": [
+            0.95,
+            1.25
+           ],
+           "effect_type": "OR",
+           "estimate": 1.09,
+           "review": "doi:10.1016/s2213-8587(24)00348-6"
+          },
+          {
+           "ci": [
+            0.75,
+            1.64
+           ],
+           "effect_type": "RR",
+           "estimate": 1.11,
+           "review": "doi:10.1371/journal.pone.0303495"
+          },
+          {
+           "ci": [
+            0.93,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.95,
+           "review": "doi:10.3390/nu15081810"
+          },
+          {
+           "ci": [
+            0.75,
+            1.52
+           ],
+           "effect_type": "RR",
+           "estimate": 1.07,
+           "review": "doi:10.1007/s00394-023-03124-w"
+          },
+          {
+           "ci": [
+            0.92,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1097/ms9.0000000000002458"
+          },
+          {
+           "ci": [
+            0.82,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 0.92,
+           "review": "doi:10.1016/j.heliyon.2022.e11290"
+          },
+          {
+           "ci": [
+            0.96,
+            1.03
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.3389/fnut.2023.1132528"
+          },
+          {
+           "ci": [
+            0.93,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.97,
+           "review": "doi:10.1001/jamacardio.2019.1870"
+          },
+          {
+           "ci": [
+            0.71,
+            1.94
+           ],
+           "effect_type": "RR",
+           "estimate": 1.18,
+           "review": "doi:10.1017/s000711451500207x"
+          },
+          {
+           "ci": [
+            1.36,
+            5.78
+           ],
+           "effect_type": "RR",
+           "estimate": 2.8,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.97,
+            1.12
+           ],
+           "effect_type": "RR",
+           "estimate": 1.04,
+           "review": "doi:10.1371/journal.pone.0082109"
+          },
+          {
+           "ci": [
+            0.94,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.1136/bmj.g1903"
+          },
+          {
+           "ci": [
+            0.93,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1210/jc.2011-0398"
+          },
+          {
+           "ci": [
+            0.7,
+            0.99
+           ],
+           "effect_type": "RR",
+           "estimate": 0.83,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.87,
+            0.99
+           ],
+           "effect_type": "RR",
+           "estimate": 0.93,
+           "review": "doi:10.1001/archinte.167.16.1730"
+          },
+          {
+           "ci": [
+            0.88,
+            0.99
+           ],
+           "effect_type": "HR",
+           "estimate": 0.93,
+           "review": "doi:10.1210/jc.2011-3328"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.9,
+           1.01
+          ],
+          "estimate": 0.95,
+          "outcome_text": "All cause mortality, by baseline 25(OH)D",
+          "quote": "<50 | 26 | 16 080 | 19 | 0.95 (0.90 to 1.01)",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": 0.05129329438755058,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "subgroup_index",
+           "level": "info",
+           "text": "The estimate is a subgroup of the source review, not its main result."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1136/bmj.l4673",
+         "k": 26,
+         "label": null,
+         "letter": "F",
+         "n": 16080,
+         "node": "adult_deficient",
+         "record_flags": [
+          "incomplete: 3 domain(s) not assessed; not publishable",
+          "review searched 7.9 years ago (older than 5)",
+          "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct assumed (designs not stated)"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "study design",
+            "the review does not state that it pooled only randomised trials"
+           ],
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.11332868530700327,
+          0.030459207484708574
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.6,
+            1.28
+           ],
+           "effect_type": "RR",
+           "estimate": 0.88,
+           "review": "doi:10.1186/s12887-025-06361-6"
+          },
+          {
+           "ci": [
+            0.92,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1111/fcp.70112"
+          },
+          {
+           "ci": [
+            0.95,
+            1.25
+           ],
+           "effect_type": "OR",
+           "estimate": 1.09,
+           "review": "doi:10.1016/s2213-8587(24)00348-6"
+          },
+          {
+           "ci": [
+            0.75,
+            1.64
+           ],
+           "effect_type": "RR",
+           "estimate": 1.11,
+           "review": "doi:10.1371/journal.pone.0303495"
+          },
+          {
+           "ci": [
+            0.93,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.95,
+           "review": "doi:10.3390/nu15081810"
+          },
+          {
+           "ci": [
+            0.75,
+            1.52
+           ],
+           "effect_type": "RR",
+           "estimate": 1.07,
+           "review": "doi:10.1007/s00394-023-03124-w"
+          },
+          {
+           "ci": [
+            0.92,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1097/ms9.0000000000002458"
+          },
+          {
+           "ci": [
+            0.82,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 0.92,
+           "review": "doi:10.1016/j.heliyon.2022.e11290"
+          },
+          {
+           "ci": [
+            0.96,
+            1.03
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.3389/fnut.2023.1132528"
+          },
+          {
+           "ci": [
+            0.93,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.97,
+           "review": "doi:10.1001/jamacardio.2019.1870"
+          },
+          {
+           "ci": [
+            0.71,
+            1.94
+           ],
+           "effect_type": "RR",
+           "estimate": 1.18,
+           "review": "doi:10.1017/s000711451500207x"
+          },
+          {
+           "ci": [
+            0.91,
+            1.12
+           ],
+           "effect_type": "RR",
+           "estimate": 1.01,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.97,
+            1.12
+           ],
+           "effect_type": "RR",
+           "estimate": 1.04,
+           "review": "doi:10.1371/journal.pone.0082109"
+          },
+          {
+           "ci": [
+            0.94,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.1136/bmj.g1903"
+          },
+          {
+           "ci": [
+            0.93,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1210/jc.2011-0398"
+          },
+          {
+           "ci": [
+            0.7,
+            0.99
+           ],
+           "effect_type": "RR",
+           "estimate": 0.83,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.87,
+            0.99
+           ],
+           "effect_type": "RR",
+           "estimate": 0.93,
+           "review": "doi:10.1001/archinte.167.16.1730"
+          },
+          {
+           "ci": [
+            0.88,
+            0.99
+           ],
+           "effect_type": "HR",
+           "estimate": 0.93,
+           "review": "doi:10.1210/jc.2011-3328"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.97,
+           1.12
+          ],
+          "estimate": 1.04,
+          "outcome_text": "All cause mortality, by baseline 25(OH)D",
+          "quote": "≥50 | 18 | 50 466 | 0 | 1.04 (0.97 to 1.12) | 0.07",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": -0.03922071315328133,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "subgroup_index",
+           "level": "info",
+           "text": "The estimate is a subgroup of the source review, not its main result."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1136/bmj.l4673",
+         "k": 18,
+         "label": null,
+         "letter": "F",
+         "n": 50466,
+         "node": "adult_replete",
+         "record_flags": [
+          "incomplete: 3 domain(s) not assessed; not publishable",
+          "review searched 7.9 years ago (older than 5)",
+          "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct assumed (designs not stated)"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "study design",
+            "the review does not state that it pooled only randomised trials"
+           ],
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.10436001532424286,
+          0.10536051565782628
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.6,
+            1.28
+           ],
+           "effect_type": "RR",
+           "estimate": 0.88,
+           "review": "doi:10.1186/s12887-025-06361-6"
+          },
+          {
+           "ci": [
+            0.92,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1111/fcp.70112"
+          },
+          {
+           "ci": [
+            0.95,
+            1.25
+           ],
+           "effect_type": "OR",
+           "estimate": 1.09,
+           "review": "doi:10.1016/s2213-8587(24)00348-6"
+          },
+          {
+           "ci": [
+            0.75,
+            1.64
+           ],
+           "effect_type": "RR",
+           "estimate": 1.11,
+           "review": "doi:10.1371/journal.pone.0303495"
+          },
+          {
+           "ci": [
+            0.93,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.95,
+           "review": "doi:10.3390/nu15081810"
+          },
+          {
+           "ci": [
+            0.75,
+            1.52
+           ],
+           "effect_type": "RR",
+           "estimate": 1.07,
+           "review": "doi:10.1007/s00394-023-03124-w"
+          },
+          {
+           "ci": [
+            0.92,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1097/ms9.0000000000002458"
+          },
+          {
+           "ci": [
+            0.82,
+            1.04
+           ],
+           "effect_type": "RR",
+           "estimate": 0.92,
+           "review": "doi:10.1016/j.heliyon.2022.e11290"
+          },
+          {
+           "ci": [
+            0.96,
+            1.03
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.3389/fnut.2023.1132528"
+          },
+          {
+           "ci": [
+            0.93,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.97,
+           "review": "doi:10.1001/jamacardio.2019.1870"
+          },
+          {
+           "ci": [
+            0.71,
+            1.94
+           ],
+           "effect_type": "RR",
+           "estimate": 1.18,
+           "review": "doi:10.1017/s000711451500207x"
+          },
+          {
+           "ci": [
+            0.91,
+            1.12
+           ],
+           "effect_type": "RR",
+           "estimate": 1.01,
+           "review": "doi:10.1371/journal.pone.0115850"
+          },
+          {
+           "ci": [
+            0.97,
+            1.12
+           ],
+           "effect_type": "RR",
+           "estimate": 1.04,
+           "review": "doi:10.1371/journal.pone.0082109"
+          },
+          {
+           "ci": [
+            0.94,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.1136/bmj.g1903"
+          },
+          {
+           "ci": [
+            0.93,
+            1
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.1210/jc.2011-0398"
+          },
+          {
+           "ci": [
+            0.7,
+            0.99
+           ],
+           "effect_type": "RR",
+           "estimate": 0.83,
+           "review": "doi:10.7326/m14-1659"
+          },
+          {
+           "ci": [
+            0.87,
+            0.99
+           ],
+           "effect_type": "RR",
+           "estimate": 0.93,
+           "review": "doi:10.1001/archinte.167.16.1730"
+          },
+          {
+           "ci": [
+            0.88,
+            0.99
+           ],
+           "effect_type": "HR",
+           "estimate": 0.93,
+           "review": "doi:10.1210/jc.2011-3328"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.9,
+           1.11
+          ],
+          "estimate": 1,
+          "outcome_text": "All cause mortality, by age",
+          "quote": "≥70 | 22 | 39 390 | 0 | 1.00 (0.90 to 1.11) | 0.78",
+          "type": "RR",
+          "unit": null
+         },
+         "estimate": 0,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "subgroup_index",
+           "level": "info",
+           "text": "The estimate is a subgroup of the source review, not its main result."
+          },
+          {
+           "code": "newer_trials_not_incorporated",
+           "level": "warning",
+           "text": "1 trial(s) published after the review are not included (direction: +)."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1136/bmj.l4673",
+         "k": 22,
+         "label": null,
+         "letter": "F",
+         "n": 39390,
+         "node": "older_replete",
+         "record_flags": [
+          "incomplete: 3 domain(s) not assessed; not publishable",
+          "review searched 7.9 years ago (older than 5)",
+          "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        }
+       ]
+      },
+      {
+       "outcome": "muscle_power",
+       "outcome_label": "Muscle power",
+       "records": [
+        {
+         "category": "trivial",
+         "cautious_letter": null,
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -1,
+            "total N between 354 and 365 < 400"
+           ],
+           [
+            "indirectness: form",
+            -1,
+            "evidence from another form, rule_c"
+           ],
+           [
+            "indirectness: population",
+            -1,
+            "evidence borrowed from a neighbouring node"
+           ]
+          ],
+          "level": "very_low",
+          "not_assessed": [],
+          "notes": [
+           [
+            "risk of bias",
+            "19% of the weight (the heaviest trials' RoB known; the rest cannot change the answer, certainty.rob.weight_bound) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.15,
+          0.27
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.24,
+            0.34
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.05,
+           "review": "doi:10.1371/journal.pone.0215826"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           -0.15,
+           0.27
+          ],
+          "estimate": 0.06,
+          "outcome_text": "Muscle power",
+          "quote": "the results did not show any statistically significant differences overall [SMD 0.06, 95% CI: (−0.15, 0.27); p = 0.55]",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.06,
+         "flags": [],
+         "form": {
+          "effective_rule": "rule_c",
+          "evidence_rule": "rule_c",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2023.1163313",
+         "k": 10,
+         "label": null,
+         "letter": "?",
+         "n": null,
+         "node": "adult_deficient",
+         "record_flags": [
+          "trivial result borrowed from another population: not shown in this one",
+          "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "complete"
+        },
+        {
+         "category": "trivial",
+         "cautious_letter": null,
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -1,
+            "total N between 354 and 365 < 400"
+           ],
+           [
+            "indirectness: form",
+            -1,
+            "evidence from another form, rule_c"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [],
+          "notes": [
+           [
+            "risk of bias",
+            "19% of the weight (the heaviest trials' RoB known; the rest cannot change the answer, certainty.rob.weight_bound) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.15,
+          0.27
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.24,
+            0.34
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.05,
+           "review": "doi:10.1371/journal.pone.0215826"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           -0.15,
+           0.27
+          ],
+          "estimate": 0.06,
+          "outcome_text": "Muscle power",
+          "quote": "the results did not show any statistically significant differences overall [SMD 0.06, 95% CI: (−0.15, 0.27); p = 0.55]",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.06,
+         "flags": [],
+         "form": {
+          "effective_rule": "rule_c",
+          "evidence_rule": "rule_c",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2023.1163313",
+         "k": 10,
+         "label": null,
+         "letter": "D",
+         "n": null,
+         "node": "adult_replete",
+         "record_flags": [
+          "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "complete"
+        },
+        {
+         "category": "trivial",
+         "cautious_letter": null,
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "imprecision",
+            -1,
+            "total N between 354 and 365 < 400"
+           ],
+           [
+            "indirectness: form",
+            -1,
+            "evidence from another form, rule_c"
+           ],
+           [
+            "indirectness: population",
+            -1,
+            "evidence borrowed from a neighbouring node"
+           ]
+          ],
+          "level": "very_low",
+          "not_assessed": [],
+          "notes": [
+           [
+            "risk of bias",
+            "19% of the weight (the heaviest trials' RoB known; the rest cannot change the answer, certainty.rob.weight_bound) at high risk"
+           ],
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.15,
+          0.27
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.24,
+            0.34
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.05,
+           "review": "doi:10.1371/journal.pone.0215826"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           -0.15,
+           0.27
+          ],
+          "estimate": 0.06,
+          "outcome_text": "Muscle power",
+          "quote": "the results did not show any statistically significant differences overall [SMD 0.06, 95% CI: (−0.15, 0.27); p = 0.55]",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.06,
+         "flags": [],
+         "form": {
+          "effective_rule": "rule_c",
+          "evidence_rule": "rule_c",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3389/fnut.2023.1163313",
+         "k": 10,
+         "label": null,
+         "letter": "?",
+         "n": null,
+         "node": "older_replete",
+         "record_flags": [
+          "trivial result borrowed from another population: not shown in this one",
+          "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "complete"
+        }
+       ]
+      },
+      {
+       "outcome": "muscle_strength",
+       "outcome_label": "Muscle strength",
+       "records": [
+        {
+         "category": "trivial",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "indirectness: population",
+            -1,
+            "evidence borrowed from a neighbouring node"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [
+           [
+            "review quality (AMSTAR 2)",
+            "critical domains not assessed"
+           ],
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.11,
+          0.2
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.03,
+            0.33
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.15,
+           "review": "doi:10.3389/fendo.2024.1327623"
+          },
+          {
+           "ci": [
+            -0.06,
+            0.21
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.08,
+           "review": "doi:10.5770/cgj.27.694"
+          },
+          {
+           "ci": [
+            -0.17,
+            0.15
+           ],
+           "effect_type": "SMD",
+           "estimate": -0.01,
+           "review": "doi:10.1002/jcsm.12976"
+          },
+          {
+           "ci": [
+            -0.03,
+            0.59
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.28,
+           "review": "doi:10.1371/journal.pone.0215826"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           -0.11,
+           0.2
+          ],
+          "estimate": 0.05,
+          "outcome_text": "lower extremity strength gain",
+          "quote": "0.05 (95% CI = -0.11 to 0.20, P = .04, I(2) = 0%) for lower extremity strength gain",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.05,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "newer_trials_not_incorporated",
+           "level": "warning",
+           "text": "1 trial(s) published after the review are not included (direction: +)."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1111/j.1532-5415.2011.03733.x",
+         "k": null,
+         "label": null,
+         "letter": "?",
+         "n": null,
+         "node": "adult_deficient",
+         "record_flags": [
+          "trivial result borrowed from another population: not shown in this one",
+          "incomplete: 4 domain(s) not assessed; not publishable",
+          "review searched 16.0 years ago (older than 5)",
+          "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
+          "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "trivial",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "indirectness: population",
+            -1,
+            "evidence borrowed from a neighbouring node"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [
+           [
+            "review quality (AMSTAR 2)",
+            "critical domains not assessed"
+           ],
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.11,
+          0.2
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.05,
+            0.49
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.22,
+           "review": "doi:10.3389/fendo.2024.1327623"
+          },
+          {
+           "ci": [
+            -0.06,
+            0.21
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.08,
+           "review": "doi:10.5770/cgj.27.694"
+          },
+          {
+           "ci": [
+            -0.17,
+            0.15
+           ],
+           "effect_type": "SMD",
+           "estimate": -0.01,
+           "review": "doi:10.1002/jcsm.12976"
+          },
+          {
+           "ci": [
+            -0.08,
+            0.69
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.31,
+           "review": "doi:10.1371/journal.pone.0215826"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           -0.11,
+           0.2
+          ],
+          "estimate": 0.05,
+          "outcome_text": "lower extremity strength gain",
+          "quote": "0.05 (95% CI = -0.11 to 0.20, P = .04, I(2) = 0%) for lower extremity strength gain",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.05,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "newer_trials_not_incorporated",
+           "level": "warning",
+           "text": "2 trial(s) published after the review are not included (direction: mixed)."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1111/j.1532-5415.2011.03733.x",
+         "k": null,
+         "label": null,
+         "letter": "?",
+         "n": null,
+         "node": "adult_replete",
+         "record_flags": [
+          "trivial result borrowed from another population: not shown in this one",
+          "incomplete: 4 domain(s) not assessed; not publishable",
+          "review searched 16.0 years ago (older than 5)",
+          "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
+          "2 newer trial(s) not incorporated (the review prints no usable per-trial table), direction mixed"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "trivial",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ]
+          ],
+          "level": "high",
+          "not_assessed": [
+           [
+            "review quality (AMSTAR 2)",
+            "critical domains not assessed"
+           ],
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "imprecision: participants",
+            "total N not reported"
+           ],
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.11,
+          0.2
+         ],
+         "concordance": [
+          {
+           "ci": [
+            -0.03,
+            0.33
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.15,
+           "review": "doi:10.3389/fendo.2024.1327623"
+          },
+          {
+           "ci": [
+            -0.06,
+            0.21
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.08,
+           "review": "doi:10.5770/cgj.27.694"
+          },
+          {
+           "ci": [
+            -0.17,
+            0.15
+           ],
+           "effect_type": "SMD",
+           "estimate": -0.01,
+           "review": "doi:10.1002/jcsm.12976"
+          },
+          {
+           "ci": [
+            -0.08,
+            0.69
+           ],
+           "effect_type": "SMD",
+           "estimate": 0.31,
+           "review": "doi:10.1371/journal.pone.0215826"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           -0.11,
+           0.2
+          ],
+          "estimate": 0.05,
+          "outcome_text": "lower extremity strength gain",
+          "quote": "0.05 (95% CI = -0.11 to 0.20, P = .04, I(2) = 0%) for lower extremity strength gain",
+          "type": "SMD",
+          "unit": null
+         },
+         "estimate": 0.05,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "newer_trials_not_incorporated",
+           "level": "warning",
+           "text": "1 trial(s) published after the review are not included (direction: +)."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1111/j.1532-5415.2011.03733.x",
+         "k": null,
+         "label": null,
+         "letter": "D",
+         "n": null,
+         "node": "older_replete",
+         "record_flags": [
+          "incomplete: 4 domain(s) not assessed; not publishable",
+          "review searched 16.0 years ago (older than 5)",
+          "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
+          "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.5,
+          "half": 0.2,
+          "harm": 0.5,
+          "kind": "smd",
+          "source": "smd_fallback",
+          "unit": "SD"
+         },
+         "status": "incomplete"
+        }
+       ]
+      },
+      {
+       "outcome": "respiratory_infection",
+       "outcome_label": "Acute respiratory infection",
+       "records": [
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "adopted the review's GRADE (moderate)"
+           ],
+           [
+            "indirectness: population",
+            -1,
+            "evidence borrowed from a neighbouring node"
+           ]
+          ],
+          "level": "low",
+          "not_assessed": [
+           [
+            "indirectness: form",
+            "the review does not state the forms pooled"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          0,
+          0.06650827160616396
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.64,
+            1.06
+           ],
+           "effect_type": "RR",
+           "estimate": 0.82,
+           "review": "doi:10.1186/s12887-025-06361-6"
+          },
+          {
+           "ci": [
+            0.97,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.1371/journal.pone.0303495"
+          },
+          {
+           "ci": [
+            0.94,
+            1.03
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.1186/s12937-024-00990-w"
+          },
+          {
+           "ci": [
+            0.86,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.92,
+           "review": "doi:10.1371/journal.pone.0303316"
+          },
+          {
+           "ci": [
+            0.218,
+            0.747
+           ],
+           "effect_type": "OR",
+           "estimate": 0.403,
+           "review": "doi:10.3390/nu16050679"
+          },
+          {
+           "ci": [
+            0.38,
+            1.06
+           ],
+           "effect_type": "OR",
+           "estimate": 0.64,
+           "review": "doi:10.1093/nutrit/nuad082"
+          },
+          {
+           "ci": [
+            0.81,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.3390/nu14102134"
+          },
+          {
+           "ci": [
+            0.91,
+            1.01
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.3390/nu14040818"
+          },
+          {
+           "ci": [
+            0.07,
+            1.32
+           ],
+           "effect_type": "RR",
+           "estimate": 0.31,
+           "review": "doi:10.1016/j.clnu.2023.09.008"
+          },
+          {
+           "ci": [
+            0.86,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.92,
+           "review": "doi:10.1016/s2213-8587(21)00051-6"
+          },
+          {
+           "ci": [
+            0.8,
+            0.95
+           ],
+           "effect_type": "OR",
+           "estimate": 0.87,
+           "review": "doi:10.1016/j.clnu.2022.01.029"
+          },
+          {
+           "ci": [
+            0.77,
+            1.04
+           ],
+           "effect_type": "OR",
+           "estimate": 0.89,
+           "review": "doi:10.3310/hta23020"
+          },
+          {
+           "ci": [
+            0.55,
+            1.13
+           ],
+           "effect_type": "RR",
+           "estimate": 0.79,
+           "review": "doi:10.1017/s000711451500207x"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.88,
+           1
+          ],
+          "estimate": 0.94,
+          "outcome_text": "Any vitamin D versus placebo: proportion of participants experiencing one or more acute respiratory infection (ARI)",
+          "quote": "OR 0·94 [95% CI 0·88–1·00], p=0·057; 40 studies; 61 589 participants; I2=26·4%",
+          "type": "OR",
+          "unit": null
+         },
+         "estimate": 0.03168287610605399,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          },
+          {
+           "code": "watch.vitamin_d_respiratory_calcifediol",
+           "level": "warning",
+           "text": "This review pooled vitamin D3, vitamin D2 and 25(OH)D (calcifediol, another molecule) trials together; how much of the result comes from each form is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "unknown",
+          "evidence_rule": "unknown",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.1016/s2213-8587(24)00348-6",
+         "k": 40,
+         "label": null,
+         "letter": "?",
+         "n": 61589,
+         "node": "adult_deficient",
+         "record_flags": [
+          "odds ratio converted to risk ratio at control risk 0.496",
+          "null result borrowed from another population: not shown in this one",
+          "incomplete: 1 domain(s) not assessed; not publishable",
+          "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "indirectness: form",
+            -1,
+            "evidence from another form, rule_c"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "inconsistency",
+            "I^2 / per-trial directions not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.014465601585938138,
+          0.10574157503124929
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.64,
+            1.06
+           ],
+           "effect_type": "RR",
+           "estimate": 0.82,
+           "review": "doi:10.1186/s12887-025-06361-6"
+          },
+          {
+           "ci": [
+            0.88,
+            1
+           ],
+           "effect_type": "OR",
+           "estimate": 0.94,
+           "review": "doi:10.1016/s2213-8587(24)00348-6"
+          },
+          {
+           "ci": [
+            0.97,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.1371/journal.pone.0303495"
+          },
+          {
+           "ci": [
+            0.95,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.1186/s12937-024-00990-w"
+          },
+          {
+           "ci": [
+            0.86,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.92,
+           "review": "doi:10.1371/journal.pone.0303316"
+          },
+          {
+           "ci": [
+            0.218,
+            0.747
+           ],
+           "effect_type": "OR",
+           "estimate": 0.403,
+           "review": "doi:10.3390/nu16050679"
+          },
+          {
+           "ci": [
+            0.38,
+            1.06
+           ],
+           "effect_type": "OR",
+           "estimate": 0.64,
+           "review": "doi:10.1093/nutrit/nuad082"
+          },
+          {
+           "ci": [
+            0.81,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.3390/nu14102134"
+          },
+          {
+           "ci": [
+            0.91,
+            1.01
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.3390/nu14040818"
+          },
+          {
+           "ci": [
+            0.07,
+            1.32
+           ],
+           "effect_type": "RR",
+           "estimate": 0.31,
+           "review": "doi:10.1016/j.clnu.2023.09.008"
+          },
+          {
+           "ci": [
+            0.86,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.92,
+           "review": "doi:10.1016/s2213-8587(21)00051-6"
+          },
+          {
+           "ci": [
+            0.8,
+            0.95
+           ],
+           "effect_type": "OR",
+           "estimate": 0.87,
+           "review": "doi:10.1016/j.clnu.2022.01.029"
+          },
+          {
+           "ci": [
+            0.55,
+            1.13
+           ],
+           "effect_type": "RR",
+           "estimate": 0.79,
+           "review": "doi:10.1017/s000711451500207x"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.77,
+           1.04
+          ],
+          "estimate": 0.89,
+          "outcome_text": "acute respiratory infection (proportion with ≥1 ARI), by baseline vitamin D status",
+          "quote": "aOR 0.89, 95% CI 0.77 to 1.04; 3634 participants in 19 studies; within subgroup, p = 0.15; for interaction, p = 0.01",
+          "type": "OR",
+          "unit": null
+         },
+         "estimate": 0.045117108403126605,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "subgroup_index",
+           "level": "info",
+           "text": "The estimate is a subgroup of the source review, not its main result."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "rule_c",
+          "evidence_rule": "rule_c",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3310/hta23020",
+         "k": 19,
+         "label": null,
+         "letter": "F",
+         "n": 3634,
+         "node": "adult_replete",
+         "record_flags": [
+          "odds ratio converted to risk ratio at control risk 0.627",
+          "incomplete: 2 domain(s) not assessed; not publishable",
+          "review searched 10.9 years ago (older than 5)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        },
+        {
+         "category": "null",
+         "cautious_letter": "?",
+         "certainty": {
+          "changes": [
+           [
+            "start",
+            0,
+            "rct"
+           ],
+           [
+            "indirectness: form",
+            -1,
+            "evidence from another form, rule_c"
+           ]
+          ],
+          "level": "moderate",
+          "not_assessed": [
+           [
+            "risk of bias",
+            "per-trial RoB 2 not available"
+           ],
+           [
+            "inconsistency",
+            "I^2 / per-trial directions not reported"
+           ]
+          ],
+          "notes": [
+           [
+            "indirectness: dose",
+            "no product dose given (generic grade)"
+           ]
+          ]
+         },
+         "ci": [
+          -0.014465601585938138,
+          0.10574157503124929
+         ],
+         "concordance": [
+          {
+           "ci": [
+            0.64,
+            1.06
+           ],
+           "effect_type": "RR",
+           "estimate": 0.82,
+           "review": "doi:10.1186/s12887-025-06361-6"
+          },
+          {
+           "ci": [
+            0.88,
+            1
+           ],
+           "effect_type": "OR",
+           "estimate": 0.94,
+           "review": "doi:10.1016/s2213-8587(24)00348-6"
+          },
+          {
+           "ci": [
+            0.97,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.99,
+           "review": "doi:10.1371/journal.pone.0303495"
+          },
+          {
+           "ci": [
+            0.95,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.98,
+           "review": "doi:10.1186/s12937-024-00990-w"
+          },
+          {
+           "ci": [
+            0.86,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.92,
+           "review": "doi:10.1371/journal.pone.0303316"
+          },
+          {
+           "ci": [
+            0.218,
+            0.747
+           ],
+           "effect_type": "OR",
+           "estimate": 0.403,
+           "review": "doi:10.3390/nu16050679"
+          },
+          {
+           "ci": [
+            0.38,
+            1.06
+           ],
+           "effect_type": "OR",
+           "estimate": 0.64,
+           "review": "doi:10.1093/nutrit/nuad082"
+          },
+          {
+           "ci": [
+            0.81,
+            1.02
+           ],
+           "effect_type": "RR",
+           "estimate": 0.91,
+           "review": "doi:10.3390/nu14102134"
+          },
+          {
+           "ci": [
+            0.91,
+            1.01
+           ],
+           "effect_type": "RR",
+           "estimate": 0.96,
+           "review": "doi:10.3390/nu14040818"
+          },
+          {
+           "ci": [
+            0.07,
+            1.32
+           ],
+           "effect_type": "RR",
+           "estimate": 0.31,
+           "review": "doi:10.1016/j.clnu.2023.09.008"
+          },
+          {
+           "ci": [
+            0.86,
+            0.99
+           ],
+           "effect_type": "OR",
+           "estimate": 0.92,
+           "review": "doi:10.1016/s2213-8587(21)00051-6"
+          },
+          {
+           "ci": [
+            0.8,
+            0.95
+           ],
+           "effect_type": "OR",
+           "estimate": 0.87,
+           "review": "doi:10.1016/j.clnu.2022.01.029"
+          },
+          {
+           "ci": [
+            0.55,
+            1.13
+           ],
+           "effect_type": "RR",
+           "estimate": 0.79,
+           "review": "doi:10.1017/s000711451500207x"
+          }
+         ],
+         "effect_as_printed": {
+          "ci": [
+           0.77,
+           1.04
+          ],
+          "estimate": 0.89,
+          "outcome_text": "acute respiratory infection (proportion with ≥1 ARI), by baseline vitamin D status",
+          "quote": "aOR 0.89, 95% CI 0.77 to 1.04; 3634 participants in 19 studies; within subgroup, p = 0.15; for interaction, p = 0.01",
+          "type": "OR",
+          "unit": null
+         },
+         "estimate": 0.045117108403126605,
+         "flags": [
+          {
+           "code": "incomplete",
+           "level": "caution",
+           "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+          },
+          {
+           "code": "subgroup_index",
+           "level": "info",
+           "text": "The estimate is a subgroup of the source review, not its main result."
+          },
+          {
+           "code": "concordance_conflict",
+           "level": "warning",
+           "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+          }
+         ],
+         "form": {
+          "effective_rule": "rule_c",
+          "evidence_rule": "rule_c",
+          "product_form": "vitamin_d3_cholecalciferol",
+          "product_rule": "reference"
+         },
+         "index_review": "doi:10.3310/hta23020",
+         "k": 19,
+         "label": null,
+         "letter": "F",
+         "n": 3634,
+         "node": "older_replete",
+         "record_flags": [
+          "odds ratio converted to risk ratio at control risk 0.627",
+          "incomplete: 2 domain(s) not assessed; not publishable",
+          "review searched 10.9 years ago (older than 5)"
+         ],
+         "ruleset": "cfb7246d4d527205",
+         "scale": {
+          "full": 0.2876820724517809,
+          "half": 0.14384103622589045,
+          "harm": 0.22314355131420976,
+          "kind": "ratio",
+          "source": "binary_outcomes fallback",
+          "unit": "log RR"
+         },
+         "status": "incomplete"
+        }
+       ]
+      }
+     ]
+    },
+    "dose": {
+     "compound_mg": 0.05,
+     "unit_as_printed": null,
+     "elemental_mg": {
+      "low": 0.05,
+      "high": 0.05,
+      "basis": "converted"
+     }
+    },
+    "basis": "user_input",
+    "primary": true
+   }
+  ],
   "product": {
    "ingredient": "vitamin_d",
    "form": "vitamin_d3_cholecalciferol",
@@ -445,6 +4968,7 @@
    "outcomes": [
     {
      "outcome": "blood_pressure_systolic",
+     "outcome_label": "Systolic blood pressure",
      "records": [
       {
        "category": null,
@@ -537,6 +5061,7 @@
     },
     {
      "outcome": "depressive_symptoms",
+     "outcome_label": "Depressive symptoms",
      "records": [
       {
        "category": null,
@@ -629,6 +5154,7 @@
     },
     {
      "outcome": "falls",
+     "outcome_label": "Falls",
      "records": [
       {
        "category": "null",
@@ -1280,6 +5806,7 @@
     },
     {
      "outcome": "fracture_any",
+     "outcome_label": "Any fracture",
      "records": [
       {
        "category": "null",
@@ -1852,6 +6379,7 @@
     },
     {
      "outcome": "hip_fracture",
+     "outcome_label": "Hip fracture",
      "records": [
       {
        "category": "null",
@@ -2469,6 +6997,7 @@
     },
     {
      "outcome": "mortality_all_cause",
+     "outcome_label": "All-cause mortality",
      "records": [
       {
        "category": "null",
@@ -3243,6 +7772,7 @@
     },
     {
      "outcome": "muscle_power",
+     "outcome_label": "Muscle power",
      "records": [
       {
        "category": "trivial",
@@ -3524,6 +8054,7 @@
     },
     {
      "outcome": "muscle_strength",
+     "outcome_label": "Muscle strength",
      "records": [
       {
        "category": "trivial",
@@ -3937,6 +8468,7 @@
     },
     {
      "outcome": "respiratory_infection",
+     "outcome_label": "Acute respiratory infection",
      "records": [
       {
        "category": "null",

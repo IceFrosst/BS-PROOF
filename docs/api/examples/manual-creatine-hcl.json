@@ -68,6 +68,26 @@
    "dose_per_serving": null,
    "servings_per_day": null
   },
+  "ingredients": [
+   {
+    "ingredient": "creatine",
+    "ingredient_label": "Creatine",
+    "form": "creatine_hcl",
+    "form_label": "Creatine hydrochloride",
+    "status": "not_graded",
+    "dose": {
+     "compound_mg": null,
+     "unit_as_printed": null,
+     "elemental_mg": {
+      "low": null,
+      "high": null,
+      "basis": "unstated"
+     }
+    },
+    "basis": "user_input",
+    "primary": true
+   }
+  ],
   "product": {
    "ingredient": "creatine",
    "form": "creatine_hcl",
@@ -306,6 +326,7 @@
    "outcomes": [
     {
      "outcome": "lean_body_mass",
+     "outcome_label": "Lean / fat-free mass",
      "records": [
       {
        "category": null,
@@ -956,6 +977,7 @@
     },
     {
      "outcome": "memory",
+     "outcome_label": "Memory",
      "records": [
       {
        "category": null,
@@ -1071,6 +1093,7 @@
     },
     {
      "outcome": "muscle_power",
+     "outcome_label": "Muscle power",
      "records": [
       {
        "category": null,
@@ -1192,6 +1215,7 @@
     },
     {
      "outcome": "muscle_strength",
+     "outcome_label": "Muscle strength",
      "records": [
       {
        "category": null,

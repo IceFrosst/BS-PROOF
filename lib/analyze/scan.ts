@@ -65,13 +65,14 @@ import {
   type EvidenceFormFit,
 } from "./compatibility";
 import { evidencePriorSection, type EvidencePriorSection } from "./evidence-prior";
+import { countsAsGraded } from "./graded";
 import { gradeProductV3, type EvidenceV3Section } from "./grade-v3";
 import { literatureWarningsSection, type LiteratureWarningsSection } from "./literature-warnings";
 import { chatJson, providerConfigured, type ChatJsonFn } from "./llm";
 import type { AppVersionInfo, ScanHistoryOutcome } from "@/lib/scan-history/store";
 import { checkManualDose, checkServingsPerDay, type ManualDoseUnit } from "./manual-dose";
 import { readLabel, type LabelActive, type LabelMediaType, type LabelRead } from "./vision";
-import { elementalDoseRangeMg, ingredientIds, resolveIngredientForm } from "./vocab";
+import { elementalDoseRangeMg, ingredientIds, resolveIngredientForm, type ElementalRange } from "./vocab";
 
 type Json = Record<string, unknown>;
 
@@ -198,6 +199,38 @@ export type ScanStatus =
   | "manual_input_invalid"
   | "analyzer_failed";
 
+/**
+ * ONE ANSWER PER INGREDIENT (UI checkpoint 2, docs/ui/UPDATES-02.md §3, founder 2026-12-02).
+ * One entry per active on the label, in panel order (a typed scan has exactly one). Additive:
+ * the top-level fields keep describing the main active, which is the entry with
+ * `primary: true`.
+ *
+ * `status` is per ingredient: `graded_draft` only when the grades looked up for its form hold
+ * at least one record that counts as graded (a letter, or "?" with a partial rating: the
+ * GET /api/graded rule, `countsAsGraded`); a supported ingredient otherwise is `not_graded`
+ * and carries no `evidence_v3`; an ingredient outside the vocabulary is
+ * `ingredient_not_supported`. A form the label does not state is looked up as the
+ * ingredient's "form not stated" grades, exactly like the top-level `evidence_v3`.
+ */
+export interface IngredientResult {
+  /** Vocabulary ingredient id, or null when the active is outside the vocabulary. */
+  ingredient: string | null;
+  /** The catalog's label for a vocabulary ingredient; otherwise the name as printed. */
+  ingredient_label: string;
+  /** Vocabulary form id of that ingredient, or null (not stated, unreadable, or unsupported ingredient). */
+  form: string | null;
+  /** The catalog's label for `form`; otherwise the form as printed; null when neither exists. */
+  form_label: string | null;
+  status: "graded_draft" | "not_graded" | "ingredient_not_supported";
+  /** This ingredient's own draft grades; present only when `status` is `graded_draft`. */
+  evidence_v3?: EvidenceV3Section;
+  /** Per serving: the compound as printed (or typed) and, for a vocabulary ingredient, the active (elemental) range. */
+  dose: { compound_mg: number | null; unit_as_printed: string | null; elemental_mg: ElementalRange | null };
+  basis: "label" | "user_input";
+  /** The main active: the one the top-level `product`, `evidence_v3` and `status` describe. */
+  primary: boolean;
+}
+
 export interface ScanAnalysis {
   schema_version: typeof SCAN_SCHEMA_VERSION;
   analyzed_at: string;
@@ -222,6 +255,8 @@ export interface ScanAnalysis {
   };
   /** Stage 2: evidence method v3 draft grades (lib/analyze/grade-v3.ts); absent when not graded. */
   evidence_v3?: EvidenceV3Section;
+  /** Every active on the label (or the one typed), each with its own status and grades. See IngredientResult. */
+  ingredients?: IngredientResult[];
   /** Stage 2b: the model's orientation on the literature, unverified. */
   evidence_prior?: EvidencePriorSection;
   compatibility?: CompatibilitySection;
@@ -430,6 +465,106 @@ export async function analyzeManual(input: unknown, deps: ScanDeps = defaultDeps
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Stage 2, per ingredient                                                    */
+/* -------------------------------------------------------------------------- */
+
+/** A vocabulary (ingredient, form) pair from a model or a typed entry, checked: unknown ids become null. */
+function checkedIds(ingredientId: string | null, formId: string | null): { ingredient: string | null; form: string | null } {
+  const resolved = resolveIngredientForm(ingredientId, formId);
+  const ingredient = resolved.ingredient && catalogIngredient(resolved.ingredient) ? resolved.ingredient : null;
+  const form = ingredient && resolved.form && catalogForm(ingredient, resolved.form) ? resolved.form : null;
+  return { ingredient, form };
+}
+
+function sameName(a: string | null | undefined, b: string | null | undefined): boolean {
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return Boolean(a && b && norm(a) === norm(b));
+}
+
+/**
+ * The per-ingredient answer (IngredientResult). `mainIngredient` / `mainForm` are the
+ * already-resolved main active (null ingredient = outside the vocabulary).
+ */
+export function ingredientResults(
+  label: ProductFacts & { dose_unit_as_printed?: string | null },
+  mainIngredient: string | null,
+  mainForm: string | null,
+  typed: boolean,
+  deps: Pick<ScanDeps, "gradeV3">,
+): IngredientResult[] {
+  const basis = typed ? "user_input" : "label";
+  const entry = (
+    ingredient: string | null,
+    form: string | null,
+    printedName: string,
+    printedForm: string | null,
+    compoundMg: number | null,
+    unit: string | null,
+    primary: boolean,
+  ): IngredientResult => {
+    const dose = {
+      compound_mg: compoundMg,
+      unit_as_printed: unit,
+      elemental_mg: ingredient ? elementalDoseRangeMg(ingredient, form, compoundMg) : null,
+    };
+    if (!ingredient) {
+      return { ingredient: null, ingredient_label: printedName, form: null, form_label: printedForm, status: "ingredient_not_supported", dose, basis, primary };
+    }
+    const catalog = catalogIngredient(ingredient)!;
+    const formLabel = form ? catalogForm(ingredient, form)!.label : printedForm;
+    const grades = deps.gradeV3 ? deps.gradeV3(ingredient, form) : null;
+    const graded = Boolean(grades && grades.outcomes.some((o) => o.records.some(countsAsGraded)));
+    return {
+      ingredient,
+      ingredient_label: catalog.label,
+      form,
+      form_label: formLabel,
+      status: graded ? "graded_draft" : "not_graded",
+      ...(graded ? { evidence_v3: grades! } : {}),
+      dose,
+      basis,
+      primary,
+    };
+  };
+
+  const mainName = label.ingredient_label_text ?? label.ingredient_vocab_id ?? "Unknown ingredient";
+  const mainEntry = (printedForm: string | null) =>
+    entry(mainIngredient, mainForm, mainName, printedForm, label.compound_dose_mg, label.dose_unit_as_printed ?? null, true);
+
+  // A typed scan names one product, so it has exactly one entry.
+  if (typed) return [mainEntry(null)];
+
+  const out: IngredientResult[] = [];
+  let primaryFound = false;
+  const seen = new Set<string>();
+  for (const active of label.actives ?? []) {
+    const ids = checkedIds(active.ingredient_vocab_id ?? null, active.form_vocab_id ?? null);
+    // The main active is the first panel entry naming the main ingredient (by id, or by
+    // printed name when it is outside the vocabulary). It takes the main fields, so the
+    // entry and the top-level answer can never disagree.
+    const isMain =
+      !primaryFound &&
+      (mainIngredient ? ids.ingredient === mainIngredient : ids.ingredient === null && sameName(active.name, label.ingredient_label_text));
+    if (isMain) {
+      primaryFound = true;
+      seen.add(`${mainIngredient}|${mainForm}`);
+      out.push(entry(mainIngredient, mainForm, active.name, active.form_text, label.compound_dose_mg, label.dose_unit_as_printed ?? active.dose_unit_as_printed, true));
+      continue;
+    }
+    // The same vocabulary ingredient and form twice would be the same grades twice.
+    if (ids.ingredient) {
+      const key = `${ids.ingredient}|${ids.form}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+    }
+    out.push(entry(ids.ingredient, ids.form, active.name, active.form_text, active.compound_dose_mg, active.dose_unit_as_printed, false));
+  }
+  // The read named a main active that its own panel list left out: it still takes part, first.
+  if (!primaryFound) out.unshift(mainEntry(null));
+  return out;
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Stages 1-5: shared by both paths                                           */
 /* -------------------------------------------------------------------------- */
 
@@ -442,6 +577,9 @@ export async function analyzeFromLabel(label: ProductFacts, run: ScanRun): Promi
   const ingredient =
     resolved.ingredient && ingredientIds().includes(resolved.ingredient) ? resolved.ingredient : null;
   const formId = resolved.form;
+
+  // ---- stage 2 (per ingredient): one answer per active, before any early return --
+  out.ingredients = ingredientResults(label, ingredient, formId, typed, deps);
 
   // Company and compatibility do not need a supported ingredient, so they run
   // even for an unsupported one -- the buyer still learns about the brand.

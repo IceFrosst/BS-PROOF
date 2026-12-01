@@ -4,7 +4,19 @@
  * calls: the whole scan runs against these.
  */
 import { ModelCallError, type ChatJsonFn } from "@/lib/analyze/llm";
-import type { LabelRead } from "@/lib/analyze/vision";
+import type { LabelActive, LabelRead } from "@/lib/analyze/vision";
+
+/** One panel line as a label-v1.4 read returns it. */
+export function active(
+  name: string,
+  compoundMg: number | null,
+  unit: string | null,
+  formText: string | null,
+  ingredientId: string | null = null,
+  formId: string | null = null,
+): LabelActive {
+  return { name, compound_dose_mg: compoundMg, dose_unit_as_printed: unit, form_text: formText, ingredient_vocab_id: ingredientId, form_vocab_id: formId };
+}
 
 export function label(overrides: Partial<LabelRead> = {}): LabelRead {
   return {
@@ -14,9 +26,11 @@ export function label(overrides: Partial<LabelRead> = {}): LabelRead {
     compound_dose_mg: 5000,
     dose_unit_as_printed: "5 g",
     servings_per_day: 1,
+    serving_size_as_printed: "1 scoop (5 g)",
+    servings_per_container: 100,
     is_multi_ingredient: false,
     other_actives: [],
-    actives: [{ name: "Creatine Monohydrate", compound_dose_mg: 5000, dose_unit_as_printed: "5 g", form_text: "monohydrate" }],
+    actives: [active("Creatine Monohydrate", 5000, "5 g", "monohydrate", "creatine", "creatine_monohydrate")],
     certifications: ["Informed Sport"],
     manufacturer: "Testbrand Labs Ltd",
     country_of_origin: null,
@@ -28,7 +42,7 @@ export function label(overrides: Partial<LabelRead> = {}): LabelRead {
     confidence: "high",
     unreadable_reason: null,
     evidence_spans: ["Creatine Monohydrate 5 g"],
-    _meta: { model: "fake-vision", prompt_version: "label-v1.1", elapsed_s: 0.1, backend: "fake", input_tokens: null, output_tokens: null },
+    _meta: { model: "fake-vision", prompt_version: "label-v1.4", elapsed_s: 0.1, backend: "fake", input_tokens: null, output_tokens: null },
     ...overrides,
   };
 }

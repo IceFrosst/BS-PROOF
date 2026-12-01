@@ -342,7 +342,7 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   `POST /api/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
   grades from the export, with method and grade flags, `docs/APP.md` §4) and
   `not_graded` for every other supported product. Label reads: DeepSeek,
-  thinking disabled, prompt `label-v1.3`. Backend: working, needs redesign.
+  thinking disabled, prompt `label-v1.4`. Backend: working, needs redesign.
 - **Optional infra, unverified:** Supabase scan history and the sign-in claim
   route (server side; no browser sign-in since 2026-11-30).
 
