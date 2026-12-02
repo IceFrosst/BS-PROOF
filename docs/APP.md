@@ -59,7 +59,9 @@ Scan or List → Grading → Grades → "Scan another supplement" → Scan (`App
   Scan/List switch; "About your photo" (or "About your selection"), "Your Product Grade",
   the draft banner from the API's method flags (once each; none when nothing is graded)
   plus the typed caveat, then one section per entry of `ingredients[]`: a card pile, or
-  the "Not graded yet" notice. One card per record, in API order: the outcome's
+  the "Not graded yet" notice. One card per record, best first (founder 2026-12-02: letters A to F, then "At most X",
+  "May be too uncertain", "No letter for this group", "No usable review", "Not graded";
+  ties in API order): the outcome's
   `outcome_label`, the group in plain words, the tile and headline by record state
   (`docs/API.md` "Reading a record"), the review's printed effect (`effect_as_printed`)
   with its CI, trials · people and certainty, and the grade's own flags. The pile is as

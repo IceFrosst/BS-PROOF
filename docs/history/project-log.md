@@ -10,6 +10,14 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-02 — Grades: cards best first (founder)
+
+- Each card pile is sorted best first (`lib/ui/grades.ts` `cardRank`): letters A to F,
+  then "At most X" (best bound first), "May be too uncertain", "No letter for this group",
+  "No usable review", "Not graded", "Waiting for review"; ties keep the API's order.
+  `docs/APP.md` §1 updated.
+- Verified: vitest 233, typecheck, lint, knip, build, Playwright 64/64 (offline server).
+
 ## 2026-12-02 — UI checkpoint 2, frontend: Grading and Grades (`docs/ui/UPDATES-02.md`)
 
 - The flow Scan or List → Grading (at least 2 s) → Grades → "Scan another supplement"

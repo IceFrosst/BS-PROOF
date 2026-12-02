@@ -10,7 +10,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import type { ScanResponse } from "@/lib/api/contract";
-import { aboutView, cardsFor, effectView, groupLabel, methodFlags, readScanAnswer, sectionTitle, typedCaveat } from "@/lib/ui/grades";
+import { aboutView, cardRank, cardsFor, effectView, groupLabel, methodFlags, readScanAnswer, sectionTitle, typedCaveat } from "@/lib/ui/grades";
 import { strings } from "@/lib/ui/strings";
 
 const example = (name: string) =>
@@ -24,11 +24,24 @@ const hcl = example("manual-creatine-hcl");
 const allCards = [vitaminD, creatine].flatMap((r) => r.ingredients!.flatMap(cardsFor));
 
 describe("cards: the display rules", () => {
-  it("one card per record, in API order", () => {
+  it("one card per record", () => {
     const ev = vitaminD.ingredients![0].evidence_v3!;
     const cards = cardsFor(vitaminD.ingredients![0]);
     expect(cards).toHaveLength(ev.outcomes.reduce((n, o) => n + o.records.length, 0));
-    expect(cards[0].outcome).toBe(ev.outcomes[0].outcome_label);
+    expect(new Set(cards.map((c) => c.key)).size).toBe(cards.length);
+  });
+
+  it("best first: letters, 'at most', too uncertain, no letter, no review, not graded", () => {
+    const c = strings.card;
+    for (const ingredient of [...vitaminD.ingredients!, ...creatine.ingredients!]) {
+      const ranks = cardsFor(ingredient).map(cardRank);
+      expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+    }
+    const heads = cardsFor(vitaminD.ingredients![0]).map((card) => (card.kind === "letter" ? "letter" : card.headline));
+    const order = ["letter", c.atMost("D"), c.atMost("F"), c.tooUncertain, c.noLetter, c.noReview, c.notGraded].filter((h) => heads.includes(h));
+    expect([...new Set(heads)]).toEqual(order);
+    // Creatine: a real letter (A) on top.
+    expect(cardsFor(creatine.ingredients![0])[0]).toMatchObject({ kind: "letter", tile: "A" });
   });
 
   it("a letter or '?' always travels with effect, CI, trials · people and certainty", () => {
@@ -53,13 +66,16 @@ describe("cards: the display rules", () => {
     const ev = vitaminD.ingredients![0].evidence_v3!;
     const records = ev.outcomes.flatMap((o) => o.records);
     const cards = cardsFor(vitaminD.ingredients![0]);
-    records.forEach((r, i) => {
-      if (r.status !== "incomplete") return;
-      expect(cards[i].kind).toBe("question");
-      expect(cards[i].tile).toBe("?");
-      expect(cards[i].headline).toBe(r.cautious_letter && r.cautious_letter !== "?" ? `At most ${r.cautious_letter}` : strings.card.tooUncertain);
-      for (const [domain] of r.certainty!.not_assessed) expect(cards[i].sub).toContain(domain);
-    });
+    const ev2 = ev.outcomes.flatMap((o) => o.records.map((r) => ({ key: `${o.outcome}|${r.node}`, r })));
+    for (const { key, r } of ev2) {
+      if (r.status !== "incomplete") continue;
+      const card = cards.find((x) => x.key === key)!;
+      expect(card.kind).toBe("question");
+      expect(card.tile).toBe("?");
+      expect(card.headline).toBe(r.cautious_letter && r.cautious_letter !== "?" ? `At most ${r.cautious_letter}` : strings.card.tooUncertain);
+      for (const [domain] of r.certainty!.not_assessed) expect(card.sub).toContain(domain);
+    }
+    expect(records.length).toBe(ev2.length);
   });
 
   it("a complete letter reads 'Grade X'", () => {

@@ -105,7 +105,7 @@ function facts(r: V3Record): NonNullable<CardView["facts"]> {
 
 const flagTexts = (flags: V3Flag[]) => flags.map((f) => f.text);
 
-/** One card per record, in API order (docs/API.md "Reading a record"). */
+/** One card per record (docs/API.md "Reading a record"); `cardsFor` orders them. */
 export function cardView(r: V3Record, outcome: { outcome: string; outcome_label: string }, ev: EvidenceV3Section, ingredientLabel: string): CardView {
   const c = strings.card;
   const base = {
@@ -146,10 +146,30 @@ export function cardView(r: V3Record, outcome: { outcome: string; outcome_label:
   return { ...base, kind: "question", tile: "?", headline: c.noLetter, sub: c.noLetterSub, facts: facts(r), flags: strip(r.flags) };
 }
 
+/**
+ * Where a card sits in its pile (founder 2026-12-02): best letters first (A to F), then the
+ * "?" cards that still have a bound ("At most B" before "At most D"), then "May be too
+ * uncertain", "No letter for this group", "No usable review", "Not graded" and "Waiting for
+ * review". Ties keep the API's order.
+ */
+export function cardRank(card: CardView): number {
+  const c = strings.card;
+  const letters = ["A", "B", "C", "D", "F"];
+  if (card.kind === "letter") return letters.indexOf(card.tile ?? "");
+  if (card.kind === "question") {
+    const bound = letters.find((l) => card.headline === c.atMost(l));
+    if (bound) return 10 + letters.indexOf(bound);
+    return card.headline === c.tooUncertain ? 20 : 21;
+  }
+  return card.headline === c.noReview ? 30 : card.headline === c.notGraded ? 31 : 32;
+}
+
 export function cardsFor(ingredient: IngredientResult): CardView[] {
   const ev = ingredient.evidence_v3;
   if (!ev) return [];
-  return ev.outcomes.flatMap((o) => o.records.map((r) => cardView(r, o, ev, ingredient.ingredient_label)));
+  const cards = ev.outcomes.flatMap((o) => o.records.map((r) => cardView(r, o, ev, ingredient.ingredient_label)));
+  // Array.prototype.sort is stable, so equal ranks keep the API's order.
+  return cards.sort((a, b) => cardRank(a) - cardRank(b));
 }
 
 /* -------------------------------------------------------------- the screen */
