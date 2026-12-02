@@ -9,7 +9,8 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
 - **Frontend**: rebuilt feature by feature from Claude Design, only when the founder asks
   (§1, §11). The previous UI (the `/scan` flow, landing and waitlist form, methodology page,
   sign-in, PWA) was deleted 2026-11-30. Checkpoint 1 (2026-12-01): the Scan and List screens;
-  checkpoint 2 (2026-12-02): Grading and Grades.
+  checkpoint 2 (2026-12-02): Grading and Grades; checkpoint 3 (2026-12-02): the gallery,
+  the error screens, camera denied and the List's states.
 
 Rules are in `CLAUDE.md`; the evidence method is `docs/METHOD.md` (v2) and `docs/V3.md`.
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
@@ -36,8 +37,7 @@ answers, enforced by `tests/api-contract.test.ts`), and it keeps the display rul
   Light by default; the switch holds for the visit only (no saved preference yet).
 - **Scan** (`ScanScreen.tsx`, `useCamera.ts`): the live rear camera behind a frame that
   shrinks to fit the phone. The camera runs only while Scan is shown and the tab is
-  visible; refused or missing, the hint says so and the shutter is disabled. Camera access
-  needs HTTPS or localhost.
+  visible. Camera access needs HTTPS or localhost; refused or missing, see checkpoint 3.
 - **List** (`ListScreen.tsx`, `Dropdown.tsx`): Supplement and Form pickers over
   `GET /api/graded/` (names only, no grades), never preselecting a form.
 - **Text** in one file, `lib/ui/strings.ts` (Lithuanian and Catalan planned). Tokens and
@@ -69,14 +69,52 @@ Scan or List → Grading → Grades → "Scan another supplement" → Scan (`App
   and exposes only its top card.
 - **Founder decisions (2026-12-02, UPDATES-02 §7):** Back on Grading or Grades does what
   "Scan another supplement" does (a history entry is pushed when grading starts); a
-  refresh starts on Scan; no link to a Grades screen; the `queue` block is not shown. A scan
-  that cannot be graded returns to its screen with a message in the hint pill, a stop-gap
-  until the error screens of checkpoint 3. `human_review` cards use provisional wording
-  (none exist today).
+  refresh starts on Scan; no link to a Grades screen; the `queue` block is not shown.
+  `human_review` cards use provisional wording (none exist today).
 - **Tests:** `tests/e2e/checkpoint2.spec.ts`: typed scans against the real backend
-  (creatine, vitamin D3), photo scans with the committed example answers, every error
-  message, the 2 s minimum, swipes, Back, reduced motion, axe in both themes, and no
-  sideways scroll at 360×640, 390×844 and 430×932.
+  (creatine, vitamin D3), photo scans with the committed example answers, the 2 s minimum,
+  swipes, Back, reduced motion, axe in both themes, and no sideways scroll at 360×640,
+  390×844 and 430×932.
+
+**Checkpoint 3** (founder 2026-12-02, `docs/ui/UPDATES-03.md`): the gallery, the error
+screens, camera denied, the List's states.
+
+- **Gallery** (`ScanScreen.tsx`): a 56 px button right of the shutter opens the image
+  picker (PNG, JPEG, WebP, GIF; no `capture`); the picture follows the camera's flow. It
+  stays enabled when the camera is refused.
+- **Photos checked and shrunk on the device** (`lib/ui/photo.ts`): a gallery file that is
+  not PNG, JPEG, WebP or GIF, or is empty or over 12 MB, shows "That photo can't be used"
+  without a request. Every photo sent (camera or gallery) is at most 4 MB: Vercel refuses
+  a request body over 4.5 MB itself (413 `FUNCTION_PAYLOAD_TOO_LARGE`), so a larger photo
+  is redrawn as a JPEG (longest side 3072 px, quality 0.85, then smaller steps). A photo
+  already under 4 MB is sent unchanged; one that cannot be decoded is "can't be used".
+  Label-read quality at 3072 px is not measured.
+- **Error screens** (`ErrorScreen.tsx`, `StateMessage.tsx`): not a label, unreadable,
+  photo rejected, scanning paused, offline, generic; the header without the switch. Which
+  answer shows which, and each screen's buttons: `lib/ui/scan-answer.ts` (tested row by
+  row in `tests/ui-scan-answer.test.ts`). Founder 2026-12-02 additions to the brief's
+  table: a typed scan's 503 (the kill switch blocks typed scans too) is generic; a 413 on a
+  photo is "photo rejected" whatever its body; 502/504/429 from the platform are generic.
+  "Try again" on offline, generic and paused sends the same photo or selection again
+  through Grading; on a label or photo problem it returns to Scan. Back on an error screen
+  = "Back to scan". Only "Scan another supplement" (and Back on Grades) clears the List's
+  choices. Known limit: `label_unreadable` is also the answer when the label model call
+  fails, so that screen can blame a good photo (a backend change, for the redesign).
+- **Camera denied** (`ScanScreen.tsx`, `useCamera.ts`): the preview, frame and hint give
+  way to a message with "Allow camera" (asks again) and "Choose from the list"; the shutter
+  is disabled. A refusal without a prompt (under 300 ms, or the permission reads
+  `denied`) adds how to unblock it in the site settings; where the browser reports
+  permission changes, the camera starts by itself once allowed. No camera at all
+  (`NotFoundError`, no camera API) hides "Allow camera".
+- **List states** (`ListScreen.tsx`): loading (two pulsing skeletons, still with reduced
+  motion, "Loading supplements…"), failed ("Try again" loads again), empty ("Scan a
+  label"); search disabled in all three.
+- **Tests:** `tests/e2e/checkpoint3.spec.ts`: every error screen and its buttons, the
+  retry sending the same photo bytes or JSON, really offline (`context.setOffline`) then
+  back online, the gallery checks (bad type, over 12 MB, a fake JPEG: nothing sent; a
+  PNG over 4 MB sent as a JPEG under 4 MB; a small PNG sent unchanged), camera refused,
+  allowed on the second ask, and missing, axe on every state in both themes, and 360×640,
+  390×844, 430×932; the List states in `checkpoint1.spec.ts`; `tests/ui-photo.test.ts`.
 
 ### 1a. The typed body (API)
 
@@ -264,7 +302,8 @@ model omits still appears from the registry.
 
 ```
 app/layout.tsx, app/page.tsx, app/globals.css   the frontend shell (§1)
-components/                    the screens (§1); lib/ui/strings.ts, their text; lib/ui/grades.ts, the Grades view logic
+components/                    the screens (§1); lib/ui/strings.ts, their text; lib/ui/grades.ts, the Grades view logic;
+                               lib/ui/scan-answer.ts, which answer shows which screen; lib/ui/photo.ts, the photo checks
 app/api/scan/route.ts, app/api/graded/route.ts, app/api/scan/claim/route.ts, app/api/waitlist/route.ts
 lib/analyze/graded.ts          what GET /api/graded lists
 lib/analyze/scan.ts            the orchestrator, ScanAnalysisV1

@@ -27,7 +27,16 @@ export const strings = {
     preview: "Live camera preview",
     hint: "Fit the back label in the frame",
     shutter: "Take a picture",
-    cameraNeeded: "Camera access is needed to scan",
+    gallery: "Choose a photo from your gallery",
+  },
+  /* The camera is refused or missing (docs/ui/UPDATES-03.md §4). */
+  cameraDenied: {
+    title: "Camera access is needed",
+    body: "BSProof reads the label with your camera. Allow camera access in your browser settings and try again, or choose a photo from your gallery. You can also look up a graded supplement from the list.",
+    allow: "Allow camera",
+    // Founder 2026-12-02: shown when the browser refuses again without asking.
+    blocked: "Your browser is blocking the camera. Turn it on in the site settings (the icon next to the address), then tap Allow camera again.",
+    toList: "Choose from the list",
   },
   list: {
     supplement: "Supplement",
@@ -41,22 +50,47 @@ export const strings = {
     chooseForm: "Now choose its form",
     ready: "Ready to search",
     loading: "Loading supplements…",
-    failed: "Couldn't load the list. Tap to retry",
-    empty: "No graded supplements yet",
+    // The List's failed and empty states (UPDATES-03 §5).
+    failedTitle: "Couldn't load the list",
+    failedBody: "Check your internet connection and try again.",
+    failedAction: "Try again",
+    emptyTitle: "No graded supplements yet",
+    emptyBody: "We are analysing more supplements. Check back soon, or scan a label.",
+    emptyAction: "Scan a label",
   },
   grading: {
     status: "Grading your supplement…",
   },
-  /*
-   * A scan that could not be graded returns to the screen it started from and says why in
-   * its hint pill. A stop-gap (founder 2026-12-02): proper error screens come in checkpoint 3.
-   */
+  /* The six error screens (docs/ui/UPDATES-03.md §3); which answer shows which: lib/ui/scan-answer.ts. */
   errors: {
-    failed: "Couldn't grade that. Try again",
-    photoOff: "Photo scanning is off right now. Use the list",
-    unreadable: "Couldn't read the label. Try a sharper photo",
-    notALabel: "That doesn't look like a supplement label",
-    request: "Something went wrong. Try again",
+    tryAgain: "Try again",
+    toList: "Choose from the list",
+    toScan: "Back to scan",
+    notALabel: {
+      title: "That doesn't look like a supplement label",
+      body: "We couldn't find a Supplement Facts panel in your photo. Aim the camera at the back of the bottle, where the ingredients table is.",
+    },
+    unreadable: {
+      title: "We couldn't read the label",
+      body: "The photo may be blurry, too dark or cut off. A few things help:",
+      tips: ["Good light, without glare", "Phone steady and facing the label", "The whole panel inside the frame"],
+    },
+    rejected: {
+      title: "That photo can't be used",
+      body: "Photos can be PNG, JPEG, WebP or GIF, up to 12 MB. Try another one, or take a new photo.",
+    },
+    paused: {
+      title: "Photo scanning is paused",
+      body: "We can't read labels right now. You can still look up any graded supplement from the list.",
+    },
+    offline: {
+      title: "No connection",
+      body: "Check your internet connection and try again. Nothing was lost.",
+    },
+    generic: {
+      title: "Something went wrong",
+      body: "We couldn't grade your supplement. It's on our side, not yours. Please try again in a moment.",
+    },
   },
   grades: {
     label: "Your grades",

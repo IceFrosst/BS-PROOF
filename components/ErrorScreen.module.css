@@ -1,0 +1,33 @@
+/* Below the header (96 px as in the design); the message centred in the free space, buttons at the bottom. */
+.screen {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  box-sizing: border-box;
+  padding: calc(96px + var(--safe-top)) calc(24px + var(--safe-right)) calc(32px + var(--safe-bottom)) calc(24px + var(--safe-left));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.middle {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}

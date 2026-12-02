@@ -1,18 +1,25 @@
 "use client";
 /*
- * The app frame (docs/ui/UPDATES-01.md, UPDATES-02.md): the header, the menu, and one screen
- * at a time, all on "/" (no route per screen):
+ * The app frame (docs/ui/UPDATES-01.md, UPDATES-02.md, UPDATES-03.md): the header, the menu,
+ * and one screen at a time, all on "/" (no route per screen):
  *
- *   Scan (shutter) --\
- *                     >-- Grading (at least 2 s, until the answer) --> Grades -- "Scan another" --> Scan
- *   List (search) ---/
+ *   Scan (shutter or gallery) --\
+ *                                >-- Grading (at least 2 s, until the answer) --> Grades -- "Scan another" --> Scan
+ *   List (search) -------------/                                               \-> an error screen
  *
  * Founder 2026-12-02 (UPDATES-02 §7): Back on Grades or Grading does what "Scan another
  * supplement" does (one history entry is pushed when grading starts, so Back never leaves
  * the app); a refresh starts again on Scan (the answer and the photo live only in memory);
- * there is no link to a Grades screen. A scan that cannot be graded returns to the screen
- * it started from with a message in its hint pill, a stop-gap until the error screens of
- * checkpoint 3.
+ * there is no link to a Grades screen.
+ *
+ * Errors (UPDATES-03 §3, founder 2026-12-02): which answer shows which screen is
+ * lib/ui/scan-answer.ts. "Try again" on offline, generic and paused repeats the same
+ * request (the same photo or selection, kept in memory) through Grading; on a label or
+ * photo problem it goes back to Scan. Back on an error screen = "Back to scan". Leaving an
+ * error screen clears it; only "Scan another supplement" (and Back on Grades) clears the
+ * List's choices. A gallery file that is not PNG, JPEG, WebP or GIF up to 12 MB shows "That
+ * photo can't be used" without a request; every photo sent is shrunk to fit Vercel's
+ * request limit first (lib/ui/photo.ts).
  *
  * The theme is light by default and the menu switch holds for this visit only (founder
  * 2026-12-01).
@@ -20,6 +27,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import styles from "./AppShell.module.css";
+import { ErrorScreen } from "./ErrorScreen";
 import { GradesScreen } from "./GradesScreen";
 import { GradingScreen } from "./GradingScreen";
 import { Header, type Screen } from "./Header";
@@ -27,22 +35,40 @@ import { ListScreen } from "./ListScreen";
 import { MenuDrawer, type Theme } from "./MenuDrawer";
 import { ScanScreen } from "./ScanScreen";
 import type { ManualScanRequest, ScanResponse } from "@/lib/api/contract";
-import { readScanAnswer, type ScanOutcome } from "@/lib/ui/grades";
+import { checkPhoto, fitPhoto } from "@/lib/ui/photo";
+import { readScanAnswer, type ErrorAction, type ErrorKind, type ScanAnswer, type ScanOrigin } from "@/lib/ui/scan-answer";
 import { strings } from "@/lib/ui/strings";
 
-type View = Screen | "grading" | "grades";
+type View = Screen | "grading" | "grades" | "error";
 
 /** The Grading screen stays at least this long, even when the answer is faster (UPDATES-02 §2). */
 const MIN_GRADING_MS = 2000;
-/** Longer than the route's own 60 s limit: past this the request is treated as failed. */
+/** Longer than the route's own 60 s limit: past this the request counts as no answer. */
 const REQUEST_TIMEOUT_MS = 75_000;
 const HISTORY_MARK = "bsproof-grades";
 
+/** What was sent, kept so "Try again" can send it again. */
+interface ScanRequest {
+  origin: ScanOrigin;
+  /** The photo sent (after fitPhoto), or null for a typed scan. */
+  photo: Blob | null;
+  /** The typed body, or null for a photo. */
+  json: string | null;
+}
+
 interface Leave {
   screen: Screen;
-  notice: string | null;
-  /** "Scan another supplement" and Back clear the List's choices; an error keeps them. */
+  /** "Scan another supplement" and Back on Grades clear the List's choices; errors keep them. */
   clear: boolean;
+}
+
+function requestInit(req: ScanRequest): RequestInit {
+  if (req.photo) {
+    const body = new FormData();
+    body.append("image", req.photo, req.photo.type === "image/jpeg" ? "label.jpg" : "label");
+    return { body };
+  }
+  return { body: req.json, headers: { "content-type": "application/json" } };
 }
 
 export function AppShell() {
@@ -53,13 +79,19 @@ export function AppShell() {
   const [listOpened, setListOpened] = useState(false);
   const [result, setResult] = useState<ScanResponse | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
-  const [notice, setNotice] = useState<{ screen: Screen; text: string } | null>(null);
+  const [error, setError] = useState<ErrorKind | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   const inFlow = useRef(false);
+  const viewRef = useRef<View>("scan");
   const request = useRef<AbortController | null>(null);
+  const lastRequest = useRef<ScanRequest | null>(null);
   const pendingLeave = useRef<Leave | null>(null);
   const photoRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -78,23 +110,24 @@ export function AppShell() {
     setPhotoUrl(url);
   }, []);
 
-  /** Leave Grading or Grades for Scan or List. */
+  /** Leave Grading, Grades or an error screen for Scan or List. */
   const applyLeave = useCallback(
-    ({ screen, notice: text, clear }: Leave) => {
+    ({ screen, clear }: Leave) => {
       inFlow.current = false;
       request.current?.abort();
       request.current = null;
+      lastRequest.current = null;
       setResult(null);
+      setError(null);
       setPhoto(null);
       if (clear) setListOpened(false);
       if (screen === "list") setListOpened(true);
-      setNotice(text ? { screen, text } : null);
       setView(screen);
     },
     [setPhoto],
   );
 
-  /** Pop the history entry grading pushed (popstate then applies `leave`), or apply it now. */
+  /** Pop the history entry the flow pushed (popstate then applies `leave`), or apply it now. */
   const leave = useCallback(
     (next: Leave) => {
       if ((window.history.state as { mark?: string } | null)?.mark === HISTORY_MARK) {
@@ -110,7 +143,8 @@ export function AppShell() {
   useEffect(() => {
     const onPop = () => {
       if (!inFlow.current) return;
-      const next = pendingLeave.current ?? { screen: "scan" as const, notice: null, clear: true };
+      // Back: on an error screen = "Back to scan"; on Grading or Grades = "Scan another supplement".
+      const next = pendingLeave.current ?? { screen: "scan" as const, clear: viewRef.current !== "error" };
       pendingLeave.current = null;
       applyLeave(next);
     };
@@ -123,15 +157,26 @@ export function AppShell() {
     if (photoRef.current) URL.revokeObjectURL(photoRef.current);
   }, []);
 
-  async function grade(origin: Screen, init: RequestInit, photo: Blob | null) {
+  /** Enter the flow: one history entry, so Back returns to Scan instead of leaving the app. */
+  function enterFlow() {
+    if (!inFlow.current) window.history.pushState({ mark: HISTORY_MARK }, "");
+    inFlow.current = true;
+  }
+
+  function showError(kind: ErrorKind) {
+    setError(kind);
+    setView("error");
+  }
+
+  async function grade(req: ScanRequest) {
     const controller = new AbortController();
     request.current?.abort();
     request.current = controller;
-    inFlow.current = true;
-    setNotice(null);
-    setPhoto(photo ? URL.createObjectURL(photo) : null);
+    lastRequest.current = req;
+    enterFlow();
+    setError(null);
+    setPhoto(req.photo ? URL.createObjectURL(req.photo) : null);
     setView("grading");
-    window.history.pushState({ mark: HISTORY_MARK }, "");
 
     let timedOut = false;
     const timeout = window.setTimeout(() => {
@@ -140,13 +185,12 @@ export function AppShell() {
     }, REQUEST_TIMEOUT_MS);
     const minimum = new Promise((done) => window.setTimeout(done, MIN_GRADING_MS));
 
-    let outcome: ScanOutcome;
+    let answer: ScanAnswer;
     try {
-      const res = await fetch("/api/scan/", { ...init, method: "POST", cache: "no-store", signal: controller.signal });
-      const body: unknown = await res.json().catch(() => null);
-      outcome = readScanAnswer(res.status, body);
+      const res = await fetch("/api/scan/", { ...requestInit(req), method: "POST", cache: "no-store", signal: controller.signal });
+      answer = { http: res.status, body: await res.json().catch(() => null) };
     } catch {
-      outcome = { ok: false, notice: strings.errors.failed };
+      answer = "no_answer";
     } finally {
       window.clearTimeout(timeout);
     }
@@ -155,34 +199,53 @@ export function AppShell() {
     if (request.current !== controller || (controller.signal.aborted && !timedOut)) return;
     request.current = null;
 
+    const outcome = readScanAnswer(answer, req.origin);
     if (outcome.ok) {
       setResult(outcome.result);
       setView("grades");
     } else {
-      leave({ screen: origin, notice: outcome.notice, clear: false });
+      showError(outcome.error);
     }
   }
 
-  function gradePhoto(photo: Blob) {
-    const body = new FormData();
-    body.append("image", photo, "label.jpg");
-    void grade("scan", { body }, photo);
+  /** A camera photo or a checked gallery file: shrunk if needed, then graded. */
+  async function gradePhoto(photo: Blob) {
+    const fitted = await fitPhoto(photo);
+    if (!fitted) {
+      enterFlow();
+      showError("rejected");
+      return;
+    }
+    void grade({ origin: "photo", photo: fitted, json: null });
+  }
+
+  function gradeGallery(file: File) {
+    if (!checkPhoto(file)) {
+      // Not sent: the API would refuse it (UPDATES-03 §2).
+      enterFlow();
+      showError("rejected");
+      return;
+    }
+    void gradePhoto(file);
   }
 
   function gradeChoice(choice: { ingredient: string; form: string }) {
     const body: ManualScanRequest = { source: "manual", ingredient: choice.ingredient, form: choice.form };
-    void grade("list", { body: JSON.stringify(body), headers: { "content-type": "application/json" } }, null);
+    void grade({ origin: "typed", photo: null, json: JSON.stringify(body) });
   }
 
   function showScreen(next: Screen) {
     if (next === "list") setListOpened(true);
-    setNotice(null);
     setView(next);
   }
 
+  /** An error screen's button: send the same request again, or go to Scan or List. */
+  function onErrorAction(action: ErrorAction) {
+    if (action === "retry" && lastRequest.current) void grade(lastRequest.current);
+    else leave({ screen: action === "list" ? "list" : "scan", clear: false });
+  }
+
   const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const clearNotice = useCallback(() => setNotice(null), []);
-  const noticeFor = (screen: Screen) => (notice?.screen === screen ? notice.text : null);
 
   return (
     <div className={styles.app}>
@@ -190,14 +253,13 @@ export function AppShell() {
       {/* While the menu is open the page behind it is inert: no focus, no taps. */}
       <div className={styles.page} inert={menuOpen}>
         {/* The camera runs only while Scan is mounted. */}
-        {view === "scan" && <ScanScreen onPhoto={gradePhoto} notice={noticeFor("scan")} />}
-        {(listOpened || view === "list") && (
-          <ListScreen hidden={view !== "list"} onSearch={gradeChoice} notice={noticeFor("list")} onClearNotice={clearNotice} />
-        )}
+        {view === "scan" && <ScanScreen onPhoto={(p) => void gradePhoto(p)} onGallery={gradeGallery} onList={() => showScreen("list")} />}
+        {(listOpened || view === "list") && <ListScreen hidden={view !== "list"} onSearch={gradeChoice} onScan={() => showScreen("scan")} />}
         {view === "grading" && <GradingScreen />}
         {view === "grades" && result && (
-          <GradesScreen result={result} photoUrl={photoUrl} onAgain={() => leave({ screen: "scan", notice: null, clear: true })} />
+          <GradesScreen result={result} photoUrl={photoUrl} onAgain={() => leave({ screen: "scan", clear: true })} />
         )}
+        {view === "error" && error && <ErrorScreen kind={error} onAction={onErrorAction} />}
         {view !== "grading" && (
           <Header
             screen={view === "list" ? "list" : "scan"}

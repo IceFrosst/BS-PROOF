@@ -11,16 +11,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
 <style>
 body{margin:0}
+@keyframes bspulse{0%,100%{opacity:1}50%{opacity:0.45}}
 @keyframes bsfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes bsline{0%,100%{transform:translateY(0)}50%{transform:translateY(120px)}}
 @media (prefers-reduced-motion: reduce){[data-motion]{animation:none !important}}
 </style>
 </helmet>
-<div style="--surface: {{surface}}; --field: {{field}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --thumb: {{thumb}}; --onthumb: {{onthumb}}; width: 390px; height: {{rootH}}; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif; color: var(--ink); background: #4a463f">
+<div style="--surface: {{surface}}; --field: {{field}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --thumb: {{thumb}}; --onthumb: {{onthumb}}; width: 390px; height: {{rootH}}; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif; color: var(--ink); background: var(--surface)">
 
+<sc-if value="{{cameraOk}}" hint-placeholder-val="{{true}}">
 <div role="img" aria-label="Live camera preview" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #6b6a65 0%, #474641 55%, #2b2a27 100%)"></div>
+</sc-if>
 
 <sc-if value="{{isScan}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{cameraOk}}" hint-placeholder-val="{{true}}">
 <div style="position: absolute; left: 36px; top: 150px; width: 318px; height: 500px; border-radius: 28px; box-shadow: 0 0 0 900px rgba(8,16,13,0.52)">
 <div style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-color: #D9EF73; border-style: solid; border-width: 4px 0 0 4px; border-radius: 28px 0 0 0"></div>
 <div style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-color: #D9EF73; border-style: solid; border-width: 4px 4px 0 0; border-radius: 0 28px 0 0"></div>
@@ -30,10 +34,25 @@ body{margin:0}
 <div style="position: absolute; left: 0; right: 0; top: 670px; display: flex; justify-content: center">
 <p aria-live="polite" style="margin: 0; padding: 8px 16px; border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 700">{{hint}}</p>
 </div>
+
+</sc-if>
+<sc-if value="{{cameraDenied}}" hint-placeholder-val="{{false}}">
+<main style="position: absolute; left: 24px; right: 24px; top: 150px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<div aria-hidden="true" style="flex: none; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/><path d="M3 3l18 18"/></svg></div>
+<h1 style="margin: 0; font-size: 24px; font-weight: 800">Camera access is needed</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">BSProof reads the label with your camera. Allow camera access in your browser settings and try again, or choose a photo from your gallery. You can also look up a graded supplement from the list.</p>
+<button type="button" onClick="{{allowCamera}}" style="align-self: stretch; margin-top: 8px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">Allow camera</button>
+<button type="button" onClick="{{toList}}" style="align-self: stretch; min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; padding: 0 20px">Choose from the list</button>
+</main>
+
+</sc-if>
 <div style="position: absolute; left: 0; right: 0; bottom: 32px; display: flex; justify-content: center">
-<button type="button" aria-label="Take a picture" onClick="{{shoot}}" style="width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--surface); background: transparent; padding: 5px; cursor: pointer">
+<button type="button" aria-label="Take a picture" disabled="{{shutterOff}}" onClick="{{shoot}}" style="width: 84px; height: 84px; border-radius: 50%; border: 4px solid {{shutterBorder}}; background: transparent; padding: 5px; cursor: pointer; opacity: {{shutterOpacity}}">
 <span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: #D9EF73"></span>
 </button>
+</div>
+<div style="position: absolute; right: 48px; bottom: 46px">
+<button type="button" aria-label="Choose a photo from your gallery" onClick="{{gallery}}" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg></button>
 </div>
 <sc-if value="{{flash}}" hint-placeholder-val="{{false}}">
 <div style="position: absolute; inset: 0; background: #ffffff; opacity: 0.85; pointer-events: none"></div>
@@ -42,6 +61,7 @@ body{margin:0}
 
 <sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
 <main style="position: absolute; inset: 0; background: var(--surface)">
+<sc-if value="{{listReady}}" hint-placeholder-val="{{true}}">
 <div style="position: absolute; left: 20px; right: 20px; top: 104px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 700; color: var(--muted)">Supplement</span>
@@ -66,9 +86,32 @@ body{margin:0}
 </sc-if>
 </div>
 </div>
+
+</sc-if>
+<sc-if value="{{listLoading}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 20px; right: 20px; top: 104px; display: flex; flex-direction: column; gap: 20px" aria-busy="true">
+<div data-motion="" style="display: flex; flex-direction: column; gap: 6px; animation: bspulse 1.4s ease-in-out infinite"><div style="width: 90px; height: 13px; border-radius: 6px; background: var(--line)"></div><div style="height: 56px; border-radius: 16px; background: var(--line)"></div></div>
+<div data-motion="" style="display: flex; flex-direction: column; gap: 6px; animation: bspulse 1.4s ease-in-out infinite"><div style="width: 90px; height: 13px; border-radius: 6px; background: var(--line)"></div><div style="height: 56px; border-radius: 16px; background: var(--line)"></div></div>
+</div>
+</sc-if>
+<sc-if value="{{listProblem}}" hint-placeholder-val="{{false}}">
+<main style="position: absolute; left: 24px; right: 24px; top: 170px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<sc-if value="{{listFailed}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+</sc-if>
+<sc-if value="{{listEmpty}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+</sc-if>
+<h1 style="margin: 0; font-size: 24px; font-weight: 800">{{listTitle}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">{{listBody}}</p>
+<button type="button" onClick="{{listAction}}" style="align-self: stretch; margin-top: 8px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">{{listActionLabel}}</button>
+</main>
+</sc-if>
+<sc-if value="{{listShowHint}}" hint-placeholder-val="{{true}}">
 <div style="position: absolute; left: 0; right: 0; top: 670px; display: flex; justify-content: center; pointer-events: none">
 <p aria-live="polite" style="margin: 0; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 14px; font-weight: 700">{{listHint}}</p>
 </div>
+</sc-if>
 <div style="position: absolute; left: 0; right: 0; bottom: 32px; display: flex; justify-content: center">
 <button type="button" aria-label="Search grades" disabled="{{searchDisabled}}" onClick="{{search}}" style="width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--ink); background: transparent; padding: 5px; cursor: pointer; opacity: {{searchOpacity}}">
 <span style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: #D9EF73; color: #10201A"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>
@@ -89,6 +132,38 @@ body{margin:0}
 <p role="status" style="margin: 0; font-size: 20px; font-weight: 800">Grading your supplement…</p>
 <div aria-hidden="true" style="width: 220px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden"><div data-motion="" style="width: 100%; height: 100%; background: var(--thumb); transform-origin: left; animation: bsfill 2s linear forwards"></div></div>
 </main>
+</sc-if>
+
+<sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+<main style="position: absolute; inset: 0; background: var(--surface); box-sizing: border-box; padding: 96px 24px 32px; display: flex; flex-direction: column">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+<sc-if value="{{errIconLabel}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 13l5 5M14.5 13l-5 5"/></svg></div>
+</sc-if>
+<sc-if value="{{errIconOffline}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-8.4-3.7M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2.7-2"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M3 3l18 18"/></svg></div>
+</sc-if>
+<sc-if value="{{errIconAlert}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+</sc-if>
+<h1 style="margin: 0; font-size: 26px; font-weight: 800">{{errTitle}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">{{errBody}}</p>
+<sc-if value="{{errHasTips}}" hint-placeholder-val="{{false}}">
+<ul style="margin: 0; padding: 14px 18px; list-style: none; align-self: stretch; text-align: left; border-radius: 16px; border: 1px solid var(--line); background: var(--field); display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{errTips}}" as="t" hint-placeholder-count="3">
+<li style="display: flex; gap: 10px; font-size: 15px; font-weight: 600; line-height: 1.4"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--ink)"></span><span>{{t.t}}</span></li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button type="button" onClick="{{errPrimary}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">{{errPrimaryLabel}}</button>
+<sc-if value="{{errHasSecondary}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{errSecondary}}" style="min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; padding: 0 20px">{{errSecondaryLabel}}</button>
+</sc-if>
+</div>
+</main>
+
 </sc-if>
 
 <sc-if value="{{isGrades}}" hint-placeholder-val="{{false}}">
@@ -227,9 +302,9 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades"],"default":"scan"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error"],"default":"scan"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"ok"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"ready"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-state = { theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null };
+state = { theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null };
 componentWillUnmount() { this.clearTimers(); }
 clearTimers() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); }
 startGrading(source) {
@@ -299,6 +374,42 @@ productOpen: st.product, productTurn: st.product ? '180deg' : '0deg', toggleProd
 again: () => { this.clearTimers(); this.setState({ mode: 'scan', source: null, supp: null, form: null, open: null }); }
 };
 }
+stateVals(screen, supp, form) {
+const st = this.state;
+const go = (mode) => () => this.setState({ mode, errorKind: null });
+const retry = () => this.startGrading(st.source ?? 'photo');
+const cam = st.camera ?? this.props.camera ?? 'ok';
+const denied = screen === 'scan' && cam === 'denied';
+const ls = st.lstate ?? this.props.listState ?? 'ready';
+const ready = ls === 'ready';
+const kind = st.errorKind ?? this.props.error ?? 'generic';
+const L = 'Choose from the list', T = 'Try again';
+const E = {
+not_label: { icon: 'label', title: "That doesn't look like a supplement label", body: "We couldn't find a Supplement Facts panel in your photo. Aim the camera at the back of the bottle, where the ingredients table is.", tips: [], p: [T, go('scan')], s: [L, go('list')] },
+unreadable: { icon: 'label', title: "We couldn't read the label", body: 'The photo may be blurry, too dark or cut off. A few things help:', tips: ['Good light, without glare', 'Phone steady and facing the label', 'The whole panel inside the frame'], p: [T, go('scan')], s: [L, go('list')] },
+rejected: { icon: 'label', title: "That photo can't be used", body: 'Photos can be PNG, JPEG, WebP or GIF, up to 12 MB. Try another one, or take a new photo.', tips: [], p: [T, go('scan')], s: [L, go('list')] },
+unavailable: { icon: 'alert', title: 'Photo scanning is paused', body: "We can't read labels right now. You can still look up any graded supplement from the list.", tips: [], p: [L, go('list')], s: [T, retry] },
+offline: { icon: 'offline', title: 'No connection', body: 'Check your internet connection and try again. Nothing was lost.', tips: [], p: [T, retry], s: null },
+generic: { icon: 'alert', title: 'Something went wrong', body: "We couldn't grade your supplement. It's on our side, not yours. Please try again in a moment.", tips: [], p: [T, retry], s: ['Back to scan', go('scan')] }
+};
+const e = E[kind] || E.generic;
+return {
+cameraOk: !denied, cameraDenied: denied,
+gallery: () => this.startGrading('photo'),
+allowCamera: () => this.setState({ camera: 'ok' }),
+shutterOff: denied, shutterOpacity: denied ? 0.4 : 1, shutterBorder: denied ? 'var(--ink)' : 'var(--surface)',
+errIconLabel: e.icon === 'label', errIconOffline: e.icon === 'offline', errIconAlert: e.icon === 'alert',
+errTitle: e.title, errBody: e.body, errHasTips: e.tips.length > 0, errTips: e.tips.map((t) => ({ t })),
+errPrimaryLabel: e.p[0], errPrimary: e.p[1], errHasSecondary: !!e.s, errSecondaryLabel: e.s ? e.s[0] : '', errSecondary: e.s ? e.s[1] : () => {},
+listReady: ready, listLoading: ls === 'loading', listFailed: ls === 'failed', listEmpty: ls === 'empty', listProblem: ls === 'failed' || ls === 'empty', listShowHint: ready || ls === 'loading',
+listHint: ls === 'loading' ? 'Loading supplements\u2026' : !supp ? 'Choose a supplement' : !form ? 'Now choose its form' : 'Ready to search',
+searchDisabled: !form || !ready, searchOpacity: form && ready ? 1 : 0.4,
+listTitle: ls === 'failed' ? "Couldn't load the list" : 'No graded supplements yet',
+listBody: ls === 'failed' ? 'Check your internet connection and try again.' : "We are analysing more supplements. Check back soon, or scan a label.",
+listActionLabel: ls === 'failed' ? 'Try again' : 'Scan a label',
+listAction: ls === 'failed' ? () => this.setState({ lstate: 'ready' }) : go('scan')
+};
+}
 renderVals() {
 const dark = (this.state.theme ?? this.props.theme ?? 'light') === 'dark';
 const screen = this.state.mode ?? this.props.screen ?? 'scan';
@@ -329,14 +440,13 @@ fOpen: st.open === 'f' && !!supp, fDisabled: !supp, fText: form ? form.label : '
 fColor: form ? ink : muted, fBorder: st.open === 'f' ? ink : line,
 fToggle: () => this.setState({ open: st.open === 'f' ? null : 'f' }),
 fOptions: opts(supp ? supp.forms : [], st.form, (id) => this.setState({ form: id, open: null, searching: false })),
-listHint: !supp ? 'Choose a supplement' : !form ? 'Now choose its form' : 'Ready to search',
-searchDisabled: !form, searchOpacity: form ? 1 : 0.4,
 search: () => this.startGrading('list'),
 partnerBg: dark ? '#F4F0E7' : 'transparent',
-isScan: screen === 'scan', isList: list, isLoading: screen === 'loading', isGrades: screen === 'grades',
+isScan: screen === 'scan', isList: list, isError: screen === 'error', isLoading: screen === 'loading', isGrades: screen === 'grades',
 showHeader: screen !== 'loading', showSwitch: screen === 'scan' || screen === 'list',
 rootH: ((this.props.screen ?? 'scan') === 'grades' && screen === 'grades' ? 2040 : 844) + 'px',
 ...this.gradeVals({ dark, thumb, onthumb, supp, form }),
+...this.stateVals(screen, supp, form),
 thumbX: list ? '60px' : '0px',
 scanColor: list ? ink : onthumb, listColor: list ? onthumb : ink,
 menuOpen: this.state.menu, flash: this.state.flash,

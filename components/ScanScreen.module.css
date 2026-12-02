@@ -4,6 +4,11 @@
   background: #4a463f;
 }
 
+/* Camera refused or missing: the page, no preview (UPDATES-03 §4). */
+.screen[data-camera="off"] {
+  background: var(--surface);
+}
+
 /* Shown until the camera is live, and when it is unavailable. */
 .backdrop {
   position: absolute;
@@ -21,6 +26,61 @@
 
 .video:not([data-status="live"]) {
   visibility: hidden;
+}
+
+.video[hidden] {
+  display: none;
+}
+
+/* The camera-denied message: from 150 px down (78 below the header), above the bottom band; scrolls on a short phone. */
+.denied {
+  position: absolute;
+  left: calc(24px + var(--safe-left));
+  right: calc(24px + var(--safe-right));
+  top: var(--header-bottom);
+  bottom: var(--bottom-band);
+  /* 78 px on a tall phone (the design's 150 from the top), less on a short one. */
+  padding: clamp(16px, 9.25dvh, 78px) 0 16px;
+  overflow-y: auto;
+}
+
+.denied > * {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.firstAction {
+  margin-top: 8px;
+}
+
+.blocked {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+/* 48 px from the right, centred on the 84 px shutter (bottom 32 + 14). */
+.galleryAt {
+  position: absolute;
+  z-index: 6;
+  right: calc(48px + var(--safe-right));
+  bottom: calc(46px + var(--safe-bottom));
+}
+
+.gallery {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 /* The space between the header and the bottom band; the frame shrinks to fit it. */

@@ -83,3 +83,52 @@ export const SearchIcon = () => (
     <path d="M15.5 15.5L21 21" />
   </Icon>
 );
+
+/* Checkpoint 3 (docs/ui/UPDATES-03.md): the gallery button and the state circles. */
+type Sized = { size?: number };
+
+export const PictureIcon = ({ size = 26 }: Sized) => (
+  <Icon size={size}>
+    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+    <circle cx="9" cy="10" r="1.8" />
+    <path d="M21 16l-5-5-8 9" />
+  </Icon>
+);
+
+export const FileXIcon = ({ size = 44 }: Sized) => (
+  <Icon size={size} width={1.8}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5" />
+    <path d="M9.5 13l5 5M14.5 13l-5 5" />
+  </Icon>
+);
+
+export const WifiOffIcon = ({ size = 44 }: Sized) => (
+  <Icon size={size} width={1.8}>
+    <path d="M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-8.4-3.7M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2.7-2" />
+    <path d="M8.5 16.4a5 5 0 0 1 7 0" />
+    <path d="M12 20h.01" />
+    <path d="M3 3l18 18" />
+  </Icon>
+);
+
+export const TriangleAlertIcon = ({ size = 44 }: Sized) => (
+  <Icon size={size} width={1.8}>
+    <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+    <path d="M12 9v4M12 17h.01" />
+  </Icon>
+);
+
+export const CameraOffIcon = ({ size = 44 }: Sized) => (
+  <Icon size={size} width={1.8}>
+    <path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+    <circle cx="12" cy="12.5" r="3.5" />
+    <path d="M3 3l18 18" />
+  </Icon>
+);
+
+export const ListOutlineIcon = ({ size = 38 }: Sized) => (
+  <Icon size={size} width={1.8}>
+    <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+  </Icon>
+);

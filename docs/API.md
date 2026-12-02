@@ -34,7 +34,7 @@ contract is what must survive that redesign.
 |---|---|---|---|
 | `GET /api/scan` | what the deployment can do, and the catalog for a typed entry | — | `ScanCapabilities` |
 | `GET /api/graded` | the supplements and forms that have draft grades (the List screen) | — | `GradedCatalog` |
-| `POST /api/scan` (multipart) | scan a label photo: one `image` field, PNG/JPEG/WebP/GIF, ≤ 12 MB | form data | `ScanResponse` or `ScanError` |
+| `POST /api/scan` (multipart) | scan a label photo: one `image` field, PNG/JPEG/WebP/GIF, ≤ 12 MB (on Vercel the whole request must stay under 4.5 MB, below) | form data | `ScanResponse` or `ScanError` |
 | `POST /api/scan` (JSON) | grade a typed product | `ManualScanRequest` | `ScanResponse` or `ScanError` |
 | `POST /api/scan/claim` | attach a signed-in user to a scan run (no caller today) | `ClaimRequest` + `Authorization: Bearer <Supabase token>` | `ClaimResponse` |
 | `POST /api/waitlist` | join the waitlist (no caller today) | `WaitlistRequest` | `WaitlistResponse` |
@@ -109,6 +109,13 @@ the model-written blocks come back `unavailable` (example `manual-no-model-provi
 | 500 | `analyzer_failed` | the analysis threw (a `ScanResponse` with `error`) | — |
 
 Every `ScanError` has `status` and `error` (a sentence a person can read).
+
+**Vercel's own limit.** On Vercel a request body over 4.5 MB never reaches the route: the
+platform answers **413 `FUNCTION_PAYLOAD_TOO_LARGE` with a plain-text body**, not a
+`ScanError`. So in production the route's 12 MB is reachable only off Vercel. The frontend
+shrinks every photo to at most 4 MB before sending (`lib/ui/photo.ts`) and treats any 413
+on a photo as "photo can't be used", whatever its body. Likewise a 502, 504 (the 60 s
+function limit) or 429 from the platform comes without a JSON body.
 
 ---
 

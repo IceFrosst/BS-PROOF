@@ -21,3 +21,61 @@
   gap: 20px;
   overflow-y: auto;
 }
+
+/* Loading: two pulsing field shapes, still with reduced motion (UPDATES-03 §5). */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton span {
+  display: block;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--line);
+}
+
+.skeleton span:first-child {
+  width: 90px;
+  height: 13px;
+  border-radius: 6px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* Failed or empty: the message from 170 px down (98 below the header), above the bottom band. */
+.message {
+  position: absolute;
+  left: calc(24px + var(--safe-left));
+  right: calc(24px + var(--safe-right));
+  top: var(--header-bottom);
+  bottom: var(--bottom-band);
+  /* 98 px on a tall phone (the design's 170 from the top), less on a short one. */
+  padding: clamp(16px, 11.6dvh, 98px) 0 16px;
+  overflow-y: auto;
+}
+
+.message > * {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.action {
+  margin-top: 8px;
+}

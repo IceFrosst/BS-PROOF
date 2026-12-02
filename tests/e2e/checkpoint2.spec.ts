@@ -4,6 +4,7 @@
  * Typed scans run against the REAL backend (the List sends ManualScanRequest; the grades are
  * the committed v3 export). Photo scans need a model, so their answers are the committed real
  * example answers (docs/api/examples/), served by page.route: nothing here calls a model.
+ * The error screens and the retry are checkpoint 3 (tests/e2e/checkpoint3.spec.ts).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -135,22 +136,6 @@ test.describe("photo flow", () => {
     await expect(grading(page)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ingredients", level: 1 })).toBeVisible({ timeout: 10_000 });
   });
-
-  for (const [name, answer, text] of [
-    ["503 analyzer_unavailable", fromExample("error-photo-analyzer-unavailable"), "Photo scanning is off right now. Use the list"],
-    ["not a supplement label", fromExample("photo-not-a-supplement-label"), "That doesn't look like a supplement label"],
-    ["label unreadable", { status: 200, body: { status: "label_unreadable" } }, "Couldn't read the label. Try a sharper photo"],
-    ["a 4xx", fromExample("error-photo-unsupported-type"), "Something went wrong. Try again"],
-    ["a 500", { status: 500, body: { status: "analyzer_failed" } }, "Couldn't grade that. Try again"],
-    ["a network failure", "abort", "Couldn't grade that. Try again"],
-  ] as const) {
-    test(`an error (${name}) returns to Scan with a message`, async ({ page }) => {
-      await answerScan(page, answer);
-      await takePhoto(page);
-      await expect(hint(page)).toHaveText(text, { timeout: 10_000 });
-      await expect(shutter(page)).toBeEnabled();
-    });
-  }
 });
 
 test.describe("typed flow (real backend)", () => {
@@ -203,14 +188,6 @@ test.describe("typed flow (real backend)", () => {
     await page.mouse.move(box.x + box.width / 2 - 120, y, { steps: 6 });
     await page.mouse.up();
     await expect(counter).toHaveText(/^2 of /);
-  });
-
-  test("a search error returns to the List with the choice kept", async ({ page }) => {
-    await answerScan(page, { status: 500, body: { status: "analyzer_failed" } });
-    await typed(page, "Creatine", "Creatine monohydrate");
-    await expect(hint(page)).toHaveText("Couldn't grade that. Try again", { timeout: 10_000 });
-    await expect(page.getByRole("button", { name: /^Form / })).toHaveText("Creatine monohydrate");
-    await expect(page.getByRole("button", { name: "Search grades" })).toBeEnabled();
   });
 
   test("Back on Grades returns to Scan and clears the choice", async ({ page }) => {

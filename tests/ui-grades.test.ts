@@ -10,7 +10,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import type { ScanResponse } from "@/lib/api/contract";
-import { aboutView, cardRank, cardsFor, effectView, groupLabel, methodFlags, readScanAnswer, sectionTitle, typedCaveat } from "@/lib/ui/grades";
+import { aboutView, cardRank, cardsFor, effectView, groupLabel, methodFlags, sectionTitle, typedCaveat } from "@/lib/ui/grades";
 import { strings } from "@/lib/ui/strings";
 
 const example = (name: string) =>
@@ -175,23 +175,5 @@ describe("sections, banner and about", () => {
       { k: "Supplement", v: "Vitamin D" },
       { k: "Form", v: "Vitamin D3 (cholecalciferol)" },
     ]);
-  });
-});
-
-describe("the answer of POST /api/scan", () => {
-  const e = strings.errors;
-  it("shows graded, not graded and unsupported answers", () => {
-    expect(readScanAnswer(200, vitaminD)).toEqual({ ok: true, result: vitaminD });
-    expect(readScanAnswer(200, example("manual-magnesium-not-graded")).ok).toBe(true);
-    expect(readScanAnswer(200, example("photo-ingredient-not-supported")).ok).toBe(true);
-  });
-
-  it("goes back with a message otherwise", () => {
-    expect(readScanAnswer(200, example("photo-not-a-supplement-label"))).toEqual({ ok: false, notice: e.notALabel });
-    expect(readScanAnswer(200, { status: "label_unreadable" })).toEqual({ ok: false, notice: e.unreadable });
-    expect(readScanAnswer(503, example("error-photo-analyzer-unavailable"))).toEqual({ ok: false, notice: e.photoOff });
-    expect(readScanAnswer(400, { status: "bad_request" })).toEqual({ ok: false, notice: e.request });
-    expect(readScanAnswer(500, { status: "analyzer_failed" })).toEqual({ ok: false, notice: e.failed });
-    expect(readScanAnswer(502, null)).toEqual({ ok: false, notice: e.failed });
   });
 });

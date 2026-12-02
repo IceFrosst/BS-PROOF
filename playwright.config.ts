@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = 3000;
+// PLAYWRIGHT_PORT: test on another port when 3000 is taken (e.g. a server running with a real model key).
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 3000);
 
 export default defineConfig({
   testDir: "./tests/e2e",

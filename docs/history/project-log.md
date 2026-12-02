@@ -10,6 +10,31 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-02 — UI checkpoint 3: gallery, error screens, camera denied, List states (`docs/ui/UPDATES-03.md`)
+
+- Scan: a gallery button (same flow as a camera photo, enabled when the camera is
+  refused); camera refused or missing replaces the preview with a message ("Allow camera",
+  "Choose from the list"). Founder 2026-12-02: a refusal without a prompt adds how to
+  unblock the camera in the site settings; the camera restarts by itself when allowed;
+  no camera at all hides "Allow camera".
+- Six error screens replace checkpoint 2's hint-pill messages; which answer shows which
+  is `lib/ui/scan-answer.ts`. Founder additions: typed 503 → generic (the kill switch
+  blocks typed scans too); any 413 on a photo → photo rejected; Back on an error screen =
+  "Back to scan". "Try again" resends the same photo or selection through Grading.
+- **Vercel's 4.5 MB request limit** (found while planning; Vercel docs, "Functions
+  limitations"): the route's 12 MB is unreachable in production. Every photo is now shrunk
+  on the device to at most 4 MB (longest side 3072 px, JPEG 0.85, then smaller steps);
+  documented in `docs/API.md`. Read quality at 3072 px not measured.
+- **Backend redesign item:** `label_unreadable` is also the answer when the label model
+  call fails, so the "We couldn't read the label" screen can blame a good photo; a
+  distinct status needs a backend change.
+- List: loading skeletons, failed ("Try again"), empty ("Scan a label").
+- `playwright.config.ts`: `PLAYWRIGHT_PORT` (port 3000 was held by a server with the
+  real key; tests must not run against it).
+- Verified: vitest, typecheck, lint, knip, api:check, build, Playwright (offline server,
+  desktop and Pixel 7); screenshots of every state in both themes at 360, 390 and 430 px.
+  Not verified: a real phone (gallery picker, permission flows, HEIC handling).
+
 ## 2026-12-02 — Grades: cards best first (founder)
 
 - Each card pile is sorted best first (`lib/ui/grades.ts` `cardRank`): letters A to F,

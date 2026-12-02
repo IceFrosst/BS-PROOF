@@ -248,30 +248,3 @@ export function aboutView(result: ScanResponse): AboutView {
     photo: true,
   };
 }
-
-/* --------------------------------------------------------------- the request */
-
-export type ScanOutcome = { ok: true; result: ScanResponse } | { ok: false; notice: string };
-
-const SHOWN: ReadonlySet<string> = new Set(["graded_draft", "not_graded", "ingredient_not_supported"]);
-
-/**
- * What to do with an answer of POST /api/scan: show the Grades screen, or go back with a
- * message (the stop-gap until checkpoint 3's error screens, founder 2026-12-02).
- */
-export function readScanAnswer(http: number, body: unknown): ScanOutcome {
-  const e = strings.errors;
-  const status = body && typeof body === "object" ? (body as { status?: unknown }).status : undefined;
-  if (http === 200) {
-    const result = body as ScanResponse;
-    if (status === "not_a_supplement_label") return { ok: false, notice: e.notALabel };
-    if (status === "label_unreadable") return { ok: false, notice: e.unreadable };
-    if (typeof status === "string" && SHOWN.has(status) && Array.isArray(result.ingredients) && result.ingredients.length) {
-      return { ok: true, result };
-    }
-    return { ok: false, notice: e.failed };
-  }
-  if (http === 503 && status === "analyzer_unavailable") return { ok: false, notice: e.photoOff };
-  if (http >= 400 && http < 500) return { ok: false, notice: e.request };
-  return { ok: false, notice: e.failed };
-}

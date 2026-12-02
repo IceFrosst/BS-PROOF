@@ -47,13 +47,15 @@ test.describe("Scan", () => {
     expect(calls).toEqual([]);
   });
 
-  test("camera refused: says so and disables the shutter", async ({ page }) => {
+  test("camera refused: the message replaces the preview; the shutter is disabled, the gallery is not", async ({ page }) => {
     await page.addInitScript(() => {
       navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("denied", "NotAllowedError"));
     });
     await page.goto("/");
-    await expect(hint(page)).toHaveText("Camera access is needed to scan");
+    await expect(page.getByRole("heading", { name: "Camera access is needed" })).toBeVisible();
     await expect(shutter(page)).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Choose a photo from your gallery" })).toBeEnabled();
+    await expect(page.getByTestId("scan-frame")).toHaveCount(0);
   });
 
   test("the camera stops on List and restarts on Scan", async ({ page }) => {
@@ -145,14 +147,24 @@ test.describe("List", () => {
     });
     await page.goto("/");
     await toList(page);
+    // Loading: skeletons and the hint, no fields yet, search disabled.
     await expect(hint(page)).toHaveText("Loading supplements…");
-    await expect(supplementField(page)).toBeDisabled();
+    await expect(page.locator("[aria-busy=true]")).toBeVisible();
+    await expect(search(page)).toBeDisabled();
     release();
-    await expect(hint(page)).toHaveText("Couldn't load the list. Tap to retry");
+    // Failed: the message, no hint; Try again loads again.
+    await expect(page.getByRole("heading", { name: "Couldn't load the list" })).toBeVisible();
+    await expect(hint(page)).toHaveCount(0);
+    await expect(search(page)).toBeDisabled();
     mode = "empty";
-    await page.getByRole("button", { name: "Couldn't load the list. Tap to retry" }).click();
-    await expect(hint(page)).toHaveText("No graded supplements yet");
-    await expect(supplementField(page)).toBeDisabled();
+    await page.getByRole("button", { name: "Try again" }).click();
+    // Empty: the message; Scan a label goes to Scan.
+    await expect(page.getByRole("heading", { name: "No graded supplements yet" })).toBeVisible();
+    await expect(hint(page)).toHaveCount(0);
+    await expect(search(page)).toBeDisabled();
+    await page.getByRole("button", { name: "Scan a label" }).click();
+    await expect(scanTab(page)).toHaveAttribute("aria-pressed", "true");
+    await expect(shutter(page)).toBeEnabled();
   });
 
   test("has no detectable accessibility violations, open panel included", async ({ page }) => {
