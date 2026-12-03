@@ -6,31 +6,16 @@
  * Everything shown comes from the scan answer, except the photo, which is kept in the browser
  * (the API does not return it).
  */
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { CardPile } from "./CardPile";
+import { DraftNote } from "./DraftNote";
 import styles from "./GradesScreen.module.css";
-import { ChevronDownIcon, WarningIcon } from "./icons";
+import { Panel } from "./Panel";
+import { WarningIcon } from "./icons";
 import type { ScanResponse } from "@/lib/api/contract";
 import { aboutView, cardsFor, methodFlags, sectionTitle, typedCaveat } from "@/lib/ui/grades";
 import { strings } from "@/lib/ui/strings";
-
-function Panel({ title, open, onToggle, children }: { title: string; open: boolean; onToggle: () => void; children: ReactNode }) {
-  const id = useId();
-  return (
-    <section className={styles.panel}>
-      <button type="button" className={styles.panelHead} aria-expanded={open} aria-controls={id} onClick={onToggle}>
-        <span>{title}</span>
-        <span className={styles.chevron} data-open={open}>
-          <ChevronDownIcon />
-        </span>
-      </button>
-      <div id={id} className={styles.panelBody} hidden={!open}>
-        {children}
-      </div>
-    </section>
-  );
-}
 
 interface Props {
   result: ScanResponse;
@@ -81,12 +66,9 @@ export function GradesScreen({ result, photoUrl, onAgain }: Props) {
 
         <h1 className={styles.h1}>{g.ingredients}</h1>
         {(lead || typed) && (
-          <div role="note" className={styles.banner}>
-            <WarningIcon />
-            <div>
-              {lead && <strong>{lead.text}</strong>} {rest.map((f) => f.text).join(" ")} {typed}
-            </div>
-          </div>
+          <DraftNote>
+            {lead && <strong>{lead.text}</strong>} {rest.map((f) => f.text).join(" ")} {typed}
+          </DraftNote>
         )}
 
         {ingredients.map((ingredient, i) => {

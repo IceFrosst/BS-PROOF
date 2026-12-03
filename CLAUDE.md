@@ -40,8 +40,9 @@ doesn't match the specific product as weaker (GRADE indirectness). Two parts:
    and model-written background (basis `model_prior`). The old UI was deleted;
    the frontend is rebuilt feature by feature from Claude Design handoffs
    (`docs/ui/`) only when the founder asks, keeping the display rules (APP §11).
-   Checkpoints 1-2: Scan (camera) and List, then Grading and Grades (one card pile
-   per ingredient on the label).
+   Checkpoints 1-4: Scan (camera or gallery) and List, then Grading and Grades (one
+   card pile per ingredient on the label), the error screens, a first-visit opening
+   screen and How it works.
 
 v2 replaced the v14 scoring model on 2026-10-15 (founder decision). v14 —
 its scorer, runs, `/runs` dashboard, TS ports and the Evidence Ledger — is
@@ -244,7 +245,7 @@ v3_extract/ v3 model side: retrieve.py (reviews), trials.py (newer trials), agen
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
 app/        api/ (scan, graded, scan/claim, waitlist: the backend) + the frontend shell (layout.tsx, page.tsx, globals.css)
-components/ the frontend screens (Scan, List, Grading, Grades, errors, header, menu); lib/ui/strings.ts their text, lib/ui/grades.ts the Grades view logic, lib/ui/scan-answer.ts answer -> screen, lib/ui/photo.ts photo checks
+components/ the frontend screens (opening, Scan, List, Grading, Grades, errors, How it works, header, menu); lib/ui/strings.ts their text, lib/ui/grades.ts the Grades view logic, lib/ui/scan-answer.ts answer -> screen, lib/ui/photo.ts photo checks, lib/ui/how.ts + intro.ts How it works and the first-visit flag
 docs/ui/    the Claude Design handoffs: UPDATES-NN.md briefs + design files (reference only, never run)
 lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, vocab.ts,
                     grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected), model-written sections
@@ -343,7 +344,7 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   gallery) and List (`GET /api/graded` feeds the List) start a scan, then Grading and
   Grades, with one answer per ingredient on the label (`ingredients[]`), or one of six
   error screens (photos are shrunk to 4 MB on the device: Vercel's request limit is
-  4.5 MB);
+  4.5 MB); checkpoint 4 (2026-12-03): a first-visit opening screen and How it works;
   `POST /api/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
   grades from the export, with method and grade flags, `docs/APP.md` §4) and
   `not_graded` for every other supported product. Label reads: DeepSeek,
@@ -366,9 +367,10 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    holds in spirit: a review is never pooled as a trial or with another review.
 1. **Frontend rebuild** (founder 2026-11-30, branch `new-frontend`): the API
    contract is done (`docs/API.md`, enforced by `tests/api-contract.test.ts`);
-   checkpoints 1 (Scan, List), 2 (Grading, Grades) and 3 (gallery, error screens,
-   camera denied, List states) are built; next, whatever the founder hands over
-   (Loading, How it works, `human_review` wording), only when asked (APP §1).
+   checkpoints 1 (Scan, List), 2 (Grading, Grades), 3 (gallery, error screens,
+   camera denied, List states) and 4 (opening screen, How it works) are built; next,
+   whatever the founder hands over (`human_review` wording, the open points in
+   UPDATES-04 §4), only when asked (APP §1).
 2. **Backend redesign** (later): repo structure, retiring v2/v14 leftovers,
    the v3 continuation above.
 3. Verify on a real phone and against real Supabase / Google projects once

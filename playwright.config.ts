@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // PLAYWRIGHT_PORT: test on another port when 3000 is taken (e.g. a server running with a real model key).
 const port = Number(process.env.PLAYWRIGHT_PORT ?? 3000);
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -13,7 +14,10 @@ export default defineConfig({
     ? [["github"], ["html", { open: "never" }]]
     : [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: `http://127.0.0.1:${port}`,
+    baseURL,
+    // Every test starts as a returning visitor, past the first-visit opening screen
+    // (lib/ui/intro.ts); tests/e2e/checkpoint4.spec.ts clears it to test that screen.
+    storageState: { cookies: [], origins: [{ origin: baseURL, localStorage: [{ name: "bsproof.seen_intro", value: "1" }] }] },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "retain-on-failure",

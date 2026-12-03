@@ -10,7 +10,8 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
   (§1, §11). The previous UI (the `/scan` flow, landing and waitlist form, methodology page,
   sign-in, PWA) was deleted 2026-11-30. Checkpoint 1 (2026-12-01): the Scan and List screens;
   checkpoint 2 (2026-12-02): Grading and Grades; checkpoint 3 (2026-12-02): the gallery,
-  the error screens, camera denied and the List's states.
+  the error screens, camera denied and the List's states; checkpoint 4 (2026-12-03): the
+  app-opening screen and How it works.
 
 Rules are in `CLAUDE.md`; the evidence method is `docs/METHOD.md` (v2) and `docs/V3.md`.
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
@@ -32,8 +33,8 @@ answers, enforced by `tests/api-contract.test.ts`), and it keeps the display rul
 **Checkpoint 1** (founder 2026-12-01, `docs/ui/UPDATES-01.md`), phone first, on `/`:
 
 - **Shell** (`components/AppShell.tsx`): a header (menu, the Scan/List switch, a profile
-  placeholder), a left menu drawer ("How it works" placeholder, the Light/Dark switch,
-  "Powered by" Lithuania BIO). Both screens live on `/`, switched in place; Scan first.
+  placeholder), a left menu drawer ("How it works", checkpoint 4; the Light/Dark switch;
+  "Powered by" and the partner logo). Both screens live on `/`, switched in place; Scan first.
   Light by default; the switch holds for the visit only (no saved preference yet).
 - **Scan** (`ScanScreen.tsx`, `useCamera.ts`): the live rear camera behind a frame that
   shrinks to fit the phone. The camera runs only while Scan is shown and the tab is
@@ -115,6 +116,38 @@ screens, camera denied, the List's states.
   PNG over 4 MB sent as a JPEG under 4 MB; a small PNG sent unchanged), camera refused,
   allowed on the second ask, and missing, axe on every state in both themes, and 360×640,
   390×844, 430×932; the List states in `checkpoint1.spec.ts`; `tests/ui-photo.test.ts`.
+
+**Checkpoint 4** (founder 2026-12-03, `docs/ui/UPDATES-04.md`): the app-opening screen and
+How it works.
+
+- **App-opening screen** (`IntroScreen.tsx`, `useIntro.ts`, `lib/ui/intro.ts`): only on a
+  person's first visit, remembered as `bsproof.seen_intro` in localStorage (written as the
+  screen starts); where localStorage is unavailable, in sessionStorage (once per session);
+  where both are, in memory (once per page load). At least 2.4 s and until the fonts are
+  ready, then Scan; no header, no menu, and no camera request until Scan appears. Until the
+  flag is read the page is a blank surface (the server cannot know it). The animation plays
+  once; with reduced motion nothing moves. Every visit starts light, so the dark version is
+  reachable only once the theme can be known before the app opens (not decided). To see it
+  again: delete `bsproof.seen_intro` (DevTools → Application → Local storage, or
+  `localStorage.removeItem("bsproof.seen_intro")`), or open a private window.
+- **Partner logo** (`PartnerLogo.tsx`): one file, `public/partner-logo.png`, and its alt
+  text (`strings.partner`); only its width (110 px) is fixed. Partners swap both.
+- **How it works** (`HowScreen.tsx`, `Panel.tsx`, `DraftNote.tsx`): the menu entry opens it
+  from every screen with the header and is highlighted there (`aria-current="page"`); from
+  Grades or an error screen it leaves the flow as "Back to scan" does. Header without the
+  switch; "Scan a supplement" goes to Scan. The wording is the design's, verbatim, in
+  `strings.how` (derived from `docs/GRADING.md`); panels "How the letter is made" and "What
+  grades can't tell you yet" start open, and nothing is remembered.
+- **Copies that are guarded** (`tests/ui-how.test.ts`): the certainty × size grid
+  (`lib/ui/how.ts` `HOW_GRID`) must equal the signed matrix in `vocab/v3/rules.json`; the
+  static facts (founder 2026-12-03: static rather than fetched) must match the committed
+  export: the graded ingredients (`GRADED_TODAY` vs `gradedCatalog()`, the source of
+  `GET /api/graded`), the vitamin D3 fracture example, and creatine HCl as not graded.
+- **Tests:** `tests/e2e/checkpoint4.spec.ts` (first visit, its 2.4 s, no camera request
+  while it shows, the reload, the session fallback, reduced motion, the menu entry from
+  Scan, List, Grades and an error, the panels, the grid on screen vs `rules.json`, axe in
+  both themes, 360/390/430 px); every other spec starts with the flag set
+  (`playwright.config.ts`).
 
 ### 1a. The typed body (API)
 
@@ -303,7 +336,8 @@ model omits still appears from the registry.
 ```
 app/layout.tsx, app/page.tsx, app/globals.css   the frontend shell (§1)
 components/                    the screens (§1); lib/ui/strings.ts, their text; lib/ui/grades.ts, the Grades view logic;
-                               lib/ui/scan-answer.ts, which answer shows which screen; lib/ui/photo.ts, the photo checks
+                               lib/ui/scan-answer.ts, which answer shows which screen; lib/ui/photo.ts, the photo checks;
+                               lib/ui/how.ts, the How it works grid; lib/ui/intro.ts, the first-visit flag
 app/api/scan/route.ts, app/api/graded/route.ts, app/api/scan/claim/route.ts, app/api/waitlist/route.ts
 lib/analyze/graded.ts          what GET /api/graded lists
 lib/analyze/scan.ts            the orchestrator, ScanAnalysisV1

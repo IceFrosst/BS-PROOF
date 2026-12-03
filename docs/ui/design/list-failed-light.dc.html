@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
 <style>
 body{margin:0}
+@keyframes bspop{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+@keyframes bssweep{0%{opacity:0;transform:translateY(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(108px)}}
+@keyframes bsrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bsfade{from{opacity:0}to{opacity:1}}
 @keyframes bspulse{0%,100%{opacity:1}50%{opacity:0.45}}
 @keyframes bsfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes bsline{0%,100%{transform:translateY(0)}50%{transform:translateY(120px)}}
@@ -117,6 +121,135 @@ body{margin:0}
 <span style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: #D9EF73; color: #10201A"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>
 </button>
 </div>
+</main>
+</sc-if>
+
+<sc-if value="{{isHow}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: var(--surface)"></div>
+<main style="position: absolute; left: 0; right: 0; top: 96px; bottom: 0; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 4px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 8px 0 0; font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -0.5px">How a grade is made</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Each letter answers one question: for this group of people, taking this form, does this ingredient change this outcome, by how much, and how sure are we?</p>
+<div role="note" style="flex: none; display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #FFE58A; border: 1px solid #B58900; color: #2B2200; font-size: 13px; line-height: 1.5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong>Draft grades, not validated.</strong> They are AI-assessed and no human has signed them yet.</div></div>
+<h2 style="margin: 12px 0 4px; font-size: 22px; font-weight: 800">From label to letter</h2>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{howSteps}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 14px; align-items: flex-start"><div aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #D9EF73; color: #10201A; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800">{{s.n}}</div><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 800">{{s.title}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.55">{{s.body}}</p></div></div>
+</sc-for>
+</div>
+<h2 style="margin: 12px 0 0; font-size: 22px; font-weight: 800">The details</h2>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.matrix.open}}" onClick="{{p.matrix.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>How the letter is made</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.matrix.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.matrix.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Two things decide a letter: <strong>how big</strong> the effect is, and <strong>how sure</strong> we are. Each combination gives one letter.</p>
+<div role="img" aria-label="Grid of letters. Rows: certainty from High to Very low. Columns: size of the effect from Large to Unclear." style="display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center">
+<span></span><span style="grid-column: 2 / span 5; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted)">Size of the effect</span>
+<span style="font-size: 11px; font-weight: 700; color: var(--muted)">Certainty</span><span style="text-align: center; font-size: 11px; font-weight: 700">Large</span><span style="text-align: center; font-size: 11px; font-weight: 700">Small</span><span style="text-align: center; font-size: 11px; font-weight: 700">Trivial</span><span style="text-align: center; font-size: 11px; font-weight: 700">None</span><span style="text-align: center; font-size: 11px; font-weight: 700">Unclear</span>
+<span style="font-size: 12px; font-weight: 700">High</span><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">A</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">B</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">F</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div>
+<span style="font-size: 12px; font-weight: 700">Moderate</span><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">A</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">C</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">F</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div>
+<span style="font-size: 12px; font-weight: 700">Low</span><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">C</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div>
+<span style="font-size: 12px; font-weight: 700">Very low</span><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><strong>How big:</strong> the result is compared with the smallest change that would matter for that outcome (for example 1 kg of lean body mass).</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><strong>How sure:</strong> the GRADE certainty. It starts high for randomised trials and goes down for risk of bias, inconsistent results, wide uncertainty, a different form or population than yours, and publication bias.</p>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.letters.open}}" onClick="{{p.letters.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>What the letters mean</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.letters.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.letters.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{howLetters}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; gap: 14px; align-items: flex-start"><div aria-hidden="true" style="flex: none; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px {{r.dash}} var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">{{r.l}}</div><p style="margin: 0; padding-top: 2px; font-size: 15px; line-height: 1.5"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Grade </span>{{r.t}}</p></div>
+</sc-for>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Every group of people gets its own letter, so one ingredient can be an A for one group and a D for another.</p>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.cards.open}}" onClick="{{p.cards.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>What you will see on a card</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.cards.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.cards.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{howStates}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line)"><strong style="font-size: 15px">{{s.title}}</strong><span style="font-size: 14px; line-height: 1.5">{{s.body}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.example.open}}" onClick="{{p.example.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>A worked example</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.example.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.example.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><strong>Vitamin D3, any fracture, older adults who are not deficient.</strong></p>
+<div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">The review</strong><span style="font-size: 14px; line-height: 1.5">7 trials, 71,899 people. Risk ratio 1.03, 95% CI 0.93 to 1.14.</span></div><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">How big</strong><span style="font-size: 14px; line-height: 1.5">Even the best case, about 7% fewer fractures, is less than half of the 25% change we count as meaningful. So: no benefit.</span></div><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">How sure</strong><span style="font-size: 14px; line-height: 1.5">High. The trials are large and mostly low risk of bias.</span></div></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700">High certainty</span><span aria-hidden="true">×</span><span style="padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700">No benefit</span><span aria-hidden="true">=</span><div aria-label="Grade F" style="width: 44px; height: 44px; border-radius: 12px; background: var(--thumb); color: var(--onthumb); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">F</div></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">We are fairly sure vitamin D does not prevent fractures in people who are not deficient. Example from the current draft data.</p>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.limits.open}}" onClick="{{p.limits.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>What grades can't tell you yet</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.limits.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.limits.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1px solid #B58900; color: #2B2200; font-size: 13px; line-height: 1.5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong>Draft grades.</strong> Please read these limits before relying on a letter.</div></div>
+<sc-for list="{{howLimits}}" as="x" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line)"><strong style="font-size: 15px">{{x.t}}</strong><span style="font-size: 14px; line-height: 1.5">{{x.b}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.honest.open}}" onClick="{{p.honest.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>What keeps it honest</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.honest.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.honest.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{howHonest}}" as="x" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line)"><strong style="font-size: 15px">{{x.t}}</strong><span style="font-size: 14px; line-height: 1.5">{{x.b}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+<button type="button" onClick="{{howDone}}" style="flex: none; margin-top: 18px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Scan a supplement</button>
+</main>
+</sc-if>
+
+<sc-if value="{{isSplash}}" hint-placeholder-val="{{false}}">
+<main role="status" aria-label="Loading BSProof" style="position: absolute; inset: 0; background: var(--surface); display: flex; flex-direction: column; align-items: center; padding: 0 24px 40px; box-sizing: border-box">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px">
+<div aria-hidden="true" style="position: relative; width: 112px; height: 112px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line)">
+<div data-motion="" style="position: absolute; inset: 0; animation: bspop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both"><svg viewBox="0 0 512 512" width="112" height="112" aria-hidden="true" style="display: block">
+  <rect width="512" height="512" fill="#0B0F14"/>
+  <g transform="translate(0 0) scale(1)">
+    <g fill="none" stroke="#12B76A" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77 192V111Q77 77 111 77H192"/>
+      <path d="M320 77H401Q435 77 435 111V192"/>
+      <path d="M77 320V401Q77 435 111 435H192"/>
+      <path d="M320 435H401Q435 435 435 401V320"/>
+    </g>
+    <g fill="none" stroke="#4ADE80" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M85 181V114Q85 86 113 86H181"/><path d="M331 86H398Q421 86 427 109"/>
+    </g>
+    <path d="M214 183H282V195H291V213H300V235H292V258H302V282H291V307H285V341Q285 371 255 376H221Q189 371 189 339V225Q189 203 207 195Z" fill="#FFFFFF" stroke="none" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M198 226Q198 207 214 201H226V365H218Q198 359 198 338Z" fill="#DCE3EA" opacity=".34"/>
+    <rect x="207" y="156" width="80" height="31" rx="7" fill="#1A73F0"/>
+    <rect x="205" y="239" width="79" height="42" rx="8" fill="#1A73F0"/>
+    <rect x="205" y="299" width="55" height="10" rx="5" fill="#1A73F0"/>
+    <rect x="205" y="321" width="67" height="10" rx="5" fill="#1A73F0"/>
+
+    <rect x="285" y="224" width="22" height="22" rx="3" fill="#1A73F0"/>
+    <rect x="313" y="251" width="17" height="17" rx="2" fill="#1A73F0"/>
+    <rect x="288" y="280" width="18" height="18" rx="2" fill="#1A73F0"/>
+    <rect x="318" y="310" width="14" height="14" rx="2" fill="#1A73F0"/>
+  </g>
+</svg></div>
+<div data-motion="" style="position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #D9EF73; box-shadow: 0 0 14px 2px #D9EF73; opacity: 0; animation: bssweep 0.9s ease-in-out 0.6s both"></div>
+</div>
+<h1 aria-label="BSProof" style="margin: 0; display: flex; font-size: 44px; letter-spacing: -1.5px; line-height: 1">
+<sc-for list="{{letters}}" as="l" hint-placeholder-count="7">
+<span aria-hidden="true" data-motion="" style="display: inline-block; font-weight: {{l.w}}; animation: bsrise 0.5s ease-out {{l.delay}} both">{{l.c}}</span>
+</sc-for>
+</h1>
+</div>
+<div data-motion="" style="animation: bsfade 0.6s ease-out 1.8s both"><div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: var(--muted)">Powered by</span><div style="padding: 8px 12px; border-radius: 10px; background: {{partnerBg}}"><img src="../assets/lithuaniabio.png" alt="Lithuania BIO" style="display: block; width: 110px; height: auto"></div></div></div>
 </main>
 </sc-if>
 
@@ -287,7 +420,7 @@ body{margin:0}
 </svg><span style="font-size: 22px; font-weight: 800; letter-spacing: -0.3px">BSProof</span></div>
 <button type="button" aria-label="Close menu" onClick="{{closeMenu}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
-<button type="button" style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer"><span>How it works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" aria-current="{{howCurrent}}" onClick="{{openHow}}" style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; border-radius: 12px; background: {{howBg}}; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer"><span>How it works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 24px">
 <div role="group" aria-label="Appearance" style="display: flex; padding: 4px; gap: 4px; border-radius: 16px; border: 1px solid var(--line)">
 <button type="button" aria-pressed="{{isLight}}" onClick="{{setLight}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{lightBg}}; color: {{lightFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Light</button>
@@ -302,9 +435,9 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error"],"default":"list"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"ok"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"failed"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error","splash","how"],"default":"list"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"ok"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"failed"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-state = { theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null };
+state = { theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null, howOpen: { matrix: true, limits: true } };
 componentWillUnmount() { this.clearTimers(); }
 clearTimers() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); }
 startGrading(source) {
@@ -374,6 +507,14 @@ productOpen: st.product, productTurn: st.product ? '180deg' : '0deg', toggleProd
 again: () => { this.clearTimers(); this.setState({ mode: 'scan', source: null, supp: null, form: null, open: null }); }
 };
 }
+howPanels() {
+const st = this.state; const o = st.howOpen || {};
+const out = {};
+['matrix', 'letters', 'cards', 'example', 'limits', 'honest'].forEach((k) => {
+out[k] = { open: !!o[k], turn: o[k] ? '180deg' : '0deg', toggle: () => this.setState((s) => ({ howOpen: { ...(s.howOpen || {}), [k]: !(s.howOpen || {})[k] } })) };
+});
+return out;
+}
 stateVals(screen, supp, form) {
 const st = this.state;
 const go = (mode) => () => this.setState({ mode, errorKind: null });
@@ -394,6 +535,51 @@ generic: { icon: 'alert', title: 'Something went wrong', body: "We couldn't grad
 };
 const e = E[kind] || E.generic;
 return {
+isHow: screen === 'how',
+p: this.howPanels(),
+howCurrent: screen === 'how' ? 'page' : 'false',
+howBg: screen === 'how' ? 'var(--line)' : 'transparent',
+openHow: () => this.setState({ mode: 'how', menu: false, errorKind: null }),
+howDone: () => this.setState({ mode: 'scan', menu: false }),
+howSteps: [
+{ n: '1', title: 'We read your label', body: 'An AI model reads the Supplement Facts panel and names the ingredient and its form. We check both against our own list. Nothing it says ever becomes part of a grade.' },
+{ n: '2', title: 'We look up the grade', body: 'Grades are made in advance from published research, not at the moment you scan. If an ingredient has no grade yet, you see that instead of a guess.' },
+{ n: '3', title: 'Two readers, one quote', body: "Behind each grade are published systematic reviews. Two AI models each copy a review's result together with a word-for-word quote. A number is kept only when both copied the same one and the quote confirms it." },
+{ n: '4', title: 'Fixed rules choose the letter', body: 'Code, not a model, combines how big the effect is with how sure we are. That combination is the letter.' }
+],
+howLetters: [
+{ l: 'A', dash: 'solid', t: 'A large benefit, and we are fairly sure of it.' },
+{ l: 'B', dash: 'solid', t: 'A smaller benefit, but we are fairly sure of it.' },
+{ l: 'C', dash: 'solid', t: 'A smaller benefit we are moderately sure of, or a large one we are less sure of.' },
+{ l: 'D', dash: 'solid', t: 'A small or trivial benefit, or a result with weak support.' },
+{ l: 'F', dash: 'solid', t: 'We are fairly sure there is no meaningful benefit. An F is a finding, not a gap.' },
+{ l: '?', dash: 'dashed', t: 'No letter: the evidence is too uncertain, or part of the rating could not be assessed.' }
+],
+howStates: [
+{ title: 'A letter, A to F', body: 'A complete grade. It always comes with its numbers: the effect, its 95% confidence interval, the trials and people behind it, and the certainty.' },
+{ title: '? with a cautious letter', body: 'Part of the rating could not be assessed, for example risk of bias. The cautious letter is what the grade would become if every missing part counted against it. It is a pessimistic reading, not an upper limit.' },
+{ title: '? with no letter', body: 'We have the numbers, but the evidence is too uncertain to give a letter for this group.' },
+{ title: 'No usable review', body: 'We found no review we could use for this group. That does not mean it does not work.' },
+{ title: 'Not graded', body: "This product is not graded, and the card says why. For example, creatine HCl is a different molecule from the one most trials tested, so it can only be judged on its own trials." }
+],
+howLimits: [
+{ t: 'Not validated', b: 'The rules were tuned on creatine and vitamin D and have not yet been tested on ingredients they have not seen. All grades are AI-assessed and unsigned.' },
+{ t: 'Many grades are incomplete', b: 'Reviews often show risk of bias only in figures we cannot read reliably. That is why "?" is common.' },
+{ t: 'Your dose is ignored', b: 'A label with 1 g of creatine gets the same letter as one with 5 g.' },
+{ t: 'Not about safety', b: 'A letter says nothing about whether a product is safe, or how it interacts with other things you take.' },
+{ t: 'One review decides', b: 'The most suitable review sets the grade. Reviews that disagree are flagged, never averaged in.' },
+{ t: 'Few ingredients so far', b: 'Only creatine and vitamin D are graded today. More are being processed.' }
+],
+howHonest: [
+{ t: 'Models read, code decides', b: 'No model ever writes a letter, a size or a certainty level.' },
+{ t: 'Two readers and a quote', b: 'If they disagree, the value becomes unknown. It is never averaged or replaced by the higher one.' },
+{ t: 'Unknown stays unknown', b: 'A missing piece makes a grade incomplete instead of being guessed.' },
+{ t: 'Reviews are never mixed', b: 'Each grade comes from one review. Reviews are not pooled with each other.' },
+{ t: 'Rules are signed first', b: 'Every rule is signed off before it is used, and the code refuses one that was changed.' },
+{ t: 'Reproducible', b: 'Each grade stores its inputs, so it can be regenerated exactly.' }
+],
+isSplash: screen === 'splash',
+letters: 'BSProof'.split('').map((c, i) => ({ c, w: i < 2 ? 800 : 500, delay: (0.9 + i * 0.07).toFixed(2) + 's' })),
 cameraOk: !denied, cameraDenied: denied,
 gallery: () => this.startGrading('photo'),
 allowCamera: () => this.setState({ camera: 'ok' }),
@@ -443,7 +629,7 @@ fOptions: opts(supp ? supp.forms : [], st.form, (id) => this.setState({ form: id
 search: () => this.startGrading('list'),
 partnerBg: dark ? '#F4F0E7' : 'transparent',
 isScan: screen === 'scan', isList: list, isError: screen === 'error', isLoading: screen === 'loading', isGrades: screen === 'grades',
-showHeader: screen !== 'loading', showSwitch: screen === 'scan' || screen === 'list',
+showHeader: screen !== 'loading' && screen !== 'splash', showSwitch: screen === 'scan' || screen === 'list',
 rootH: ((this.props.screen ?? 'list') === 'grades' && screen === 'grades' ? 2040 : 844) + 'px',
 ...this.gradeVals({ dark, thumb, onthumb, supp, form }),
 ...this.stateVals(screen, supp, form),

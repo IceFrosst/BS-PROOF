@@ -1,0 +1,21 @@
+.partner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.patch {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--partner-bg);
+}
+
+.logo {
+  display: block;
+  width: 110px;
+  height: auto;
+}

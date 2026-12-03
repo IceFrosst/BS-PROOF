@@ -10,6 +10,30 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-03 — UI checkpoint 4: app-opening screen, How it works (`docs/ui/UPDATES-04.md`)
+
+- First visit only: the opening screen (at least 2.4 s and until the fonts are ready, no
+  camera request, reduced motion = still), remembered as `bsproof.seen_intro` in
+  localStorage, else sessionStorage, else memory. How it works from the menu (highlighted
+  there; from Grades or an error it leaves the flow as "Back to scan"), the design's
+  wording verbatim in `strings.how`.
+- Founder 2026-12-03 (plan approved as written): the "graded today" line, the worked
+  example and the creatine HCl example stay static, guarded by `tests/ui-how.test.ts`
+  against the export and `gradedCatalog()`; the grid is guarded against the signed matrix
+  (a mutation check confirmed the test fails). The partner logo is one file,
+  `public/partner-logo.png` (renamed from `lithuaniabio.png`), with its alt text in
+  `strings.partner`; its pixel size is no longer hard-coded.
+- **Reported, not changed (founder's call):** the design's "? with no letter … too
+  uncertain" does not fit today's data: all three complete "?" records are null or trivial
+  results borrowed from another population (`rules.json magnitude.borrowed_negative`), a
+  reason the card does not show (it is in `record_flags`). Also flagged: "mostly low risk of
+  bias" (29 % of trials high risk, the rest not known to be low), "figures we cannot read
+  reliably", "population than yours". The list of every "At most X" is in the plan of
+  this checkpoint (UPDATES-04 §4).
+- Verified: typecheck, lint, vitest 290, `api:check`, build, Playwright 160/160 (desktop
+  and Pixel 7, offline server on 3100), screenshots in both themes at 360/390/430 with
+  reduced motion on and off. Not verified on a real phone.
+
 ## 2026-12-03 — `docs/GRADING.md`: how a grade is made (founder request)
 
 - A plain-language explainer of evidence method v3 as the app serves it: the offline run,

@@ -78,6 +78,25 @@ describe("cards: the display rules", () => {
     expect(records.length).toBe(ev2.length);
   });
 
+  it("a complete record with letter '?' is a dashed '?' 'No letter for this group', with its numbers (UPDATES-04 §4)", () => {
+    const ev = vitaminD.ingredients![0].evidence_v3!;
+    const cards = cardsFor(vitaminD.ingredients![0]);
+    const found = ev.outcomes.flatMap((o) =>
+      o.records.filter((r) => r.status === "complete" && r.label === null && r.letter === "?").map((r) => ({ key: `${o.outcome}|${r.node}`, r })),
+    );
+    expect(found.length).toBeGreaterThan(0);
+    for (const { key, r } of found) {
+      const card = cards.find((x) => x.key === key)!;
+      expect(card.kind).toBe("question");
+      expect(card.tile).toBe("?");
+      expect(card.headline).toBe(strings.card.noLetter);
+      expect(card.sub).toBe(strings.card.noLetterSub);
+      expect(card.facts).toBeDefined();
+      expect(card.facts!.certainty).toBe(strings.card.certaintyLevel[r.certainty!.level]);
+      expect(card.flags[0]).toBe(strings.card.draft);
+    }
+  });
+
   it("a complete letter reads 'Grade X'", () => {
     const card = cardsFor(creatine.ingredients![0]).find((c) => c.kind === "letter")!;
     expect(card.headline).toBe(`Grade ${card.tile}`);

@@ -23,6 +23,13 @@
  *
  * The theme is light by default and the menu switch holds for this visit only (founder
  * 2026-12-01).
+ *
+ * Checkpoint 4 (UPDATES-04, founder 2026-12-03): the app-opening screen shows on the first
+ * visit only (lib/ui/intro.ts), for at least 2.4 s and until the fonts are ready, then Scan
+ * (so the camera is asked for only once Scan appears). Until the flag is read the page is a
+ * blank surface: the server cannot know it. The menu's How it works opens its screen from
+ * every screen with the header; from Grades or an error screen that leaves the flow as "Back
+ * to scan" does (the answer is dropped, the List keeps its choices).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -30,16 +37,19 @@ import styles from "./AppShell.module.css";
 import { ErrorScreen } from "./ErrorScreen";
 import { GradesScreen } from "./GradesScreen";
 import { GradingScreen } from "./GradingScreen";
+import { HowScreen } from "./HowScreen";
+import { IntroScreen } from "./IntroScreen";
 import { Header, type Screen } from "./Header";
 import { ListScreen } from "./ListScreen";
 import { MenuDrawer, type Theme } from "./MenuDrawer";
 import { ScanScreen } from "./ScanScreen";
+import { useIntroPhase } from "./useIntro";
 import type { ManualScanRequest, ScanResponse } from "@/lib/api/contract";
 import { checkPhoto, fitPhoto } from "@/lib/ui/photo";
 import { readScanAnswer, type ErrorAction, type ErrorKind, type ScanAnswer, type ScanOrigin } from "@/lib/ui/scan-answer";
 import { strings } from "@/lib/ui/strings";
 
-type View = Screen | "grading" | "grades" | "error";
+type View = Screen | "how" | "grading" | "grades" | "error";
 
 /** The Grading screen stays at least this long, even when the answer is faster (UPDATES-02 §2). */
 const MIN_GRADING_MS = 2000;
@@ -57,7 +67,7 @@ interface ScanRequest {
 }
 
 interface Leave {
-  screen: Screen;
+  screen: Screen | "how";
   /** "Scan another supplement" and Back on Grades clear the List's choices; errors keep them. */
   clear: boolean;
 }
@@ -81,6 +91,7 @@ export function AppShell() {
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [error, setError] = useState<ErrorKind | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const intro = useIntroPhase();
 
   const inFlow = useRef(false);
   const viewRef = useRef<View>("scan");
@@ -97,10 +108,13 @@ export function AppShell() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  // Back to the menu button once the menu is gone and the page is no longer inert.
+  // Back to the menu button once the menu is gone and the page is no longer inert,
+  // unless the menu opened a screen (How it works), which takes the focus itself.
   const menuWasOpen = useRef(false);
+  const menuOpenedScreen = useRef(false);
   useEffect(() => {
-    if (menuWasOpen.current && !menuOpen) menuButton.current?.focus();
+    if (menuWasOpen.current && !menuOpen && !menuOpenedScreen.current) menuButton.current?.focus();
+    menuOpenedScreen.current = false;
     menuWasOpen.current = menuOpen;
   }, [menuOpen]);
 
@@ -247,6 +261,20 @@ export function AppShell() {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
+  /** The menu's How it works (UPDATES-04 §3); from Grades or an error it leaves the flow. */
+  function openHow() {
+    menuOpenedScreen.current = view !== "how";
+    setMenuOpen(false);
+    if (view === "how") return;
+    if (inFlow.current) leave({ screen: "how", clear: false });
+    else setView("how");
+  }
+
+  // Until the first-visit flag is read, a blank surface; on the first visit, the opening screen
+  // alone (no header, no menu, and no Scan, so no camera request).
+  if (intro === "boot") return <div className={styles.app} />;
+  if (intro === "intro") return <IntroScreen />;
+
   return (
     <div className={styles.app}>
       <h1 className="sr-only">{strings.appName}</h1>
@@ -260,6 +288,7 @@ export function AppShell() {
           <GradesScreen result={result} photoUrl={photoUrl} onAgain={() => leave({ screen: "scan", clear: true })} />
         )}
         {view === "error" && error && <ErrorScreen kind={error} onAction={onErrorAction} />}
+        {view === "how" && <HowScreen onDone={() => showScreen("scan")} />}
         {view !== "grading" && (
           <Header
             screen={view === "list" ? "list" : "scan"}
@@ -270,7 +299,7 @@ export function AppShell() {
           />
         )}
       </div>
-      {menuOpen && <MenuDrawer theme={theme} onTheme={setTheme} onClose={closeMenu} />}
+      {menuOpen && <MenuDrawer theme={theme} onTheme={setTheme} onClose={closeMenu} howCurrent={view === "how"} onHowItWorks={openHow} />}
     </div>
   );
 }

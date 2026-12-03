@@ -1,0 +1,240 @@
+/* docs/ui/UPDATES-04.md §3 and how-*.dc.html: one column under the header (96 px), 20 px sides, 14 px gaps. */
+.screen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(96px + var(--safe-top));
+  bottom: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--surface);
+  outline: none;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px calc(20px + var(--safe-right)) calc(32px + var(--safe-bottom)) calc(20px + var(--safe-left));
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.title {
+  margin: 8px 0 0;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.intro {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.h2,
+.h2Steps {
+  margin: 12px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.h2Steps {
+  margin-bottom: 4px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.steps li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.steps li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.steps h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.steps p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.number {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #10201a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* Panel bodies here have 14 px gaps (Grades: 12). */
+.column .body {
+  gap: 14px;
+}
+
+.text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* The certainty x size grid: first column 58 px, 6 px gaps, 44 px tiles. */
+.grid {
+  display: grid;
+  grid-template-columns: 58px repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+}
+
+.row {
+  display: contents;
+}
+
+.sizeHeading {
+  grid-column: 2 / span 5;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.certaintyHeading {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.colHeading {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rowHeading {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tile {
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.tile[data-question] {
+  border-style: dashed;
+}
+
+.letterRow {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.letterRow .tile {
+  flex: none;
+  width: 44px;
+}
+
+.letterRow p {
+  margin: 0;
+  padding-top: 2px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.item strong {
+  font-size: 15px;
+}
+
+.item span {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.equation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.solid {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--thumb);
+  color: var(--onthumb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.done {
+  flex: none;
+  margin-top: 18px;
+}

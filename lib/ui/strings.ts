@@ -21,7 +21,18 @@ export const strings = {
     light: "Light",
     dark: "Dark",
     poweredBy: "Powered by",
-    partnerAlt: "Lithuania BIO",
+  },
+  /*
+   * The partner logo in the menu and on the opening screen (UPDATES-04 §2): partners swap it
+   * by replacing this one file and its alt text. Only its width (110 px) is fixed, in CSS.
+   */
+  partner: {
+    src: "/partner-logo.png",
+    alt: "Lithuania BIO",
+  },
+  /* The app-opening screen, first visit only (docs/ui/UPDATES-04.md §2). */
+  intro: {
+    label: "Loading BSProof",
   },
   scan: {
     preview: "Live camera preview",
@@ -91,6 +102,154 @@ export const strings = {
       title: "Something went wrong",
       body: "We couldn't grade your supplement. It's on our side, not yours. Please try again in a moment.",
     },
+  },
+  /*
+   * The How it works screen (docs/ui/UPDATES-04.md §3). Wording verbatim from the design files;
+   * it is derived from docs/GRADING.md. The letters of the grid are data, in lib/ui/how.ts
+   * (HOW_GRID, checked against vocab/v3/rules.json by tests/ui-how.test.ts).
+   */
+  how: {
+    title: "How a grade is made",
+    intro:
+      "Each letter answers one question: for this group of people, taking this form, does this ingredient change this outcome, by how much, and how sure are we?",
+    draftLead: "Draft grades, not validated.",
+    draftText: "They are AI-assessed and no human has signed them yet.",
+    stepsTitle: "From label to letter",
+    steps: [
+      {
+        title: "We read your label",
+        body: "An AI model reads the Supplement Facts panel and names the ingredient and its form. We check both against our own list. Nothing it says ever becomes part of a grade.",
+      },
+      {
+        title: "We look up the grade",
+        body: "Grades are made in advance from published research, not at the moment you scan. If an ingredient has no grade yet, you see that instead of a guess.",
+      },
+      {
+        title: "Two readers, one quote",
+        body: "Behind each grade are published systematic reviews. Two AI models each copy a review's result together with a word-for-word quote. A number is kept only when both copied the same one and the quote confirms it.",
+      },
+      {
+        title: "Fixed rules choose the letter",
+        body: "Code, not a model, combines how big the effect is with how sure we are. That combination is the letter.",
+      },
+    ],
+    detailsTitle: "The details",
+    panels: {
+      matrix: "How the letter is made",
+      letters: "What the letters mean",
+      cards: "What you will see on a card",
+      example: "A worked example",
+      limits: "What grades can't tell you yet",
+      honest: "What keeps it honest",
+    },
+    matrix: {
+      introBefore: "Two things decide a letter: ",
+      howBig: "how big",
+      introMiddle: " the effect is, and ",
+      howSure: "how sure",
+      introAfter: " we are. Each combination gives one letter.",
+      gridLabel: "Grid of letters. Rows: certainty from High to Very low. Columns: size of the effect from Large to Unclear.",
+      sizeHeading: "Size of the effect",
+      certaintyHeading: "Certainty",
+      certainty: { high: "High", moderate: "Moderate", low: "Low", very_low: "Very low" },
+      size: { large: "Large", small: "Small", trivial: "Trivial", null: "None", uncertain: "Unclear" },
+      bigLead: "How big:",
+      bigText: "the result is compared with the smallest change that would matter for that outcome (for example 1 kg of lean body mass).",
+      sureLead: "How sure:",
+      sureText:
+        "the GRADE certainty. It starts high for randomised trials and goes down for risk of bias, inconsistent results, wide uncertainty, a different form or population than yours, and publication bias.",
+    },
+    letterHidden: "Grade ",
+    letters: [
+      { letter: "A", text: "A large benefit, and we are fairly sure of it." },
+      { letter: "B", text: "A smaller benefit, but we are fairly sure of it." },
+      { letter: "C", text: "A smaller benefit we are moderately sure of, or a large one we are less sure of." },
+      { letter: "D", text: "A small or trivial benefit, or a result with weak support." },
+      { letter: "F", text: "We are fairly sure there is no meaningful benefit. An F is a finding, not a gap." },
+      { letter: "?", text: "No letter: the evidence is too uncertain, or part of the rating could not be assessed." },
+    ],
+    lettersNote: "Every group of people gets its own letter, so one ingredient can be an A for one group and a D for another.",
+    states: [
+      {
+        title: "A letter, A to F",
+        body: "A complete grade. It always comes with its numbers: the effect, its 95% confidence interval, the trials and people behind it, and the certainty.",
+      },
+      {
+        title: "? with a cautious letter",
+        body: "Part of the rating could not be assessed, for example risk of bias. The cautious letter is what the grade would become if every missing part counted against it. It is a pessimistic reading, not an upper limit.",
+      },
+      { title: "? with no letter", body: "We have the numbers, but the evidence is too uncertain to give a letter for this group." },
+      { title: "No usable review", body: "We found no review we could use for this group. That does not mean it does not work." },
+      {
+        // Stale fact: creatine HCl is form rule b (no_evidence) in the pinned creatine run
+        // 20261123_035741 (data/v3/grades/creatine.json); guarded by tests/ui-how.test.ts.
+        title: "Not graded",
+        body: "This product is not graded, and the card says why. For example, creatine HCl is a different molecule from the one most trials tested, so it can only be judged on its own trials.",
+      },
+    ],
+    /*
+     * Stale fact: the worked example is the record vitamin_d3_cholecalciferol / fracture_any /
+     * older_replete of the pinned vitamin D run 20261123_053157 (data/v3/grades/vitamin_d.json);
+     * guarded by tests/ui-how.test.ts.
+     */
+    example: {
+      title: "Vitamin D3, any fracture, older adults who are not deficient.",
+      rows: [
+        { k: "The review", v: "7 trials, 71,899 people. Risk ratio 1.03, 95% CI 0.93 to 1.14." },
+        {
+          k: "How big",
+          v: "Even the best case, about 7% fewer fractures, is less than half of the 25% change we count as meaningful. So: no benefit.",
+        },
+        { k: "How sure", v: "High. The trials are large and mostly low risk of bias." },
+      ],
+      certaintyChip: "High certainty",
+      sizeChip: "No benefit",
+      letter: "F",
+      gradeLabel: "Grade F",
+      conclusion: "We are fairly sure vitamin D does not prevent fractures in people who are not deficient. Example from the current draft data.",
+    },
+    limitsLead: "Draft grades.",
+    limitsText: "Please read these limits before relying on a letter.",
+    limits: [
+      {
+        title: "Not validated",
+        body: "The rules were tuned on creatine and vitamin D and have not yet been tested on ingredients they have not seen. All grades are AI-assessed and unsigned.",
+      },
+      {
+        title: "Many grades are incomplete",
+        body: 'Reviews often show risk of bias only in figures we cannot read reliably. That is why "?" is common.',
+      },
+      { title: "Your dose is ignored", body: "A label with 1 g of creatine gets the same letter as one with 5 g." },
+      {
+        title: "Not about safety",
+        body: "A letter says nothing about whether a product is safe, or how it interacts with other things you take.",
+      },
+      {
+        title: "One review decides",
+        body: "The most suitable review sets the grade. Reviews that disagree are flagged, never averaged in.",
+      },
+      {
+        // Stale fact: the graded ingredients of the pinned runs (GRADED_TODAY in lib/ui/how.ts,
+        // checked against GET /api/graded's source by tests/ui-how.test.ts).
+        title: "Few ingredients so far",
+        body: "Only creatine and vitamin D are graded today. More are being processed.",
+      },
+    ],
+    honest: [
+      { title: "Models read, code decides", body: "No model ever writes a letter, a size or a certainty level." },
+      {
+        title: "Two readers and a quote",
+        body: "If they disagree, the value becomes unknown. It is never averaged or replaced by the higher one.",
+      },
+      { title: "Unknown stays unknown", body: "A missing piece makes a grade incomplete instead of being guessed." },
+      { title: "Reviews are never mixed", body: "Each grade comes from one review. Reviews are not pooled with each other." },
+      {
+        title: "Rules are signed first",
+        body: "Every rule is signed off before it is used, and the code refuses one that was changed.",
+      },
+      { title: "Reproducible", body: "Each grade stores its inputs, so it can be regenerated exactly." },
+    ],
+    done: "Scan a supplement",
   },
   grades: {
     label: "Your grades",

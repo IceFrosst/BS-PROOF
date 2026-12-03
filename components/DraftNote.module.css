@@ -1,0 +1,22 @@
+.note {
+  flex: none;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.note svg {
+  flex: none;
+}
+
+/* Inside a panel (How it works, "What grades can't tell you yet"). */
+.note[data-compact] {
+  padding: 12px 14px;
+}

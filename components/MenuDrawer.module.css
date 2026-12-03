@@ -72,7 +72,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4px;
+  padding: 0 8px;
+  border-radius: 12px;
   border: 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -80,7 +81,11 @@
   color: var(--ink);
   font-size: 17px;
   font-weight: 700;
-  cursor: default;
+  cursor: pointer;
+}
+
+.entry[aria-current="page"] {
+  background: var(--line);
 }
 
 .bottom {
@@ -113,26 +118,4 @@
 .segmented button[aria-pressed="true"] {
   background: var(--thumb);
   color: var(--onthumb);
-}
-
-.partner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.partnerLogo {
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--partner-bg);
-}
-
-.partnerLogo img {
-  display: block;
-  width: 110px;
-  height: auto;
 }

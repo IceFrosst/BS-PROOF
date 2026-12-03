@@ -1,9 +1,9 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import { ChevronRightIcon, CloseIcon } from "./icons";
 import styles from "./MenuDrawer.module.css";
+import { PartnerLogo } from "./PartnerLogo";
 import { strings } from "@/lib/ui/strings";
 
 export type Theme = "light" | "dark";
@@ -12,10 +12,13 @@ interface Props {
   theme: Theme;
   onTheme: (theme: Theme) => void;
   onClose: () => void;
+  /** The How it works screen is showing: its entry is highlighted (UPDATES-04 §3). */
+  howCurrent: boolean;
+  onHowItWorks: () => void;
 }
 
 /** The left drawer: closes with X, a tap outside, or Escape. */
-export function MenuDrawer({ theme, onTheme, onClose }: Props) {
+export function MenuDrawer({ theme, onTheme, onClose, howCurrent, onHowItWorks }: Props) {
   const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -41,8 +44,7 @@ export function MenuDrawer({ theme, onTheme, onClose }: Props) {
             <CloseIcon />
           </button>
         </div>
-        {/* A placeholder: the How it works screen comes in a later checkpoint (UPDATES-01 §7). */}
-        <button type="button" className={styles.entry} aria-disabled="true">
+        <button type="button" className={styles.entry} aria-current={howCurrent ? "page" : undefined} onClick={onHowItWorks}>
           <span>{strings.menu.howItWorks}</span>
           <ChevronRightIcon />
         </button>
@@ -55,12 +57,7 @@ export function MenuDrawer({ theme, onTheme, onClose }: Props) {
               {strings.menu.dark}
             </button>
           </div>
-          <div className={styles.partner}>
-            <span>{strings.menu.poweredBy}</span>
-            <div className={styles.partnerLogo}>
-              <Image src="/lithuaniabio.png" alt={strings.menu.partnerAlt} width={350} height={65} unoptimized />
-            </div>
-          </div>
+          <PartnerLogo />
         </div>
       </nav>
     </div>
