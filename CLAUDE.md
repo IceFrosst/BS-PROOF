@@ -12,6 +12,7 @@ The current docs, one per topic and none duplicating another:
 | `docs/API.md` | the API contract the frontend is built against: routes, fields, states, display rules, real examples |
 | `docs/DECISIONS.md` | open founder decisions, the v2 work list, decided items |
 | `docs/PAPERS_APIs.md` | where full text comes from, which keys/accounts would add papers, measured per supplement |
+| `docs/GRADING.md` | how a grade is made today, in plain words: the v3 run, size × certainty → letter, what the cards mean, what it lacks, next steps (explains; the rules live in `vocab/v3/`) |
 | `docs/V3.md` | v2 vs the target method (`docs/Supplement grading method.md`), what is wrong with v2, the v3 plan (planned, not built) |
 | `docs/history/` | archives and the dated project log; never current |
 

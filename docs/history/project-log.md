@@ -10,6 +10,17 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-03 — `docs/GRADING.md`: how a grade is made (founder request)
+
+- A plain-language explainer of evidence method v3 as the app serves it: the offline run,
+  the size categories, GRADE certainty, the letter table, complete vs incomplete and each
+  card, two worked examples from the live exports, what it lacks, next steps. It points at
+  `vocab/v3/` and `docs/V3.md` for the rules and adds none.
+- **Found while writing:** the cautious letter is the grade with every unassessed domain
+  counted against it, i.e. the low end, but the flag text (`v3/readiness.py`) and the card
+  say "at most X" (creatine lean mass, men who train: stored A, card "At most C"). Flagged
+  for the founder; not changed (backend text).
+
 ## 2026-12-02 — UI checkpoint 3: gallery, error screens, camera denied, List states (`docs/ui/UPDATES-03.md`)
 
 - Scan: a gallery button (same flow as a camera photo, enabled when the camera is
