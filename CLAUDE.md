@@ -285,7 +285,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once
 npm ci && cp .env.example .env.local   # set DEEPSEEK_API_KEY for photo reads
 npm run dev                            # http://localhost:3000 (Scan and List; the API is /api/*)
 npm run typecheck && npm run lint && npm test && npm run build
-npm run test:e2e                       # Playwright (slow)
+npm run test:e2e                       # Playwright (slow); build first with the fake NEXT_PUBLIC_* values
+                                       # in .github/workflows/dashboard.yml, or checkpoint6.spec.ts fails
 ```
 
 Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
@@ -348,12 +349,14 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   error screens (photos are shrunk to 4 MB on the device: Vercel's request limit is
   4.5 MB); checkpoint 4 (2026-12-03): a first-visit opening screen and How it works;
   checkpoint 5 (2026-12-06, branch `ideas-for-later`): the waiting list (`/api/waitlist`);
+  checkpoint 6 (2026-12-06, same branch): Google sign-in before a photo scan, the account
+  menu, History, past scans and deleting one (`/api/history`, `docs/APP.md` §1, §6-7);
   `POST /api/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
   grades from the export, with method and grade flags, `docs/APP.md` §4) and
   `not_graded` for every other supported product. Label reads: DeepSeek,
   thinking disabled, prompt `label-v1.4`. Backend: working, needs redesign.
-- **Optional infra, unverified:** Supabase scan history and the sign-in claim
-  route (server side; no browser sign-in since 2026-11-30).
+- **Optional infra, unverified:** Supabase scan history, Google sign-in and History
+  (built and tested against fakes; never run against a real Supabase or Google project).
 
 ## Next
 
@@ -371,8 +374,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
 1. **Frontend rebuild** (founder 2026-11-30, branch `new-frontend`): the API
    contract is done (`docs/API.md`, enforced by `tests/api-contract.test.ts`);
    checkpoints 1 (Scan, List), 2 (Grading, Grades), 3 (gallery, error screens,
-   camera denied, List states), 4 (opening screen, How it works) and 5 (the waiting
-   list, branch `ideas-for-later`) are built; next, the founder's other "ideas for later"
+   camera denied, List states), 4 (opening screen, How it works), 5 (the waiting
+   list) and 6 (sign-in, account menu, History; both on branch `ideas-for-later`) are built; next, the founder's other "ideas for later"
    (`docs/history/main-features.md`), the waiting list's removal line, `human_review`
    wording and the open points in UPDATES-04 §4, only when asked (APP §1).
 2. **Backend redesign** (later): repo structure, retiring v2/v14 leftovers,

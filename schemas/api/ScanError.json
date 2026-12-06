@@ -85,8 +85,13 @@
       {
        "type": "string",
        "const": "not_applicable"
+      },
+      {
+       "type": "string",
+       "const": "not_kept"
       }
-     ]
+     ],
+     "description": "`not_kept`: a photo deliberately not stored (a signed-in person's error scan, 2026-12-06)."
     },
     "bucket": {
      "type": [

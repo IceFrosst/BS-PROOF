@@ -163,6 +163,14 @@ alter table public.scan_runs add column if not exists history_contract text;
 
 comment on column public.scan_runs.history_contract is 'Set only for a signed-in scan that showed Grades (the answer schema version). Only these rows are their owner''s History (GET /api/history). Server-written; never from the request.';
 
+-- A signed-in person's ERROR scan (no Grades, so never in History) is recorded
+-- without its owner and without its photo: image_status 'not_kept' (MIME type
+-- and size only). So nothing is kept under a person that they cannot see and
+-- delete. The check constraint gains that value.
+alter table public.scan_runs drop constraint if exists scan_runs_image_status_check;
+alter table public.scan_runs add constraint scan_runs_image_status_check
+  check (image_status in ('stored', 'unavailable', 'failed', 'not_applicable', 'not_kept'));
+
 -- One person's History, newest first.
 create index if not exists scan_runs_user_history_idx
   on public.scan_runs (user_id, created_at desc)

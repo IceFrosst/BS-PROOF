@@ -127,13 +127,23 @@ describe("a photo scan needs sign-in", () => {
     expect(sb.users[0]).toMatchObject({ user_id: USER.id, email: USER.email });
   });
 
-  it("an error answer is kept as a run but never in History", async () => {
+  it("an error answer is recorded without its owner and without its photo, never in History", async () => {
     edge.label = label({ is_supplement_label: false, ingredient_vocab_id: null, ingredient_label_text: null, form_vocab_id: null, confidence: "high", unreadable_reason: null });
     const body = await (await POST(photo("good-token"))).json();
     expect(body.status).toBe("not_a_supplement_label");
     expect(body.history).toEqual({ saved: false, reason: "not_a_result" });
-    expect(sb.rows[0].user_id).toBe(USER.id);
+    expect(sb.rows[0].user_id).toBeUndefined();
+    expect(sb.rows[0].user_email).toBeUndefined();
     expect(sb.rows[0].history_contract).toBeUndefined();
+    expect(sb.rows[0]).toMatchObject({ image_status: "not_kept", image_path: null, image_sha256: null });
+    expect(storageUploads()).toEqual([]);
+  });
+
+  it("with sign-in off, a signed-out error photo is still kept as before (no person attached)", async () => {
+    process.env.SCAN_REQUIRE_SIGN_IN = "0";
+    edge.label = label({ is_supplement_label: false, ingredient_vocab_id: null, ingredient_label_text: null, form_vocab_id: null, confidence: "high", unreadable_reason: null });
+    await POST(photo(null));
+    expect(sb.rows[0].image_status).toBe("stored");
   });
 
   it("SCAN_REQUIRE_SIGN_IN=0 lets a photo through without sign-in (signed out, not in History)", async () => {

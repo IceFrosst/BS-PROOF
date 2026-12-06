@@ -28,8 +28,15 @@
   cursor: pointer;
 }
 
-.square[aria-disabled="true"] {
-  cursor: default;
+.square[data-signed-in] {
+  background: #d9ef73;
+  color: #10201a;
+}
+
+.initial {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .switch {

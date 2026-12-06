@@ -16,6 +16,8 @@ body{margin:0}
 @keyframes bsrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes bsfade{from{opacity:0}to{opacity:1}}
 @keyframes bspulse{0%,100%{opacity:1}50%{opacity:0.45}}
+@keyframes bsspin{to{transform:rotate(360deg)}}
+@keyframes bsslide{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes bsfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes bsline{0%,100%{transform:translateY(0)}50%{transform:translateY(120px)}}
 @media (prefers-reduced-motion: reduce){[data-motion]{animation:none !important}}
@@ -304,6 +306,21 @@ body{margin:0}
 <sc-if value="{{isGrades}}" hint-placeholder-val="{{false}}">
 <div style="position: absolute; inset: 0; background: var(--surface)"></div>
 <main style="position: absolute; left: 0; right: 0; top: 96px; bottom: 0; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 4px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{isPast}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{backToHistory}}" style="flex: none; align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 4px; margin-left: -6px; padding: 0 8px 0 0; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>History</button>
+<section aria-label="Scan details" style="flex: none; border-radius: 20px; border: 1px solid var(--line); background: var(--field); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 800">From your history</h2>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><dt style="font-size: 13px; font-weight: 700; color: var(--muted)">Date and time</dt><dd style="margin: 0; font-size: 15px; font-weight: 700; text-align: right">{{pastWhen}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><dt style="font-size: 13px; font-weight: 700; color: var(--muted)">Type</dt><dd style="margin: 0; font-size: 15px; font-weight: 700; text-align: right">{{pastKind}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><dt style="font-size: 13px; font-weight: 700; color: var(--muted)">Ingredients</dt><dd style="margin: 0; font-size: 15px; font-weight: 700; text-align: right">{{pastNames}}</dd></div>
+</dl>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">These grades are as they were on {{pastDate}}. They may have changed since.</p>
+</section>
+</sc-if>
+<sc-if value="{{showNotSaved}}" hint-placeholder-val="{{false}}">
+<div role="note" style="flex: none; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); font-size: 13px; line-height: 1.5; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>This scan isn't in your History. The result is still shown here.</span></div>
+</sc-if>
 
 <section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
 <button type="button" aria-expanded="{{aboutOpen}}" onClick="{{toggleAbout}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>{{aboutTitle}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{aboutTurn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -377,6 +394,9 @@ body{margin:0}
 <sc-if value="{{showWaitBtn}}" hint-placeholder-val="{{true}}">
 <button type="button" onClick="{{openWait}}" style="flex: none; margin-top: 12px; min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Waiting List</button>
 </sc-if>
+<sc-if value="{{isPast}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{askDelete}}" style="flex: none; margin-top: 12px; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 2px solid {{redC}}; border-radius: 18px; background: transparent; color: {{redC}}; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Delete this scan</button>
+</sc-if>
 </main>
 </sc-if>
 
@@ -390,7 +410,7 @@ body{margin:0}
 <button type="button" aria-label="Graded supplements list" aria-pressed="{{isList}}" onClick="{{toList}}" style="position: relative; width: 60px; height: 40px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: {{listColor}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
 </div>
 </sc-if>
-<button type="button" aria-label="Profile (coming soon)" style="width: 48px; height: 48px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.500 1.500 8 5.500"/></svg></button>
+<button type="button" aria-label="{{profileLabel}}" onClick="{{openProfile}}" style="width: 48px; height: 48px; border-radius: 16px; border: 1px solid var(--line); background: {{avBg}}; color: {{avFg}}; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); font-family: inherit; font-size: 18px; font-weight: 800"><sc-if value="{{isIn}}" hint-placeholder-val="{{false}}">{{initial}}</sc-if><sc-if value="{{isOut}}" hint-placeholder-val="{{true}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></sc-if></button>
 </header>
 </sc-if>
 
@@ -467,6 +487,118 @@ body{margin:0}
 </div>
 </div>
 </nav>
+</sc-if>
+<sc-if value="{{signSheet}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Close" onClick="{{closeSign}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(8,16,13,0.6); cursor: pointer"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="sst" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 22px 20px 28px; border-radius: 28px 28px 0 0; border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 -12px 40px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h2 id="sst" style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 800">Sign in to scan</h2><button type="button" aria-label="Close" onClick="{{closeSign}}" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; margin: -8px -8px 0 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">Scanning a label photo needs a Google account. The list of graded supplements works without one.</p>
+<sc-if value="{{signNoteOn}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); font-size: 14px; font-weight: 600; line-height: 1.45"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>{{signNoteText}}</span></div>
+</sc-if>
+<sc-if value="{{signAlertOn}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1.5px solid #B58900; color: #2B2200; font-size: 14px; font-weight: 700; line-height: 1.45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>{{signAlertText}}</span></div>
+</sc-if>
+<sc-if value="{{signWait}}" hint-placeholder-val="{{false}}">
+<div role="status" aria-live="polite" style="height: 44px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 22px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 700"><span data-motion="" aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--ink); animation: bsspin 0.8s linear infinite"></span>Waiting for Google…</div>
+</sc-if>
+<sc-if value="{{signBtn}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{signIn}}" aria-label="Sign in with Google" style="width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; border-radius: 22px; border: 1px solid {{gBorder}}; background: {{gBg}}; color: {{gFg}}; font-family: Roboto, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="flex: none"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></button>
+</sc-if>
+<button type="button" onClick="{{signToList}}" style="min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; padding: 0 20px">Choose from the list</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">We store your Google account's email and an account id, and your scans, including photos, kept private to you.</p>
+</div>
+</sc-if>
+<sc-if value="{{pOpen}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Close account menu" onClick="{{closeProfile}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(8,16,13,0.55); cursor: pointer"></button>
+<nav aria-label="Account" style="position: absolute; right: 0; top: 0; bottom: 0; width: 300px; box-sizing: border-box; padding: 24px 20px; background: var(--surface); border-radius: 28px 0 0 28px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 22px; font-weight: 800">Account</span><button type="button" aria-label="Close account menu" onClick="{{closeProfile}}" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<sc-if value="{{isOut}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">Sign in to scan labels with your camera. The list of graded supplements works without an account.</p>
+<sc-if value="{{signNoteOn}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); font-size: 14px; font-weight: 600; line-height: 1.45"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>{{signNoteText}}</span></div>
+</sc-if>
+<sc-if value="{{signAlertOn}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1.5px solid #B58900; color: #2B2200; font-size: 14px; font-weight: 700; line-height: 1.45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>{{signAlertText}}</span></div>
+</sc-if>
+<sc-if value="{{signWait}}" hint-placeholder-val="{{false}}">
+<div role="status" aria-live="polite" style="height: 44px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 22px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 700"><span data-motion="" aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--ink); animation: bsspin 0.8s linear infinite"></span>Waiting for Google…</div>
+</sc-if>
+<sc-if value="{{signBtn}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{signIn}}" aria-label="Sign in with Google" style="width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; border-radius: 22px; border: 1px solid {{gBorder}}; background: {{gBg}}; color: {{gFg}}; font-family: Roboto, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="flex: none"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></button>
+</sc-if>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">We store your Google account's email and an account id, and your scans, including photos, kept private to you.</p>
+</sc-if>
+<sc-if value="{{isIn}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 12px; padding-bottom: 8px"><div aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #D9EF73; color: #10201A; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800">{{initial}}</div><div style="min-width: 0; display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 600; color: var(--muted)">Signed in as</span><span style="font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{email}}</span></div></div>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid var(--line)">
+<button type="button" onClick="{{openHistory}}" style="flex: none; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer"><span>History</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" onClick="{{openSettings}}" style="flex: none; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer"><span>Settings</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<button type="button" disabled="{{logoutBusy}}" onClick="{{logOut}}" style="margin-top: auto; min-height: 56px; border: 2px solid {{redC}}; border-radius: 16px; background: transparent; color: {{redC}}; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; opacity: {{logoutOpacity}}">{{logoutLabel}}</button>
+</sc-if>
+<sc-if value="{{panelHistory}}" hint-placeholder-val="{{false}}">
+<div role="region" aria-label="History" data-motion="" style="position: absolute; inset: 0; box-sizing: border-box; padding: 24px 20px; background: var(--surface); display: flex; flex-direction: column; gap: 14px; animation: bsslide 0.25s ease-out">
+<div style="display: flex; align-items: center; gap: 4px; margin-left: -10px"><button type="button" aria-label="Back to account menu" onClick="{{panelBack}}" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="margin: 0; font-size: 22px; font-weight: 800">History</h2></div>
+<sc-if value="{{hReady}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px; overflow-y: auto; margin: 0 -4px; padding: 0 4px 80px">
+<sc-for list="{{hRows}}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{r.open}}" style="flex: none; min-height: 72px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--field); color: var(--ink); font-family: inherit; text-align: left; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center"><span style="display: {{r.photoDisp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span style="display: {{r.listDisp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span></span><span style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 800">{{r.when}}</span><span style="font-size: 13px; line-height: 1.4; color: var(--muted)">{{r.sub}}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 5l7 7-7 7"/></svg></button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hLoading}}" hint-placeholder-val="{{false}}">
+<div aria-busy="true" style="display: flex; flex-direction: column; gap: 10px">
+<div data-motion="" style="height: 72px; border-radius: 16px; background: var(--line); animation: bspulse 1.4s ease-in-out infinite"></div>
+<div data-motion="" style="height: 72px; border-radius: 16px; background: var(--line); animation: bspulse 1.4s ease-in-out infinite"></div>
+<div data-motion="" style="height: 72px; border-radius: 16px; background: var(--line); animation: bspulse 1.4s ease-in-out infinite"></div>
+</div>
+</sc-if>
+<sc-if value="{{hEmpty}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding-top: 40px"><div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div><h3 style="margin: 0; font-size: 20px; font-weight: 800">No scans yet</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">Scans you make while signed in appear here.</p><button type="button" onClick="{{hScan}}" style="align-self: stretch; margin-top: 8px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">Scan a supplement</button></div>
+</sc-if>
+<sc-if value="{{hFailed}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding-top: 40px"><div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></div><h3 style="margin: 0; font-size: 20px; font-weight: 800">We couldn't load your history</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">Check your connection and try again.</p><button type="button" onClick="{{hRetry}}" style="align-self: stretch; margin-top: 8px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">Try again</button></div>
+</sc-if>
+<sc-if value="{{hSignedOut}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 12px"><h3 style="margin: 0; font-size: 20px; font-weight: 800">Sign in to see your history</h3>
+<sc-if value="{{signNoteOn}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--field); font-size: 14px; font-weight: 600; line-height: 1.45"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>{{signNoteText}}</span></div>
+</sc-if>
+<sc-if value="{{signAlertOn}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1.5px solid #B58900; color: #2B2200; font-size: 14px; font-weight: 700; line-height: 1.45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>{{signAlertText}}</span></div>
+</sc-if>
+<sc-if value="{{signWait}}" hint-placeholder-val="{{false}}">
+<div role="status" aria-live="polite" style="height: 44px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 22px; border: 1px solid var(--line); background: var(--field); font-size: 15px; font-weight: 700"><span data-motion="" aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--ink); animation: bsspin 0.8s linear infinite"></span>Waiting for Google…</div>
+</sc-if>
+<sc-if value="{{signBtn}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{signIn}}" aria-label="Sign in with Google" style="width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; border-radius: 22px; border: 1px solid {{gBorder}}; background: {{gBg}}; color: {{gFg}}; font-family: Roboto, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="flex: none"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 24px; padding: 14px 16px; border-radius: 16px; background: var(--ink); color: var(--surface); font-size: 15px; font-weight: 700; text-align: center">Scan deleted.</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{panelSettings}}" hint-placeholder-val="{{false}}">
+<div role="region" aria-label="Settings" data-motion="" style="position: absolute; inset: 0; box-sizing: border-box; padding: 24px 20px; background: var(--surface); display: flex; flex-direction: column; gap: 14px; animation: bsslide 0.25s ease-out">
+<div style="display: flex; align-items: center; gap: 4px; margin-left: -10px"><button type="button" aria-label="Back to account menu" onClick="{{panelBack}}" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="margin: 0; font-size: 22px; font-weight: 800">Settings</h2></div>
+</div>
+</sc-if>
+</nav>
+</sc-if>
+<sc-if value="{{dOpen}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Keep this scan" onClick="{{keepIt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(8,16,13,0.6); cursor: pointer"></button>
+<div role="alertdialog" aria-modal="true" aria-labelledby="dt" style="position: absolute; left: 16px; right: 16px; top: 240px; box-sizing: border-box; padding: 22px 20px 20px; border-radius: 24px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 16px">
+<h2 id="dt" style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800">Delete this scan?</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">{{pastDelText}}</p>
+<sc-if value="{{dFailed}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1.5px solid #B58900; color: #2B2200; font-size: 14px; font-weight: 700; line-height: 1.45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>We couldn't delete this scan. Please try again.</span></div>
+</sc-if>
+<button type="button" disabled="{{dBusy}}" onClick="{{doDelete}}" style="min-height: 60px; border: 0; border-radius: 18px; background: {{redBg}}; color: {{redFg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; opacity: {{dOpacity}}">{{dBtn}}</button>
+<button type="button" disabled="{{dBusy}}" onClick="{{keepIt}}" style="min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; padding: 0 20px">Keep it</button>
+</div>
 </sc-if>
 </div>
 </sc-if>
@@ -545,11 +677,11 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error","splash","how","waitlist"],"default":"grades"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"ok"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"ready"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":2040},"layout":{"editor":"enum","options":["phone","desktop"],"default":"phone"},"wait":{"editor":"enum","options":["form","sending","joined","already","invalid","failed","offline","unavailable"],"default":"form"},"waitOpen":{"editor":"enum","options":["closed","open"],"default":"closed"}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error","splash","how","waitlist","past"],"default":"grades"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"ok"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"ready"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":2040},"layout":{"editor":"enum","options":["phone","desktop"],"default":"phone"},"wait":{"editor":"enum","options":["form","sending","joined","already","invalid","failed","offline","unavailable"],"default":"form"},"waitOpen":{"editor":"enum","options":["closed","open"],"default":"closed"},"auth":{"editor":"enum","options":["out","in"],"default":"out"},"sign":{"editor":"enum","options":["idle","waiting","cancelled","failed","offline","ended"],"default":"idle"},"signOpen":{"editor":"enum","options":["closed","open"],"default":"closed"},"profile":{"editor":"enum","options":["closed","open"],"default":"closed"},"panel":{"editor":"enum","options":["none","history","settings"],"default":"none"},"hist":{"editor":"enum","options":["ready","loading","empty","failed","signedout"],"default":"ready"},"del":{"editor":"enum","options":["none","confirm","deleting","failed","deleted"],"default":"none"},"saved":{"editor":"enum","options":["yes","no"],"default":"yes"},"logout":{"editor":"enum","options":["idle","busy"],"default":"idle"}}'>
 class Component extends DCLogic {
-state = { wopen: null, wstate: null, email: null, theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null, howOpen: { matrix: true, limits: true } };
+state = { auth: null, pmenu: null, ppanel: null, sign: null, signOpen: null, hlist: null, dstate: null, hid: null, deleted: [], toast: false, logout: null, wopen: null, wstate: null, email: null, theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null, howOpen: { matrix: true, limits: true } };
 componentWillUnmount() { this.clearTimers(); }
-clearTimers() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.t4); }
+clearTimers() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.t4); clearTimeout(this.t5); clearTimeout(this.t6); clearTimeout(this.t7); clearTimeout(this.t8); clearTimeout(this.t9); }
 startGrading(source) {
 this.clearTimers();
 this.setState({ mode: 'loading', source, flash: false, open: null, about: false, product: true, top: {}, drag: null, out: null });
@@ -691,7 +823,7 @@ howHonest: [
 isSplash: screen === 'splash',
 letters: 'BSProof'.split('').map((c, i) => ({ c, w: i < 2 ? 800 : 500, delay: (0.9 + i * 0.07).toFixed(2) + 's' })),
 cameraOk: !denied, cameraDenied: denied,
-gallery: () => this.startGrading('photo'),
+gallery: () => this.needAuth() ? this.setState({ signOpen: true, sign: 'idle' }) : this.startGrading('photo'),
 allowCamera: () => this.setState({ camera: 'ok' }),
 shutterOff: denied, shutterOpacity: denied ? 0.4 : 1, shutterBorder: denied ? 'var(--ink)' : 'var(--surface)',
 errIconLabel: e.icon === 'label', errIconOffline: e.icon === 'offline', errIconAlert: e.icon === 'alert',
@@ -722,7 +854,7 @@ const mail = st.email ?? (ws === 'invalid' ? 'jan.example.com' : (ws === 'form' 
 const wOpen = !desk && (st.wopen ?? ((this.props.waitOpen ?? 'closed') === 'open'));
 const bad = ws === 'invalid' || ws === 'failed' || ws === 'offline';
 const msg = ws === 'invalid' ? (mail.trim() === '' ? 'Enter your email address.' : mail.indexOf('@') < 0 ? 'That address is missing an @.' : "That doesn't look like a valid email address.") : ws === 'failed' ? "We couldn't save your address. Please try again in a moment." : 'No connection. Check your internet and try again.';
-const phoneH = (ps === 'grades' && screen === 'grades') ? 2040 : (ps === 'how' && screen === 'how') ? 2300 : 844;
+const phoneH = (ps === 'grades' && screen === 'grades') ? 2040 : (ps === 'how' && screen === 'how') ? 2300 : (ps === 'past' && screen === 'past') ? ((this.props.del ?? 'none') === 'none' ? 2040 : 844) : 844;
 const rh = desk ? (ps === 'waitlist' ? 1040 : 844) : phoneH;
 const good = ws === 'joined' || ws === 'already';
 const closed = ws === 'unavailable';
@@ -745,6 +877,65 @@ wSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.submitWait
 openWait: () => desk ? this.setState({ mode: 'waitlist', menu: false }) : this.setState({ wopen: true, menu: false }),
 closeWait, toApp,
 toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }), themeLabel: dark ? 'Light theme' : 'Dark theme'
+};
+}
+needAuth() { return (this.state.auth ?? this.props.auth ?? 'out') !== 'in'; }
+authVals(screen, dark) {
+const st = this.state, pr = this.props;
+const inn = (st.auth ?? pr.auth ?? 'out') === 'in';
+const pOpen = st.pmenu ?? ((pr.profile ?? 'closed') === 'open');
+const panel = st.ppanel ?? pr.panel ?? 'none';
+const sign = st.sign ?? pr.sign ?? 'idle';
+const signSheet = !inn && (st.signOpen ?? ((pr.signOpen ?? 'closed') === 'open'));
+const hist = st.hlist ?? pr.hist ?? 'ready';
+const dstate = st.dstate ?? pr.del ?? 'none';
+const saved = pr.saved ?? 'yes';
+const lo = st.logout ?? pr.logout ?? 'idle';
+const all = [
+{ id: 'e1', when: '6 Dec 2026, 11:42', date: '6 Dec 2026', kind: 'photo', names: 'Creatine, Vitamin D', supp: null, form: null },
+{ id: 'e2', when: '4 Dec 2026, 18:05', date: '4 Dec 2026', kind: 'list', names: 'Vitamin D3', supp: 'vitamin_d', form: 'vitamin_d3' },
+{ id: 'e3', when: '29 Nov 2026, 09:18', date: '29 Nov 2026', kind: 'list', names: 'Creatine monohydrate', supp: 'creatine', form: 'creatine_monohydrate' }
+];
+const gone = st.deleted || [];
+const vis = all.filter((e) => gone.indexOf(e.id) < 0);
+const cur = all.find((e) => e.id === (st.hid ?? 'e1')) || all[0];
+const ph = (e) => e.kind === 'photo';
+const state = hist === 'ready' && vis.length === 0 ? 'empty' : hist;
+const red = dark ? '#FF8A80' : '#B3261E';
+const dBusy = dstate === 'deleting';
+const nm = { idle: '', cancelled: 'Sign-in was cancelled. You can try again whenever you like.', ended: 'Your session ended. Sign in again to continue.' };
+const al = { failed: "Sign-in didn't work. Please try again.", offline: 'No connection. Check your internet and try again.' };
+const closeProfile = () => this.setState({ pmenu: false, ppanel: 'none', toast: false });
+const openPast = (e) => this.setState({ mode: 'past', supp: e.supp, form: e.form, source: e.kind, hid: e.id, pmenu: false, ppanel: 'none', dstate: 'none', menu: false });
+return {
+isOut: !inn, isIn: inn, pOpen, signSheet, initial: 'J', email: 'jan@example.com',
+profileLabel: inn ? 'Account menu' : 'Account menu, signed out', avBg: inn ? '#D9EF73' : 'var(--surface)', avFg: inn ? '#10201A' : 'var(--ink)',
+openProfile: () => this.setState({ pmenu: true, menu: false, ppanel: 'none' }), closeProfile,
+signNoteOn: !!nm[sign], signNoteText: nm[sign] || '', signAlertOn: !!al[sign], signAlertText: al[sign] || '', signWait: sign === 'waiting', signBtn: sign !== 'waiting',
+gBg: dark ? '#131314' : '#FFFFFF', gBorder: dark ? '#8E918F' : '#747775', gFg: dark ? '#E3E3E3' : '#1F1F1F',
+signIn: () => { clearTimeout(this.t7); this.setState({ sign: 'waiting' }); this.t7 = setTimeout(() => this.setState({ auth: 'in', sign: null, signOpen: false }), 1600); },
+closeSign: () => { clearTimeout(this.t7); this.setState({ signOpen: false, sign: null }); },
+signToList: () => { clearTimeout(this.t7); this.setState({ signOpen: false, sign: null, mode: 'list' }); },
+openSignSheet: () => this.setState({ signOpen: true, sign: 'idle' }),
+redC: red, redBg: dark ? '#FF8A80' : '#B3261E', redFg: dark ? '#10201A' : '#FFFFFF',
+logoutBusy: lo === 'busy', logoutLabel: lo === 'busy' ? 'Signing out\u2026' : 'Log out', logoutOpacity: lo === 'busy' ? 0.6 : 1,
+logOut: () => { clearTimeout(this.t8); this.setState({ logout: 'busy' }); this.t8 = setTimeout(() => this.setState({ auth: 'out', pmenu: false, ppanel: 'none', logout: null, mode: 'scan' }), 1200); },
+openHistory: () => { clearTimeout(this.t9); this.setState({ ppanel: 'history', hlist: 'loading' }); this.t9 = setTimeout(() => this.setState({ hlist: 'ready' }), 700); },
+openSettings: () => this.setState({ ppanel: 'settings' }), panelBack: () => this.setState({ ppanel: 'none', toast: false }),
+panelHistory: pOpen && inn && panel === 'history', panelSettings: pOpen && inn && panel === 'settings',
+hReady: state === 'ready', hLoading: state === 'loading', hEmpty: state === 'empty', hFailed: state === 'failed', hSignedOut: state === 'signedout',
+hRows: vis.map((e) => ({ id: e.id, when: e.when, sub: (ph(e) ? 'Photo scan' : 'List search') + ' \u00b7 ' + e.names, photoDisp: ph(e) ? 'flex' : 'none', listDisp: ph(e) ? 'none' : 'flex', open: () => openPast(e) })),
+hRetry: () => { clearTimeout(this.t9); this.setState({ hlist: 'loading' }); this.t9 = setTimeout(() => this.setState({ hlist: 'ready' }), 700); },
+hScan: () => this.setState({ pmenu: false, ppanel: 'none', mode: 'scan' }),
+toastOn: !!st.toast || dstate === 'deleted',
+isPast: screen === 'past', showNotSaved: screen === 'grades' && inn && saved === 'no',
+pastWhen: cur.when, pastDate: cur.date, pastKind: ph(cur) ? 'Photo scan' : 'List search', pastNames: cur.names,
+pastDelText: ph(cur) ? "This deletes the scan and its photo for good. You can't undo it." : "This deletes the scan for good. You can't undo it.",
+backToHistory: () => { clearTimeout(this.t9); this.setState({ mode: 'scan', pmenu: true, ppanel: 'history', hlist: 'ready' }); },
+askDelete: () => this.setState({ dstate: 'confirm' }), keepIt: () => { if (!dBusy) this.setState({ dstate: 'none' }); },
+dOpen: screen === 'past' && (dstate === 'confirm' || dstate === 'deleting' || dstate === 'failed'), dBusy, dFailed: dstate === 'failed',
+dBtn: dBusy ? 'Deleting\u2026' : 'Delete scan', dOpacity: dBusy ? 0.6 : 1,
+doDelete: () => { clearTimeout(this.t5); this.setState({ dstate: 'deleting' }); this.t5 = setTimeout(() => { clearTimeout(this.t6); this.setState((s) => ({ deleted: [...(s.deleted || []), s.hid ?? 'e1'], dstate: 'none', mode: 'scan', pmenu: true, ppanel: 'history', hlist: 'ready', toast: true })); this.t6 = setTimeout(() => this.setState({ toast: false }), 2500); }, 1200); }
 };
 }
 renderVals() {
@@ -779,10 +970,11 @@ fToggle: () => this.setState({ open: st.open === 'f' ? null : 'f' }),
 fOptions: opts(supp ? supp.forms : [], st.form, (id) => this.setState({ form: id, open: null, searching: false })),
 search: () => this.startGrading('list'),
 partnerBg: dark ? '#F4F0E7' : 'transparent',
-isScan: screen === 'scan', isList: list, isError: screen === 'error', isLoading: screen === 'loading', isGrades: screen === 'grades',
+isScan: screen === 'scan', isList: list, isError: screen === 'error', isLoading: screen === 'loading', isGrades: screen === 'grades' || screen === 'past',
 showHeader: screen !== 'loading' && screen !== 'splash', showSwitch: screen === 'scan' || screen === 'list',
 rootH: ((this.props.screen ?? 'grades') === 'grades' && screen === 'grades' ? 2040 : 844) + 'px',
 ...this.waitVals(screen, dark),
+...this.authVals(screen, dark),
 ...this.gradeVals({ dark, thumb, onthumb, supp, form }),
 ...this.stateVals(screen, supp, form),
 thumbX: list ? '60px' : '0px',
@@ -800,6 +992,7 @@ lightBg: dark ? 'transparent' : thumb, lightFg: dark ? ink : onthumb,
 darkBg: dark ? thumb : 'transparent', darkFg: dark ? onthumb : ink,
 shoot: () => {
 if (this.state.flash) return;
+if (this.needAuth()) { this.setState({ signOpen: true, sign: 'idle' }); return; }
 this.setState({ flash: true });
 this.t1 = setTimeout(() => this.startGrading('photo'), 180);
 }

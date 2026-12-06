@@ -153,7 +153,7 @@ meaning, ranked from most to least trustworthy: `evidence_run`, `registry`,
 | `census` | how many trials and reviews Europe PMC indexes (never a score) | a supported ingredient | — |
 | `queue` | whether the request was queued for a future evidence run | every supplement label | — |
 | `supported_ingredients`, `ingredient_label_text` | for `ingredient_not_supported` | then | — |
-| `run_id`, `app_version`, `persistence` | the run's id, the release that answered, whether the run was recorded (`stored` / `unavailable` / `failed`) | accepted runs | — |
+| `run_id`, `app_version`, `persistence` | the run's id, the release that answered, whether the run was recorded (`stored` / `unavailable` / `failed`); its `image.status` is `stored`, `unavailable`, `failed`, `not_applicable` (typed) or `not_kept` (a signed-in person's error scan: the photo is deliberately not stored) | accepted runs | — |
 | `history` | whether this answer is in the person's History: `{saved: true}`, or `{saved: false, reason}` with `signed_out` (nobody signed in), `session_ended` (a token Supabase rejected: sign in again), `not_a_result` (no Grades to keep), `unavailable` (History not set up or sign-in not answering), `failed` (the save failed) | accepted runs | — |
 | `meta` | timings, models and prompt versions | always | — |
 
@@ -257,10 +257,12 @@ them, with a test:
 
 ## History (`/api/history`)
 
-A signed-in person's own scans (founder 2026-12-06; server side built, screens not yet).
-Every request carries the bearer token; every answer holds only that person's scans. Only
-scans that showed Grades are kept (`graded_draft`, `not_graded`,
-`ingredient_not_supported`); error answers and scans made signed out never appear.
+A signed-in person's own scans (founder 2026-12-06; the screens are checkpoint 6,
+`docs/APP.md` §1). Every request carries the bearer token; every answer holds only that
+person's scans. Only scans that showed Grades are kept (`graded_draft`, `not_graded`,
+`ingredient_not_supported`); scans made signed out never appear, and a signed-in error answer
+is recorded without its owner and without its photo, so nothing is kept under a person that
+their History does not show.
 
 - **List** `GET /api/history?before=<created_at>` → `HistoryList {scans, next}`: newest first,
   at most 20; pass `next` as `before` for the next page (`next: null` on the last). Each item:

@@ -10,6 +10,32 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-06 — UI checkpoint 6: Google sign-in, the account menu, History (branch `ideas-for-later`)
+
+- From `docs/ui/UPDATES-06.md` and the founder's answers (2026-12-06): Google's own 40 px
+  button; "cancelled" = focus back with no answer; sign-in that can't be checked → the paused
+  screen; History loads more by itself; a past scan that won't open: 401 session ended, 404
+  leaves the list, else failed; entries name ingredients; a List search whose session ended
+  shows Grades with the note, then signs out. Detail: `docs/APP.md` §1 "Checkpoint 6".
+- Backend change (founder point 1): a signed-in **error** scan is recorded without its owner
+  and without its photo (image status `not_kept`), so all that is kept under a person is in
+  their History. `docs/scan-history.sql`'s 2026-12-06 block widens the `image_status` check
+  (**the founder runs it**). Schemas regenerated (`not_kept` in `persistence`).
+- New: `lib/auth/browser.ts` + `google.ts` (`@supabase/supabase-js` 2.120.0, browser only;
+  `npm audit --omit=dev`: 0), `SignIn`, `SignInSheet`, `AccountDrawer`, `HistoryPanel`,
+  `PastScan` (with the delete dialog), `useOverlay`, `useAuth`, `lib/ui/account.ts`,
+  `history.ts`; the header's profile button is live; `--danger` tokens.
+- Found while checking screenshots: focusing History's back arrow while the panel slid in
+  scrolled the drawer sideways (`scrollLeft` 182 mid-slide); overlays now focus with
+  `preventScroll`.
+- Verified: typecheck, lint, knip, `api:check` (12 fresh), vitest 356 (29 files), invariants,
+  build with fake public values (also added to CI), Playwright 275 passed / 9 skipped on
+  3100 (33 new tests per project, axe in both themes). Screenshots of every new screen at
+  360/390/412 px and in the 390 px column at 1280 px, light and dark, reduced motion on and off.
+- Not verified: a real Google sign-in or Supabase project, a real phone. Known limits: Escape
+  inside Google's iframe is not seen; "cancelled" is a heuristic; an entry being opened has no
+  busy look (undesigned); the waiting list dialog keeps its own focus code.
+
 ## 2026-12-06 — Backend: sign-in before a photo scan, and a personal History (branch `ideas-for-later`)
 
 - Founder decisions: only the photo scan needs a Google sign-in; the List stays open; anyone

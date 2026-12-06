@@ -115,7 +115,8 @@ export interface HistoryNote {
 }
 
 export interface ScanImageRecord {
-  status: ScanPersistStatus | "not_applicable";
+  /** `not_kept`: a photo deliberately not stored (a signed-in person's error scan, 2026-12-06). */
+  status: ScanPersistStatus | "not_applicable" | "not_kept";
   bucket: string | null;
   path: string | null;
   mime_type: string | null;
@@ -263,6 +264,12 @@ export interface RecordScanRunInput {
    * never listed (lib/scan-history/reader.ts; founder 2026-12-06).
    */
   historyContract?: string | null;
+  /**
+   * False: the photo is not uploaded (status `not_kept`, MIME type and size only, no hash). For a
+   * signed-in person's error scan, which never appears in their History, so a photo they could
+   * neither see nor delete is never stored (founder 2026-12-06). Default true.
+   */
+  keepImage?: boolean;
 }
 
 /**
@@ -284,19 +291,28 @@ export async function recordScanRun(
     sha256: null,
   };
 
+  const notKept: ScanImageRecord | null =
+    input.image && input.keepImage === false
+      ? { ...notApplicable, status: "not_kept", mime_type: input.image.mimeType, bytes: input.image.bytes.length }
+      : null;
+
   const cfg = config();
   if (!cfg) {
     return {
       status: "unavailable",
       run_id: input.runId,
       detail: "scan history is not configured on this deployment: set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY",
-      image: input.image
+      image: notKept
+        ? notKept
+        : input.image
         ? { ...notApplicable, status: "unavailable", mime_type: input.image.mimeType, bytes: input.image.bytes.length, sha256: sha256Hex(input.image.bytes) }
         : notApplicable,
     };
   }
 
-  const image: ScanImageRecord = input.image
+  const image: ScanImageRecord = notKept
+    ? notKept
+    : input.image
     ? await uploadImage(cfg, input.runId, input.image.bytes, input.image.mimeType, fetchFn)
     : notApplicable;
 

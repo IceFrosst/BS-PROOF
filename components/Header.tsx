@@ -14,10 +14,15 @@ interface Props {
   onScreen: (screen: Screen) => void;
   onOpenMenu: () => void;
   menuButtonRef: Ref<HTMLButtonElement>;
+  /** The account's initial when signed in (lib/ui/account.ts), else null: the person icon. */
+  signedIn: boolean;
+  initial: string | null;
+  onOpenAccount: () => void;
+  profileButtonRef: Ref<HTMLButtonElement>;
 }
 
 /** Menu (left), the Scan/List switch with its sliding thumb (center), profile (right). */
-export function Header({ screen, showSwitch = true, onScreen, onOpenMenu, menuButtonRef }: Props) {
+export function Header({ screen, showSwitch = true, onScreen, onOpenMenu, menuButtonRef, signedIn, initial, onOpenAccount, profileButtonRef }: Props) {
   const list = screen === "list";
   return (
     <header className={styles.header}>
@@ -35,9 +40,16 @@ export function Header({ screen, showSwitch = true, onScreen, onOpenMenu, menuBu
           </button>
         </div>
       )}
-      {/* A placeholder: profile comes in a later checkpoint (UPDATES-01 §3, §7). */}
-      <button type="button" className={styles.square} aria-label={strings.header.profile} aria-disabled="true">
-        <ProfileIcon />
+      {/* The account menu (UPDATES-06 §3): signed in, a lime tile with the email's initial. */}
+      <button
+        ref={profileButtonRef}
+        type="button"
+        className={styles.square}
+        data-signed-in={signedIn || undefined}
+        aria-label={signedIn ? strings.header.profileIn : strings.header.profileOut}
+        onClick={onOpenAccount}
+      >
+        {signedIn && initial ? <span className={styles.initial}>{initial}</span> : <ProfileIcon />}
       </button>
     </header>
   );

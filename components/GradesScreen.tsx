@@ -6,14 +6,14 @@
  * Everything shown comes from the scan answer, except the photo, which is kept in the browser
  * (the API does not return it).
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { CardPile } from "./CardPile";
 import { DraftNote } from "./DraftNote";
 import styles from "./GradesScreen.module.css";
 import buttons from "./StateMessage.module.css";
 import { Panel } from "./Panel";
-import { WarningIcon } from "./icons";
+import { InfoIcon, WarningIcon } from "./icons";
 import type { ScanResponse } from "@/lib/api/contract";
 import { aboutView, cardsFor, methodFlags, sectionTitle, typedCaveat } from "@/lib/ui/grades";
 import { strings } from "@/lib/ui/strings";
@@ -25,9 +25,15 @@ interface Props {
   onAgain: () => void;
   /** The Waiting List button (UPDATES-05 §4); absent while the list is unavailable. */
   onWaitlist?: () => void;
+  /** Above everything: a past scan's back button and "From your history" card (UPDATES-06 §5). */
+  top?: ReactNode;
+  /** Below the buttons: a past scan's "Delete this scan". */
+  bottom?: ReactNode;
+  /** "This scan isn't in your History" (UPDATES-06 §6): lib/ui/history.ts showNotSaved. */
+  notSaved?: boolean;
 }
 
-export function GradesScreen({ result, photoUrl, onAgain, onWaitlist }: Props) {
+export function GradesScreen({ result, photoUrl, onAgain, onWaitlist, top, bottom, notSaved }: Props) {
   const g = strings.grades;
   const [aboutOpen, setAboutOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(true);
@@ -45,6 +51,13 @@ export function GradesScreen({ result, photoUrl, onAgain, onWaitlist }: Props) {
   return (
     <main ref={main} className={styles.screen} tabIndex={-1} aria-label={g.label}>
       <div className={styles.column}>
+        {top}
+        {notSaved && (
+          <div role="note" className={styles.notSaved}>
+            <InfoIcon />
+            <span>{strings.past.notSaved}</span>
+          </div>
+        )}
         <Panel title={about.title} open={aboutOpen} onToggle={() => setAboutOpen(!aboutOpen)}>
           {about.photo && photoUrl && (
             // An object URL of the photo just taken: nothing for next/image to optimise.
@@ -105,6 +118,7 @@ export function GradesScreen({ result, photoUrl, onAgain, onWaitlist }: Props) {
             {strings.waitlist.button}
           </button>
         )}
+        {bottom}
       </div>
     </main>
   );

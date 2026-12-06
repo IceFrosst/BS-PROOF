@@ -159,7 +159,7 @@ test.describe("How it works", () => {
     await expect(page.getByRole("navigation", { name: "Menu" })).toHaveCount(0);
     // Header: menu and profile only, no Scan/List switch.
     await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Profile (coming soon)" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Account menu, signed out" })).toBeVisible();
     await expect(page.getByRole("group", { name: "Screen" })).toHaveCount(0);
 
     await page.getByRole("button", { name: "Open menu" }).click();

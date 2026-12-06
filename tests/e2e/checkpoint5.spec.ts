@@ -325,7 +325,7 @@ test.describe("PC", () => {
     await expect(shutter(page)).toBeVisible();
     await expect(pill(page)).toHaveCount(0);
     const menu = (await page.getByRole("button", { name: "Open menu" }).boundingBox())!;
-    const profile = (await page.getByRole("button", { name: "Profile (coming soon)" }).boundingBox())!;
+    const profile = (await page.getByRole("button", { name: "Account menu, signed out" }).boundingBox())!;
     expect(menu.x).toBeGreaterThanOrEqual(445);
     expect(profile.x + profile.width).toBeLessThanOrEqual(835);
   });

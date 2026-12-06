@@ -25,9 +25,15 @@ interface Props {
   onGallery: (file: File) => void;
   /** "Choose from the list" on the camera-denied message. */
   onList: () => void;
+  /**
+   * Checked when the shutter or the gallery button is pressed, before anything is captured or
+   * chosen (UPDATES-06 §2): false (signed out where a photo needs sign-in) and nothing happens
+   * here; AppShell opens the sign-in prompt.
+   */
+  mayCapture: () => boolean;
 }
 
-export function ScanScreen({ onPhoto, onGallery, onList }: Props) {
+export function ScanScreen({ onPhoto, onGallery, onList, mayCapture }: Props) {
   const { videoRef, status, blocked, retry } = useCamera();
   const [flash, setFlash] = useState(false);
   const busy = useRef(false);
@@ -39,6 +45,7 @@ export function ScanScreen({ onPhoto, onGallery, onList }: Props) {
   async function shoot() {
     const video = videoRef.current;
     if (busy.current || !video) return;
+    if (!mayCapture()) return;
     const frame = captureFrame(video);
     if (!frame) return;
     busy.current = true;
@@ -115,7 +122,7 @@ export function ScanScreen({ onPhoto, onGallery, onList }: Props) {
         </button>
       </div>
       <div className={styles.galleryAt}>
-        <button type="button" className={styles.gallery} aria-label={strings.scan.gallery} onClick={() => picker.current?.click()}>
+        <button type="button" className={styles.gallery} aria-label={strings.scan.gallery} onClick={() => mayCapture() && picker.current?.click()}>
           <PictureIcon />
         </button>
         <input

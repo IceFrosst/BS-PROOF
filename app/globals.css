@@ -10,6 +10,9 @@
   --onthumb: #d9ef73;
   --accent: #d9ef73;
   --partner-bg: transparent;
+  /* Log out and delete only (UPDATES-06 §3, §5). */
+  --danger: #b3261e;
+  --on-danger: #ffffff;
   color-scheme: light;
 }
 
@@ -23,6 +26,8 @@
   --onthumb: #10201a;
   --accent: #d9ef73;
   --partner-bg: #f4f0e7;
+  --danger: #ff8a80;
+  --on-danger: #10201a;
   color-scheme: dark;
 }
 

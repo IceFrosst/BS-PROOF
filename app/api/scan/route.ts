@@ -175,6 +175,7 @@ async function finishAndRecord(args: {
 }): Promise<NextResponse> {
   const { runId, source, analysis, request, image, responseInit, auth } = args;
   const user = auth.status === "signed_in" ? auth.user : null;
+  const isResult = RESULT_STATUSES.has(analysis.status);
   // The people ledger is best effort and runs beside the run write.
   const ledger = user ? upsertScanUser(user) : null;
   const outcome = await recordScanRun({
@@ -185,8 +186,12 @@ async function finishAndRecord(args: {
     request,
     analysis,
     image: image ?? null,
-    owner: user ? { userId: user.id, email: user.email } : null,
-    historyContract: RESULT_STATUSES.has(analysis.status) ? analysis.schema_version : null,
+    // Only a scan that goes into History is kept under the person's account: a signed-in error
+    // scan is recorded without its owner and without its photo (founder 2026-12-06), so nothing
+    // is stored about a person that they cannot see and delete.
+    owner: user && isResult ? { userId: user.id, email: user.email } : null,
+    keepImage: !(user && !isResult),
+    historyContract: isResult ? analysis.schema_version : null,
   });
   await ledger;
   if (scanHistoryRequired() && !scanHistorySatisfies(outcome, source)) {

@@ -1,0 +1,85 @@
+/* The status area and Google's button (docs/ui/UPDATES-06.md §2). */
+.note,
+.alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.note {
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.alert {
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+
+.note svg,
+.alert svg {
+  flex: none;
+}
+
+.waiting {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid var(--line);
+  border-top-color: var(--ink);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Google's own button: as wide as the row (Google caps it at 400 px), centred, in a 44 px row. */
+.google {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color-scheme: normal;
+}
+
+.google[hidden] {
+  display: none;
+}
+
+.small {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

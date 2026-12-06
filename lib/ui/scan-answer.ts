@@ -9,6 +9,11 @@
  *        4.5 MB limit answers 413 FUNCTION_PAYLOAD_TOO_LARGE
  *        in plain text)                                        photo rejected
  *   503 analyzer_unavailable for a photo                       scanning paused
+ *   503 sign_in_unavailable for a photo (sign-in can't be
+ *        checked; founder 2026-12-06)                          scanning paused
+ *   401 sign_in_required for a photo (signed out, or the
+ *        session ended): not a screen, AppShell keeps the
+ *        photo and opens the sign-in prompt                    signIn
  *   no answer (network error, the app's timeout)               offline
  *   anything else, including a typed scan's 503 (the kill
  *        switch blocks typed scans too, so "use the list"
@@ -23,7 +28,7 @@ import type { ScanResponse } from "@/lib/api/contract";
 
 export type ScanOrigin = "photo" | "typed";
 export type ErrorKind = "notALabel" | "unreadable" | "rejected" | "paused" | "offline" | "generic";
-export type ScanOutcome = { ok: true; result: ScanResponse } | { ok: false; error: ErrorKind };
+export type ScanOutcome = { ok: true; result: ScanResponse } | { ok: false; error: ErrorKind } | { ok: false; signIn: true };
 
 /** What came back: an HTTP answer (body null when it was not JSON), or nothing at all. */
 export type ScanAnswer = { http: number; body: unknown } | "no_answer";
@@ -45,7 +50,8 @@ export function readScanAnswer(answer: ScanAnswer, origin: ScanOrigin): ScanOutc
     return { ok: false, error: "generic" };
   }
   if (photo && (http === 413 || http === 415)) return { ok: false, error: "rejected" };
-  if (photo && http === 503 && status === "analyzer_unavailable") return { ok: false, error: "paused" };
+  if (photo && http === 503 && (status === "analyzer_unavailable" || status === "sign_in_unavailable")) return { ok: false, error: "paused" };
+  if (photo && http === 401 && status === "sign_in_required") return { ok: false, signIn: true };
   return { ok: false, error: "generic" };
 }
 

@@ -70,8 +70,14 @@ jobs:
         run: npm run knip
       - name: Unit and contract tests
         run: npm run test:unit
+      # Fake public sign-in values: the browser tests (checkpoint6.spec.ts) fake Google and
+      # Supabase at these addresses; nothing real is contacted.
       - name: Production build
         run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://e2e-fake.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: e2e-anon-key
+          NEXT_PUBLIC_GOOGLE_CLIENT_ID: e2e-client.apps.googleusercontent.com
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Browser and accessibility tests

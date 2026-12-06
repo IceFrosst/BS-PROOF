@@ -37,31 +37,54 @@
  * list page, which is also PC's first screen (from Grades that leaves the flow as How it works
  * does). Until PC screens are designed, the other screens show in a centered 390 px column.
  * Narrowing the window on the PC page goes to Scan. The source tag (?source=) is read once.
+ *
+ * Checkpoint 6 (UPDATES-06, founder 2026-12-06): sign-in, the account menu and History.
+ * - GET /api/scan's `photo_sign_in_required` decides whether a photo needs sign-in. Signed out,
+ *   the shutter and the gallery button open the sign-in sheet and capture nothing; after signing
+ *   in the person is back on Scan and presses again. This build without a Google client while
+ *   the server requires sign-in: the paused screen.
+ * - Every scan carries the session's token when there is one. A photo answered 401 (the session
+ *   ended): the photo is kept in memory, the sheet says "Your session ended…", and once signed
+ *   in the same photo is sent through Grading. Closing the sheet, choosing the List or reloading
+ *   drops it.
+ * - A List search answered `history.reason: "session_ended"`: its Grades show with the "isn't
+ *   in your History" note, and the person is signed out (founder-approved).
+ * - The profile button opens the account drawer (closing the menu). History opens past scans
+ *   (view "past": the saved answer through GradesScreen, nothing re-run); their back button and
+ *   Back reopen the drawer on History. Deleting goes back there with "Scan deleted.".
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import styles from "./AppShell.module.css";
+import { AccountDrawer, type AccountPanel } from "./AccountDrawer";
 import { ErrorScreen } from "./ErrorScreen";
 import { GradesScreen } from "./GradesScreen";
 import { GradingScreen } from "./GradingScreen";
+import type { HistoryCache } from "./HistoryPanel";
 import { HowScreen } from "./HowScreen";
 import { IntroScreen } from "./IntroScreen";
 import { Header, type Screen } from "./Header";
 import { ListScreen } from "./ListScreen";
 import { MenuDrawer, type Theme } from "./MenuDrawer";
+import { DeleteButton, DeleteDialog, PastScanTop, type DeleteOutcome } from "./PastScan";
 import { ScanScreen } from "./ScanScreen";
+import { SignInSheet } from "./SignInSheet";
+import { useAuth } from "./useAuth";
 import { WaitlistButton } from "./WaitlistButton";
 import { WaitlistDialog } from "./WaitlistDialog";
 import { WaitlistPage } from "./WaitlistPage";
 import { useIntroPhase } from "./useIntro";
 import { useWide } from "./useWide";
-import type { ManualScanRequest, ScanResponse } from "@/lib/api/contract";
+import type { HistoryDetail, ManualScanRequest, ScanCapabilities, ScanResponse } from "@/lib/api/contract";
+import { authHeader, clearEnded, sessionEnded, signInConfigured } from "@/lib/auth/browser";
+import { initialOf } from "@/lib/ui/account";
+import { showNotSaved } from "@/lib/ui/history";
 import { checkPhoto, fitPhoto } from "@/lib/ui/photo";
 import { readScanAnswer, type ErrorAction, type ErrorKind, type ScanAnswer, type ScanOrigin } from "@/lib/ui/scan-answer";
 import { strings } from "@/lib/ui/strings";
 import { JOIN_TIMEOUT_MS, WIDE_QUERY, readAvailability, readSource, type WaitlistAnswer } from "@/lib/ui/waitlist";
 
-type View = Screen | "how" | "grading" | "grades" | "error" | "waitlist";
+type View = Screen | "how" | "grading" | "grades" | "error" | "waitlist" | "past";
 
 /** The Grading screen stays at least this long, even when the answer is faster (UPDATES-02 §2). */
 const MIN_GRADING_MS = 2000;
@@ -82,15 +105,17 @@ interface Leave {
   screen: Screen | "how" | "waitlist";
   /** "Scan another supplement" and Back on Grades clear the List's choices; errors keep them. */
   clear: boolean;
+  /** Then open the account drawer on History (leaving a past scan). */
+  history?: boolean;
 }
 
-function requestInit(req: ScanRequest): RequestInit {
+function requestInit(req: ScanRequest, auth: Record<string, string>): RequestInit {
   if (req.photo) {
     const body = new FormData();
     body.append("image", req.photo, req.photo.type === "image/jpeg" ? "label.jpg" : "label");
-    return { body };
+    return { body, headers: auth };
   }
-  return { body: req.json, headers: { "content-type": "application/json" } };
+  return { body: req.json, headers: { "content-type": "application/json", ...auth } };
 }
 
 export function AppShell() {
@@ -112,6 +137,21 @@ export function AppShell() {
   const [waitOpen, setWaitOpen] = useState(false);
   const waitOpener = useRef<HTMLElement | null>(null);
   const [source] = useState(() => (typeof window === "undefined" ? undefined : readSource(window.location.search)));
+  // Checkpoint 6: sign-in, the account drawer, History, past scans.
+  const auth = useAuth();
+  const signedIn = auth.status === "signed_in";
+  const [photoSignIn, setPhotoSignIn] = useState<boolean | null>(null);
+  const [signOpen, setSignOpen] = useState(false);
+  const keptPhoto = useRef<Blob | null>(null);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [accountPanel, setAccountPanel] = useState<AccountPanel>("none");
+  const [historyCache, setHistoryCache] = useState<HistoryCache | null>(null);
+  const [toast, setToast] = useState(false);
+  const [past, setPast] = useState<{ detail: HistoryDetail; hasPhoto: boolean } | null>(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [notSaved, setNotSaved] = useState(false);
+  const profileButton = useRef<HTMLButtonElement>(null);
+  const openingPast = useRef(false);
 
   const inFlow = useRef(false);
   const viewRef = useRef<View>("scan");
@@ -148,6 +188,21 @@ export function AppShell() {
         window.clearTimeout(timer);
       }
       setAvailable(readAvailability(answer, navigator.onLine));
+    })();
+    return () => controller.abort();
+  }, []);
+
+  // Does a photo need sign-in here? Asked once; until it answers, yes when this build can sign in.
+  useEffect(() => {
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const res = await fetch("/api/scan/", { cache: "no-store", signal: controller.signal });
+        const body = (await res.json()) as Partial<ScanCapabilities>;
+        if (typeof body.photo_sign_in_required === "boolean") setPhotoSignIn(body.photo_sign_in_required);
+      } catch {
+        /* unknown: the server decides, and a 401 opens the sheet */
+      }
     })();
     return () => controller.abort();
   }, []);
@@ -196,7 +251,8 @@ export function AppShell() {
 
   /** Leave Grading, Grades or an error screen for Scan or List. */
   const applyLeave = useCallback(
-    ({ screen, clear }: Leave) => {
+    (next: Leave) => {
+      const { screen, clear } = next;
       inFlow.current = false;
       request.current?.abort();
       request.current = null;
@@ -204,9 +260,15 @@ export function AppShell() {
       setResult(null);
       setError(null);
       setPhoto(null);
+      setPast(null);
+      setNotSaved(false);
       if (clear) setListOpened(false);
       if (screen === "list") setListOpened(true);
       setView(screen);
+      if (next.history) {
+        setAccountPanel("history");
+        setAccountOpen(true);
+      }
     },
     [setPhoto],
   );
@@ -228,7 +290,10 @@ export function AppShell() {
     const onPop = () => {
       if (!inFlow.current) return;
       // Back: on an error screen = "Back to scan"; on Grading or Grades = "Scan another supplement".
-      const next = pendingLeave.current ?? { screen: "scan" as const, clear: viewRef.current !== "error" };
+      // On a past scan Back returns to History, like its back button.
+      const fallbackLeave: Leave =
+        viewRef.current === "past" ? { screen: "scan", clear: false, history: true } : { screen: "scan", clear: viewRef.current !== "error" };
+      const next = pendingLeave.current ?? fallbackLeave;
       pendingLeave.current = null;
       applyLeave(next);
     };
@@ -270,8 +335,10 @@ export function AppShell() {
     const minimum = new Promise((done) => window.setTimeout(done, MIN_GRADING_MS));
 
     let answer: ScanAnswer;
+    const token = await authHeader();
+    const sentSignedIn = Boolean(token.authorization);
     try {
-      const res = await fetch("/api/scan/", { ...requestInit(req), method: "POST", cache: "no-store", signal: controller.signal });
+      const res = await fetch("/api/scan/", { ...requestInit(req, token), method: "POST", cache: "no-store", signal: controller.signal });
       answer = { http: res.status, body: await res.json().catch(() => null) };
     } catch {
       answer = "no_answer";
@@ -285,11 +352,125 @@ export function AppShell() {
 
     const outcome = readScanAnswer(answer, req.origin);
     if (outcome.ok) {
-      setResult(outcome.result);
+      const result = outcome.result;
+      setNotSaved(showNotSaved(result, sentSignedIn));
+      if (sentSignedIn && result.history?.reason === "session_ended") void sessionEnded();
+      setResult(result);
       setView("grades");
+    } else if ("signIn" in outcome) {
+      // Signed out or the session ended: keep the photo, ask to sign in, then send it again.
+      if (sentSignedIn) await sessionEnded();
+      keptPhoto.current = req.photo;
+      leave({ screen: "scan", clear: false });
+      setSignOpen(true);
     } else {
       showError(outcome.error);
     }
+  }
+
+  /**
+   * The shutter or the gallery button was pressed (UPDATES-06 §2): go ahead, or open the sign-in
+   * sheet (nothing captured), or, when this build cannot sign in, the paused screen.
+   */
+  function mayCapture(): boolean {
+    const required = photoSignIn ?? signInConfigured();
+    if (!required || signedIn) return true;
+    if (!signInConfigured()) {
+      enterFlow();
+      showError("paused");
+      return false;
+    }
+    keptPhoto.current = null;
+    setSignOpen(true);
+    return false;
+  }
+
+  /** The sheet closed without signing in: the kept photo and the "ended" line are dropped. */
+  const closeSignIn = useCallback(() => {
+    keptPhoto.current = null;
+    setSignOpen(false);
+    clearEnded();
+  }, []);
+
+  function signedInFromSheet() {
+    setSignOpen(false);
+    const photo = keptPhoto.current;
+    keptPhoto.current = null;
+    if (photo) void grade({ origin: "photo", photo, json: null });
+  }
+
+  function signInToList() {
+    closeSignIn();
+    showScreen("list");
+  }
+
+  /** The profile button: the account drawer (the menu closes). */
+  function openAccount() {
+    setMenuOpen(false);
+    setAccountPanel("none");
+    setAccountOpen(true);
+  }
+
+  const closeAccount = useCallback(() => {
+    setAccountOpen(false);
+    setAccountPanel("none");
+    setToast(false);
+    clearEnded();
+  }, []);
+
+  /** Leave whatever is shown for Scan (History's "Scan a supplement", Log out). */
+  function toScan() {
+    if (inFlow.current) leave({ screen: "scan", clear: false });
+    else setView("scan");
+  }
+
+  /** A History entry, fetched: show it as it was saved. */
+  function openPast(detail: HistoryDetail, hasPhoto: boolean) {
+    request.current?.abort();
+    request.current = null;
+    lastRequest.current = null;
+    setResult(null);
+    setError(null);
+    setPhoto(null);
+    setNotSaved(false);
+    enterFlow();
+    setPast({ detail, hasPhoto });
+    setView("past");
+    openingPast.current = true;
+    setAccountOpen(false);
+    setAccountPanel("none");
+    setToast(false);
+  }
+
+  async function deletePast(): Promise<DeleteOutcome> {
+    if (!past) return "failed";
+    try {
+      const res = await fetch(`/api/history/${encodeURIComponent(past.detail.id)}/`, {
+        method: "DELETE",
+        headers: await authHeader(),
+        cache: "no-store",
+        signal: AbortSignal.timeout(20_000),
+      });
+      // Already gone counts as deleted: the goal is that it does not exist.
+      if (res.ok || res.status === 404) return "deleted";
+      if (res.status === 401) return "session_ended";
+      return "failed";
+    } catch {
+      return "failed";
+    }
+  }
+
+  function pastDeleted(outcome: "deleted" | "session_ended") {
+    const id = past?.detail.id;
+    setDeleteOpen(false);
+    if (outcome === "deleted") {
+      setHistoryCache((c) => (c ? { ...c, items: c.items.filter((i) => i.id !== id) } : c));
+      setToast(true);
+    } else {
+      setHistoryCache(null);
+      void sessionEnded();
+    }
+    leave({ screen: "scan", clear: false, history: true });
   }
 
   /** A camera photo or a checked gallery file: shrunk if needed, then graded. */
@@ -330,6 +511,14 @@ export function AppShell() {
   }
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const toastDone = useCallback(() => setToast(false), []);
+  const shutter = useCallback(() => document.querySelector<HTMLElement>(`[aria-label="${strings.scan.shutter}"]`) ?? menuButton.current, []);
+  const profileFallback = useCallback(() => profileButton.current ?? menuButton.current, []);
+  const restoreAccountFocus = useCallback(() => {
+    const opening = openingPast.current;
+    openingPast.current = false;
+    return !opening;
+  }, []);
   const closeWaitlist = useCallback(() => setWaitOpen(false), []);
   const waitlistClosed = useCallback(() => setAvailable(false), []);
 
@@ -363,9 +552,11 @@ export function AppShell() {
     <div className={styles.app} data-column={(wide && view !== "waitlist") || undefined}>
       {view !== "waitlist" && <h1 className="sr-only">{strings.appName}</h1>}
       {/* While the menu or the pop-up is open the page behind it is inert: no focus, no taps. */}
-      <div className={styles.page} inert={menuOpen || waitOpen}>
+      <div className={styles.page} inert={menuOpen || waitOpen || signOpen || accountOpen || deleteOpen}>
         {/* The camera runs only while Scan is mounted. */}
-        {view === "scan" && <ScanScreen onPhoto={(p) => void gradePhoto(p)} onGallery={gradeGallery} onList={() => showScreen("list")} />}
+        {view === "scan" && (
+          <ScanScreen onPhoto={(p) => void gradePhoto(p)} onGallery={gradeGallery} onList={() => showScreen("list")} mayCapture={mayCapture} />
+        )}
         {(listOpened || view === "list") && <ListScreen hidden={view !== "list"} onSearch={gradeChoice} onScan={() => showScreen("scan")} />}
         {view === "grading" && <GradingScreen />}
         {view === "grades" && result && (
@@ -374,6 +565,18 @@ export function AppShell() {
             photoUrl={photoUrl}
             onAgain={() => leave({ screen: "scan", clear: true })}
             onWaitlist={available ? openWaitlist : undefined}
+            notSaved={notSaved}
+          />
+        )}
+        {view === "past" && past && (
+          <GradesScreen
+            key={past.detail.id}
+            result={past.detail.scan}
+            photoUrl={past.detail.photo_url}
+            onAgain={() => leave({ screen: "scan", clear: true })}
+            onWaitlist={available ? openWaitlist : undefined}
+            top={<PastScanTop detail={past.detail} onBack={() => leave({ screen: "scan", clear: false, history: true })} />}
+            bottom={<DeleteButton onPress={() => setDeleteOpen(true)} />}
           />
         )}
         {view === "error" && error && <ErrorScreen kind={error} onAction={onErrorAction} />}
@@ -395,12 +598,63 @@ export function AppShell() {
             screen={view === "list" ? "list" : "scan"}
             showSwitch={view === "scan" || view === "list"}
             onScreen={showScreen}
-            onOpenMenu={() => setMenuOpen(true)}
+            onOpenMenu={() => {
+              setAccountOpen(false);
+              setMenuOpen(true);
+            }}
             menuButtonRef={menuButton}
+            signedIn={signedIn}
+            initial={signedIn ? initialOf(auth.email) : null}
+            onOpenAccount={openAccount}
+            profileButtonRef={profileButton}
           />
         )}
       </div>
       {waitOpen && <WaitlistDialog available={available !== false} source={source} onUnavailable={waitlistClosed} onClose={closeWaitlist} />}
+      {signOpen && (
+        <SignInSheet
+          theme={theme}
+          ended={auth.status === "signed_out" && auth.ended}
+          onClose={closeSignIn}
+          onList={signInToList}
+          onSignedIn={signedInFromSheet}
+          fallback={shutter}
+        />
+      )}
+      {accountOpen && (
+        <AccountDrawer
+          theme={theme}
+          auth={auth}
+          panel={accountPanel}
+          onPanel={setAccountPanel}
+          historyCache={historyCache}
+          onHistoryCache={setHistoryCache}
+          toast={toast}
+          onToastDone={toastDone}
+          onClose={closeAccount}
+          onOpenPast={(item, detail) => openPast(detail, item.has_photo)}
+          onScan={() => {
+            closeAccount();
+            toScan();
+          }}
+          onLoggedOut={() => {
+            setHistoryCache(null);
+            closeAccount();
+            toScan();
+          }}
+          fallback={profileFallback}
+          restore={restoreAccountFocus}
+        />
+      )}
+      {deleteOpen && past && (
+        <DeleteDialog
+          hasPhoto={past.hasPhoto}
+          onDelete={deletePast}
+          onKeep={() => setDeleteOpen(false)}
+          onDeleted={pastDeleted}
+          fallback={profileFallback}
+        />
+      )}
       {menuOpen && <MenuDrawer theme={theme} onTheme={setTheme} onClose={closeMenu} howCurrent={view === "how"} onHowItWorks={openHow} />}
     </div>
   );

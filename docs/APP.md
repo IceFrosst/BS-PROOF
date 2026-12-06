@@ -12,7 +12,8 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
   checkpoint 2 (2026-12-02): Grading and Grades; checkpoint 3 (2026-12-02): the gallery,
   the error screens, camera denied and the List's states; checkpoint 4 (2026-12-03): the
   app-opening screen and How it works; checkpoint 5 (2026-12-06): the waiting list, and a
-  PC layout for its page.
+  PC layout for its page; checkpoint 6 (2026-12-06): Google sign-in, the account menu,
+  History, past scans and deleting one.
 
 Rules are in `CLAUDE.md`; the evidence method is `docs/METHOD.md` (v2) and `docs/V3.md`.
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
@@ -195,6 +196,68 @@ first PC layout.
   themes). The `desktop-chromium` project now runs at 1000 px, just under PC, so every
   earlier spec still tests the phone screens; the PC tests set 1280 px themselves.
 
+**Checkpoint 6** (founder 2026-12-06, `docs/ui/UPDATES-06.md`): Google sign-in, the account
+menu, History, a past scan and deleting it. Server side: §6, §7.
+
+- **Auth in the browser** (`lib/auth/browser.ts`, `components/useAuth.ts`): `@supabase/supabase-js`
+  (loaded only on the client, on demand) keeps the session in localStorage and refreshes it.
+  Sign-in is Google Identity Services' own button (`lib/auth/google.ts`, `SignIn.tsx`; pill,
+  large, `outline` light / `filled_black` dark, as wide as its box up to 400 px), its ID token
+  and a nonce (Google gets the SHA-256, Supabase the raw value) → `signInWithIdToken`. Google's
+  script is loaded only when a sign-in view first shows. Needs `NEXT_PUBLIC_SUPABASE_URL`,
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID`; without them nobody can
+  sign in, and a photo then shows the paused screen when the server requires sign-in.
+- **Sign-in states:** waiting (after the button is pressed), cancelled (founder: the page has
+  focus again for 1 s with no answer, or 2 min pass; a neutral note, not an error), failed and
+  offline (the yellow alert), session ended (a neutral note in the next sign-in view).
+- **The gate:** `GET /api/scan`'s `photo_sign_in_required` decides. Signed out, the shutter
+  and the gallery button open the sign-in sheet (`SignInSheet.tsx`) and capture nothing;
+  signing in closes it on Scan. A photo answered 401 `sign_in_required` (the session ended on
+  the way) is kept, the sheet opens with "Your session ended…", and once signed in it is sent
+  again; closing the sheet or choosing the List drops it. 503 `sign_in_unavailable` → the
+  paused screen. Every scan carries the token when signed in.
+- **Header:** the profile button opens the account drawer: person icon signed out, the lime
+  tile with the email's initial signed in (`lib/ui/account.ts`).
+- **Account drawer** (`AccountDrawer.tsx`): from the right. Signed out: the text, Google's
+  button, the data sentence, nothing else. Signed in: the email, History, Settings (empty
+  until designed), Log out (red, at the bottom; "Signing out…" disabled, then Scan, signed
+  out; the session is revoked on Supabase). Panels slide over it with a back arrow.
+- **History** (`HistoryPanel.tsx`, `lib/ui/history.ts`): loading, empty, failed, session
+  ended (with Google's button), the list newest first ("6 Dec 2026, 11:42", "Photo scan ·
+  Creatine, Vitamin D" / "List search · Vitamin D", ingredient names only, founder). The next
+  20 load by themselves at the end of the list ("Try again" if that page fails). Opening an
+  entry: 401 → session ended; 404 → it leaves the list; anything else → failed (founder).
+- **Past scan** (`PastScan.tsx`): the saved answer on the Grades screen (the same components
+  and display rules; nothing re-run), with a History back button and the "From your history"
+  card on top ("These grades are as they were on [date]…") and "Delete this scan" at the bottom.
+- **Delete** (`DeleteDialog` in `PastScan.tsx`): an alert dialog, focus on Keep it; the text
+  mentions the photo only when there is one; deleting (both buttons disabled, Escape and the
+  dim layer do nothing); deleted (404 counts) → History without it and "Scan deleted." for 3 s;
+  failed → the yellow alert, the dialog stays; 401 → History's session-ended view.
+- **"This scan isn't in your History."** on Grades: only for a person signed in when the scan
+  was sent and an answer `history.saved: false` (not `signed_out`). A List search answered
+  `session_ended` shows its Grades with the note, then the person is signed out (founder).
+- **Overlays** (`useOverlay.ts`: the sheet, the drawer, the delete dialog): focus moves in,
+  Tab stays inside (Google's iframe counts), Escape closes, the page behind is inert, focus
+  returns to the opener. Known limit: Escape pressed inside Google's iframe is not seen.
+- **Copy:** `strings.signIn`, `account`, `history`, `past`, `deleteScan`, verbatim from
+  UPDATES-06; `tests/ui-account.test.ts` guards it (no email or notification promise, no
+  account deletion, delete-all, search or filter, the data sentence once).
+- **To see the states locally:** set the three `NEXT_PUBLIC_*` values and the server's
+  `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` (`.env.example`; the Google client must list
+  `http://localhost:3000` as an origin), run the 2026-12-06 SQL block, then `npm run dev`.
+  Signed out: a fresh browser profile, or Log out. Session ended: in devtools, Application →
+  Local Storage, delete the `sb-<project>-auth-token` entry while the tile still shows the
+  initial, then take a photo (or open History). Delete failed: devtools Network → right-click
+  a `DELETE /api/history/…` request → Block request URL, then delete again. Without Supabase
+  set up, run with `SCAN_REQUIRE_SIGN_IN=0` (no gate, no account).
+- **Tests:** `tests/ui-account.test.ts` (initial, dates, lines, the note rule, answers, copy,
+  the auth store with supabase-js faked) and `tests/e2e/checkpoint6.spec.ts`: no test switch
+  in the app; the e2e build carries fake public values (`https://e2e-fake.supabase.co`, also
+  in CI; build with them before `npm run test:e2e`, or this spec fails), and the tests fake
+  Google's script, Supabase Auth and the API by `page.route`.
+  Every item of the founder's list, focus traps, axe in both themes, the PC column.
+
 ### 1a. The typed body (API)
 
 `POST /api/scan` also takes JSON `{source: "manual", ingredient, form, dose?, servings_per_day?}`
@@ -337,8 +400,10 @@ model call when unconfigured, 500 when the write fails.
 A signed-in scan (§7) is written with its owner (`user_id`, `user_email`, from the verified
 token only). One that showed Grades (`graded_draft`, `not_graded`,
 `ingredient_not_supported`) is also marked `history_contract` (the answer's schema version):
-only marked rows are that person's **History**. Error runs are recorded but never listed, and
-the old app's rows (no marker) never appear. Reading back is only through `/api/history`
+only marked rows are that person's **History**. A signed-in **error** run (any other status)
+is recorded **without its owner and without its photo** (image status `not_kept`: MIME type
+and size only; founder 2026-12-06), so everything kept under a person is in their History and
+can be deleted there. The old app's rows (no marker) never appear. Reading back is only through `/api/history`
 (`lib/scan-history/reader.ts`): every query filters on the verified owner and the marker (the
 service key bypasses row level security, so that filter is the access control), only listed
 columns are selected, a saved answer is rebuilt through `lib/scan-history/analysis-keys.ts`
@@ -350,8 +415,7 @@ cannot be deleted the row stays so it can be retried. Unverified against a real 
 
 **Sign-in (founder 2026-12-06):** only a **photo** scan needs it; the List (typed scans) and
 everything else stay open to everyone; anyone with a Google account can sign in; History is
-personal. The server side is built (branch `ideas-for-later`); the browser sign-in and the
-History screens wait for their Claude Design handoff.
+personal. Server side below; the browser side is checkpoint 6 (§1).
 
 - The browser sends `Authorization: Bearer <Supabase access token>`.
   `lib/auth/server-auth.ts` checks it with Supabase Auth (`GET /auth/v1/user`), never by
@@ -378,8 +442,8 @@ History screens wait for their Claude Design handoff.
 it; `GET` says whether it is configured. Since checkpoint 5 (2026-12-06) the waiting list
 form calls both (§1).
 
-Every server store uses plain `fetch` (no `@supabase/supabase-js`). Unverified against a
-real project.
+Every server store uses plain `fetch`; `@supabase/supabase-js` runs only in the browser
+(checkpoint 6). Unverified against a real project.
 
 ## 8. Source ranking (the basis legend the API returns)
 
@@ -414,7 +478,9 @@ app/layout.tsx, app/page.tsx, app/globals.css   the frontend shell (§1)
 components/                    the screens (§1); lib/ui/strings.ts, their text; lib/ui/grades.ts, the Grades view logic;
                                lib/ui/scan-answer.ts, which answer shows which screen; lib/ui/photo.ts, the photo checks;
                                lib/ui/how.ts, the How it works grid; lib/ui/intro.ts, the first-visit flag;
-                               lib/ui/waitlist.ts, the PC breakpoint, the source tag, waiting list answer -> state
+                               lib/ui/waitlist.ts, the PC breakpoint, the source tag, waiting list answer -> state;
+                               lib/ui/account.ts + history.ts, the profile initial and History's lines
+lib/auth/browser.ts, google.ts the browser session (supabase-js) and Google's sign-in script
 app/api/scan/route.ts, app/api/graded/route.ts, app/api/history/ (list; [id]: one, delete), app/api/waitlist/route.ts
 lib/analyze/graded.ts          what GET /api/graded lists
 lib/analyze/scan.ts            the orchestrator, ScanAnalysisV1

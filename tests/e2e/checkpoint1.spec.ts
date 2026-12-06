@@ -16,7 +16,8 @@ const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]
 function recordScanRequests(page: Page): string[] {
   const calls: string[] = [];
   page.on("request", (r) => {
-    if (r.url().includes("/api/scan")) calls.push(r.url());
+    // Scans only: GET /api/scan (does a photo need sign-in? checkpoint 6) is asked once on load.
+    if (r.url().includes("/api/scan") && r.method() === "POST") calls.push(r.url());
   });
   return calls;
 }

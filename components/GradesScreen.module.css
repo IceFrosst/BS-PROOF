@@ -151,3 +151,22 @@
   font-weight: 800;
   cursor: pointer;
 }
+
+/* "This scan isn't in your History" (UPDATES-06 §6): neutral, not a warning. */
+.notSaved {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.notSaved svg {
+  flex: none;
+}
