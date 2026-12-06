@@ -10,6 +10,21 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-06 — Replacing `main` with the new line: feature decisions (`main-features.md`)
+
+- Founder: `main` is reset to `new-frontend`, not merged; the backend does not matter (it is
+  redesigned next); deleting code is not deleting ideas. Method (plan approved): tag the old
+  main `main-final-2026-10-06` (`4dcc2f0`), record it with `git merge -s ours`, so `main`
+  fast-forwards with no force-push; bring `next` to at least main's 16.3.8; push only on the
+  founder's word (a push deploys).
+- The 21 main-only features were decided one by one (`docs/history/main-features.md`).
+  - **Kept as ideas:** the landing/waitlist page, Google sign-in, History, EN/LT, a v3 run
+    viewer, the PWA, cropping to the guide.
+  - **Dropped entirely:** live research.
+  - **Redesign input:** four backend fixes.
+  - **Dropped:** the rest, including Ignas's logo (the Claude Design mark is the brand).
+  - **The production database is left untouched.**
+
 ## 2026-12-03 — UI checkpoint 4: app-opening screen, How it works (`docs/ui/UPDATES-04.md`)
 
 - First visit only: the opening screen (at least 2.4 s and until the fonts are ready, no

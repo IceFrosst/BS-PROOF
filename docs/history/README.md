@@ -17,3 +17,4 @@ it stood with v14 intact is tag `v14-final`).
 | `2026-09-11-creatine-share-of-gain.md` | How much strength creatine adds in kg, from published meta-analyses (input for MCIDs and natural-unit display) |
 | `2026-09-16-scan-design-log.md` | The `/scan` design passes and measurements (its result card is the removed v14 one) |
 | `2026-09-11-competitor-analysis-effect-axis.md` | Market summary: who grades whether a supplement works |
+| `main-features.md` | What the old production `main` had that the `new-frontend` line does not, and the founder decision for each (2026-12-06); old code at tag `main-final-2026-10-06` |
