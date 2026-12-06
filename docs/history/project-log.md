@@ -10,6 +10,21 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-06 — Security update before replacing `main`: next 16.5.0
+
+- `npm audit` lists critical advisories for **next 16.0.0–16.4.4**, two of them
+  unauthenticated remote code execution (image optimisation with SVG; `use cache` with typed
+  arrays). That range includes ours (16.3.0) and **production's (16.3.8)**. Updated:
+  - `next` and `eslint-config-next` to 16.5.0, the version npm names as the fix;
+  - `ajv` to 8.20.0 (a ReDoS);
+  - in the lockfile, `fast-uri` to 3.1.9 and `source-map-js` to 1.3.0.
+- `npm audit --omit=dev`: 0 vulnerabilities. Dev-only tools (vitest/vite, glob, js-yaml,
+  cross-spawn, undici, zod via knip, …) still have advisories. They are never deployed, and
+  `npm audit fix` crashes on this lockfile (npm "edgesOut" error), so they are left for a
+  separate lockfile refresh.
+- Verified on 16.5.0: `npm ci`, typecheck, lint, vitest 290, `api:check`, knip, invariants,
+  build, Playwright 160/160 (offline server on 3100).
+
 ## 2026-12-06 — Replacing `main` with the new line: feature decisions (`main-features.md`)
 
 - Founder: `main` is reset to `new-frontend`, not merged; the backend does not matter (it is
