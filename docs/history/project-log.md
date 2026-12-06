@@ -10,6 +10,33 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-06 — Backend: sign-in before a photo scan, and a personal History (branch `ideas-for-later`)
+
+- Founder decisions: only the photo scan needs a Google sign-in; the List stays open; anyone
+  can sign in; History is personal; a scan can be deleted. Built from the approved plan,
+  porting the old main's reviewed `server-auth.ts`, `reader.ts` and `analysis-keys.ts` (tag
+  `main-final-2026-10-06`), trimmed. The screens wait for Claude Design.
+- `POST /api/scan`:
+  - photo: verified sign-in before the body is read or any model is called; 401
+    `sign_in_required`, 503 `sign_in_unavailable` (fail closed); `SCAN_REQUIRE_SIGN_IN=0`
+    turns it off; `GET /api/scan` reports `photo_sign_in_required`;
+  - typed: never refused for sign-in;
+  - every answer carries `history {saved, reason?}`;
+  - a signed-in run is written with `user_id`, `user_email`, and `history_contract` when it
+    showed Grades; `scan_users` is upserted.
+- New `GET /api/history`, `GET`/`DELETE /api/history/<id>` (owner filter in every query, the
+  old app's rows never listed, a uniform 404, a 5-minute photo link, photo deleted first).
+- Removed `POST /api/scan/claim`, `lib/auth/claim.ts`, its types, example and test.
+- `vercel.json` `Referrer-Policy` `no-referrer` -> `strict-origin` (Google's button needs the
+  origin). `.env.example`, `docs/scan-history.sql` (a dated block: `history_contract` and an
+  index; **the founder runs it**), `docs/APP.md` §6-7, `docs/API.md`, `DECISIONS.md`.
+- Tests: a fake Supabase (`tests/fixtures/supabase-fake.ts`) that applies the app's filters;
+  `tests/history.test.ts` (18) and `tests/scan-sign-in.test.ts` (17); the contract test has
+  7 new examples. Removing the owner filter or the History filter makes tests fail (checked).
+- **Before merging to `main`:** the photo gate would stop every photo scan in production
+  until the sign-in screens exist and the Google/Supabase/Vercel setup is done. Not verified
+  against a real Supabase project or a real Google sign-in.
+
 ## 2026-12-06 — UI checkpoint 5: the waiting list (branch `ideas-for-later`)
 
 - From `docs/ui/UPDATES-05.md` and 45 design files (they replace checkpoint 4's 25). The

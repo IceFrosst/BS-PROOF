@@ -1,0 +1,2855 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/HistoryDetail",
+ "definitions": {
+  "HistoryDetail": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "const": "ok"
+    },
+    "id": {
+     "type": "string"
+    },
+    "created_at": {
+     "type": "string"
+    },
+    "scan": {
+     "$ref": "#/definitions/ScanResponse"
+    },
+    "photo_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "A private link to the photo, valid for 5 minutes; null for a typed scan or a photo not stored."
+    }
+   },
+   "required": [
+    "status",
+    "id",
+    "created_at",
+    "scan",
+    "photo_url"
+   ],
+   "additionalProperties": false,
+   "description": "GET /api/history/<id>: the saved answer exactly as it was returned then (never re-run), with `run_id` restated and no storage details."
+  },
+  "ScanResponse": {
+   "$ref": "#/definitions/ScanAnalysis",
+   "description": "POST /api/scan answered 200 (or 500 `analyzer_failed`): the analysis, plus the history fields the route adds (`run_id`, `app_version`, `persistence`). The photo body is multipart with one `image` field (PNG, JPEG, WebP or GIF, ≤ 12 MB)."
+  },
+  "ScanAnalysis": {
+   "type": "object",
+   "properties": {
+    "schema_version": {
+     "type": "string",
+     "const": "ScanAnalysisV1"
+    },
+    "analyzed_at": {
+     "type": "string"
+    },
+    "source": {
+     "$ref": "#/definitions/ScanSource",
+     "description": "Where the product facts came from. Photo = a vision read; manual = typed."
+    },
+    "status": {
+     "$ref": "#/definitions/ScanStatus"
+    },
+    "error": {
+     "type": "string"
+    },
+    "label": {
+     "$ref": "#/definitions/LabelRead",
+     "description": "Present on the photo path only."
+    },
+    "input": {
+     "$ref": "#/definitions/ManualEntry",
+     "description": "Present on the manual path only. Never a LabelRead: no confidence, no spans."
+    },
+    "product": {
+     "type": "object",
+     "properties": {
+      "ingredient": {
+       "type": "string"
+      },
+      "form": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "compound_dose_mg": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "elemental_dose_mg": {
+       "type": "object",
+       "properties": {
+        "low": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "high": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "basis": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "low",
+        "high",
+        "basis"
+       ],
+       "additionalProperties": false
+      },
+      "servings_per_day": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "scored_dose_mg": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "scored_dose_basis": {
+       "type": "string",
+       "enum": [
+        "daily",
+        "per_serving",
+        "none"
+       ]
+      },
+      "is_multi_ingredient": {
+       "type": "boolean"
+      },
+      "other_actives": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "ingredient",
+      "form",
+      "compound_dose_mg",
+      "elemental_dose_mg",
+      "servings_per_day",
+      "scored_dose_mg",
+      "scored_dose_basis",
+      "is_multi_ingredient",
+      "other_actives"
+     ],
+     "additionalProperties": false
+    },
+    "evidence_v3": {
+     "$ref": "#/definitions/EvidenceV3Section",
+     "description": "Stage 2: evidence method v3 draft grades (lib/analyze/grade-v3.ts); absent when not graded."
+    },
+    "ingredients": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/IngredientResult"
+     },
+     "description": "Every active on the label (or the one typed), each with its own status and grades. See IngredientResult."
+    },
+    "evidence_prior": {
+     "$ref": "#/definitions/EvidencePriorSection",
+     "description": "Stage 2b: the model's orientation on the literature, unverified."
+    },
+    "compatibility": {
+     "$ref": "#/definitions/CompatibilitySection"
+    },
+    "company": {
+     "$ref": "#/definitions/CompanySection"
+    },
+    "literature_warnings": {
+     "$ref": "#/definitions/LiteratureWarningsSection",
+     "description": "Model-decided disclosures about the LITERATURE behind this ingredient -- funding independence and publication bias (founder 2026-09-16, \"decided by the system prompt\", same as the MLM disclosure). Runs for every scan (scored, not-scored and ingredient-not-supported), degrades on its own, and never enters a grade. See lib/analyze/literature-warnings.ts."
+    },
+    "census": {
+     "type": "object",
+     "additionalProperties": {}
+    },
+    "queue": {
+     "type": "object",
+     "additionalProperties": {}
+    },
+    "caveats": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "text"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "ingredient_label_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "supported_ingredients": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "basis_legend": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "user_input": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "evidence_run": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "registry": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "curated_table": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
+      "model_prior": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "label",
+      "user_input",
+      "evidence_run",
+      "registry",
+      "curated_table",
+      "model_prior"
+     ],
+     "additionalProperties": false
+    },
+    "run_id": {
+     "type": "string",
+     "description": "Durable scan-run history (added by app/api/scan/route.ts AFTER this object is built -- analyzeScan/analyzeManual never set these three fields themselves). `run_id` is generated before analysis starts; `app_version` is this deployment's exact release identity; `persistence` says honestly whether the run (and, for a photo, its image) was durably stored -- never \"stored\" when it was not. See lib/scan-history/store.ts."
+    },
+    "app_version": {
+     "$ref": "#/definitions/AppVersionInfo"
+    },
+    "persistence": {
+     "$ref": "#/definitions/ScanHistoryOutcome"
+    },
+    "history": {
+     "$ref": "#/definitions/HistoryNote",
+     "description": "Whether this answer is in the signed-in person's History (added by the route, 2026-12-06)."
+    },
+    "meta": {
+     "type": "object",
+     "properties": {
+      "timing_s": {
+       "type": "number"
+      },
+      "stages": {
+       "type": "object",
+       "additionalProperties": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      },
+      "provider_configured": {
+       "type": "boolean"
+      },
+      "models": {
+       "type": "object",
+       "properties": {
+        "vision": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "text": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "vision",
+        "text"
+       ],
+       "additionalProperties": false
+      },
+      "prompt_versions": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "timing_s",
+      "stages",
+      "provider_configured",
+      "models",
+      "prompt_versions"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "schema_version",
+    "analyzed_at",
+    "source",
+    "status",
+    "basis_legend",
+    "meta"
+   ],
+   "additionalProperties": false
+  },
+  "ScanSource": {
+   "type": "string",
+   "enum": [
+    "photo",
+    "manual"
+   ]
+  },
+  "ScanStatus": {
+   "type": "string",
+   "enum": [
+    "pending",
+    "graded_draft",
+    "not_graded",
+    "ingredient_not_supported",
+    "not_a_supplement_label",
+    "label_unreadable",
+    "manual_input_invalid",
+    "analyzer_failed"
+   ],
+   "description": "Every status a ScanAnalysis can end in (docs/API.md). `pending` only while a run is being built; `analyzer_failed` is set by the route when the analysis throws (HTTP 500)."
+  },
+  "LabelRead": {
+   "type": "object",
+   "properties": {
+    "ingredient_vocab_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ingredient_label_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "form_vocab_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "compound_dose_mg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "dose_unit_as_printed": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "servings_per_day": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "serving_size_as_printed": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "label-v1.4: the serving size as printed (\"1 scoop (5 g)\"), or null."
+    },
+    "servings_per_container": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "label-v1.4: servings per container as printed, or null."
+    },
+    "is_multi_ingredient": {
+     "type": "boolean"
+    },
+    "other_actives": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "actives": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/LabelActive"
+     },
+     "description": "Every dosed active as printed (label-v1.1). Feeds the compatibility check."
+    },
+    "certifications": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Third-party seals and testing claims AS PRINTED — claims, not verifications."
+    },
+    "manufacturer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "country_of_origin": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "warnings_printed": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "claims_printed": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "brand": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "product_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "is_supplement_label": {
+     "type": "boolean"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "unreadable_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "evidence_spans": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "_meta": {
+     "type": "object",
+     "properties": {
+      "model": {
+       "type": "string"
+      },
+      "prompt_version": {
+       "type": "string"
+      },
+      "elapsed_s": {
+       "type": "number"
+      },
+      "backend": {
+       "type": "string"
+      },
+      "input_tokens": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "output_tokens": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "model",
+      "prompt_version",
+      "elapsed_s",
+      "backend",
+      "input_tokens",
+      "output_tokens"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "ingredient_vocab_id",
+    "ingredient_label_text",
+    "form_vocab_id",
+    "compound_dose_mg",
+    "dose_unit_as_printed",
+    "servings_per_day",
+    "serving_size_as_printed",
+    "servings_per_container",
+    "is_multi_ingredient",
+    "other_actives",
+    "actives",
+    "certifications",
+    "manufacturer",
+    "country_of_origin",
+    "warnings_printed",
+    "claims_printed",
+    "brand",
+    "product_name",
+    "is_supplement_label",
+    "confidence",
+    "unreadable_reason",
+    "evidence_spans",
+    "_meta"
+   ],
+   "additionalProperties": false
+  },
+  "LabelActive": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "compound_dose_mg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "dose_unit_as_printed": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "form_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ingredient_vocab_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "label-v1.4: this active's vocabulary ids, or null (outside the vocabulary, or unsure). Checked again by the scan."
+    },
+    "form_vocab_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "name",
+    "compound_dose_mg",
+    "dose_unit_as_printed",
+    "form_text",
+    "ingredient_vocab_id",
+    "form_vocab_id"
+   ],
+   "additionalProperties": false
+  },
+  "ManualEntry": {
+   "type": "object",
+   "properties": {
+    "basis": {
+     "type": "string",
+     "const": "user_input"
+    },
+    "ingredient": {
+     "type": "string"
+    },
+    "ingredient_label": {
+     "type": "string"
+    },
+    "form": {
+     "type": "string"
+    },
+    "form_label": {
+     "type": "string"
+    },
+    "dose_per_serving": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "unit": {
+         "$ref": "#/definitions/ManualDoseUnit"
+        },
+        "mg": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "value",
+        "unit",
+        "mg"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "servings_per_day": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "basis",
+    "ingredient",
+    "ingredient_label",
+    "form",
+    "form_label",
+    "dose_per_serving",
+    "servings_per_day"
+   ],
+   "additionalProperties": false,
+   "description": "What the user typed, echoed back under its own basis."
+  },
+  "ManualDoseUnit": {
+   "type": "string",
+   "enum": [
+    "mg",
+    "g",
+    "mcg"
+   ]
+  },
+  "EvidenceV3Section": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "const": "graded_draft"
+    },
+    "ingredient": {
+     "type": "string"
+    },
+    "form": {
+     "type": "string"
+    },
+    "product_rule": {
+     "type": "string"
+    },
+    "method": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "status": {
+       "type": "string"
+      },
+      "display": {
+       "type": "object",
+       "properties": {
+        "mode": {
+         "type": "string"
+        },
+        "incomplete": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "mode",
+        "incomplete"
+       ],
+       "additionalProperties": false
+      },
+      "run_id": {
+       "type": "string"
+      },
+      "run_file": {
+       "type": "string"
+      },
+      "as_of": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "ruleset": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "flags": {
+       "type": "array",
+       "items": {
+        "$ref": "#/definitions/V3Flag"
+       }
+      }
+     },
+     "required": [
+      "name",
+      "status",
+      "display",
+      "run_id",
+      "run_file",
+      "as_of",
+      "ruleset",
+      "flags"
+     ],
+     "additionalProperties": false
+    },
+    "nodes": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/definitions/V3Node"
+     }
+    },
+    "reviews": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "search_date": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "text_tier": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "title",
+       "search_date",
+       "text_tier"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "outcomes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "outcome": {
+        "type": "string"
+       },
+       "outcome_label": {
+        "type": "string"
+       },
+       "records": {
+        "type": "array",
+        "items": {
+         "$ref": "#/definitions/V3Record"
+        }
+       }
+      },
+      "required": [
+       "outcome",
+       "outcome_label",
+       "records"
+      ],
+      "additionalProperties": false
+     },
+     "description": "`outcome_label`: the signed plain name from vocab/v3/outcomes.json (\"Lean / fat-free mass\"); the id, humanised, when the vocabulary has none."
+    }
+   },
+   "required": [
+    "status",
+    "ingredient",
+    "form",
+    "product_rule",
+    "method",
+    "nodes",
+    "reviews",
+    "outcomes"
+   ],
+   "additionalProperties": false,
+   "description": "What a scan carries: the records for this product's form, grouped by outcome."
+  },
+  "V3Flag": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "level": {
+     "$ref": "#/definitions/FlagLevel"
+    },
+    "text": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "code",
+    "level",
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "FlagLevel": {
+   "type": "string",
+   "enum": [
+    "info",
+    "warning",
+    "caution"
+   ]
+  },
+  "V3Node": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "sex": {
+     "type": "string"
+    },
+    "training": {
+     "type": "string"
+    },
+    "age": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "health": {
+     "type": "string"
+    },
+    "nutrient_status": {
+     "type": "string"
+    },
+    "outcomes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "V3Record": {
+   "type": "object",
+   "properties": {
+    "node": {
+     "type": "string"
+    },
+    "letter": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "status": {
+     "type": "string"
+    },
+    "cautious_letter": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "category": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "certainty": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "level": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "changes": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "minItems": 3,
+          "items": [
+           {
+            "type": "string"
+           },
+           {
+            "type": [
+             "number",
+             "string"
+            ]
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "maxItems": 3
+         }
+        },
+        "not_assessed": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "notes": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        }
+       },
+       "required": [
+        "level",
+        "changes",
+        "not_assessed",
+        "notes"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "estimate": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "ci": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "scale": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string"
+        },
+        "unit": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "half": {
+         "type": "number"
+        },
+        "full": {
+         "type": "number"
+        },
+        "harm": {
+         "type": "number"
+        },
+        "source": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "kind",
+        "unit",
+        "half",
+        "full",
+        "harm",
+        "source"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "k": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "n": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "effect_as_printed": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "estimate": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "ci": {
+         "type": "array",
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "unit": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "outcome_text": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "quote": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "type",
+        "estimate",
+        "ci",
+        "unit",
+        "outcome_text",
+        "quote"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "index_review": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "concordance": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "review": {
+        "type": "string"
+       },
+       "estimate": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "ci": {
+        "type": "array",
+        "items": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "effect_type": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "review",
+       "estimate",
+       "ci",
+       "effect_type"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "form": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "product_form": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "product_rule": {
+         "type": "string"
+        },
+        "evidence_rule": {
+         "type": "string"
+        },
+        "effective_rule": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "product_form",
+        "product_rule",
+        "evidence_rule",
+        "effective_rule"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "record_flags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "flags": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/V3Flag"
+     }
+    },
+    "ruleset": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "node",
+    "letter",
+    "label",
+    "status",
+    "cautious_letter",
+    "category",
+    "certainty",
+    "estimate",
+    "ci",
+    "scale",
+    "k",
+    "n",
+    "effect_as_printed",
+    "index_review",
+    "concordance",
+    "form",
+    "record_flags",
+    "flags",
+    "ruleset"
+   ],
+   "additionalProperties": false
+  },
+  "IngredientResult": {
+   "type": "object",
+   "properties": {
+    "ingredient": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Vocabulary ingredient id, or null when the active is outside the vocabulary."
+    },
+    "ingredient_label": {
+     "type": "string",
+     "description": "The catalog's label for a vocabulary ingredient; otherwise the name as printed."
+    },
+    "form": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Vocabulary form id of that ingredient, or null (not stated, unreadable, or unsupported ingredient)."
+    },
+    "form_label": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "The catalog's label for `form`; otherwise the form as printed; null when neither exists."
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "graded_draft",
+      "not_graded",
+      "ingredient_not_supported"
+     ]
+    },
+    "evidence_v3": {
+     "$ref": "#/definitions/EvidenceV3Section",
+     "description": "This ingredient's own draft grades; present only when `status` is `graded_draft`."
+    },
+    "dose": {
+     "type": "object",
+     "properties": {
+      "compound_mg": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "unit_as_printed": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "elemental_mg": {
+       "anyOf": [
+        {
+         "$ref": "#/definitions/ElementalRange"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "compound_mg",
+      "unit_as_printed",
+      "elemental_mg"
+     ],
+     "additionalProperties": false,
+     "description": "Per serving: the compound as printed (or typed) and, for a vocabulary ingredient, the active (elemental) range."
+    },
+    "basis": {
+     "type": "string",
+     "enum": [
+      "label",
+      "user_input"
+     ]
+    },
+    "primary": {
+     "type": "boolean",
+     "description": "The main active: the one the top-level `product`, `evidence_v3` and `status` describe."
+    }
+   },
+   "required": [
+    "ingredient",
+    "ingredient_label",
+    "form",
+    "form_label",
+    "status",
+    "dose",
+    "basis",
+    "primary"
+   ],
+   "additionalProperties": false,
+   "description": "ONE ANSWER PER INGREDIENT (UI checkpoint 2, docs/ui/UPDATES-02.md §3, founder 2026-12-02). One entry per active on the label, in panel order (a typed scan has exactly one). Additive: the top-level fields keep describing the main active, which is the entry with `primary: true`.\n\n`status` is per ingredient: `graded_draft` only when the grades looked up for its form hold at least one record that counts as graded (a letter, or \"?\" with a partial rating: the GET /api/graded rule, `countsAsGraded`); a supported ingredient otherwise is `not_graded` and carries no `evidence_v3`; an ingredient outside the vocabulary is `ingredient_not_supported`. A form the label does not state is looked up as the ingredient's \"form not stated\" grades, exactly like the top-level `evidence_v3`."
+  },
+  "ElementalRange": {
+   "type": "object",
+   "properties": {
+    "low": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "high": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "basis": {
+     "type": "string",
+     "enum": [
+      "converted",
+      "bounded",
+      "compound_only",
+      "unstated"
+     ]
+    }
+   },
+   "required": [
+    "low",
+    "high",
+    "basis"
+   ],
+   "additionalProperties": false
+  },
+  "EvidencePriorSection": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "skipped",
+      "unavailable"
+     ]
+    },
+    "basis": {
+     "$ref": "#/definitions/Basis"
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "data": {
+     "anyOf": [
+      {
+       "$ref": "#/definitions/EvidencePrior"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "scored_dose_mg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "prompt_version": {
+     "type": "string"
+    },
+    "model": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "elapsed_s": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "disclaimer": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "status",
+    "basis",
+    "reason",
+    "data",
+    "scored_dose_mg",
+    "prompt_version",
+    "model",
+    "elapsed_s",
+    "disclaimer"
+   ],
+   "additionalProperties": false
+  },
+  "Basis": {
+   "type": "string",
+   "enum": [
+    "label",
+    "user_input",
+    "evidence_run",
+    "registry",
+    "curated_table",
+    "model_prior"
+   ]
+  },
+  "EvidencePrior": {
+   "type": "object",
+   "properties": {
+    "ingredient": {
+     "type": "string"
+    },
+    "recognised": {
+     "type": "boolean"
+    },
+    "summary": {
+     "type": "string"
+    },
+    "evidence_landscape": {
+     "type": "object",
+     "properties": {
+      "syntheses_exist": {
+       "type": "string",
+       "enum": [
+        "many",
+        "few",
+        "none",
+        "unknown"
+       ]
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "syntheses_exist"
+     ],
+     "additionalProperties": false
+    },
+    "outcomes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/PriorOutcome"
+     }
+    },
+    "form_assessment": {
+     "type": "object",
+     "properties": {
+      "form": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "verdict": {
+       "type": "string"
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "verdict"
+     ],
+     "additionalProperties": false
+    },
+    "safety_notes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "caveats": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "ingredient",
+    "recognised",
+    "summary",
+    "outcomes",
+    "confidence"
+   ],
+   "additionalProperties": false
+  },
+  "PriorOutcome": {
+   "type": "object",
+   "properties": {
+    "outcome": {
+     "type": "string"
+    },
+    "direction": {
+     "type": "string",
+     "enum": [
+      "benefit",
+      "no_effect",
+      "harm",
+      "insufficient"
+     ]
+    },
+    "evidence_strength": {
+     "type": "string",
+     "enum": [
+      "strong",
+      "moderate",
+      "limited",
+      "none"
+     ]
+    },
+    "effective_daily_dose_low_mg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "effective_daily_dose_high_mg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "pooled_effect_recalled": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "population": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "dose_in_range": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "Added by us, deterministically, from the dose the label actually states."
+    },
+    "dose_reading": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "outcome",
+    "direction",
+    "evidence_strength",
+    "effective_daily_dose_low_mg",
+    "effective_daily_dose_high_mg",
+    "pooled_effect_recalled",
+    "population",
+    "note",
+    "confidence"
+   ],
+   "additionalProperties": false
+  },
+  "CompatibilitySection": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "single_active",
+      "unavailable"
+     ]
+    },
+    "basis_used": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Basis"
+     }
+    },
+    "actives": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/ResolvedActive"
+     }
+    },
+    "evidence_form_fit": {
+     "$ref": "#/definitions/EvidenceFormFit"
+    },
+    "form_notes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/FormNoteRow"
+     }
+    },
+    "interactions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/InteractionRow"
+     }
+    },
+    "model": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "ok",
+        "skipped_no_uncovered_pairs",
+        "skipped",
+        "unavailable"
+       ]
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "overall": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "prompt_version": {
+       "type": "string"
+      },
+      "model": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "elapsed_s": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "reason",
+      "overall",
+      "prompt_version",
+      "model",
+      "elapsed_s"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "status",
+    "basis_used",
+    "actives",
+    "evidence_form_fit",
+    "form_notes",
+    "interactions",
+    "model"
+   ],
+   "additionalProperties": false
+  },
+  "ResolvedActive": {
+   "type": "object",
+   "properties": {
+    "printed": {
+     "type": "string"
+    },
+    "canonical": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "compound_dose_mg": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "form_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "printed",
+    "canonical",
+    "compound_dose_mg",
+    "form_text"
+   ],
+   "additionalProperties": false
+  },
+  "EvidenceFormFit": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "exact_form_scored",
+      "form_not_scored",
+      "ingredient_not_scored",
+      "unknown"
+     ]
+    },
+    "scored_forms": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "form_strength": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "form_basis": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "status",
+    "scored_forms",
+    "form_strength",
+    "form_basis"
+   ],
+   "additionalProperties": false
+  },
+  "FormNoteRow": {
+   "type": "object",
+   "properties": {
+    "active": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "basis": {
+     "$ref": "#/definitions/Basis"
+    },
+    "confidence": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "high",
+      "medium",
+      "low",
+      null
+     ]
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "title",
+        "url"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "active",
+    "note",
+    "basis",
+    "confidence",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "InteractionRow": {
+   "type": "object",
+   "properties": {
+    "a": {
+     "type": "string"
+    },
+    "b": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "severity": {
+     "type": "string",
+     "enum": [
+      "info",
+      "moderate",
+      "high"
+     ]
+    },
+    "advice": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mechanism": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "basis": {
+     "$ref": "#/definitions/Basis"
+    },
+    "confidence": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "high",
+      "medium",
+      "low",
+      null
+     ]
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "title",
+        "url"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "a",
+    "b",
+    "kind",
+    "severity",
+    "advice",
+    "mechanism",
+    "basis",
+    "confidence",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "CompanySection": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "no_brand_on_label"
+     ]
+    },
+    "basis_used": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Basis"
+     }
+    },
+    "brand": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "manufacturer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "country_of_origin": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "certifications_printed": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "basis": {
+        "$ref": "#/definitions/Basis"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "basis",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "registry": {
+     "$ref": "#/definitions/RegistrySection"
+    },
+    "profile": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "ok",
+        "skipped",
+        "unavailable"
+       ]
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "data": {
+       "anyOf": [
+        {
+         "$ref": "#/definitions/CompanyProfile"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "basis": {
+       "$ref": "#/definitions/Basis"
+      },
+      "prompt_version": {
+       "type": "string"
+      },
+      "model": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "elapsed_s": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "status",
+      "reason",
+      "data",
+      "basis",
+      "prompt_version",
+      "model",
+      "elapsed_s"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "status",
+    "basis_used",
+    "brand",
+    "manufacturer",
+    "country_of_origin",
+    "certifications_printed",
+    "registry",
+    "profile"
+   ],
+   "additionalProperties": false
+  },
+  "RegistrySection": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "no_matches",
+      "unavailable",
+      "skipped_no_brand"
+     ]
+    },
+    "queried": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "recalls": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/RecallRow"
+     }
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "status",
+    "queried",
+    "recalls",
+    "reason",
+    "source",
+    "note"
+   ],
+   "additionalProperties": false
+  },
+  "RecallRow": {
+   "type": "object",
+   "properties": {
+    "recall_number": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "initiated": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "classification": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "status": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "product": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "firm": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "basis": {
+     "$ref": "#/definitions/Basis"
+    },
+    "source": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "url"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "recall_number",
+    "initiated",
+    "classification",
+    "status",
+    "reason",
+    "product",
+    "firm",
+    "basis",
+    "source"
+   ],
+   "additionalProperties": false
+  },
+  "CompanyProfile": {
+   "type": "object",
+   "properties": {
+    "brand": {
+     "type": "string"
+    },
+    "known": {
+     "type": "boolean"
+    },
+    "summary": {
+     "type": "string"
+    },
+    "founded_year": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "headquarters_country": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parent_company": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ownership_type": {
+     "type": "string",
+     "enum": [
+      "private",
+      "public",
+      "subsidiary",
+      "unknown"
+     ]
+    },
+    "third_party_testing": {
+     "type": "object",
+     "properties": {
+      "program": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "documented",
+        "claimed",
+        "unknown"
+       ]
+      }
+     },
+     "required": [
+      "program",
+      "status"
+     ],
+     "additionalProperties": false
+    },
+    "transparency": {
+     "type": "object",
+     "properties": {
+      "coa_published": {
+       "type": "string",
+       "enum": [
+        "yes",
+        "no",
+        "unknown"
+       ]
+      }
+     },
+     "required": [
+      "coa_published"
+     ],
+     "additionalProperties": false
+    },
+    "regulatory_history": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "fda_warning_letter",
+         "recall",
+         "class_action",
+         "ftc_action",
+         "other"
+        ]
+       },
+       "year": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "summary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "string",
+        "enum": [
+         "high",
+         "medium",
+         "low"
+        ]
+       },
+       "registry_corroborated": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "Added by us: does openFDA hold a recall for this firm at all?"
+       }
+      },
+      "required": [
+       "kind",
+       "year",
+       "summary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "reputation_notes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "business_model": {
+     "$ref": "#/definitions/BusinessModel",
+     "description": "MLM / direct-selling disclosure (added 2026-09-16). Conservative and mandatory: `unknown` whenever the model is not sure. `confirmed_mlm` and `suspected_mlm` describe a DISTRIBUTION MODEL, never a legal verdict -- this is not \"illegal pyramid scheme\", and it says nothing about whether the product works. Rendered as a disclosure warning only for the two MLM states; `no_evidence` and `unknown` render NOTHING (founder 2026-09-16). Never read by scoring code (see tests/company-business-model.test.ts). Type lives in ./business-model (browser-safe, no fs) so the UI can import the rendering decision without pulling this file's node:fs import in."
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "caveats": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "brand",
+    "known",
+    "summary",
+    "founded_year",
+    "headquarters_country",
+    "parent_company",
+    "ownership_type",
+    "third_party_testing",
+    "transparency",
+    "regulatory_history",
+    "reputation_notes",
+    "business_model",
+    "confidence",
+    "caveats"
+   ],
+   "additionalProperties": false
+  },
+  "BusinessModel": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "$ref": "#/definitions/BusinessModelStatus"
+    },
+    "basis": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    }
+   },
+   "required": [
+    "status",
+    "basis",
+    "confidence"
+   ],
+   "additionalProperties": false
+  },
+  "BusinessModelStatus": {
+   "type": "string",
+   "enum": [
+    "confirmed_mlm",
+    "suspected_mlm",
+    "no_evidence",
+    "unknown"
+   ]
+  },
+  "LiteratureWarningsSection": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "skipped",
+      "unavailable"
+     ]
+    },
+    "basis": {
+     "$ref": "#/definitions/Basis"
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "data": {
+     "anyOf": [
+      {
+       "$ref": "#/definitions/LiteratureWarnings"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "prompt_version": {
+     "type": "string"
+    },
+    "model": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "elapsed_s": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "status",
+    "basis",
+    "reason",
+    "data",
+    "prompt_version",
+    "model",
+    "elapsed_s"
+   ],
+   "additionalProperties": false
+  },
+  "LiteratureWarnings": {
+   "type": "object",
+   "properties": {
+    "funding_independence": {
+     "$ref": "#/definitions/FundingIndependence"
+    },
+    "publication_bias": {
+     "$ref": "#/definitions/PublicationBias"
+    },
+    "caveats": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "funding_independence",
+    "publication_bias"
+   ],
+   "additionalProperties": false
+  },
+  "FundingIndependence": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "$ref": "#/definitions/LiteratureWarningStatus"
+    },
+    "basis": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "notable_funders": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Industry funders / trade bodies commonly behind this ingredient's trials. Empty when none recalled."
+    }
+   },
+   "required": [
+    "status",
+    "basis",
+    "confidence"
+   ],
+   "additionalProperties": false
+  },
+  "LiteratureWarningStatus": {
+   "type": "string",
+   "enum": [
+    "concern",
+    "no_concern",
+    "unknown"
+   ]
+  },
+  "PublicationBias": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "$ref": "#/definitions/LiteratureWarningStatus"
+    },
+    "basis": {
+     "type": "string"
+    },
+    "confidence": {
+     "type": "string",
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "signals": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "e.g. \"Egger's test significant in a 2025 meta-analysis of strength outcomes\". Empty when none recalled."
+    }
+   },
+   "required": [
+    "status",
+    "basis",
+    "confidence"
+   ],
+   "additionalProperties": false
+  },
+  "AppVersionInfo": {
+   "type": "object",
+   "properties": {
+    "package_version": {
+     "type": "string",
+     "description": "package.json version at build time."
+    },
+    "git_sha": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "VERCEL_GIT_COMMIT_SHA -- the exact commit this deployment built from."
+    },
+    "git_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "deployment_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "VERCEL_DEPLOYMENT_ID, when Vercel sets it for this runtime."
+    },
+    "vercel_env": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "\"production\" | \"preview\" | \"development\", per Vercel's own values."
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "VERCEL_URL -- the deployment's own hostname, no scheme."
+    }
+   },
+   "required": [
+    "package_version",
+    "git_sha",
+    "git_ref",
+    "deployment_id",
+    "vercel_env",
+    "url"
+   ],
+   "additionalProperties": false,
+   "description": "Exact app release identity. Every field is null, honestly, when unknown."
+  },
+  "ScanHistoryOutcome": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "$ref": "#/definitions/ScanPersistStatus",
+     "description": "Whether the RUN ROW was durably written. Independent of `image.status`."
+    },
+    "run_id": {
+     "type": "string"
+    },
+    "detail": {
+     "type": "string"
+    },
+    "image": {
+     "$ref": "#/definitions/ScanImageRecord"
+    }
+   },
+   "required": [
+    "status",
+    "run_id",
+    "image"
+   ],
+   "additionalProperties": false
+  },
+  "ScanPersistStatus": {
+   "type": "string",
+   "enum": [
+    "stored",
+    "unavailable",
+    "failed"
+   ]
+  },
+  "ScanImageRecord": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "anyOf": [
+      {
+       "$ref": "#/definitions/ScanPersistStatus"
+      },
+      {
+       "type": "string",
+       "const": "not_applicable"
+      }
+     ]
+    },
+    "bucket": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "path": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mime_type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "bytes": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "detail": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "status",
+    "bucket",
+    "path",
+    "mime_type",
+    "bytes",
+    "sha256"
+   ],
+   "additionalProperties": false
+  },
+  "HistoryNote": {
+   "type": "object",
+   "properties": {
+    "saved": {
+     "type": "boolean"
+    },
+    "reason": {
+     "type": "string",
+     "enum": [
+      "signed_out",
+      "session_ended",
+      "not_a_result",
+      "unavailable",
+      "failed"
+     ]
+    }
+   },
+   "required": [
+    "saved"
+   ],
+   "additionalProperties": false,
+   "description": "Whether this answer is in its owner's History (founder 2026-12-06), and if not, why:   signed_out     nobody was signed in (a List search; photo scans need sign-in)   session_ended  a sign-in token was sent but Supabase rejected it   not_a_result   the answer showed no Grades (an error), so nothing to keep   unavailable    history is not configured, or sign-in could not be checked right now   failed         the save itself failed"
+  }
+ }
+}

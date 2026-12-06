@@ -39,6 +39,7 @@ import {
   literatureWarningsFixture,
   priorFixture,
 } from "./fixtures/scan-fakes";
+import { SB_KEY, SB_URL, USER, fakeSupabase, savedRun } from "./fixtures/supabase-fake";
 
 const edge = vi.hoisted(() => ({
   provider: true,
@@ -76,7 +77,7 @@ const UPDATE = process.env.UPDATE_API_EXAMPLES === "1";
 /* ------------------------------------------------------------------ helpers */
 
 const ENV_KEYS = [
-  "LABEL_ANALYZER_ENABLED", "SCAN_HISTORY_REQUIRED", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY",
+  "LABEL_ANALYZER_ENABLED", "SCAN_HISTORY_REQUIRED", "SCAN_REQUIRE_SIGN_IN", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY",
   "VERCEL_GIT_COMMIT_SHA", "VERCEL_GIT_COMMIT_REF", "VERCEL_DEPLOYMENT_ID", "VERCEL_ENV", "VERCEL_URL",
 ];
 const saved: Record<string, string | undefined> = {};
@@ -119,8 +120,12 @@ function stable(value: unknown, key = ""): unknown {
   return value;
 }
 
-const json = (body: unknown) =>
-  new Request("http://test/api/scan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+const json = (body: unknown, token?: string) =>
+  new Request("http://test/api/scan", {
+    method: "POST",
+    headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify(body),
+  });
 
 function photo(bytes = 64, type = "image/png"): Request {
   const form = new FormData();
@@ -130,7 +135,16 @@ function photo(bytes = 64, type = "image/png"): Request {
 
 interface Case {
   name: string;
-  schema: "ScanResponse" | "ScanError" | "ScanCapabilities" | "ClaimResponse" | "WaitlistResponse" | "WaitlistCapabilities";
+  schema:
+    | "ScanResponse"
+    | "ScanError"
+    | "ScanCapabilities"
+    | "HistoryList"
+    | "HistoryDetail"
+    | "HistoryDeleted"
+    | "HistoryError"
+    | "WaitlistResponse"
+    | "WaitlistCapabilities";
   http: number;
   run: () => Promise<Response>;
 }
@@ -138,7 +152,21 @@ interface Case {
 /* -------------------------------------------------------------------- cases */
 
 const scanRoute = () => import("@/app/api/scan/route");
-const claimRoute = () => import("@/app/api/scan/claim/route");
+const historyRoute = () => import("@/app/api/history/route");
+const historyScanRoute = () => import("@/app/api/history/[id]/route");
+
+/** Supabase faked (tests/fixtures/supabase-fake.ts), with one saved scan of USER's. */
+const SAVED_ID = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+function withSupabase() {
+  process.env.SUPABASE_URL = SB_URL;
+  process.env.SUPABASE_SERVICE_ROLE_KEY = SB_KEY;
+  const sb = fakeSupabase([savedRun(SAVED_ID, USER.id, "2026-12-06T10:00:00.000Z")], fakeFetch({}));
+  vi.stubGlobal("fetch", sb.fetch);
+  return sb;
+}
+const signedIn = (path: string, method = "GET", token: string | null = "good-token") =>
+  new Request(`http://test${path}`, { method, headers: token ? { authorization: `Bearer ${token}` } : {} });
+const idParams = (id: string) => ({ params: Promise.resolve({ id }) });
 const waitlistRoute = () => import("@/app/api/waitlist/route");
 const gradedRoute = () => import("@/app/api/graded/route");
 
@@ -243,8 +271,60 @@ const CASES: Case[] = [
     run: async () => (await scanRoute()).POST(json({ source: "manual", ingredient: "creatine", form: "creatine_monohydrate", pad: "x".repeat(17 * 1024) })),
   },
   {
-    name: "claim-unauthorized", schema: "ClaimResponse", http: 401,
-    run: async () => (await claimRoute()).POST(new Request("http://test/api/scan/claim", { method: "POST", body: JSON.stringify({ run_id: "x" }) })),
+    // Sign-in is on (the default), Supabase is configured, no token.
+    name: "error-photo-sign-in-required", schema: "ScanError", http: 401,
+    run: async () => {
+      delete process.env.SCAN_REQUIRE_SIGN_IN;
+      withSupabase();
+      return (await scanRoute()).POST(photo());
+    },
+  },
+  {
+    name: "error-photo-sign-in-unavailable", schema: "ScanError", http: 503,
+    run: async () => {
+      delete process.env.SCAN_REQUIRE_SIGN_IN;
+      return (await scanRoute()).POST(photo());
+    },
+  },
+  {
+    // A real signed-in typed scan, then the list.
+    name: "history-list", schema: "HistoryList", http: 200,
+    run: async () => {
+      withSupabase();
+      await (await scanRoute()).POST(json({ source: "manual", ingredient: "creatine", form: "creatine_monohydrate", dose: { value: 5, unit: "g" }, servings_per_day: 1 }, "good-token"));
+      return (await historyRoute()).GET(signedIn("/api/history/"));
+    },
+  },
+  {
+    // A real signed-in typed scan, read back as saved.
+    name: "history-scan", schema: "HistoryDetail", http: 200,
+    run: async () => {
+      withSupabase();
+      const made = await (await scanRoute()).POST(json({ source: "manual", ingredient: "creatine", form: "creatine_monohydrate", dose: { value: 5, unit: "g" }, servings_per_day: 1 }, "good-token"));
+      const id = (await made.json()).run_id as string;
+      return (await historyScanRoute()).GET(signedIn(`/api/history/${id}/`), idParams(id));
+    },
+  },
+  {
+    name: "history-deleted", schema: "HistoryDeleted", http: 200,
+    run: async () => {
+      withSupabase();
+      return (await historyScanRoute()).DELETE(signedIn(`/api/history/${SAVED_ID}/`, "DELETE"), idParams(SAVED_ID));
+    },
+  },
+  {
+    name: "history-sign-in-required", schema: "HistoryError", http: 401,
+    run: async () => {
+      withSupabase();
+      return (await historyRoute()).GET(signedIn("/api/history/", "GET", null));
+    },
+  },
+  {
+    name: "history-not-found", schema: "HistoryError", http: 404,
+    run: async () => {
+      withSupabase();
+      return (await historyScanRoute()).GET(signedIn(`/api/history/${SAVED_ID}/`, "GET", "other-token"), idParams(SAVED_ID));
+    },
   },
   {
     name: "waitlist-unavailable", schema: "WaitlistResponse", http: 503,
@@ -281,6 +361,8 @@ function resetEdges() {
   edge.chat = modelAnswers("Creatine");
   edge.label = label();
   vi.stubGlobal("fetch", fakeFetch({}));
+  // Photo examples run without sign-in; the two sign-in cases switch it back on.
+  process.env.SCAN_REQUIRE_SIGN_IN = "0";
 }
 
 const ajv = new Ajv({ allErrors: true, strict: false });

@@ -1,0 +1,8 @@
+{
+ "http_status": 503,
+ "schema": "ScanError",
+ "body": {
+  "status": "sign_in_unavailable",
+  "error": "Sign-in can't be checked right now, so photo scanning is paused. You can still look up any graded supplement from the list."
+ }
+}

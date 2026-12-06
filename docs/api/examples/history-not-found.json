@@ -1,0 +1,8 @@
+{
+ "http_status": 404,
+ "schema": "HistoryError",
+ "body": {
+  "status": "not_found",
+  "error": "That scan is not in your history."
+ }
+}

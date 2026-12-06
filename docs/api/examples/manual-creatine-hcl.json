@@ -1925,6 +1925,10 @@
     "bytes": null,
     "sha256": null
    }
+  },
+  "history": {
+   "saved": false,
+   "reason": "signed_out"
   }
  }
 }

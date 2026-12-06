@@ -18,6 +18,10 @@
      "type": "string",
      "const": "v3_draft"
     },
+    "photo_sign_in_required": {
+     "type": "boolean",
+     "description": "Whether a photo scan needs a Google sign-in on this deployment (SCAN_REQUIRE_SIGN_IN). Typed scans never do."
+    },
     "sections": {
      "type": "array",
      "items": {
@@ -239,6 +243,7 @@
     "manual_available",
     "grading_active",
     "grading_status",
+    "photo_sign_in_required",
     "sections",
     "basis_legend",
     "catalog",

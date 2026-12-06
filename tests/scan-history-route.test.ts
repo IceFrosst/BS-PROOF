@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { POST } from "@/app/api/scan/route";
 
@@ -32,8 +32,13 @@ const ENV_KEYS = [
   "SUPABASE_URL",
   "SUPABASE_SERVICE_ROLE_KEY",
   "SCAN_HISTORY_REQUIRED",
+  "SCAN_REQUIRE_SIGN_IN",
 ] as const;
 const saved = { ...process.env };
+// These tests are about history wiring, not sign-in (tests/scan-sign-in.test.ts).
+beforeEach(() => {
+  process.env.SCAN_REQUIRE_SIGN_IN = "0";
+});
 afterEach(() => {
   vi.unstubAllGlobals();
   for (const key of ENV_KEYS) {

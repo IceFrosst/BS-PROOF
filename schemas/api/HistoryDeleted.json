@@ -1,0 +1,20 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/HistoryDeleted",
+ "definitions": {
+  "HistoryDeleted": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "const": "deleted"
+    }
+   },
+   "required": [
+    "status"
+   ],
+   "additionalProperties": false,
+   "description": "DELETE /api/history/<id>: the scan and its photo are gone for good."
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "http_status": 200,
+ "schema": "HistoryList",
+ "body": {
+  "status": "ok",
+  "scans": [
+   {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "created_at": "2026-01-01T00:00:00Z",
+    "source": "manual",
+    "has_photo": false,
+    "ingredients": [
+     {
+      "ingredient_label": "Creatine",
+      "form_label": "Creatine monohydrate",
+      "status": "graded_draft"
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "created_at": "2026-01-01T00:00:00Z",
+    "source": "photo",
+    "has_photo": true,
+    "ingredients": [
+     {
+      "ingredient_label": "Creatine",
+      "form_label": "Creatine monohydrate",
+      "status": "graded_draft"
+     }
+    ]
+   }
+  ],
+  "next": null
+ }
+}

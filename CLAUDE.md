@@ -245,12 +245,12 @@ v3_extract/ v3 model side: retrieve.py (reviews), trials.py (newer trials), agen
             V3F/V3FR, V3A, V3P/V3PR, V3PF/V3PFR, V3TS/V3TSR, V3TF/V3TFR, V3RB/V3RBR), run.py
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
-app/        api/ (scan, graded, scan/claim, waitlist: the backend) + the frontend shell (layout.tsx, page.tsx, globals.css)
+app/        api/ (scan, graded, history, waitlist: the backend) + the frontend shell (layout.tsx, page.tsx, globals.css)
 components/ the frontend screens (opening, Scan, List, Grading, Grades, errors, How it works, waiting list, header, menu); lib/ui/strings.ts their text, lib/ui/grades.ts the Grades view logic, lib/ui/scan-answer.ts answer -> screen, lib/ui/photo.ts photo checks, lib/ui/how.ts + intro.ts How it works and the first-visit flag, lib/ui/waitlist.ts the PC breakpoint and waiting list answers
 docs/ui/    the Claude Design handoffs: UPDATES-NN.md briefs + design files (reference only, never run)
 lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, vocab.ts,
                     grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected), model-written sections
-lib/scan-history/ lib/auth/claim.ts lib/waitlist/   optional Supabase stores (server only)
+lib/scan-history/ lib/auth/server-auth.ts lib/waitlist/   optional Supabase stores and sign-in check (server only)
 lib/api/contract.ts the API contract types -> schemas/api/ (generated) + docs/api/examples/ (real answers)
 
 prompts/*.md  schemas/*.json  vocab/*.json   vocab/v3/*.json (v3 drafts, signed per item)

@@ -13,7 +13,9 @@
       "manual_input_invalid",
       "analyzer_unavailable",
       "scan_history_required_unavailable",
-      "scan_history_required_failed"
+      "scan_history_required_failed",
+      "sign_in_required",
+      "sign_in_unavailable"
      ]
     },
     "error": {
@@ -38,7 +40,7 @@
     "error"
    ],
    "additionalProperties": false,
-   "description": "Every refusal of POST /api/scan that is not an analysis. HTTP status by `status`: bad_request 400 (or 413 for an oversize image, 415 for an unsupported image type), payload_too_large 413, manual_input_invalid 400, analyzer_unavailable 503, scan_history_required_unavailable 503, scan_history_required_failed 500."
+   "description": "Every refusal of POST /api/scan that is not an analysis. HTTP status by `status`: bad_request 400 (or 413 for an oversize image, 415 for an unsupported image type), payload_too_large 413, manual_input_invalid 400, analyzer_unavailable 503, scan_history_required_unavailable 503, scan_history_required_failed 500, sign_in_required 401 (a photo scan with no valid Google sign-in), sign_in_unavailable 503 (sign-in cannot be checked: not configured, or Supabase not answering)."
   },
   "ScanHistoryOutcome": {
    "type": "object",

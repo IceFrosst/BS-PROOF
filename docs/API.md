@@ -36,7 +36,9 @@ contract is what must survive that redesign.
 | `GET /api/graded` | the supplements and forms that have draft grades (the List screen) | — | `GradedCatalog` |
 | `POST /api/scan` (multipart) | scan a label photo: one `image` field, PNG/JPEG/WebP/GIF, ≤ 12 MB (on Vercel the whole request must stay under 4.5 MB, below) | form data | `ScanResponse` or `ScanError` |
 | `POST /api/scan` (JSON) | grade a typed product | `ManualScanRequest` | `ScanResponse` or `ScanError` |
-| `POST /api/scan/claim` | attach a signed-in user to a scan run (no caller today) | `ClaimRequest` + `Authorization: Bearer <Supabase token>` | `ClaimResponse` |
+| `GET /api/history?before=` | the signed-in person's own scans, newest first, 20 a page | bearer token | `HistoryList` or `HistoryError` |
+| `GET /api/history/<id>` | one saved scan, as it was answered, with a 5-minute photo link | bearer token | `HistoryDetail` or `HistoryError` |
+| `DELETE /api/history/<id>` | delete one saved scan and its photo for good | bearer token | `HistoryDeleted` or `HistoryError` |
 | `POST /api/waitlist` | join the waiting list (the waiting list form, checkpoint 5) | `WaitlistRequest` | `WaitlistResponse` |
 | `GET /api/waitlist` | is the waiting list configured? (asked once on load) | — | `WaitlistCapabilities` |
 
@@ -51,7 +53,8 @@ set) and `manual_available` (typing switched on) say which inputs to offer.
 `grading_status: "v3_draft"` means every grade is a draft (below). `catalog` is the list a
 typed entry picks from: per ingredient, an `id`, a `label`, its `aliases` (search matches
 them), its `dose_basis_kind`, and its `forms` (`id`, `label`, `aliases`, `unspecified`,
-`dose_conversion`). `manual_input` shows the body to send.
+`dose_conversion`). `manual_input` shows the body to send. `photo_sign_in_required` says
+whether a photo scan needs a Google sign-in here (typed scans never do; below).
 
 ### `GET /api/graded`
 
@@ -105,10 +108,19 @@ the model-written blocks come back `unavailable` (example `manual-no-model-provi
 | 413 | `payload_too_large` / `bad_request` | a typed body over 16 KiB / an image over 12 MB | `error-manual-too-large.json` |
 | 415 | `bad_request` | an image type other than PNG, JPEG, WebP or GIF | `error-photo-unsupported-type.json` |
 | 503 | `analyzer_unavailable` | a photo without a model key, or the kill switch | `error-photo-analyzer-unavailable.json` |
+| 401 | `sign_in_required` | a photo with no sign-in, or a session Supabase rejects (sign in again) | `error-photo-sign-in-required.json` |
+| 503 | `sign_in_unavailable` | a photo when sign-in cannot be checked (not configured, or Supabase not answering) | `error-photo-sign-in-unavailable.json` |
 | 503 / 500 | `scan_history_required_unavailable` / `_failed` | only when the deployment requires durable history | — |
 | 500 | `analyzer_failed` | the analysis threw (a `ScanResponse` with `error`) | — |
 
 Every `ScanError` has `status` and `error` (a sentence a person can read).
+
+**Sign-in (founder 2026-12-06).** A photo scan sends `Authorization: Bearer <Supabase access
+token>` (the browser's Google sign-in session). It is checked before the photo is read or any
+model is called, so a refused photo costs nothing; the frontend asks the person to sign in
+and can resend the same photo. A typed scan never needs sign-in and is never refused for it:
+send the token when there is one, so the scan goes into History. The answer always says
+whether it did (`history`, below).
 
 **Vercel's own limit.** On Vercel a request body over 4.5 MB never reaches the route: the
 platform answers **413 `FUNCTION_PAYLOAD_TOO_LARGE` with a plain-text body**, not a
@@ -141,7 +153,8 @@ meaning, ranked from most to least trustworthy: `evidence_run`, `registry`,
 | `census` | how many trials and reviews Europe PMC indexes (never a score) | a supported ingredient | — |
 | `queue` | whether the request was queued for a future evidence run | every supplement label | — |
 | `supported_ingredients`, `ingredient_label_text` | for `ingredient_not_supported` | then | — |
-| `run_id`, `app_version`, `persistence` | the run's id, the release that answered, whether history was stored (`stored` / `unavailable` / `failed`) | accepted runs | — |
+| `run_id`, `app_version`, `persistence` | the run's id, the release that answered, whether the run was recorded (`stored` / `unavailable` / `failed`) | accepted runs | — |
+| `history` | whether this answer is in the person's History: `{saved: true}`, or `{saved: false, reason}` with `signed_out` (nobody signed in), `session_ended` (a token Supabase rejected: sign in again), `not_a_result` (no Grades to keep), `unavailable` (History not set up or sign-in not answering), `failed` (the save failed) | accepted runs | — |
 | `meta` | timings, models and prompt versions | always | — |
 
 **Model-written blocks degrade on their own.** `evidence_prior`, `literature_warnings` and
@@ -242,16 +255,35 @@ them, with a test:
 
 ---
 
-## `POST /api/scan/claim` and `/api/waitlist`
+## History (`/api/history`)
 
-The claim is kept working for a future sign-in; nothing calls it since 2026-11-30. The
-waiting list is called by the frontend since checkpoint 5 (2026-12-06, `docs/APP.md` §1):
+A signed-in person's own scans (founder 2026-12-06; server side built, screens not yet).
+Every request carries the bearer token; every answer holds only that person's scans. Only
+scans that showed Grades are kept (`graded_draft`, `not_graded`,
+`ingredient_not_supported`); error answers and scans made signed out never appear.
+
+- **List** `GET /api/history?before=<created_at>` → `HistoryList {scans, next}`: newest first,
+  at most 20; pass `next` as `before` for the next page (`next: null` on the last). Each item:
+  `id`, `created_at`, `source` (`photo` / `manual`), `has_photo`, and `ingredients[]`
+  (`ingredient_label`, `form_label`, `status`). Example `history-list.json`.
+- **One scan** `GET /api/history/<id>` → `HistoryDetail {id, created_at, scan, photo_url}`:
+  `scan` is the `ScanResponse` exactly as it was answered then (never re-run, so its grades are
+  the grades of that day; `run_id` restated, no `persistence`, `app_version` or `history`).
+  `photo_url` is a private link valid for 5 minutes (fetch it when showing the photo, not
+  before), null for a typed scan or a photo that was not stored. Example `history-scan.json`.
+- **Delete** `DELETE /api/history/<id>` → 200 `deleted` (`history-deleted.json`): the scan and
+  its photo are gone for good.
+- **Refusals** (`HistoryError {status, error}`): 401 `sign_in_required`
+  (`history-sign-in-required.json`); 404 `not_found`, also for another person's scan
+  (`history-not-found.json`); 400 `bad_request` (a `before` that is not a timestamp); 503
+  `history_unavailable` (not configured, or sign-in not answering); 502 `failed`.
+
+## `/api/waitlist`
+
+The waiting list is called by the frontend since checkpoint 5 (2026-12-06, `docs/APP.md` §1):
 which answer shows which state is `lib/ui/waitlist.ts`, and only `invalid_email`'s `error` is
 ever shown.
 
-- **Claim** (`ClaimRequest {run_id}` + bearer token): 200 `claimed`; 400 `bad_request`; 401
-  `unauthorized` (example `claim-unauthorized.json`); 404 `not_found`; 503 `unavailable`
-  (sign-in not configured); 502 `failed`.
 - **Waitlist** (`WaitlistRequest {email, source?}`): 200 `joined` / `already_joined`; 400
   `bad_request` / `invalid_email` (example `waitlist-invalid-email.json`, whose `error` is
   written for the person); 413 `bad_request`; 503 `waitlist_unavailable` (example

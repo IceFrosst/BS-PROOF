@@ -1,0 +1,31 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/HistoryError",
+ "definitions": {
+  "HistoryError": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "sign_in_required",
+      "not_found",
+      "bad_request",
+      "history_unavailable",
+      "failed"
+     ]
+    },
+    "error": {
+     "type": "string",
+     "description": "A sentence a person can read."
+    }
+   },
+   "required": [
+    "status",
+    "error"
+   ],
+   "additionalProperties": false,
+   "description": "Every history refusal. HTTP status by `status`: sign_in_required 401, not_found 404 (also another person's scan), bad_request 400, history_unavailable 503 (not configured, or sign-in cannot be checked), failed 502."
+  }
+ }
+}

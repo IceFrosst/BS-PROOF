@@ -329,6 +329,10 @@
     "persistence": {
      "$ref": "#/definitions/ScanHistoryOutcome"
     },
+    "history": {
+     "$ref": "#/definitions/HistoryNote",
+     "description": "Whether this answer is in the signed-in person's History (added by the route, 2026-12-06)."
+    },
     "meta": {
      "type": "object",
      "properties": {
@@ -2789,6 +2793,29 @@
     "sha256"
    ],
    "additionalProperties": false
+  },
+  "HistoryNote": {
+   "type": "object",
+   "properties": {
+    "saved": {
+     "type": "boolean"
+    },
+    "reason": {
+     "type": "string",
+     "enum": [
+      "signed_out",
+      "session_ended",
+      "not_a_result",
+      "unavailable",
+      "failed"
+     ]
+    }
+   },
+   "required": [
+    "saved"
+   ],
+   "additionalProperties": false,
+   "description": "Whether this answer is in its owner's History (founder 2026-12-06), and if not, why:   signed_out     nobody was signed in (a List search; photo scans need sign-in)   session_ended  a sign-in token was sent but Supabase rejected it   not_a_result   the answer showed no Grades (an error), so nothing to keep   unavailable    history is not configured, or sign-in could not be checked right now   failed         the save itself failed"
   }
  }
 }

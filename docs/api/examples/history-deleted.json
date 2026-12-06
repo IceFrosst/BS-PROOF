@@ -1,0 +1,7 @@
+{
+ "http_status": 200,
+ "schema": "HistoryDeleted",
+ "body": {
+  "status": "deleted"
+ }
+}

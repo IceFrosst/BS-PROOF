@@ -42,5 +42,7 @@ export default defineConfig({
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // The tests have no Supabase project, so the photo sign-in gate is off (docs/APP.md §7).
+    env: { SCAN_REQUIRE_SIGN_IN: "0" },
   },
 });

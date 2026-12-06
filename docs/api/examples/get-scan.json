@@ -6,6 +6,7 @@
   "manual_available": true,
   "grading_active": true,
   "grading_status": "v3_draft",
+  "photo_sign_in_required": false,
   "sections": [
    "label",
    "evidence_prior",

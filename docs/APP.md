@@ -3,7 +3,7 @@
 The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separate halves:
 
 - **Backend** (working, **needs redesign**): the API routes under `app/api/` and the server
-  modules they call (`lib/analyze/`, `lib/scan-history/`, `lib/auth/claim.ts`,
+  modules they call (`lib/analyze/`, `lib/scan-history/`, `lib/auth/server-auth.ts`,
   `lib/waitlist/`). `POST /api/scan` reads a supplement label (photo or typed) and says
   what can be said about the product.
 - **Frontend**: rebuilt feature by feature from Claude Design, only when the founder asks
@@ -20,7 +20,7 @@ end. The old UI is recoverable from git (`git show e24b31a:<path>`), and its des
 is `docs/history/2026-09-16-scan-design-log.md`.
 
 **Routes:** `/` (every screen: the waiting list page first on PC, Scan first on a phone), `GET`/`POST /api/scan`, `GET /api/graded`,
-`POST /api/scan/claim`, `POST /api/waitlist`, `/robots.txt` (noindex).
+`GET /api/history`, `GET`/`DELETE /api/history/<id>`, `GET`/`POST /api/waitlist`, `/robots.txt` (noindex).
 
 ---
 
@@ -332,19 +332,47 @@ the row.
 `persistence.status` is `stored` / `unavailable` / `failed`. It is never `stored` unless
 the write succeeded, and the image outcome is reported separately. Without Supabase, runs
 answer normally with `unavailable`. `SCAN_HISTORY_REQUIRED=1` fails closed: 503 before any
-model call when unconfigured, 500 when the write fails. There is deliberately **no read
-endpoint and no signed image URL**; reading history is a Supabase SQL-editor job.
-Unverified against a real project.
+model call when unconfigured, 500 when the write fails.
 
-## 7. Sign-in claim and the waitlist (API only)
+A signed-in scan (§7) is written with its owner (`user_id`, `user_email`, from the verified
+token only). One that showed Grades (`graded_draft`, `not_graded`,
+`ingredient_not_supported`) is also marked `history_contract` (the answer's schema version):
+only marked rows are that person's **History**. Error runs are recorded but never listed, and
+the old app's rows (no marker) never appear. Reading back is only through `/api/history`
+(`lib/scan-history/reader.ts`): every query filters on the verified owner and the marker (the
+service key bypasses row level security, so that filter is the access control), only listed
+columns are selected, a saved answer is rebuilt through `lib/scan-history/analysis-keys.ts`
+(no `persistence`, no photo path or hash), and a photo leaves only as a signed link valid for
+5 minutes. Nothing is ever re-run. Delete removes the photo, then the row; if the photo
+cannot be deleted the row stays so it can be retried. Unverified against a real project.
 
-`POST /api/scan/claim` (`lib/auth/claim.ts`) verifies a Supabase user token server-side,
-attaches the user to the `scan_runs` row and upserts `scan_users` (its `scans` counter is a
-best-effort read-then-write, not an atomic increment). The browser sign-in that called it
-was deleted with the frontend (2026-11-30), so nothing calls the route today; it is kept,
-working, for a future sign-in. Server env: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`; run
-`docs/scan-history.sql`. A browser client would also need a Google OAuth client, and the
-`NEXT_PUBLIC_*` Supabase/Google vars (see `.env.example`).
+## 7. Sign-in and the waitlist
+
+**Sign-in (founder 2026-12-06):** only a **photo** scan needs it; the List (typed scans) and
+everything else stay open to everyone; anyone with a Google account can sign in; History is
+personal. The server side is built (branch `ideas-for-later`); the browser sign-in and the
+History screens wait for their Claude Design handoff.
+
+- The browser sends `Authorization: Bearer <Supabase access token>`.
+  `lib/auth/server-auth.ts` checks it with Supabase Auth (`GET /auth/v1/user`), never by
+  decoding it, and requires a Google identity read from server-controlled fields. The user id
+  and email come only from that answer.
+- `POST /api/scan`, photo: checked after the kill switch and before the body is read or any
+  model is called. No token, or one Supabase rejects: 401 `sign_in_required`. Sign-in not
+  configured, or Supabase not answering: 503 `sign_in_unavailable` (fail closed).
+  `SCAN_REQUIRE_SIGN_IN=0` turns the gate off (local development, tests); unset means on.
+  `GET /api/scan` says which (`photo_sign_in_required`).
+- `POST /api/scan`, typed: never refused for sign-in. A valid token saves the scan to that
+  person's History; none, an ended session or an Auth outage still answers.
+- Every scan answer says whether it went into History: `history {saved, reason?}`
+  (`signed_out`, `session_ended`, `not_a_result`, `unavailable`, `failed`).
+- A signed-in scan also upserts `scan_users` (first and last seen, a best-effort count).
+- `GET /api/history`, `GET`/`DELETE /api/history/<id>`: §6, `docs/API.md` "History".
+- The old `POST /api/scan/claim` was removed (2026-12-06): the owner is written with the run.
+- Setup: `.env.example` (Google Cloud origins, the Supabase Google provider, the
+  `NEXT_PUBLIC_*` vars) and the 2026-12-06 block of `docs/scan-history.sql`.
+  `Referrer-Policy` is `strict-origin` (`vercel.json`): Google's sign-in button needs the
+  site's origin; the path is never sent.
 
 `POST /api/waitlist` (`lib/waitlist/`, `docs/waitlist.sql`) validates an email and inserts
 it; `GET` says whether it is configured. Since checkpoint 5 (2026-12-06) the waiting list
@@ -376,7 +404,8 @@ model omits still appears from the registry.
   and a demand-queue entry.
 - No FDA warning-letter lookup (no API), no drug interactions, no per-user goals, no
   branded-product catalogue, no IU or CFU mass.
-- No public read endpoint for scan history, no signed image URL.
+- No history beyond the signed-in person's own (no shared or public scans), and no photo
+  link that outlives 5 minutes.
 
 ## 10. Files
 
@@ -386,7 +415,7 @@ components/                    the screens (§1); lib/ui/strings.ts, their text;
                                lib/ui/scan-answer.ts, which answer shows which screen; lib/ui/photo.ts, the photo checks;
                                lib/ui/how.ts, the How it works grid; lib/ui/intro.ts, the first-visit flag;
                                lib/ui/waitlist.ts, the PC breakpoint, the source tag, waiting list answer -> state
-app/api/scan/route.ts, app/api/graded/route.ts, app/api/scan/claim/route.ts, app/api/waitlist/route.ts
+app/api/scan/route.ts, app/api/graded/route.ts, app/api/history/ (list; [id]: one, delete), app/api/waitlist/route.ts
 lib/analyze/graded.ts          what GET /api/graded lists
 lib/analyze/scan.ts            the orchestrator, ScanAnalysisV1
 lib/analyze/llm.ts             the one model boundary
@@ -398,7 +427,7 @@ lib/analyze/literature-warnings.ts, literature-disclosures.ts, business-model.ts
 lib/analyze/catalog.ts, manual-dose.ts, vocab.ts, census.ts   catalog, units, dose conversion, census
 lib/analyze/grade-v3.ts        v3 draft grades: a lookup into data/v3/grades/ (§4)
 lib/analyze/grade-v2.ts        v2 product grade — built, not connected (§4)
-lib/scan-history/store.ts, lib/auth/claim.ts, lib/waitlist/
+lib/scan-history/store.ts (write), reader.ts + analysis-keys.ts + http.ts (History), lib/auth/server-auth.ts (who is calling), lib/waitlist/
 prompts/{label,company,compatibility,evidence_prior,literature_warnings}.md + schemas/
 vocab/compatibility.json, docs/scan-history.sql, docs/waitlist.sql
 ```

@@ -46,6 +46,8 @@ export interface ScanCapabilities {
   manual_available: boolean;
   grading_active: boolean;
   grading_status: "v3_draft";
+  /** Whether a photo scan needs a Google sign-in on this deployment (SCAN_REQUIRE_SIGN_IN). Typed scans never do. */
+  photo_sign_in_required: boolean;
   sections: Array<"label" | "evidence_prior" | "compatibility" | "company" | "literature_warnings">;
   basis_legend: typeof BASIS_LEGEND;
   catalog: CatalogIngredient[];
@@ -60,7 +62,9 @@ export interface ScanCapabilities {
  * Every refusal of POST /api/scan that is not an analysis. HTTP status by `status`:
  * bad_request 400 (or 413 for an oversize image, 415 for an unsupported image type),
  * payload_too_large 413, manual_input_invalid 400, analyzer_unavailable 503,
- * scan_history_required_unavailable 503, scan_history_required_failed 500.
+ * scan_history_required_unavailable 503, scan_history_required_failed 500,
+ * sign_in_required 401 (a photo scan with no valid Google sign-in), sign_in_unavailable 503
+ * (sign-in cannot be checked: not configured, or Supabase not answering).
  */
 export interface ScanError {
   status:
@@ -69,7 +73,9 @@ export interface ScanError {
     | "manual_input_invalid"
     | "analyzer_unavailable"
     | "scan_history_required_unavailable"
-    | "scan_history_required_failed";
+    | "scan_history_required_failed"
+    | "sign_in_required"
+    | "sign_in_unavailable";
   /** A sentence a person can read. */
   error: string;
   /** Present on refusals of a typed entry. */
@@ -92,20 +98,72 @@ export interface GradedCatalog {
   ingredients: GradedIngredient[];
 }
 
-/* ---------------------------------------------------------- /api/scan/claim */
+/* ------------------------------------------------------------- /api/history */
 
-/**
- * POST /api/scan/claim, with header `Authorization: Bearer <Supabase access token>`.
- * @public (a contract type: read by name by scripts/api_schemas.mjs)
+/*
+ * A signed-in person's own scans (founder 2026-12-06). Every request carries
+ * `Authorization: Bearer <Supabase access token>`; every answer is only that person's.
+ * Shared refusals: HistoryError.
  */
-export interface ClaimRequest {
-  run_id: string;
+
+/** One past scan in the list: a summary, never the full answer. */
+export interface HistoryItem {
+  id: string;
+  /** When the scan was made (ISO 8601). */
+  created_at: string;
+  source: "photo" | "manual";
+  /** A photo is stored for this scan (GET /api/history/<id> gives a short-lived link to it). */
+  has_photo: boolean;
+  /** The ingredients the answer showed, in its order. */
+  ingredients: Array<{
+    ingredient_label: string;
+    form_label: string | null;
+    status: "graded_draft" | "not_graded" | "ingredient_not_supported";
+  }>;
 }
 
-/** 200 claimed; 400 bad_request; 401 unauthorized; 404 not_found; 503 unavailable; 502 failed. */
-export interface ClaimResponse {
-  status: "claimed" | "bad_request" | "unauthorized" | "not_found" | "unavailable" | "failed";
-  error?: string;
+/**
+ * GET /api/history?before=<created_at>: newest first, at most 20; `next` is the `before` value
+ * for the following page, null on the last.
+ * @public (a contract type: read by name by scripts/api_schemas.mjs)
+ */
+export interface HistoryList {
+  status: "ok";
+  scans: HistoryItem[];
+  next: string | null;
+}
+
+/**
+ * GET /api/history/<id>: the saved answer exactly as it was returned then (never re-run), with
+ * `run_id` restated and no storage details.
+ * @public (a contract type: read by name by scripts/api_schemas.mjs)
+ */
+export interface HistoryDetail {
+  status: "ok";
+  id: string;
+  created_at: string;
+  scan: ScanResponse;
+  /** A private link to the photo, valid for 5 minutes; null for a typed scan or a photo not stored. */
+  photo_url: string | null;
+}
+
+/**
+ * DELETE /api/history/<id>: the scan and its photo are gone for good.
+ * @public (a contract type: read by name by scripts/api_schemas.mjs)
+ */
+export interface HistoryDeleted {
+  status: "deleted";
+}
+
+/**
+ * Every history refusal. HTTP status by `status`: sign_in_required 401, not_found 404 (also
+ * another person's scan), bad_request 400, history_unavailable 503 (not configured, or sign-in
+ * cannot be checked), failed 502.
+ */
+export interface HistoryError {
+  status: "sign_in_required" | "not_found" | "bad_request" | "history_unavailable" | "failed";
+  /** A sentence a person can read. */
+  error: string;
 }
 
 /* ------------------------------------------------------------ /api/waitlist */

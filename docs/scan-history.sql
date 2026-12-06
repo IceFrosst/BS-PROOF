@@ -91,8 +91,9 @@ alter table public.scan_runs enable row level security;
 -- into public data.
 
 -- The private bucket for original photos. `public = false` is the whole
--- point: no object in this bucket is ever reachable by an unsigned URL, and
--- this app never mints a signed one -- there is no read/download feature.
+-- point: no object in this bucket is ever reachable by an unsigned URL. Since
+-- 2026-12-06 the app mints one signed URL (5 minutes) for a photo's OWNER only,
+-- in GET /api/history/<id> (lib/scan-history/reader.ts; block at the end).
 insert into storage.buckets (id, name, public)
 values ('scan-images', 'scan-images', false)
 on conflict (id) do nothing;
@@ -117,10 +118,10 @@ on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------
 -- scan_users (2026-09-16): one row per person who has ever signed in with
--- Google on /scan. Written ONLY by `POST /api/scan/claim` (service role,
--- lib/auth/claim.ts) the moment a Supabase session and a scan run's id are
--- both available -- never on every request, and never for a visitor who
--- never signs in. `scans` is a best-effort counter (read-then-write over
+-- Google on /scan. Written ONLY by the server (service role): until
+-- 2026-12-06 by `POST /api/scan/claim` (removed), since then by POST /api/scan
+-- for a signed-in scan (lib/auth/server-auth.ts upsertScanUser) -- never for a
+-- visitor who never signs in. `scans` is a best-effort counter (read-then-write over
 -- plain fetch, the same discipline as the rest of this file's server code;
 -- it is not a race-free atomic increment, so treat it as approximate under
 -- concurrent claims from the same person on multiple devices at once).
@@ -147,3 +148,31 @@ alter table public.scan_users enable row level security;
 -- Read the people who have signed in, most recent first:
 --   select user_id, email, first_seen_at, last_seen_at, scans
 --   from public.scan_users order by last_seen_at desc limit 50;
+
+
+-- ---------------------------------------------------------------------------
+-- 2026-12-06: sign-in before a photo scan, and a personal History (founder;
+-- docs/APP.md §6-7, docs/API.md "History"). Additive: nothing is deleted, and
+-- the old app's rows stay as they are (they never get the marker, so they are
+-- never listed). Run this block once in the Supabase SQL editor.
+--
+-- `history_contract` is written ONLY by POST /api/scan, for a signed-in scan
+-- that showed Grades: the answer's schema version (e.g. ScanAnalysisV1). The
+-- History routes list only rows with it and with the verified owner's user_id.
+alter table public.scan_runs add column if not exists history_contract text;
+
+comment on column public.scan_runs.history_contract is 'Set only for a signed-in scan that showed Grades (the answer schema version). Only these rows are their owner''s History (GET /api/history). Server-written; never from the request.';
+
+-- One person's History, newest first.
+create index if not exists scan_runs_user_history_idx
+  on public.scan_runs (user_id, created_at desc)
+  where history_contract is not null;
+
+-- Row level security is unchanged: still no policies, so a browser holding the
+-- anon key or a user's own token still reads nothing directly. Every read goes
+-- through the History routes, whose queries filter on the verified owner.
+--
+-- Read one person's History:
+--   select id, created_at, source, status from public.scan_runs
+--   where user_id = '<uuid>' and history_contract is not null
+--   order by created_at desc limit 20;

@@ -101,6 +101,19 @@ export function scanHistoryRequired(): boolean {
 
 export type ScanPersistStatus = "stored" | "unavailable" | "failed";
 
+/**
+ * Whether this answer is in its owner's History (founder 2026-12-06), and if not, why:
+ *   signed_out     nobody was signed in (a List search; photo scans need sign-in)
+ *   session_ended  a sign-in token was sent but Supabase rejected it
+ *   not_a_result   the answer showed no Grades (an error), so nothing to keep
+ *   unavailable    history is not configured, or sign-in could not be checked right now
+ *   failed         the save itself failed
+ */
+export interface HistoryNote {
+  saved: boolean;
+  reason?: "signed_out" | "session_ended" | "not_a_result" | "unavailable" | "failed";
+}
+
 export interface ScanImageRecord {
   status: ScanPersistStatus | "not_applicable";
   bucket: string | null;
@@ -242,6 +255,14 @@ export interface RecordScanRunInput {
   analysis: unknown;
   /** Present on the photo path only. */
   image?: { bytes: Buffer; mimeType: string } | null;
+  /** The verified signed-in person (lib/auth/server-auth.ts), or null. Never from the request body. */
+  owner?: { userId: string; email: string | null } | null;
+  /**
+   * Set only when this run belongs in its owner's History (a result that showed Grades): the
+   * answer's schema version. Rows without it (error runs, and every row the old app wrote) are
+   * never listed (lib/scan-history/reader.ts; founder 2026-12-06).
+   */
+  historyContract?: string | null;
 }
 
 /**
@@ -293,6 +314,8 @@ export async function recordScanRun(
     image_bytes: image.bytes,
     image_sha256: image.sha256,
     image_status: image.status,
+    ...(input.owner ? { user_id: input.owner.userId, user_email: input.owner.email } : {}),
+    ...(input.owner && input.historyContract ? { history_contract: input.historyContract } : {}),
   };
 
   const insert = await insertRun(cfg, row, fetchFn);

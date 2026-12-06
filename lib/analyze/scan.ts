@@ -69,7 +69,7 @@ import { countsAsGraded } from "./graded";
 import { gradeProductV3, type EvidenceV3Section } from "./grade-v3";
 import { literatureWarningsSection, type LiteratureWarningsSection } from "./literature-warnings";
 import { chatJson, providerConfigured, type ChatJsonFn } from "./llm";
-import type { AppVersionInfo, ScanHistoryOutcome } from "@/lib/scan-history/store";
+import type { AppVersionInfo, HistoryNote, ScanHistoryOutcome } from "@/lib/scan-history/store";
 import { checkManualDose, checkServingsPerDay, type ManualDoseUnit } from "./manual-dose";
 import { readLabel, type LabelActive, type LabelMediaType, type LabelRead } from "./vision";
 import { elementalDoseRangeMg, ingredientIds, resolveIngredientForm, type ElementalRange } from "./vocab";
@@ -286,6 +286,8 @@ export interface ScanAnalysis {
   run_id?: string;
   app_version?: AppVersionInfo;
   persistence?: ScanHistoryOutcome;
+  /** Whether this answer is in the signed-in person's History (added by the route, 2026-12-06). */
+  history?: HistoryNote;
   meta: {
     timing_s: number;
     stages: Record<string, number | null>;

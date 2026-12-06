@@ -1,8 +1,0 @@
-{
- "http_status": 401,
- "schema": "ClaimResponse",
- "body": {
-  "status": "unauthorized",
-  "error": "Missing Authorization: Bearer <token> header."
- }
-}

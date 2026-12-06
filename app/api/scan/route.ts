@@ -46,8 +46,17 @@
  * (local/test builds need no credentials). Set `SCAN_HISTORY_REQUIRED=1` to
  * make this fail closed instead: a run whose history could not be durably
  * stored is answered with `scan_history_required_failed` (500), never with an
- * unrecorded result. There is no read endpoint here and no signed image URL
- * is ever minted — see docs/scan-history.sql.
+ * unrecorded result. Reading a run back is app/api/history/ (its owner only).
+ *
+ * SIGN-IN (founder 2026-12-06). A PHOTO scan needs a verified Google sign-in
+ * (`Authorization: Bearer <Supabase access token>`, lib/auth/server-auth.ts),
+ * checked before the body is read and before any model call: none or a rejected
+ * token is 401 `sign_in_required`; sign-in that cannot be checked (not
+ * configured, or Supabase not answering) is 503 `sign_in_unavailable`.
+ * `SCAN_REQUIRE_SIGN_IN=0` switches this off (local development, tests). A
+ * TYPED scan never needs sign-in and never fails because of it. A signed-in
+ * scan is saved with its owner; one that showed Grades also goes into that
+ * person's History, and every answer says whether it did (`history`).
  */
 import { NextResponse } from "next/server";
 
@@ -62,9 +71,12 @@ import {
   scanHistoryConfigured,
   scanHistoryRequired,
   scanHistorySatisfies,
+  type ScanHistoryOutcome,
   type ScanHistorySource,
 } from "@/lib/scan-history/store";
 import { analyzerEnabled, type LabelMediaType } from "@/lib/analyze/vision";
+import { authenticateRequest, photoSignInRequired, supabaseServerConfig, upsertScanUser, type RequestAuth } from "@/lib/auth/server-auth";
+import type { HistoryNote } from "@/lib/scan-history/store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -82,6 +94,39 @@ const MAX_JSON_BYTES = 16 * 1024;
 const ALLOWED_TYPES: ReadonlySet<string> = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 
 const NO_STORE = { "Cache-Control": "no-store" };
+
+/** The answers that showed a Grades screen: the only ones kept in a person's History. */
+const RESULT_STATUSES: ReadonlySet<string> = new Set(["graded_draft", "not_graded", "ingredient_not_supported"]);
+
+/**
+ * The photo sign-in gate (before the body is read, before any model call). Null when the photo
+ * may go ahead.
+ */
+function photoSignInRefusal(auth: RequestAuth): NextResponse | null {
+  if (!photoSignInRequired()) return null;
+  if (!supabaseServerConfig() || auth.status === "unavailable") {
+    return NextResponse.json<ScanError>(
+      { status: "sign_in_unavailable", error: "Sign-in can't be checked right now, so photo scanning is paused. You can still look up any graded supplement from the list." },
+      { status: 503, headers: NO_STORE },
+    );
+  }
+  if (auth.status !== "signed_in") {
+    return NextResponse.json<ScanError>(
+      { status: "sign_in_required", error: "Sign in with Google to scan a photo. You can still look up any graded supplement from the list." },
+      { status: 401, headers: NO_STORE },
+    );
+  }
+  return null;
+}
+
+/** Whether this answer went into the person's History, and if not, why. */
+function historyNote(status: string, auth: RequestAuth, stored: ScanHistoryOutcome["status"]): HistoryNote {
+  if (!RESULT_STATUSES.has(status)) return { saved: false, reason: "not_a_result" };
+  if (auth.status === "anonymous") return { saved: false, reason: "signed_out" };
+  if (auth.status === "rejected") return { saved: false, reason: "session_ended" };
+  if (auth.status === "unavailable" || stored === "unavailable") return { saved: false, reason: "unavailable" };
+  return stored === "stored" ? { saved: true } : { saved: false, reason: "failed" };
+}
 
 function killSwitchOn(): boolean {
   return process.env.LABEL_ANALYZER_ENABLED === "0";
@@ -126,8 +171,12 @@ async function finishAndRecord(args: {
   request: Record<string, unknown>;
   image?: { bytes: Buffer; mimeType: string } | null;
   responseInit?: { status?: number };
+  auth: RequestAuth;
 }): Promise<NextResponse> {
-  const { runId, source, analysis, request, image, responseInit } = args;
+  const { runId, source, analysis, request, image, responseInit, auth } = args;
+  const user = auth.status === "signed_in" ? auth.user : null;
+  // The people ledger is best effort and runs beside the run write.
+  const ledger = user ? upsertScanUser(user) : null;
   const outcome = await recordScanRun({
     runId,
     source,
@@ -136,7 +185,10 @@ async function finishAndRecord(args: {
     request,
     analysis,
     image: image ?? null,
+    owner: user ? { userId: user.id, email: user.email } : null,
+    historyContract: RESULT_STATUSES.has(analysis.status) ? analysis.schema_version : null,
   });
+  await ledger;
   if (scanHistoryRequired() && !scanHistorySatisfies(outcome, source)) {
     return NextResponse.json<ScanError>(
       {
@@ -148,7 +200,13 @@ async function finishAndRecord(args: {
       { status: 500, headers: NO_STORE },
     );
   }
-  const withHistory: ScanResponse = { ...analysis, run_id: runId, app_version: appVersionInfo(), persistence: outcome };
+  const withHistory: ScanResponse = {
+    ...analysis,
+    run_id: runId,
+    app_version: appVersionInfo(),
+    persistence: outcome,
+    history: historyNote(analysis.status, auth, outcome.status),
+  };
   return NextResponse.json<ScanResponse>(withHistory, { status: responseInit?.status, headers: NO_STORE });
 }
 
@@ -177,6 +235,8 @@ async function manualPost(request: Request): Promise<NextResponse> {
   }
   const historyGate = historyRequiredButUnavailable();
   if (historyGate) return historyGate;
+  // Optional: a typed scan never needs sign-in, but a signed-in one is kept in History.
+  const auth = await authenticateRequest(request);
 
   // Generated before analysis runs, and only for a body that passed the
   // shape check above -- an outright malformed request was never "accepted"
@@ -187,7 +247,7 @@ async function manualPost(request: Request): Promise<NextResponse> {
     if (analysis.status === "manual_input_invalid") {
       return NextResponse.json<ScanError>({ status: "manual_input_invalid", error: analysis.error ?? "Invalid input.", source: "manual" }, { status: 400, headers: NO_STORE });
     }
-    return await finishAndRecord({ runId, source: "manual", analysis, request: body as Record<string, unknown> });
+    return await finishAndRecord({ runId, source: "manual", analysis, request: body as Record<string, unknown>, auth });
   } catch (err) {
     const analysis: ScanAnalysis = {
       schema_version: "ScanAnalysisV1",
@@ -198,7 +258,7 @@ async function manualPost(request: Request): Promise<NextResponse> {
       basis_legend: BASIS_LEGEND,
       meta: { timing_s: 0, stages: {}, provider_configured: false, models: { vision: null, text: null }, prompt_versions: {} },
     };
-    return await finishAndRecord({ runId, source: "manual", analysis, request: body as Record<string, unknown>, responseInit: { status: 500 } });
+    return await finishAndRecord({ runId, source: "manual", analysis, request: body as Record<string, unknown>, responseInit: { status: 500 }, auth });
   }
 }
 
@@ -223,6 +283,11 @@ export async function POST(request: Request): Promise<NextResponse> {
       { status: 503, headers: NO_STORE },
     );
   }
+
+  // Before the body is read: an unauthenticated caller never makes us buffer a photo.
+  const auth = await authenticateRequest(request);
+  const signInRefusal = photoSignInRefusal(auth);
+  if (signInRefusal) return signInRefusal;
 
   let form: FormData;
   try {
@@ -270,6 +335,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       analysis,
       request: requestFacts,
       image: { bytes: imageBuffer, mimeType: file.type },
+      auth,
     });
   } catch (err) {
     const analysis: ScanAnalysis = {
@@ -288,6 +354,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       request: requestFacts,
       image: { bytes: imageBuffer, mimeType: file.type },
       responseInit: { status: 500 },
+      auth,
     });
   }
 }
@@ -306,6 +373,7 @@ export async function GET(): Promise<NextResponse> {
       // an export in data/v3/grades/, every grade carrying its readiness flags.
       grading_active: true,
       grading_status: "v3_draft",
+      photo_sign_in_required: photoSignInRequired(),
       sections: ["label", "evidence_prior", "compatibility", "company", "literature_warnings"],
       basis_legend: BASIS_LEGEND,
       catalog: ingredientCatalog(),

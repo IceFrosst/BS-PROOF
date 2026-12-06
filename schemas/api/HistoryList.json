@@ -1,0 +1,98 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$ref": "#/definitions/HistoryList",
+ "definitions": {
+  "HistoryList": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "const": "ok"
+    },
+    "scans": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/HistoryItem"
+     }
+    },
+    "next": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "status",
+    "scans",
+    "next"
+   ],
+   "additionalProperties": false,
+   "description": "GET /api/history?before=<created_at>: newest first, at most 20; `next` is the `before` value for the following page, null on the last."
+  },
+  "HistoryItem": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "created_at": {
+     "type": "string",
+     "description": "When the scan was made (ISO 8601)."
+    },
+    "source": {
+     "type": "string",
+     "enum": [
+      "photo",
+      "manual"
+     ]
+    },
+    "has_photo": {
+     "type": "boolean",
+     "description": "A photo is stored for this scan (GET /api/history/<id> gives a short-lived link to it)."
+    },
+    "ingredients": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "ingredient_label": {
+        "type": "string"
+       },
+       "form_label": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "graded_draft",
+         "not_graded",
+         "ingredient_not_supported"
+        ]
+       }
+      },
+      "required": [
+       "ingredient_label",
+       "form_label",
+       "status"
+      ],
+      "additionalProperties": false
+     },
+     "description": "The ingredients the answer showed, in its order."
+    }
+   },
+   "required": [
+    "id",
+    "created_at",
+    "source",
+    "has_photo",
+    "ingredients"
+   ],
+   "additionalProperties": false,
+   "description": "One past scan in the list: a summary, never the full answer."
+  }
+ }
+}
