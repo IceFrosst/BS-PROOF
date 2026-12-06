@@ -318,8 +318,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
 ## Current state (snapshot, 2026-10-25)
 
 - **Method:** evidence method v2 is the pipeline's only method; v14 retired.
-  `evidence_v2.STATUS = "shadow"` until validation passes. `main` and the live
-  site still run v14 until the simplification branches merge.
+  `evidence_v2.STATUS = "shadow"` until validation passes. Since 2026-12-06 `main`
+  and the live site run the new line (v3 draft grades in the app).
 - **Latest v2 run** `20261031_201501` (v1.41 + figure route + S4R; 98/138 studies
   read, 40 without full text): strength **k = 14, D, Moderate** (+0.14 [-0.03, +0.30]),
   coverage 56 %, benchmark **passes**; lean mass k = 11 **D, Moderate**, passes
@@ -334,10 +334,11 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   "Possible" row (2026-11-02), strength, lean mass and power are all **C−,
   Moderate**; the stored run still shows the letters above.
 - **Working branch: `new-frontend`** (founder 2026-11-30), from `v3`, which
-  descends from `Jans_attempt`. `origin/main` (production) has diverged and is
-  never merged to or from without the founder; the local `integration` merge of
-  main is dropped as a base. Merging the new line into `main` is the founder's
-  call, when the new frontend is worth shipping.
+  descends from `Jans_attempt`. **2026-12-06 (founder): `main` was replaced by
+  this line** (merge `2e19c83`, `-s ours`, a fast-forward; deployed). The old
+  production `main` is tag `main-final-2026-10-06`; what it had and the decision
+  for each feature: `docs/history/main-features.md`. Pushing to `main` still
+  deploys and still needs the founder.
 - **Binding limit:** readable open-access full text (295/386 creatine RCTs are
   abstract-only), then off-target populations and figure-only results.
 - **App:** branch `new-frontend`: UI checkpoints 1-3 (2026-12-01/02): Scan (camera or

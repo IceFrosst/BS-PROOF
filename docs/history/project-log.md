@@ -10,6 +10,18 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-06 — `main` replaced by the new line, deployed
+
+- Founder: "let's push". Pushed tag `main-final-2026-10-06` (`4dcc2f0`), then
+  `new-frontend:main` as a fast-forward `4dcc2f0..2e19c83` (no force-push). Vercel: success.
+- Production checks (GET only, no model call): `/`, `/api/scan/`, `/api/graded/` all 200;
+  `/api/graded/` lists creatine and vitamin D (`v3_draft`); `/api/scan/` reports
+  `analyzer_available: true`, so the label-read key is set; `/scan/` 404 (old route gone);
+  noindex header present.
+- Not checked: a real photo or typed scan in production (it calls the model; the founder runs
+  those), Vercel's environment variables, and whether the research worker on a teammate's
+  PC was stopped.
+
 ## 2026-12-06 — Security update before replacing `main`: next 16.5.0
 
 - `npm audit` lists critical advisories for **next 16.0.0–16.4.4**, two of them
