@@ -3,7 +3,7 @@ import type { Ref } from "react";
 
 import styles from "./Header.module.css";
 import { CameraIcon, ListIcon, MenuIcon, ProfileIcon } from "./icons";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 export type Screen = "scan" | "list";
 
@@ -23,6 +23,7 @@ interface Props {
 
 /** Menu (left), the Scan/List switch with its sliding thumb (center), profile (right). */
 export function Header({ screen, showSwitch = true, onScreen, onOpenMenu, menuButtonRef, signedIn, initial, onOpenAccount, profileButtonRef }: Props) {
+  const strings = useStrings();
   const list = screen === "list";
   return (
     <header className={styles.header}>

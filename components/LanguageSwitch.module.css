@@ -1,0 +1,40 @@
+/* UPDATES-07 §2. The menu variant is the theme switch's container (MenuDrawer .segmented). */
+.switch {
+  display: flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+
+.switch button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* The selected theme button's fill: #10201a on #d9ef73 text in light, the reverse in dark. */
+.switch button[aria-pressed="true"] {
+  background: var(--thumb);
+  color: var(--onthumb);
+}
+
+.switch[data-variant="header"] {
+  flex: none;
+  padding: 3px;
+  gap: 2px;
+}
+
+.switch[data-variant="header"] button {
+  flex: none;
+  min-width: 48px;
+  min-height: 40px;
+  padding: 0 10px;
+}

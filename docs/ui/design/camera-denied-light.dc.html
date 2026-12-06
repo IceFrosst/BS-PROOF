@@ -477,6 +477,7 @@ body{margin:0}
 </div>
 <button type="button" aria-current="{{howCurrent}}" onClick="{{openHow}}" style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; border-radius: 12px; background: {{howBg}}; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer"><span>How it works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 24px">
+<div role="group" aria-label="Language" style="display: flex; padding: 4px; gap: 4px; border-radius: 16px; border: 1px solid var(--line)"><button type="button" lang="en" aria-label="English" aria-pressed="{{isEn}}" onClick="{{setEn}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{enBg}}; color: {{enFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">En</button><button type="button" lang="lt" aria-label="Lietuvių" aria-pressed="{{isLt}}" onClick="{{setLt}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{ltBg}}; color: {{ltFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Lt</button><button type="button" lang="ca" aria-label="Català" aria-pressed="{{isCa}}" onClick="{{setCa}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{caBg}}; color: {{caFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Ca</button></div>
 <div role="group" aria-label="Appearance" style="display: flex; padding: 4px; gap: 4px; border-radius: 16px; border: 1px solid var(--line)">
 <button type="button" aria-pressed="{{isLight}}" onClick="{{setLight}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{lightBg}}; color: {{lightFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Light</button>
 <button type="button" aria-pressed="{{isDark}}" onClick="{{setDark}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{darkBg}}; color: {{darkFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Dark</button>
@@ -632,6 +633,7 @@ body{margin:0}
 </svg><span style="font-size: 24px; font-weight: 800; letter-spacing: -0.3px">BSProof</span></div>
 <nav aria-label="Main" style="display: flex; align-items: center; gap: 12px">
 <button type="button" onClick="{{openHow}}" style="height: 48px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">How it works</button>
+<div role="group" aria-label="Language" style="display: flex; padding: 3px; gap: 2px; border-radius: 16px; border: 1px solid var(--line)"><button type="button" lang="en" aria-label="English" aria-pressed="{{isEn}}" onClick="{{setEn}}" style="min-width: 48px; height: 40px; padding: 0 10px; border: 0; border-radius: 12px; background: {{enBg}}; color: {{enFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">En</button><button type="button" lang="lt" aria-label="Lietuvių" aria-pressed="{{isLt}}" onClick="{{setLt}}" style="min-width: 48px; height: 40px; padding: 0 10px; border: 0; border-radius: 12px; background: {{ltBg}}; color: {{ltFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Lt</button><button type="button" lang="ca" aria-label="Català" aria-pressed="{{isCa}}" onClick="{{setCa}}" style="min-width: 48px; height: 40px; padding: 0 10px; border: 0; border-radius: 12px; background: {{caBg}}; color: {{caFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Ca</button></div>
 <button type="button" onClick="{{toggleTheme}}" style="height: 48px; padding: 0 18px; border-radius: 16px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{themeLabel}}</button>
 <button type="button" onClick="{{toApp}}" style="height: 48px; padding: 0 22px; border: 0; border-radius: 16px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Scan a supplement</button>
 </nav>
@@ -677,9 +679,9 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error","splash","how","waitlist","past"],"default":"scan"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"denied"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"ready"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844},"layout":{"editor":"enum","options":["phone","desktop"],"default":"phone"},"wait":{"editor":"enum","options":["form","sending","joined","already","invalid","failed","offline","unavailable"],"default":"form"},"waitOpen":{"editor":"enum","options":["closed","open"],"default":"closed"},"auth":{"editor":"enum","options":["out","in"],"default":"out"},"sign":{"editor":"enum","options":["idle","waiting","cancelled","failed","offline","ended"],"default":"idle"},"signOpen":{"editor":"enum","options":["closed","open"],"default":"closed"},"profile":{"editor":"enum","options":["closed","open"],"default":"closed"},"panel":{"editor":"enum","options":["none","history","settings"],"default":"none"},"hist":{"editor":"enum","options":["ready","loading","empty","failed","signedout"],"default":"ready"},"del":{"editor":"enum","options":["none","confirm","deleting","failed","deleted"],"default":"none"},"saved":{"editor":"enum","options":["yes","no"],"default":"yes"},"logout":{"editor":"enum","options":["idle","busy"],"default":"idle"}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error","splash","how","waitlist","past"],"default":"scan"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"denied"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"ready"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844},"layout":{"editor":"enum","options":["phone","desktop"],"default":"phone"},"wait":{"editor":"enum","options":["form","sending","joined","already","invalid","failed","offline","unavailable"],"default":"form"},"waitOpen":{"editor":"enum","options":["closed","open"],"default":"closed"},"auth":{"editor":"enum","options":["out","in"],"default":"out"},"sign":{"editor":"enum","options":["idle","waiting","cancelled","failed","offline","ended"],"default":"idle"},"signOpen":{"editor":"enum","options":["closed","open"],"default":"closed"},"profile":{"editor":"enum","options":["closed","open"],"default":"closed"},"panel":{"editor":"enum","options":["none","history","settings"],"default":"none"},"hist":{"editor":"enum","options":["ready","loading","empty","failed","signedout"],"default":"ready"},"del":{"editor":"enum","options":["none","confirm","deleting","failed","deleted"],"default":"none"},"saved":{"editor":"enum","options":["yes","no"],"default":"yes"},"logout":{"editor":"enum","options":["idle","busy"],"default":"idle"},"lang":{"editor":"enum","options":["en","lt","ca"],"default":"en"},"menu":{"editor":"enum","options":["closed","open"],"default":"closed"}}'>
 class Component extends DCLogic {
-state = { auth: null, pmenu: null, ppanel: null, sign: null, signOpen: null, hlist: null, dstate: null, hid: null, deleted: [], toast: false, logout: null, wopen: null, wstate: null, email: null, theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null, howOpen: { matrix: true, limits: true } };
+state = { lang: null, auth: null, pmenu: null, ppanel: null, sign: null, signOpen: null, hlist: null, dstate: null, hid: null, deleted: [], toast: false, logout: null, wopen: null, wstate: null, email: null, theme: null, mode: null, supp: null, form: null, open: null, menu: null, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null, howOpen: { matrix: true, limits: true } };
 componentWillUnmount() { this.clearTimers(); }
 clearTimers() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.t4); clearTimeout(this.t5); clearTimeout(this.t6); clearTimeout(this.t7); clearTimeout(this.t8); clearTimeout(this.t9); }
 startGrading(source) {
@@ -941,6 +943,7 @@ doDelete: () => { clearTimeout(this.t5); this.setState({ dstate: 'deleting' }); 
 renderVals() {
 const dark = (this.state.theme ?? this.props.theme ?? 'light') === 'dark';
 const screen = this.state.mode ?? this.props.screen ?? 'scan';
+const L = this.state.lang ?? this.props.lang ?? 'en';
 const list = screen === 'list';
 // Placeholder data; the real list will come from the backend.
 const catalog = [
@@ -978,7 +981,7 @@ showHeader: screen !== 'loading' && screen !== 'splash', showSwitch: screen === 
 ...this.stateVals(screen, supp, form),
 thumbX: list ? '60px' : '0px',
 scanColor: list ? ink : onthumb, listColor: list ? onthumb : ink,
-menuOpen: this.state.menu, flash: this.state.flash,
+menuOpen: this.state.menu ?? ((this.props.menu ?? 'closed') === 'open'), flash: this.state.flash,
 hint: 'Fit the back label in the frame',
 toScan: () => this.setState({ mode: 'scan' }),
 toList: () => this.setState({ mode: 'list' }),
@@ -987,6 +990,11 @@ closeMenu: () => this.setState({ menu: false }),
 isLight: !dark, isDark: dark,
 setLight: () => this.setState({ theme: 'light' }),
 setDark: () => this.setState({ theme: 'dark' }),
+isEn: L === 'en', isLt: L === 'lt', isCa: L === 'ca',
+setEn: () => this.setState({ lang: 'en' }), setLt: () => this.setState({ lang: 'lt' }), setCa: () => this.setState({ lang: 'ca' }),
+enBg: L === 'en' ? thumb : 'transparent', enFg: L === 'en' ? onthumb : ink,
+ltBg: L === 'lt' ? thumb : 'transparent', ltFg: L === 'lt' ? onthumb : ink,
+caBg: L === 'ca' ? thumb : 'transparent', caFg: L === 'ca' ? onthumb : ink,
 lightBg: dark ? 'transparent' : thumb, lightFg: dark ? ink : onthumb,
 darkBg: dark ? thumb : 'transparent', darkFg: dark ? onthumb : ink,
 shoot: () => {

@@ -4,9 +4,10 @@
  * (AppShell). Temporary: redesigned when grading itself is faster. No header.
  */
 import styles from "./GradingScreen.module.css";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 export function GradingScreen() {
+  const strings = useStrings();
   return (
     <main className={styles.screen}>
       <div className={styles.frame} aria-hidden="true">

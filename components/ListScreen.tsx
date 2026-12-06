@@ -14,7 +14,7 @@ import { ListOutlineIcon, SearchIcon, TriangleAlertIcon } from "./icons";
 import styles from "./ListScreen.module.css";
 import { buttonStyles, StateMessage } from "./StateMessage";
 import type { GradedCatalog } from "@/lib/api/contract";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 type Load = { state: "loading" } | { state: "failed" } | { state: "ready"; ingredients: GradedCatalog["ingredients"] };
 
@@ -39,6 +39,7 @@ interface Props {
 }
 
 export function ListScreen({ hidden = false, onSearch, onScan }: Props) {
+  const strings = useStrings();
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [supplement, setSupplement] = useState<string | null>(null);
   const [form, setForm] = useState<string | null>(null);

@@ -12,7 +12,9 @@ import type { ScanResponse } from "@/lib/api/contract";
 import { initialOf } from "@/lib/ui/account";
 import { dateAndTime, dateOnly, entryLine, historyFailure, ingredientNames, showNotSaved } from "@/lib/ui/history";
 import { readScanAnswer } from "@/lib/ui/scan-answer";
-import { strings } from "@/lib/ui/strings";
+import { stringsFor } from "@/lib/ui/strings";
+
+const strings = stringsFor("en");
 
 describe("the profile initial (UPDATES-06 §3; founder 2026-12-06)", () => {
   it.each([
@@ -33,18 +35,31 @@ describe("the profile initial (UPDATES-06 §3; founder 2026-12-06)", () => {
 describe("History dates and lines (UPDATES-06 §4-5)", () => {
   it("local date and time, the design's format", () => {
     const local = new Date(2026, 11, 6, 11, 42).toISOString();
-    expect(dateAndTime(local)).toBe("6 Dec 2026, 11:42");
-    expect(dateOnly(local)).toBe("6 Dec 2026");
-    expect(dateOnly(new Date(2026, 8, 3, 9, 5).toISOString())).toBe("3 Sep 2026");
-    expect(dateAndTime(new Date(2026, 0, 1, 0, 5).toISOString())).toBe("1 Jan 2026, 00:05");
-    expect(dateAndTime("not a date")).toBe("");
+    expect(dateAndTime(local, "en")).toBe("6 Dec 2026, 11:42");
+    expect(dateOnly(local, "en")).toBe("6 Dec 2026");
+    expect(dateOnly(new Date(2026, 8, 3, 9, 5).toISOString(), "en")).toBe("3 Sep 2026");
+    expect(dateAndTime(new Date(2026, 0, 1, 0, 5).toISOString(), "en")).toBe("1 Jan 2026, 00:05");
+    expect(dateAndTime("not a date", "en")).toBe("");
+  });
+
+  it("Lithuanian and Catalan dates are the browser's standard short forms (UPDATES-07 §3)", () => {
+    const local = new Date(2026, 11, 6, 11, 42).toISOString();
+    const day = { day: "numeric", month: "short", year: "numeric" } as const;
+    const time = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" } as const;
+    for (const [lang, locale] of [["lt", "lt"], ["ca", "ca"]] as const) {
+      expect(dateOnly(local, lang)).toBe(new Intl.DateTimeFormat(locale, day).format(new Date(local)));
+      expect(dateAndTime(local, lang)).toBe(new Intl.DateTimeFormat(locale, { ...day, ...time }).format(new Date(local)));
+      expect(dateAndTime(local, lang)).not.toBe(dateAndTime(local, "en"));
+      expect(dateAndTime(local, lang)).toContain("11:42");
+      expect(dateAndTime("not a date", lang)).toBe("");
+    }
   });
 
   it("entry lines name ingredients, never forms (founder 2026-12-06)", () => {
     const ing = (ingredient_label: string, form_label: string | null) => ({ ingredient_label, form_label, status: "graded_draft" as const });
-    expect(entryLine({ source: "photo", ingredients: [ing("Creatine", "Creatine monohydrate"), ing("Vitamin D", "Vitamin D3")] })).toBe("Photo scan · Creatine, Vitamin D");
-    expect(entryLine({ source: "manual", ingredients: [ing("Vitamin D", "Vitamin D3 (cholecalciferol)")] })).toBe("List search · Vitamin D");
-    expect(entryLine({ source: "manual", ingredients: [] })).toBe("List search");
+    expect(entryLine({ source: "photo", ingredients: [ing("Creatine", "Creatine monohydrate"), ing("Vitamin D", "Vitamin D3")] }, strings)).toBe("Photo scan · Creatine, Vitamin D");
+    expect(entryLine({ source: "manual", ingredients: [ing("Vitamin D", "Vitamin D3 (cholecalciferol)")] }, strings)).toBe("List search · Vitamin D");
+    expect(entryLine({ source: "manual", ingredients: [] }, strings)).toBe("List search");
     expect(ingredientNames([{ ingredient_label: "A" }, { ingredient_label: "A" }, { ingredient_label: "B" }])).toBe("A, B");
   });
 

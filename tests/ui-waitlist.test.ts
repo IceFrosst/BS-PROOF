@@ -10,8 +10,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { checkEmail } from "@/lib/waitlist/email";
-import { strings } from "@/lib/ui/strings";
+import { stringsFor } from "@/lib/ui/strings";
 import { WIDE_MIN_PX, joinBody, readAvailability, readJoinAnswer, readSource, type WaitlistAnswer } from "@/lib/ui/waitlist";
+
+const strings = stringsFor("en");
 
 function example(name: string): WaitlistAnswer {
   const e = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs", "api", "examples", `${name}.json`), "utf8"));
@@ -94,7 +96,7 @@ describe("copy", () => {
       .map((raw) => checkEmail(raw).message)
       .filter((m): m is string => Boolean(m));
     expect(new Set(messages).size).toBe(8);
-    const frontend = ["lib/ui/strings.ts", "lib/ui/waitlist.ts", "components/WaitlistForm.tsx", "components/WaitlistDialog.tsx", "components/WaitlistPage.tsx"]
+    const frontend = ["lib/ui/strings/en.ts", "lib/ui/strings/lt.ts", "lib/ui/strings/ca.ts", "lib/ui/waitlist.ts", "components/WaitlistForm.tsx", "components/WaitlistDialog.tsx", "components/WaitlistPage.tsx"]
       .map((f) => fs.readFileSync(path.join(process.cwd(), f), "utf8"))
       .join("\n");
     for (const m of messages) expect(frontend).not.toContain(m);

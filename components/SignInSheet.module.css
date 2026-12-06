@@ -34,6 +34,11 @@
   gap: 16px;
 }
 
+/* Taller than the screen (long text, 200% text): the sheet scrolls; nothing is squeezed. */
+.sheet > * {
+  flex-shrink: 0;
+}
+
 .top {
   display: flex;
   align-items: flex-start;

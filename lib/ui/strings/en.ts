@@ -1,11 +1,13 @@
 /*
- * Every UI string, in one place (docs/ui/UPDATES-01.md §3: English only for now;
- * Lithuanian and Catalan are planned). Components read text from here, never inline.
+ * Every UI string in English (docs/ui/UPDATES-01.md §3; UPDATES-07 §3): the source of truth.
+ * lt.ts and ca.ts have the same keys; index.ts gives each language with English for any key not
+ * yet translated. Components read text through useStrings() (components/useLang.ts), never
+ * from this file and never inline. Not here because never translated: the name BSProof and the
+ * partner logo (lib/ui/brand.ts), the language codes and names (lib/ui/lang.ts).
  * Text that comes from the API (grade flags, method flags, caveats, labels) is shown as the
  * API sends it and never copied here.
  */
-export const strings = {
-  appName: "BSProof",
+export const en = {
   header: {
     openMenu: "Open menu",
     screenGroup: "Screen",
@@ -80,17 +82,11 @@ export const strings = {
     close: "Close menu",
     howItWorks: "How it works",
     appearance: "Appearance",
+    // The language switch's group label (UPDATES-07 §2); the buttons' names are in lib/ui/lang.ts.
+    language: "Language",
     light: "Light",
     dark: "Dark",
     poweredBy: "Powered by",
-  },
-  /*
-   * The partner logo in the menu and on the opening screen (UPDATES-04 §2): partners swap it
-   * by replacing this one file and its alt text. Only its width (110 px) is fixed, in CSS.
-   */
-  partner: {
-    src: "/partner-logo.png",
-    alt: "Lithuania BIO",
   },
   /* The app-opening screen, first visit only (docs/ui/UPDATES-04.md §2). */
   intro: {

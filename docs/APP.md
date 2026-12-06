@@ -13,7 +13,8 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
   the error screens, camera denied and the List's states; checkpoint 4 (2026-12-03): the
   app-opening screen and How it works; checkpoint 5 (2026-12-06): the waiting list, and a
   PC layout for its page; checkpoint 6 (2026-12-06): Google sign-in, the account menu,
-  History, past scans and deleting one.
+  History, past scans and deleting one; checkpoint 7 (2026-12-06): the language switch
+  (EN / LT / CA; Lithuanian and Catalan text still to come).
 
 Rules are in `CLAUDE.md`; the evidence method is `docs/METHOD.md` (v2) and `docs/V3.md`.
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
@@ -43,7 +44,7 @@ answers, enforced by `tests/api-contract.test.ts`), and it keeps the display rul
   visible. Camera access needs HTTPS or localhost; refused or missing, see checkpoint 3.
 - **List** (`ListScreen.tsx`, `Dropdown.tsx`): Supplement and Form pickers over
   `GET /api/graded/` (names only, no grades), never preselecting a form.
-- **Text** in one file, `lib/ui/strings.ts` (Lithuanian and Catalan planned). Tokens and
+- **Text** in `lib/ui/strings/` (one file per language since checkpoint 7). Tokens and
   themes in `app/globals.css`; Manrope via `next/font` (served from this site).
 - **Tests:** `tests/e2e/checkpoint1.spec.ts` (Playwright, Chromium's fake camera): both
   screens, every hint state, the menu and theme, axe in both themes, and no overlap at
@@ -257,6 +258,61 @@ menu, History, a past scan and deleting it. Server side: §6, §7.
   in CI; build with them before `npm run test:e2e`, or this spec fails), and the tests fake
   Google's script, Supabase Auth and the API by `page.route`.
   Every item of the founder's list, focus traps, axe in both themes, the PC column.
+
+**Checkpoint 7** (founder 2026-12-06, `docs/ui/UPDATES-07.md`, approved plan): the language
+switch. The Lithuanian and Catalan text comes from the founder; none is machine-translated.
+
+- **The switch** (`LanguageSwitch.tsx`): EN, LT, CA (capitals, as the brief writes them; the
+  design files print "En"). In the menu above Light/Dark, and on PC in the waiting list header
+  left of the theme toggle. A group labelled "Language" (a UI string); each button has its own
+  `lang`, `aria-pressed` and its name in its own language (English, Lietuvių, Català). The
+  codes and names are fixed in `lib/ui/lang.ts`; BSProof and the partner logo in
+  `lib/ui/brand.ts`: never translated.
+- **The text** (`lib/ui/strings/`): `en.ts` is complete and the source of truth; `lt.ts` and
+  `ca.ts` have exactly its keys, each value the translation or `UNTRANSLATED` (the English
+  beside it as a comment). `stringsFor(lang)` shows English for any `UNTRANSLATED` key, so
+  nothing is ever blank or a raw key. Components read it with `useStrings()`
+  (`components/useLang.ts`, a `useSyncExternalStore` store), so a choice re-renders in place:
+  no reload, the screen, a typed email, the List's choices, a Grades answer and the open menu
+  stay. `<html lang>` and the tab title follow; the page's own title and description (link
+  previews) stay English, as the server cannot know the language. During Grading and inside
+  the sheet, drawer and dialogs the switch is out of reach (no header), so nothing there can
+  be lost.
+- **Which language** (`lib/ui/lang.ts`): a stored choice; else `?lang=en|lt|ca` (first visit
+  only, then stored like a choice; the address is left alone); else the first of the browser's
+  languages whose primary subtag is en, lt or ca (`es-ES, ca` → ca; `en-US, lt` → en); else
+  en. The browser's pick is not stored. Kept in `localStorage` `bsproof.lang`
+  (`sessionStorage` where blocked; `lib/ui/storage.ts`, shared with the opening screen's flag),
+  never in a cookie, never sent to the server or saved to the account; signing in or out does
+  not change it.
+- **Dates** (`lib/ui/history.ts`): English as designed ("6 Dec 2026, 11:42"; fixed months,
+  as `en-GB` would write "Sept"); Lithuanian and Catalan from the browser's standard short form
+  ("2026-12-06 11:42", "6 de des. del 2026, 11:42"). Numbers and grade letters never change.
+- **Google's button** gets `locale` and is redrawn when the language changes.
+- **API text stays English** (no backend change): the method flags, each grade's flags, the
+  "Not graded" reason, the typed caveat, outcome names and the waiting list's invalid-address
+  messages carry `lang="en"` so screen readers read them as English. Making them follow the
+  language needs a backend change (founder's call; recommended: a code and parameters for every
+  text, worded from the strings files; `docs/API.md` "Language").
+- **Long text:** components grow instead of cutting. `overflow-wrap: break-word` on the body;
+  the menu's theme buttons, the PC header and buttons have minimum heights and wrap; the PC
+  card drops under the copy when both no longer fit; the sign-in sheet scrolls instead of
+  squeezing its buttons. All font sizes are px, so a desktop browser's text-size setting does
+  not enlarge the app (Android's font scale does); moving to rem would be a separate decision.
+- **To see the three languages locally:** `npm run dev`, then the switch in the menu (or the
+  PC header at 1024 px and wider); or open `http://localhost:3000/?lang=lt` (or `ca`) in a
+  fresh profile; or set the browser's language to Lithuanian or Catalan and delete
+  `bsproof.lang` in devtools (Application → Local Storage). Until the text arrives, lt and ca
+  show English: the switch, `<html lang>` and History's dates show the change.
+- **Tests:** `tests/ui-lang.test.ts` (lt and ca have exactly en's keys, matching function
+  arguments, the fallback, the first-visit table, `?lang=`, storage, dates, and a TypeScript
+  scan that no component has hard-coded text or reads `en.ts` directly) and
+  `tests/e2e/checkpoint7.spec.ts` (the switch's labels, `lang` and `aria-pressed`; no reload,
+  the menu stays open, state kept; remembered and never sent; the browser rule through the
+  browser locale; `?lang=`; History dates; Google's `locale`; axe in both themes; and the
+  long-text rule: test-side text 40% longer and Android's 200% font table at 320 px, checking
+  nothing scrolls sideways, is cut, spills out of its box or overlaps). The shared network
+  fakes moved to `tests/e2e/fakes.ts`.
 
 ### 1a. The typed body (API)
 
@@ -475,7 +531,8 @@ model omits still appears from the registry.
 
 ```
 app/layout.tsx, app/page.tsx, app/globals.css   the frontend shell (§1)
-components/                    the screens (§1); lib/ui/strings.ts, their text; lib/ui/grades.ts, the Grades view logic;
+components/                    the screens (§1); lib/ui/strings/ (en, lt, ca), their text; lib/ui/lang.ts, the language;
+                               lib/ui/brand.ts, the name and partner logo; lib/ui/grades.ts, the Grades view logic;
                                lib/ui/scan-answer.ts, which answer shows which screen; lib/ui/photo.ts, the photo checks;
                                lib/ui/how.ts, the How it works grid; lib/ui/intro.ts, the first-visit flag;
                                lib/ui/waitlist.ts, the PC breakpoint, the source tag, waiting list answer -> state;

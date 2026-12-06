@@ -14,7 +14,7 @@ import { useEffect, useId, useRef, type KeyboardEvent } from "react";
 
 import styles from "./WaitlistDialog.module.css";
 import { WaitlistForm } from "./WaitlistForm";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 import type { WaitlistSource } from "@/lib/ui/waitlist";
 
 interface Props {
@@ -27,6 +27,7 @@ interface Props {
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
 export function WaitlistDialog({ available, source, onUnavailable, onClose }: Props) {
+  const strings = useStrings();
   const dialog = useRef<HTMLDivElement>(null);
   const titleId = useId();
 

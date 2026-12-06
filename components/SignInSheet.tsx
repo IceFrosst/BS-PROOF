@@ -11,7 +11,7 @@ import { CloseIcon } from "./icons";
 import { DataNote, SignInBlock } from "./SignIn";
 import styles from "./SignInSheet.module.css";
 import { useOverlay } from "./useOverlay";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 interface Props {
   theme: "light" | "dark";
@@ -24,6 +24,7 @@ interface Props {
 }
 
 export function SignInSheet({ theme, ended, onClose, onList, onSignedIn, fallback }: Props) {
+  const strings = useStrings();
   const sheet = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const titleId = useId();

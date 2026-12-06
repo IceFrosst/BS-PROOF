@@ -11,9 +11,10 @@ import styles from "./HowScreen.module.css";
 import { Panel } from "./Panel";
 import { buttonStyles } from "./StateMessage";
 import { CERTAINTY_ROWS, HOW_GRID, SIZE_COLUMNS } from "@/lib/ui/how";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
+import type { Strings } from "@/lib/ui/strings";
 
-type PanelKey = keyof typeof strings.how.panels;
+type PanelKey = keyof Strings["how"]["panels"];
 const INITIALLY_OPEN: Record<PanelKey, boolean> = { matrix: true, letters: false, cards: false, example: false, limits: true, honest: false };
 
 function TitledList({ items }: { items: ReadonlyArray<{ title: string; body: string }> }) {
@@ -30,6 +31,7 @@ function TitledList({ items }: { items: ReadonlyArray<{ title: string; body: str
 }
 
 function Grid() {
+  const strings = useStrings();
   const m = strings.how.matrix;
   return (
     <div role="img" aria-label={m.gridLabel} className={styles.grid} data-grid="">
@@ -59,6 +61,7 @@ function Grid() {
 }
 
 export function HowScreen({ onDone }: { onDone: () => void }) {
+  const strings = useStrings();
   const h = strings.how;
   const [open, setOpen] = useState(INITIALLY_OPEN);
   const main = useRef<HTMLElement>(null);

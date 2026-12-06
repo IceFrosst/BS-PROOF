@@ -17,7 +17,7 @@ import { useOverlay } from "./useOverlay";
 import type { HistoryDetail, HistoryItem } from "@/lib/api/contract";
 import { logOut, type AuthState } from "@/lib/auth/browser";
 import { initialOf } from "@/lib/ui/account";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 export type AccountPanel = "none" | "history" | "settings";
 
@@ -39,6 +39,7 @@ interface Props {
 }
 
 export function AccountDrawer(props: Props) {
+  const strings = useStrings();
   const { theme, auth, panel, onPanel, onClose } = props;
   const a = strings.account;
   const nav = useRef<HTMLElement>(null);

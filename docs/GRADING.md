@@ -185,7 +185,7 @@ Roughly in order of how much they matter for trusting a letter:
    if every unassessed domain costs a level: the **low** end, not a ceiling. Men who train,
    lean mass: stored A, cautious C, so the real letter is likely between C and A, while the
    card says "At most C". (It is not a strict floor either: an unknown N can cost two
-   levels.) The wording lives in `v3/readiness.py`, `docs/API.md` and `lib/ui/strings.ts`;
+   levels.) The wording lives in `v3/readiness.py`, `docs/API.md` and `lib/ui/strings/en.ts`;
    changing the flag text is a backend change, so it needs the founder's call.
 4. **The dose is ignored.** v3 does not yet extract the trials' doses, so a label's 1 g of
    creatine gets the same letter as 5 g (`dose_generic` flag).

@@ -9,7 +9,7 @@ import styles from "./ErrorScreen.module.css";
 import { FileXIcon, TriangleAlertIcon, WifiOffIcon } from "./icons";
 import { buttonStyles, StateMessage } from "./StateMessage";
 import { ERROR_BUTTONS, type ErrorAction, type ErrorKind } from "@/lib/ui/scan-answer";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 const ICONS: Record<ErrorKind, ReactNode> = {
   notALabel: <FileXIcon />,
@@ -26,6 +26,7 @@ interface Props {
 }
 
 export function ErrorScreen({ kind, onAction }: Props) {
+  const strings = useStrings();
   const { primary, secondary } = ERROR_BUTTONS[kind];
   const text: { title: string; body: string; tips?: readonly string[] } = strings.errors[kind];
   const main = useRef<HTMLElement>(null);

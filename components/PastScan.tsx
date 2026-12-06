@@ -13,9 +13,11 @@ import { BackIcon, TrashIcon, WarningIcon } from "./icons";
 import { useOverlay } from "./useOverlay";
 import type { HistoryDetail } from "@/lib/api/contract";
 import { dateAndTime, dateOnly, ingredientNames, kindLabel } from "@/lib/ui/history";
-import { strings } from "@/lib/ui/strings";
+import { useLang, useStrings } from "./useLang";
 
 export function PastScanTop({ detail, onBack }: { detail: HistoryDetail; onBack: () => void }) {
+  const strings = useStrings();
+  const lang = useLang();
   const p = strings.past;
   const source = detail.scan.source === "photo" ? "photo" : "manual";
   return (
@@ -29,24 +31,25 @@ export function PastScanTop({ detail, onBack }: { detail: HistoryDetail; onBack:
         <dl className={styles.rows}>
           <div>
             <dt>{p.when}</dt>
-            <dd>{dateAndTime(detail.created_at)}</dd>
+            <dd>{dateAndTime(detail.created_at, lang)}</dd>
           </div>
           <div>
             <dt>{p.kind}</dt>
-            <dd>{kindLabel(source)}</dd>
+            <dd>{kindLabel(source, strings)}</dd>
           </div>
           <div>
             <dt>{p.ingredients}</dt>
             <dd>{ingredientNames(detail.scan.ingredients)}</dd>
           </div>
         </dl>
-        <p className={styles.asOf}>{p.asOf(dateOnly(detail.created_at))}</p>
+        <p className={styles.asOf}>{p.asOf(dateOnly(detail.created_at, lang))}</p>
       </section>
     </>
   );
 }
 
 export function DeleteButton({ onPress }: { onPress: () => void }) {
+  const strings = useStrings();
   return (
     <button type="button" className={styles.delete} onClick={onPress}>
       <TrashIcon />
@@ -67,6 +70,7 @@ interface DialogProps {
 
 /** "Delete this scan?" (UPDATES-06 §5): focus starts on Keep it; nothing closes it while deleting. */
 export function DeleteDialog({ hasPhoto, onDelete, onKeep, onDeleted, fallback }: DialogProps) {
+  const strings = useStrings();
   const d = strings.deleteScan;
   const box = useRef<HTMLDivElement>(null);
   const keep = useRef<HTMLButtonElement>(null);

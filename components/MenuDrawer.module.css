@@ -105,7 +105,9 @@
 
 .segmented button {
   flex: 1;
-  height: 44px;
+  /* A minimum: a longer word or 200% text makes it taller (UPDATES-07 §3). */
+  min-height: 44px;
+  padding: 4px 8px;
   border: 0;
   border-radius: 12px;
   background: transparent;

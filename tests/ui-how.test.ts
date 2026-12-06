@@ -16,7 +16,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { gradedCatalog } from "@/lib/analyze/graded";
 import { CERTAINTY_ROWS, GRADED_TODAY, HOW_GRID, SIZE_COLUMNS } from "@/lib/ui/how";
 import { INTRO_KEY, markIntroSeen, resetIntroMemory, seenIntro } from "@/lib/ui/intro";
-import { strings } from "@/lib/ui/strings";
+import { stringsFor } from "@/lib/ui/strings";
+
+const strings = stringsFor("en");
 
 const json = (...p: string[]) => JSON.parse(fs.readFileSync(path.join(process.cwd(), ...p), "utf8"));
 

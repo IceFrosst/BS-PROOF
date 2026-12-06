@@ -16,7 +16,7 @@ import { Panel } from "./Panel";
 import { InfoIcon, WarningIcon } from "./icons";
 import type { ScanResponse } from "@/lib/api/contract";
 import { aboutView, cardsFor, methodFlags, sectionTitle, typedCaveat } from "@/lib/ui/grades";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 interface Props {
   result: ScanResponse;
@@ -34,6 +34,7 @@ interface Props {
 }
 
 export function GradesScreen({ result, photoUrl, onAgain, onWaitlist, top, bottom, notSaved }: Props) {
+  const strings = useStrings();
   const g = strings.grades;
   const [aboutOpen, setAboutOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(true);
@@ -42,7 +43,7 @@ export function GradesScreen({ result, photoUrl, onAgain, onWaitlist, top, botto
   // A new screen: start reading at its top.
   useEffect(() => main.current?.focus({ preventScroll: true }), []);
 
-  const about = aboutView(result);
+  const about = aboutView(result, strings);
   const ingredients = result.ingredients ?? [];
   const flags = methodFlags(ingredients);
   const typed = typedCaveat(result);
@@ -83,13 +84,16 @@ export function GradesScreen({ result, photoUrl, onAgain, onWaitlist, top, botto
         <h1 className={styles.h1}>{g.ingredients}</h1>
         {(lead || typed) && (
           <DraftNote>
-            {lead && <strong>{lead.text}</strong>} {rest.map((f) => f.text).join(" ")} {typed}
+            {/* The API's method flags and caveat: English whatever the interface language (UPDATES-07 §3). */}
+            <span lang="en">
+              {lead && <strong>{lead.text}</strong>} {rest.map((f) => f.text).join(" ")} {typed}
+            </span>
           </DraftNote>
         )}
 
         {ingredients.map((ingredient, i) => {
           const title = sectionTitle(ingredient);
-          const cards = ingredient.status === "graded_draft" ? cardsFor(ingredient) : [];
+          const cards = ingredient.status === "graded_draft" ? cardsFor(ingredient, strings) : [];
           return (
             <section key={`${i}|${title}`} className={styles.ingredient} aria-labelledby={`ingredient-${i}`}>
               <h2 id={`ingredient-${i}`} className={styles.h2}>

@@ -7,12 +7,14 @@ import type { CSSProperties } from "react";
 
 import styles from "./IntroScreen.module.css";
 import { PartnerLogo } from "./PartnerLogo";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
+import { brand } from "@/lib/ui/brand";
 
 /** "BS" is bold, "Proof" regular; each letter rises 0.07 s after the previous one, from 0.9 s. */
-const LETTERS = strings.appName.split("").map((c, i) => ({ c, bold: i < 2, delay: `${(0.9 + i * 0.07).toFixed(2)}s` }));
+const LETTERS = brand.appName.split("").map((c, i) => ({ c, bold: i < 2, delay: `${(0.9 + i * 0.07).toFixed(2)}s` }));
 
 export function IntroScreen() {
+  const strings = useStrings();
   return (
     <main role="status" aria-label={strings.intro.label} className={styles.screen}>
       <div className={styles.center}>
@@ -21,7 +23,7 @@ export function IntroScreen() {
           <img src="/favicon.svg" alt="" width={112} height={112} className={styles.pop} />
           <div className={styles.sweep} />
         </div>
-        <h1 aria-label={strings.appName} className={styles.word}>
+        <h1 aria-label={brand.appName} className={styles.word}>
           {LETTERS.map((l, i) => (
             <span key={i} aria-hidden="true" className={styles.letter} data-bold={l.bold || undefined} style={{ "--delay": l.delay } as CSSProperties}>
               {l.c}

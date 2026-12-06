@@ -15,7 +15,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { CheckIcon, CloseIcon, WarningIcon } from "./icons";
 import buttons from "./StateMessage.module.css";
 import styles from "./WaitlistForm.module.css";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 import { JOIN_TIMEOUT_MS, joinBody, readJoinAnswer, type WaitlistAnswer, type WaitlistSource } from "@/lib/ui/waitlist";
 
 type Phase = "form" | "sending" | "invalid" | "failed" | "offline" | "joined" | "already" | "unavailable";
@@ -35,6 +35,7 @@ interface Props {
 }
 
 export function WaitlistForm({ available, source, onUnavailable, doneLabel, onDone, onClose, titleId }: Props) {
+  const strings = useStrings();
   const w = strings.waitlist;
   const [phase, setPhase] = useState<Phase>("form");
   const [email, setEmail] = useState("");
@@ -152,7 +153,8 @@ export function WaitlistForm({ available, source, onUnavailable, doneLabel, onDo
             {alert && (
               <div id={alertId} role="alert" className={styles.alert}>
                 <WarningIcon size={22} />
-                <span>{alert}</span>
+                {/* The invalid-address message is the API's, in English (UPDATES-07 §3). */}
+                <span lang={phase === "invalid" ? "en" : undefined}>{alert}</span>
               </div>
             )}
             <button type="submit" className={`${buttons.primary} ${styles.submit}`} disabled={phase === "sending"}>

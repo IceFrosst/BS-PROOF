@@ -58,6 +58,9 @@ body {
   background: var(--surface);
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
+  /* A word longer than its line breaks instead of running off a 320 px screen at 200% text
+   * (UPDATES-07 §3: the component grows, the text is never shortened). Text that fits is untouched. */
+  overflow-wrap: break-word;
 }
 
 button {

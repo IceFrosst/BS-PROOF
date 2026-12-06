@@ -3,7 +3,8 @@ import { Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "./globals.css";
-import { strings } from "@/lib/ui/strings";
+// The server cannot know the visitor's language: link previews are English (UPDATES-07 §3).
+import { en } from "@/lib/ui/strings/en";
 
 /* The rebuilt frontend (founder 2026-11-30), checkpoint 1 (docs/ui/UPDATES-01.md): the
  * Scan and List screens. The API routes under app/api are the backend. Manrope is
@@ -12,8 +13,8 @@ const manrope = Manrope({ subsets: ["latin", "latin-ext"], weight: ["500", "600"
 
 export const metadata: Metadata = {
   // Founder 2026-12-06 (UPDATES-05 §5).
-  title: strings.meta.title,
-  description: strings.meta.description,
+  title: en.meta.title,
+  description: en.meta.description,
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
   // Not for search engines yet (kept from the previous site).
   robots: { index: false, follow: false, nocache: true },

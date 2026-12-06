@@ -16,13 +16,17 @@
   flex-direction: column;
 }
 
+/* Heights and widths are minimums: longer translations and 200% text grow the header and
+ * wrap its buttons instead of cutting them (UPDATES-07 §3). At the design's sizes nothing moves. */
 .header {
   flex: none;
-  height: 72px;
+  min-height: 72px;
   margin-top: 24px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 12px 24px;
 }
 
 .brand {
@@ -44,14 +48,16 @@
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
 }
 
 .text,
 .outline,
 .lime {
-  height: 48px;
+  min-height: 48px;
   font-family: inherit;
   cursor: pointer;
   color: var(--ink);
@@ -88,12 +94,14 @@
   flex: none;
   margin-top: 72px;
   display: flex;
-  gap: 80px;
+  flex-wrap: wrap;
+  gap: 48px 80px;
   align-items: flex-start;
 }
 
 .copy {
-  flex: 1;
+  flex: 1 1 400px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -131,9 +139,11 @@
   color: var(--muted);
 }
 
+/* The design's 440 px; below the copy when both no longer fit side by side. */
 .card {
-  flex: none;
-  width: 440px;
+  flex: 0 1 440px;
+  min-width: 0;
+  max-width: 100%;
   min-height: 200px;
   padding: 28px;
   border-radius: 24px;

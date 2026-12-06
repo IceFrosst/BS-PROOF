@@ -3,9 +3,10 @@
  * top, centered; the same colors in both themes. A pop-up on phones, the PC page on PC. */
 import { PersonPlusIcon } from "./icons";
 import styles from "./WaitlistButton.module.css";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 export function WaitlistButton({ onOpen }: { onOpen: () => void }) {
+  const strings = useStrings();
   return (
     <div className={styles.band}>
       <button type="button" className={styles.pill} onClick={onOpen}>

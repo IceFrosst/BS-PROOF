@@ -16,7 +16,7 @@ import buttons from "./StateMessage.module.css";
 import type { HistoryDetail, HistoryItem, HistoryList } from "@/lib/api/contract";
 import { authHeader, sessionEnded } from "@/lib/auth/browser";
 import { dateAndTime, entryLine, historyFailure } from "@/lib/ui/history";
-import { strings } from "@/lib/ui/strings";
+import { useLang, useStrings } from "./useLang";
 
 const TIMEOUT_MS = 20_000;
 const TOAST_MS = 3000;
@@ -61,6 +61,8 @@ interface Props {
 }
 
 export function HistoryPanel({ theme, cache, onCache, toast, onToastDone, onOpen, onScan, backRef, onBack }: Props) {
+  const strings = useStrings();
+  const lang = useLang();
   const h = strings.history;
   const [view, setView] = useState<View>(cache ? { kind: "list", ...cache, more: "idle" } : { kind: "loading" });
   const [opening, setOpening] = useState<string | null>(null);
@@ -193,8 +195,8 @@ export function HistoryPanel({ theme, cache, onCache, toast, onToastDone, onOpen
                 {item.source === "photo" ? <PhotoScanIcon /> : <ListSearchIcon />}
               </span>
               <span className={styles.entryText}>
-                <span className={styles.entryWhen}>{dateAndTime(item.created_at)}</span>
-                <span className={styles.entryLine}>{entryLine(item)}</span>
+                <span className={styles.entryWhen}>{dateAndTime(item.created_at, lang)}</span>
+                <span className={styles.entryLine}>{entryLine(item, strings)}</span>
               </span>
               <ChevronRightIcon />
             </button>

@@ -15,7 +15,7 @@ import styles from "./CardPile.module.css";
 import { GradeCard } from "./GradeCard";
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
 import type { CardView } from "@/lib/ui/grades";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 const SWIPE_PX = 60;
 const SLIDE_MS = 220;
@@ -24,6 +24,7 @@ const PEEK = 2;
 const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 export function CardPile({ title, cards }: { title: string; cards: CardView[] }) {
+  const strings = useStrings();
   const n = cards.length;
   const [top, setTop] = useState(0);
   const [drag, setDrag] = useState<number | null>(null);

@@ -253,6 +253,25 @@ them, with a test:
    `lib/analyze/literature-disclosures.ts`): never "fraud", never a claim that a result is
    wrong.
 
+## Language
+
+The interface is English, Lithuanian or Catalan (checkpoint 7, `docs/APP.md` §1); the choice
+stays in the browser and is never sent. **Every text the API writes is English**, and the
+frontend shows it as sent, marked `lang="en"`:
+
+| Text | Field | Stable code today? |
+|---|---|---|
+| Waiting list invalid-address messages (8, `lib/waitlist/email.ts`) | `error` of `invalid_email` | no |
+| Method flags (the draft banner) | `evidence_v3.method.flags[].text` | `code` |
+| A grade's own flags, and a "Not graded" reason | `records[].flags[].text` | `code`; some texts hold numbers ("4 other review(s)…"), `watch.*` codes carry one-off text |
+| Answer caveats | `caveats[].text` | `code` |
+| Outcome names, effect labels | `outcome_label`, `effect_as_printed` | from `vocab/v3/outcomes.json` |
+
+Ingredient and form names are data and are never translated. Making these follow the language
+is a backend change, not decided (recommended: send a stable code and its parameters for every
+text, e.g. `problem` on `invalid_email` and `params` on flags, and word it from the frontend's
+strings files; a saved History scan would then show in the reader's current language).
+
 ---
 
 ## History (`/api/history`)

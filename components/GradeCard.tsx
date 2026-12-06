@@ -9,7 +9,7 @@ import type { CSSProperties } from "react";
 import styles from "./GradeCard.module.css";
 import { WarningIcon } from "./icons";
 import type { CardView } from "@/lib/ui/grades";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 interface Props {
   card: CardView;
@@ -20,18 +20,23 @@ interface Props {
 }
 
 export function GradeCard({ card, hidden, style, ...data }: Props) {
+  const strings = useStrings();
   const c = strings.card;
   return (
     <article className={styles.card} aria-hidden={hidden || undefined} inert={hidden} style={style} {...data} data-kind={card.kind}>
       <div className={styles.head}>
-        <h3 className={styles.outcome}>{card.outcome}</h3>
+        <h3 className={styles.outcome} lang="en">
+          {card.outcome}
+        </h3>
         <span className={styles.group}>{card.group}</span>
       </div>
 
       {card.kind === "unrated" ? (
         <div className={styles.unrated}>
           <strong className={styles.unratedHeadline}>{card.headline}</strong>
-          <span className={styles.unratedSub}>{card.sub}</span>
+          <span className={styles.unratedSub} lang={card.subFromApi ? "en" : undefined}>
+            {card.sub}
+          </span>
         </div>
       ) : (
         <>
@@ -71,7 +76,10 @@ export function GradeCard({ card, hidden, style, ...data }: Props) {
         <WarningIcon size={16} />
         <div className={styles.stripText}>
           {card.flags.map((text, i) => (
-            <p key={i}>{text}</p>
+            // After "Draft grade." every flag is the API's text, in English (UPDATES-07 §3).
+            <p key={i} lang={i > 0 ? "en" : undefined}>
+              {text}
+            </p>
           ))}
         </div>
       </div>

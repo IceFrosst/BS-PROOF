@@ -10,6 +10,33 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-06 — UI checkpoint 7: the language switch EN / LT / CA (branch `ideas-for-later`)
+
+- From `docs/ui/UPDATES-07.md` and the founder-approved plan. The switch in the menu (above
+  Light/Dark) and the PC header (left of the theme toggle); "EN/LT/CA" as the brief writes it
+  (the design files print "En"). Detail: `docs/APP.md` §1 "Checkpoint 7".
+- Strings: `lib/ui/strings.ts` → `lib/ui/strings/en.ts`; `lt.ts` and `ca.ts` generated with
+  every key `UNTRANSLATED` (English beside each as a comment); no text written by us. 25 files
+  read text through `useStrings()`; the Grades and History helpers take it as a parameter.
+  BSProof and the partner logo moved to `lib/ui/brand.ts`; storage helper shared with the
+  opening screen (`lib/ui/storage.ts`).
+- First visit: stored choice > `?lang=` (stored) > first of en/lt/ca in the browser's list >
+  en; localStorage `bsproof.lang`, never sent. Dates per language (en as designed; lt/ca from
+  Intl). Google's button gets `locale`. API text marked `lang="en"`; the list of English-only
+  API fields and the recommended backend change are in `docs/API.md` "Language" (not decided).
+- Long text: the check (test-side text 40% longer + Android's 200% font table at 320 px) found
+  real problems, fixed by letting components grow: the menu's theme buttons (fixed 44 px), the
+  PC header and its buttons (fixed heights), the PC card (fixed 440 px beside the copy), the
+  sign-in sheet squeezing its buttons, and long words (`overflow-wrap: break-word`). At the
+  design's sizes nothing moved (screenshots compared). All font sizes are px, so a desktop
+  browser's text-size setting has no effect (Android's applies): a possible rem move is the
+  founder's call.
+- Verified: typecheck, lint, knip, `api:check` (12 fresh), vitest 410 (30 files), build with
+  the fake public values, Playwright 347 passed / 13 skipped on 3100. Screenshots: the menu in
+  light and dark and the PC header in all three languages; 320 px and 1024 px stressed.
+- Not verified: real Lithuanian/Catalan text (not provided yet), a real Android phone's font
+  scaling, Google's real button in lt/ca.
+
 ## 2026-12-06 — UI checkpoint 6: Google sign-in, the account menu, History (branch `ideas-for-later`)
 
 - From `docs/ui/UPDATES-06.md` and the founder's answers (2026-12-06): Google's own 40 px

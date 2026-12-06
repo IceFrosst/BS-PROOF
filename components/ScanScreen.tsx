@@ -13,7 +13,7 @@ import styles from "./ScanScreen.module.css";
 import { buttonStyles, StateMessage } from "./StateMessage";
 import { captureFrame, toJpeg, useCamera } from "./useCamera";
 import { ACCEPTED_TYPES } from "@/lib/ui/photo";
-import { strings } from "@/lib/ui/strings";
+import { useStrings } from "./useLang";
 
 /** The flash before the Grading screen (docs/ui/UPDATES-02.md §2). */
 const FLASH_MS = 180;
@@ -34,6 +34,7 @@ interface Props {
 }
 
 export function ScanScreen({ onPhoto, onGallery, onList, mayCapture }: Props) {
+  const strings = useStrings();
   const { videoRef, status, blocked, retry } = useCamera();
   const [flash, setFlash] = useState(false);
   const busy = useRef(false);

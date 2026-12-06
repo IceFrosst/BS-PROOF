@@ -6,8 +6,8 @@
  *
  * - The button is Google's (Identity Services), never a drawing of it: pill, large (40 px; its
  *   largest, in a 44 px row, founder-approved), "Sign in with Google", `outline` in light and
- *   `filled_black` in dark, as wide as its row up to Google's 400 px. Redrawn when the theme or
- *   the width changes. The script loads only when this mounts.
+ *   `filled_black` in dark, as wide as its row up to Google's 400 px. Redrawn when the theme, the
+ *   width or the language changes. The script loads only when this mounts.
  * - States: ready, waiting ("Waiting for Google…" replaces the button), cancelled and session
  *   ended (neutral notes), failed and no connection (yellow alerts). Never raw error text.
  * - CANCELLED: Google says nothing when its window is closed. After the button is pressed the
@@ -20,7 +20,7 @@ import { InfoIcon, WarningIcon } from "./icons";
 import styles from "./SignIn.module.css";
 import { googleClientId, signInWithGoogle } from "@/lib/auth/browser";
 import { gisWidth, loadGis, newNonce } from "@/lib/auth/google";
-import { strings } from "@/lib/ui/strings";
+import { useLang, useStrings } from "./useLang";
 
 export type SignInPhase = "ready" | "waiting" | "cancelled" | "failed" | "offline";
 
@@ -40,6 +40,8 @@ interface ButtonProps {
 
 function GoogleButton({ theme, hidden, onPress, onCredential, onUnavailable }: ButtonProps) {
   const slot = useRef<HTMLDivElement>(null);
+  // Google writes its own button text in the chosen language (UPDATES-07 §3); never reworded here.
+  const lang = useLang();
   const handlers = useRef({ onPress, onCredential, onUnavailable });
   useEffect(() => {
     handlers.current = { onPress, onCredential, onUnavailable };
@@ -84,6 +86,7 @@ function GoogleButton({ theme, hidden, onPress, onCredential, onUnavailable }: B
           shape: "pill",
           logo_alignment: "left",
           width,
+          locale: lang,
           click_listener: () => handlers.current.onPress(),
         });
       } catch {
@@ -93,7 +96,7 @@ function GoogleButton({ theme, hidden, onPress, onCredential, onUnavailable }: B
     return () => {
       live = false;
     };
-  }, [theme, width]);
+  }, [theme, width, lang]);
 
   return <div ref={slot} className={styles.google} hidden={hidden} data-testid="google-button" />;
 }
@@ -107,6 +110,7 @@ interface Props {
 
 /** The status area and Google's button. */
 export function SignInBlock({ theme, ended, onSignedIn }: Props) {
+  const strings = useStrings();
   const [phase, setPhase] = useState<SignInPhase>("ready");
   const attempt = useRef(0);
   const watcher = useRef<number | undefined>(undefined);
@@ -199,5 +203,6 @@ export function SignInBlock({ theme, ended, onSignedIn }: Props) {
 
 /** "We store your Google account's email…" (UPDATES-06 §7). */
 export function DataNote() {
+  const strings = useStrings();
   return <p className={styles.small}>{strings.signIn.data}</p>;
 }

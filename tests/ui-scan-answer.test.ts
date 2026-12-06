@@ -9,7 +9,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { ERROR_BUTTONS, readScanAnswer, type ErrorKind, type ScanAnswer, type ScanOrigin } from "@/lib/ui/scan-answer";
-import { strings } from "@/lib/ui/strings";
+import { stringsFor } from "@/lib/ui/strings";
+
+const strings = stringsFor("en");
 
 function example(name: string): ScanAnswer {
   const e = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs", "api", "examples", `${name}.json`), "utf8"));

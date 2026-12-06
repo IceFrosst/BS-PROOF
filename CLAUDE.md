@@ -246,7 +246,7 @@ v3_extract/ v3 model side: retrieve.py (reviews), trials.py (newer trials), agen
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
 app/        api/ (scan, graded, history, waitlist: the backend) + the frontend shell (layout.tsx, page.tsx, globals.css)
-components/ the frontend screens (opening, Scan, List, Grading, Grades, errors, How it works, waiting list, header, menu); lib/ui/strings.ts their text, lib/ui/grades.ts the Grades view logic, lib/ui/scan-answer.ts answer -> screen, lib/ui/photo.ts photo checks, lib/ui/how.ts + intro.ts How it works and the first-visit flag, lib/ui/waitlist.ts the PC breakpoint and waiting list answers
+components/ the frontend screens (opening, Scan, List, Grading, Grades, errors, How it works, waiting list, header, menu); lib/ui/strings/ their text (en, lt, ca; lib/ui/lang.ts the language), lib/ui/grades.ts the Grades view logic, lib/ui/scan-answer.ts answer -> screen, lib/ui/photo.ts photo checks, lib/ui/how.ts + intro.ts How it works and the first-visit flag, lib/ui/waitlist.ts the PC breakpoint and waiting list answers
 docs/ui/    the Claude Design handoffs: UPDATES-NN.md briefs + design files (reference only, never run)
 lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, vocab.ts,
                     grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected), model-written sections
@@ -351,6 +351,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   checkpoint 5 (2026-12-06, branch `ideas-for-later`): the waiting list (`/api/waitlist`);
   checkpoint 6 (2026-12-06, same branch): Google sign-in before a photo scan, the account
   menu, History, past scans and deleting one (`/api/history`, `docs/APP.md` §1, §6-7);
+  checkpoint 7 (2026-12-06, same branch): the EN / LT / CA language switch (Lithuanian and
+  Catalan text not yet provided: they show English);
   `POST /api/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
   grades from the export, with method and grade flags, `docs/APP.md` §4) and
   `not_graded` for every other supported product. Label reads: DeepSeek,
@@ -375,7 +377,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    contract is done (`docs/API.md`, enforced by `tests/api-contract.test.ts`);
    checkpoints 1 (Scan, List), 2 (Grading, Grades), 3 (gallery, error screens,
    camera denied, List states), 4 (opening screen, How it works), 5 (the waiting
-   list) and 6 (sign-in, account menu, History; both on branch `ideas-for-later`) are built; next, the founder's other "ideas for later"
+   list), 6 (sign-in, account menu, History) and 7 (the language switch; all three on branch
+   `ideas-for-later`) are built; the Lithuanian and Catalan text is due from the founder; next, the founder's other "ideas for later"
    (`docs/history/main-features.md`), the waiting list's removal line, `human_review`
    wording and the open points in UPDATES-04 §4, only when asked (APP §1).
 2. **Backend redesign** (later): repo structure, retiring v2/v14 leftovers,

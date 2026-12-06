@@ -22,7 +22,8 @@
  * request limit first (lib/ui/photo.ts).
  *
  * The theme is light by default and the menu switch holds for this visit only (founder
- * 2026-12-01).
+ * 2026-12-01). The language (UPDATES-07, lib/ui/lang.ts) is remembered on this device; a
+ * choice re-renders in place, and <html lang> and the tab title follow it.
  *
  * Checkpoint 4 (UPDATES-04, founder 2026-12-03): the app-opening screen shows on the first
  * visit only (lib/ui/intro.ts), for at least 2.4 s and until the fonts are ready, then Scan
@@ -81,7 +82,8 @@ import { initialOf } from "@/lib/ui/account";
 import { showNotSaved } from "@/lib/ui/history";
 import { checkPhoto, fitPhoto } from "@/lib/ui/photo";
 import { readScanAnswer, type ErrorAction, type ErrorKind, type ScanAnswer, type ScanOrigin } from "@/lib/ui/scan-answer";
-import { strings } from "@/lib/ui/strings";
+import { useLang, useStrings } from "./useLang";
+import { brand } from "@/lib/ui/brand";
 import { JOIN_TIMEOUT_MS, WIDE_QUERY, readAvailability, readSource, type WaitlistAnswer } from "@/lib/ui/waitlist";
 
 type View = Screen | "how" | "grading" | "grades" | "error" | "waitlist" | "past";
@@ -119,6 +121,8 @@ function requestInit(req: ScanRequest, auth: Record<string, string>): RequestIni
 }
 
 export function AppShell() {
+  const strings = useStrings();
+  const lang = useLang();
   // null until the person moves: the first screen is the waiting list page on PC, Scan on a phone.
   const [chosen, setView] = useState<View | null>(null);
   const wide = useWide();
@@ -167,6 +171,12 @@ export function AppShell() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  // The page itself is built in English (app/layout.tsx); the chosen language from here on.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = strings.meta.title;
+  }, [lang, strings]);
 
   // Is the waiting list open? Asked once (UPDATES-05 §6).
   useEffect(() => {
@@ -512,7 +522,10 @@ export function AppShell() {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const toastDone = useCallback(() => setToast(false), []);
-  const shutter = useCallback(() => document.querySelector<HTMLElement>(`[aria-label="${strings.scan.shutter}"]`) ?? menuButton.current, []);
+  const shutter = useCallback(
+    () => document.querySelector<HTMLElement>(`[aria-label="${strings.scan.shutter}"]`) ?? menuButton.current,
+    [strings],
+  );
   const profileFallback = useCallback(() => profileButton.current ?? menuButton.current, []);
   const restoreAccountFocus = useCallback(() => {
     const opening = openingPast.current;
@@ -550,7 +563,7 @@ export function AppShell() {
   return (
     // On PC, every screen but the waiting list page sits in the 390 px column (data-column).
     <div className={styles.app} data-column={(wide && view !== "waitlist") || undefined}>
-      {view !== "waitlist" && <h1 className="sr-only">{strings.appName}</h1>}
+      {view !== "waitlist" && <h1 className="sr-only">{brand.appName}</h1>}
       {/* While the menu or the pop-up is open the page behind it is inert: no focus, no taps. */}
       <div className={styles.page} inert={menuOpen || waitOpen || signOpen || accountOpen || deleteOpen}>
         {/* The camera runs only while Scan is mounted. */}

@@ -1,6 +1,6 @@
 /*
  * Data shown on the How it works screen (docs/ui/UPDATES-04.md §3); its words are in
- * lib/ui/strings.ts. Both are copies of facts that live elsewhere, so tests/ui-how.test.ts
+ * lib/ui/strings/en.ts. Both are copies of facts that live elsewhere, so tests/ui-how.test.ts
  * fails when they drift:
  * - HOW_GRID must equal the signed letter matrix (vocab/v3/rules.json `matrix`);
  * - GRADED_TODAY must equal the ingredients GET /api/graded lists (lib/analyze/graded.ts).

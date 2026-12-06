@@ -14,6 +14,8 @@ export interface GisButtonOptions {
   shape: "pill";
   logo_alignment: "left";
   width: number;
+  /** The button's language (UPDATES-07 §3): Google writes and localizes the text itself. */
+  locale?: string;
   click_listener?: () => void;
 }
 

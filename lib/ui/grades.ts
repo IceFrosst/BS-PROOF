@@ -11,15 +11,15 @@
 import type { ScanResponse } from "@/lib/api/contract";
 import type { IngredientResult } from "@/lib/analyze/scan";
 import type { EvidenceV3Section, V3Flag, V3Node, V3Record } from "@/lib/analyze/grade-v3";
-import { strings } from "@/lib/ui/strings";
+import type { Strings } from "@/lib/ui/strings";
 
 const LETTERS = new Set(["A", "B", "C", "D", "F"]);
 
 /* ------------------------------------------------------------------- group */
 
 /** A population group in plain words: "Men · 18–54 · resistance training". */
-export function groupLabel(node: V3Node | undefined, ingredientLabel: string): string {
-  const g = strings.group;
+export function groupLabel(node: V3Node | undefined, ingredientLabel: string, s: Strings): string {
+  const g = s.group;
   if (!node) return g.adults;
   const who = node.sex === "male" ? g.men : node.sex === "female" ? g.women : g.adults;
   const [low, high] = node.age ?? [null, null];
@@ -54,8 +54,8 @@ const RATIO_TYPES = new Set(["RR", "OR", "HR", "IRR", "RATIO"]);
  * the design, a difference is signed ("+0.30") and its CI is not ("0.18 to 0.42"); negatives
  * always carry a minus sign.
  */
-export function effectView(r: V3Record): { label: string; effect: string; ci: string } | null {
-  const c = strings.card;
+export function effectView(r: V3Record, s: Strings): { label: string; effect: string; ci: string } | null {
+  const c = s.card;
   const p = r.effect_as_printed;
   if (p && p.estimate !== null && p.ci[0] !== null && p.ci[1] !== null) {
     const type = (p.type ?? "").toUpperCase();
@@ -84,15 +84,17 @@ export interface CardView {
   tile?: string;
   headline: string;
   sub: string;
+  /** `sub` is the API's text (a "Not graded" reason): English whatever the interface language. */
+  subFromApi?: boolean;
   /** The numbers, always together (display rule 1). Absent for unrated cards. */
   facts?: { effectLabel: string; effect: string; ci: string; trialsPeople: string; certainty: string };
-  /** The warning strip: "Draft grade." then the grade's own flags. */
+  /** The warning strip: "Draft grade." (ours) then the grade's own flags (the API's, English). */
   flags: string[];
 }
 
-function facts(r: V3Record): NonNullable<CardView["facts"]> {
-  const c = strings.card;
-  const e = effectView(r);
+function facts(r: V3Record, s: Strings): NonNullable<CardView["facts"]> {
+  const c = s.card;
+  const e = effectView(r, s);
   const level = r.certainty?.level;
   return {
     effectLabel: e?.label ?? c.effect(c.notReported),
@@ -106,12 +108,18 @@ function facts(r: V3Record): NonNullable<CardView["facts"]> {
 const flagTexts = (flags: V3Flag[]) => flags.map((f) => f.text);
 
 /** One card per record (docs/API.md "Reading a record"); `cardsFor` orders them. */
-export function cardView(r: V3Record, outcome: { outcome: string; outcome_label: string }, ev: EvidenceV3Section, ingredientLabel: string): CardView {
-  const c = strings.card;
+export function cardView(
+  r: V3Record,
+  outcome: { outcome: string; outcome_label: string },
+  ev: EvidenceV3Section,
+  ingredientLabel: string,
+  s: Strings,
+): CardView {
+  const c = s.card;
   const base = {
     key: `${outcome.outcome}|${r.node}`,
     outcome: outcome.outcome_label,
-    group: groupLabel(ev.nodes[r.node], ingredientLabel),
+    group: groupLabel(ev.nodes[r.node], ingredientLabel, s),
   };
   const strip = (flags: V3Flag[]) => [c.draft, ...flagTexts(flags)];
 
@@ -124,7 +132,7 @@ export function cardView(r: V3Record, outcome: { outcome: string; outcome_label:
   if (r.label === "no_evidence") {
     // The reason is the grade's own first flag; the strip carries the rest.
     const [reason, ...rest] = r.flags;
-    return { ...base, kind: "unrated", headline: c.notGraded, sub: reason?.text ?? c.notGradedSub, flags: strip(rest) };
+    return { ...base, kind: "unrated", headline: c.notGraded, sub: reason?.text ?? c.notGradedSub, subFromApi: Boolean(reason), flags: strip(rest) };
   }
   if (r.status === "incomplete") {
     const cautious = r.cautious_letter && LETTERS.has(r.cautious_letter) ? r.cautious_letter : null;
@@ -135,15 +143,15 @@ export function cardView(r: V3Record, outcome: { outcome: string; outcome_label:
       tile: "?",
       headline: cautious ? c.atMost(cautious) : c.tooUncertain,
       sub: parts.length ? c.couldNotAssess(parts.join("; ")) : "",
-      facts: facts(r),
+      facts: facts(r, s),
       flags: strip(r.flags),
     };
   }
   if (r.letter && LETTERS.has(r.letter)) {
-    return { ...base, kind: "letter", tile: r.letter, headline: c.grade(r.letter), sub: c.gradeSub, facts: facts(r), flags: strip(r.flags) };
+    return { ...base, kind: "letter", tile: r.letter, headline: c.grade(r.letter), sub: c.gradeSub, facts: facts(r, s), flags: strip(r.flags) };
   }
   // Complete, no label, letter "?": no letter for this group, but the numbers are real.
-  return { ...base, kind: "question", tile: "?", headline: c.noLetter, sub: c.noLetterSub, facts: facts(r), flags: strip(r.flags) };
+  return { ...base, kind: "question", tile: "?", headline: c.noLetter, sub: c.noLetterSub, facts: facts(r, s), flags: strip(r.flags) };
 }
 
 /**
@@ -152,8 +160,8 @@ export function cardView(r: V3Record, outcome: { outcome: string; outcome_label:
  * uncertain", "No letter for this group", "No usable review", "Not graded" and "Waiting for
  * review". Ties keep the API's order.
  */
-export function cardRank(card: CardView): number {
-  const c = strings.card;
+export function cardRank(card: CardView, s: Strings): number {
+  const c = s.card;
   const letters = ["A", "B", "C", "D", "F"];
   if (card.kind === "letter") return letters.indexOf(card.tile ?? "");
   if (card.kind === "question") {
@@ -164,12 +172,12 @@ export function cardRank(card: CardView): number {
   return card.headline === c.noReview ? 30 : card.headline === c.notGraded ? 31 : 32;
 }
 
-export function cardsFor(ingredient: IngredientResult): CardView[] {
+export function cardsFor(ingredient: IngredientResult, s: Strings): CardView[] {
   const ev = ingredient.evidence_v3;
   if (!ev) return [];
-  const cards = ev.outcomes.flatMap((o) => o.records.map((r) => cardView(r, o, ev, ingredient.ingredient_label)));
+  const cards = ev.outcomes.flatMap((o) => o.records.map((r) => cardView(r, o, ev, ingredient.ingredient_label, s)));
   // Array.prototype.sort is stable, so equal ranks keep the API's order.
-  return cards.sort((a, b) => cardRank(a) - cardRank(b));
+  return cards.sort((a, b) => cardRank(a, s) - cardRank(b, s));
 }
 
 /* -------------------------------------------------------------- the screen */
@@ -207,8 +215,8 @@ export interface AboutView {
 }
 
 /** "About your photo" from the label block, or "About your selection" from the typed input. */
-export function aboutView(result: ScanResponse): AboutView {
-  const g = strings.grades;
+export function aboutView(result: ScanResponse, s: Strings): AboutView {
+  const g = s.grades;
   if (result.source === "manual") {
     return {
       title: g.aboutSelection,
