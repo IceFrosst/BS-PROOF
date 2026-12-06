@@ -1,0 +1,185 @@
+/* The PC waiting list page (docs/ui/UPDATES-05.md §5): 1120 px content, centered; scrolls. */
+.page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+}
+
+.inner {
+  width: min(1120px, 100% - 64px);
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  flex: none;
+  height: 72px;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  border-radius: 12px;
+  flex: none;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.text,
+.outline,
+.lime {
+  height: 48px;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.text {
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.outline {
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lime {
+  padding: 0 22px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #10201a;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.hero {
+  flex: none;
+  margin-top: 72px;
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+.copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.tag {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.headline {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.lead,
+.note {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.lead {
+  font-size: 19px;
+}
+
+.note {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.card {
+  flex: none;
+  width: 440px;
+  min-height: 200px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.points {
+  flex: none;
+  margin-top: 80px;
+  display: flex;
+  gap: 40px;
+}
+
+.point {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.n {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.pointTitle {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.pointText {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.footer {
+  flex: none;
+  margin-top: auto;
+  padding: 48px 0 32px;
+  display: flex;
+}

@@ -10,6 +10,36 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-06 — UI checkpoint 5: the waiting list (branch `ideas-for-later`)
+
+- From `docs/ui/UPDATES-05.md` and 45 design files (they replace checkpoint 4's 25). The
+  founder approved the plan with these decisions:
+  - PC starts at **1024 px** (at 900, large phones held sideways would get the PC page);
+  - no opening screen on PC (the first-visit flag is left unset);
+  - the pop-up focuses its title, not the field;
+  - on PC, leaving Grades for the page drops the result;
+  - the hero copy stays as designed for now.
+- Flagged, not changed:
+  - "Early access" and "hear when it opens to more people" while anyone can scan;
+  - "Every grade comes from published systematic reviews", although newer trials can be
+    re-pooled (GRADING step 8);
+  - the design's sample error messages differ from the API's (the API's are shown);
+  - the 8 messages are English-only in the backend, so Lithuanian will need the API to send
+    a code (a backend change, not decided).
+- Not in the design, decided in the approved plan:
+  - a join unanswered after 20 s counts as "failed" (`JOIN_TIMEOUT_MS`; the same limit for
+    the availability check);
+  - `bad_request` and any unexpected answer show "failed";
+  - while availability is unknown, the PC card is an empty frame;
+  - below the breakpoint, on screens wider than 560 px, the pop-up is at most 480 px wide.
+- `desktop-chromium` e2e now runs at 1000 px (just under PC), so the earlier specs keep
+  testing the phone screens.
+- Verified:
+  - typecheck, lint, vitest 301, `api:check`, knip, invariants, build;
+  - Playwright 210 passed, 8 skipped (the PC tests on the phone project), on 3100;
+  - screenshots: 360/390/412 px phones and 1024/1280/1440/1920 px PC, both themes, reduced
+    motion on and off.
+
 ## 2026-12-06 — `main` replaced by the new line, deployed
 
 - Founder: "let's push". Pushed tag `main-final-2026-10-06` (`4dcc2f0`), then

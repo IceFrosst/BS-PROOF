@@ -11,14 +11,15 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
   sign-in, PWA) was deleted 2026-11-30. Checkpoint 1 (2026-12-01): the Scan and List screens;
   checkpoint 2 (2026-12-02): Grading and Grades; checkpoint 3 (2026-12-02): the gallery,
   the error screens, camera denied and the List's states; checkpoint 4 (2026-12-03): the
-  app-opening screen and How it works.
+  app-opening screen and How it works; checkpoint 5 (2026-12-06): the waiting list, and a
+  PC layout for its page.
 
 Rules are in `CLAUDE.md`; the evidence method is `docs/METHOD.md` (v2) and `docs/V3.md`.
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
 end. The old UI is recoverable from git (`git show e24b31a:<path>`), and its design history
 is `docs/history/2026-09-16-scan-design-log.md`.
 
-**Routes:** `/` (the Scan and List screens), `GET`/`POST /api/scan`, `GET /api/graded`,
+**Routes:** `/` (every screen: the waiting list page first on PC, Scan first on a phone), `GET`/`POST /api/scan`, `GET /api/graded`,
 `POST /api/scan/claim`, `POST /api/waitlist`, `/robots.txt` (noindex).
 
 ---
@@ -148,6 +149,51 @@ How it works.
   Scan, List, Grades and an error, the panels, the grid on screen vs `rules.json`, axe in
   both themes, 360/390/430 px); every other spec starts with the flag set
   (`playwright.config.ts`).
+
+**Checkpoint 5** (founder 2026-12-06, `docs/ui/UPDATES-05.md`): the waiting list, and the
+first PC layout.
+
+- **Phone vs PC** (`lib/ui/waitlist.ts` `WIDE_QUERY`, `useWide.ts`): 1024 px wide and wider
+  is PC (founder 2026-12-06; at 900, large phones held sideways would get it). It follows a
+  resized window: narrowing on the PC page goes to Scan, otherwise the screen shown stays.
+- **Availability:** `GET /api/waitlist` once on load. Only when it answers `true` do the
+  Waiting List buttons show; `false`, an error or no answer while online hide them all (the PC
+  card shows "closed"); no answer while offline counts as available. A join answering
+  `waitlist_unavailable` hides them for the rest of the visit.
+- **Buttons:** a floating lime pill 84 px from the top on Scan and List
+  (`WaitlistButton.tsx`; the List's selectors start 44 px lower, at 148 px), and a second
+  button under "Scan another supplement" on Grades. On a phone they open the pop-up; on PC
+  they switch to the page (from Grades that leaves the flow as How it works does).
+- **The form and its states** (`WaitlistForm.tsx`; answer → state in `lib/ui/waitlist.ts`,
+  `tests/ui-waitlist.test.ts`): form, sending (field and button disabled, one request
+  however often submitted), joined and already joined (both successes), invalid (the
+  **API's** message: the 8 messages live only in `lib/waitlist/email.ts`), failed (502, any
+  unexpected answer, or 20 s without one), offline (no answer), closed. The address stays
+  after invalid, failed and offline and is never logged. No sentence promises an email or a
+  removal (the removal line is the founder's, pending).
+- **Pop-up** (`WaitlistDialog.tsx`): a modal dialog over a dim layer; the app behind is
+  inert; focus goes to the title (not the field, which would raise the keyboard over Join),
+  Tab stays inside, Escape, X and the dim layer close it, and focus returns to the button
+  that opened it. It mounts fresh each time (reopening is empty).
+- **Source tag:** `?source=qr|web|stand` (trimmed, lowercased, as the API does) is read once
+  and sent with the join; anything else is not sent. Screens never change the URL.
+- **PC page** (`WaitlistPage.tsx`): the first screen on PC (no opening screen there, and the
+  first-visit flag is left unset); header with How it works, a theme toggle and Scan a
+  supplement; the hero and the form card; three points; the partner footer. Its card's last
+  button is "Scan a supplement". **The other screens on PC** are the phone screens in a
+  centered 390 px column (`.app[data-column]`: its transform makes it the box every fixed
+  layer is placed in) until PC screens are designed.
+- **Title and description** (`strings.meta`): "BSProof · Supplement grades from the
+  research", and a one-sentence description (the site is noindex: link previews only).
+- **To see the closed state:** run the app without `SUPABASE_URL` /
+  `SUPABASE_SERVICE_ROLE_KEY` (`npm run dev` with them removed from `.env.local`): no Waiting
+  List button anywhere, and on a window 1024 px or wider the page says "The waiting list is
+  closed".
+- **Tests:** `tests/e2e/checkpoint5.spec.ts` (availability, every outcome, sending and
+  double submit, the kept address, the source tag, focus/Escape/dim layer, PC: first screen,
+  the column, the buttons switching to the page, the theme toggle, narrowing; axe in both
+  themes). The `desktop-chromium` project now runs at 1000 px, just under PC, so every
+  earlier spec still tests the phone screens; the PC tests set 1280 px themselves.
 
 ### 1a. The typed body (API)
 
@@ -301,7 +347,8 @@ working, for a future sign-in. Server env: `SUPABASE_URL`, `SUPABASE_SERVICE_ROL
 `NEXT_PUBLIC_*` Supabase/Google vars (see `.env.example`).
 
 `POST /api/waitlist` (`lib/waitlist/`, `docs/waitlist.sql`) validates an email and inserts
-it. The form that posted to it was deleted with the frontend.
+it; `GET` says whether it is configured. Since checkpoint 5 (2026-12-06) the waiting list
+form calls both (§1).
 
 Every server store uses plain `fetch` (no `@supabase/supabase-js`). Unverified against a
 real project.
@@ -337,7 +384,8 @@ model omits still appears from the registry.
 app/layout.tsx, app/page.tsx, app/globals.css   the frontend shell (§1)
 components/                    the screens (§1); lib/ui/strings.ts, their text; lib/ui/grades.ts, the Grades view logic;
                                lib/ui/scan-answer.ts, which answer shows which screen; lib/ui/photo.ts, the photo checks;
-                               lib/ui/how.ts, the How it works grid; lib/ui/intro.ts, the first-visit flag
+                               lib/ui/how.ts, the How it works grid; lib/ui/intro.ts, the first-visit flag;
+                               lib/ui/waitlist.ts, the PC breakpoint, the source tag, waiting list answer -> state
 app/api/scan/route.ts, app/api/graded/route.ts, app/api/scan/claim/route.ts, app/api/waitlist/route.ts
 lib/analyze/graded.ts          what GET /api/graded lists
 lib/analyze/scan.ts            the orchestrator, ScanAnalysisV1

@@ -40,9 +40,10 @@ doesn't match the specific product as weaker (GRADE indirectness). Two parts:
    and model-written background (basis `model_prior`). The old UI was deleted;
    the frontend is rebuilt feature by feature from Claude Design handoffs
    (`docs/ui/`) only when the founder asks, keeping the display rules (APP §11).
-   Checkpoints 1-4: Scan (camera or gallery) and List, then Grading and Grades (one
+   Checkpoints 1-5: Scan (camera or gallery) and List, then Grading and Grades (one
    card pile per ingredient on the label), the error screens, a first-visit opening
-   screen and How it works.
+   screen and How it works, and the waiting list (a phone pop-up; on PC, 1024 px and
+   wider, a page that is the first screen, the other screens in a 390 px column).
 
 v2 replaced the v14 scoring model on 2026-10-15 (founder decision). v14 —
 its scorer, runs, `/runs` dashboard, TS ports and the Evidence Ledger — is
@@ -245,7 +246,7 @@ v3_extract/ v3 model side: retrieve.py (reviews), trials.py (newer trials), agen
 sources/    deterministic HTTP layer: europepmc, clinicaltrials, oa, fulltext, figures, crossref
 
 app/        api/ (scan, graded, scan/claim, waitlist: the backend) + the frontend shell (layout.tsx, page.tsx, globals.css)
-components/ the frontend screens (opening, Scan, List, Grading, Grades, errors, How it works, header, menu); lib/ui/strings.ts their text, lib/ui/grades.ts the Grades view logic, lib/ui/scan-answer.ts answer -> screen, lib/ui/photo.ts photo checks, lib/ui/how.ts + intro.ts How it works and the first-visit flag
+components/ the frontend screens (opening, Scan, List, Grading, Grades, errors, How it works, waiting list, header, menu); lib/ui/strings.ts their text, lib/ui/grades.ts the Grades view logic, lib/ui/scan-answer.ts answer -> screen, lib/ui/photo.ts photo checks, lib/ui/how.ts + intro.ts How it works and the first-visit flag, lib/ui/waitlist.ts the PC breakpoint and waiting list answers
 docs/ui/    the Claude Design handoffs: UPDATES-NN.md briefs + design files (reference only, never run)
 lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, vocab.ts,
                     grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected), model-written sections
@@ -346,6 +347,7 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   Grades, with one answer per ingredient on the label (`ingredients[]`), or one of six
   error screens (photos are shrunk to 4 MB on the device: Vercel's request limit is
   4.5 MB); checkpoint 4 (2026-12-03): a first-visit opening screen and How it works;
+  checkpoint 5 (2026-12-06, branch `ideas-for-later`): the waiting list (`/api/waitlist`);
   `POST /api/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
   grades from the export, with method and grade flags, `docs/APP.md` §4) and
   `not_graded` for every other supported product. Label reads: DeepSeek,
@@ -369,9 +371,10 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
 1. **Frontend rebuild** (founder 2026-11-30, branch `new-frontend`): the API
    contract is done (`docs/API.md`, enforced by `tests/api-contract.test.ts`);
    checkpoints 1 (Scan, List), 2 (Grading, Grades), 3 (gallery, error screens,
-   camera denied, List states) and 4 (opening screen, How it works) are built; next,
-   whatever the founder hands over (`human_review` wording, the open points in
-   UPDATES-04 §4), only when asked (APP §1).
+   camera denied, List states), 4 (opening screen, How it works) and 5 (the waiting
+   list, branch `ideas-for-later`) are built; next, the founder's other "ideas for later"
+   (`docs/history/main-features.md`), the waiting list's removal line, `human_review`
+   wording and the open points in UPDATES-04 §4, only when asked (APP §1).
 2. **Backend redesign** (later): repo structure, retiring v2/v14 leftovers,
    the v3 continuation above.
 3. Verify on a real phone and against real Supabase / Google projects once

@@ -8,6 +8,11 @@
   color: var(--muted);
 }
 
+.partner[data-row] {
+  flex-direction: row;
+  gap: 12px;
+}
+
 .patch {
   padding: 8px 12px;
   border-radius: 10px;

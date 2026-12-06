@@ -15,7 +15,8 @@
   right: calc(20px + var(--safe-right));
   top: var(--header-bottom);
   bottom: var(--bottom-band);
-  padding: 32px 0 20px;
+  /* 148 px from the top (76 below the header), under the Waiting List button (UPDATES-05 §2). */
+  padding: 76px 0 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;

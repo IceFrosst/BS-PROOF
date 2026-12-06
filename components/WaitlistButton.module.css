@@ -1,0 +1,28 @@
+.band {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  top: calc(84px + var(--safe-top));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pill {
+  pointer-events: auto;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #d9ef73;
+  color: #10201a;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(8, 16, 13, 0.28);
+}

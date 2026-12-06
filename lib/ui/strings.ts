@@ -34,6 +34,65 @@ export const strings = {
   intro: {
     label: "Loading BSProof",
   },
+  /* The page's title and description (founder 2026-12-06; the site is noindex, so the
+   * description shows only in link previews). */
+  meta: {
+    title: "BSProof · Supplement grades from the research",
+    description:
+      "BSProof reads a supplement label and grades each ingredient from published systematic reviews. An early draft: join the waiting list.",
+  },
+  /*
+   * The waiting list (docs/ui/UPDATES-05.md §2-5). Promise nothing the app does not do: no
+   * "check your inbox", no "we'll email you", and no removal sentence until the founder gives
+   * one (§7). The invalid-address messages come from the API, never from here.
+   */
+  waitlist: {
+    button: "Waiting List",
+    close: "Close",
+    title: "Join the waiting list",
+    text: "Leave your email address to join the waiting list for BSProof.",
+    emailLabel: "Email address",
+    placeholder: "name@example.com",
+    join: "Join the waiting list",
+    joining: "Joining…",
+    smallPrint: "We save only your email address and the time you joined. We don't send a confirmation email.",
+    joinedTitle: "You're on the list",
+    joinedText: "We saved your email address. We don't send a confirmation email, so there is nothing to look for in your inbox.",
+    alreadyTitle: "You're already on the list",
+    alreadyText: "This address is already on the list. You don't need to do anything else.",
+    closedTitle: "The waiting list is closed",
+    closedText: "We aren't taking sign-ups right now. Please check back later.",
+    failed: "We couldn't save your address. Please try again in a moment.",
+    offline: "No connection. Check your internet and try again.",
+    done: "Done",
+  },
+  /* The PC waiting list page (UPDATES-05 §5). Copy as designed (founder 2026-12-06). */
+  waitlistPage: {
+    nav: "Main",
+    howItWorks: "How it works",
+    darkTheme: "Dark theme",
+    lightTheme: "Light theme",
+    scan: "Scan a supplement",
+    earlyAccess: "Early access",
+    headline: "Supplement grades, built from the research.",
+    lead: "BSProof reads a supplement label and grades each ingredient, for each effect and each group of people. Every grade comes from published systematic reviews and fixed rules, never from a model's opinion.",
+    note: "It is an early draft, supported by Lithuania BIO. Join the waiting list to hear when it opens to more people.",
+    card: "Waiting list",
+    about: "About BSProof",
+    points: [
+      { n: "01", title: "Scan or choose", text: "Photograph the back of a bottle, or pick a graded supplement from the list." },
+      {
+        n: "02",
+        title: "A letter for each goal",
+        text: 'Grades from A to F, for each effect and each group of people. A "?" means the evidence cannot say yet.',
+      },
+      {
+        n: "03",
+        title: "Honest about limits",
+        text: "Grades are drafts, not medical advice, and they say nothing about whether a supplement is safe.",
+      },
+    ],
+  },
   scan: {
     preview: "Live camera preview",
     hint: "Fit the back label in the frame",

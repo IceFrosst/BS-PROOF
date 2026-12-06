@@ -20,7 +20,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: min(300px, 85vw);
+  width: min(300px, 85%);
   padding: calc(24px + var(--safe-top)) 20px calc(24px + var(--safe-bottom)) calc(20px + var(--safe-left));
   background: var(--surface);
   color: var(--ink);

@@ -6,11 +6,14 @@
  *   intro  first visit: the opening screen, for at least MIN_INTRO_MS and until the fonts are ready
  *   done   the app (Scan first)
  * The decision is made once per page load; the flag is written as the screen starts, so a
- * reload partway through does not replay it.
+ * reload partway through does not replay it. On PC (UPDATES-05 §5, founder 2026-12-06) it is
+ * skipped and the flag is left unset: the waiting list page is the first thing seen, and the
+ * opening screen was designed for phones.
  */
 import { useSyncExternalStore } from "react";
 
 import { markIntroSeen, seenIntro } from "@/lib/ui/intro";
+import { WIDE_QUERY } from "@/lib/ui/waitlist";
 
 export type IntroPhase = "boot" | "intro" | "done";
 
@@ -22,7 +25,7 @@ const listeners = new Set<() => void>();
 
 function decide(): IntroPhase {
   if (phase) return phase;
-  if (seenIntro()) {
+  if (seenIntro() || window.matchMedia(WIDE_QUERY).matches) {
     phase = "done";
     return phase;
   }

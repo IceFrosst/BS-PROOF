@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BSProof — Pop-up: unavailable, light</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes bspop{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+@keyframes bssweep{0%{opacity:0;transform:translateY(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(108px)}}
+@keyframes bsrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bsfade{from{opacity:0}to{opacity:1}}
+@keyframes bspulse{0%,100%{opacity:1}50%{opacity:0.45}}
+@keyframes bsfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bsline{0%,100%{transform:translateY(0)}50%{transform:translateY(120px)}}
+@media (prefers-reduced-motion: reduce){[data-motion]{animation:none !important}}
+</style>
+</helmet>
+<div style="--surface: {{surface}}; --field: {{field}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --thumb: {{thumb}}; --onthumb: {{onthumb}}; width: {{rootW}}; height: {{rootH}}; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif; color: var(--ink); background: var(--surface)">
+<sc-if value="{{showApp}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: {{colX}}; top: 0; width: 390px; height: {{colH}}; overflow: hidden; background: var(--surface); box-shadow: {{colShadow}}">
+
+<sc-if value="{{cameraOk}}" hint-placeholder-val="{{true}}">
+<div role="img" aria-label="Live camera preview" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #6b6a65 0%, #474641 55%, #2b2a27 100%)"></div>
+</sc-if>
+
+<sc-if value="{{isScan}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{cameraOk}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: 36px; top: 150px; width: 318px; height: 500px; border-radius: 28px; box-shadow: 0 0 0 900px rgba(8,16,13,0.52)">
+<div style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-color: #D9EF73; border-style: solid; border-width: 4px 0 0 4px; border-radius: 28px 0 0 0"></div>
+<div style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-color: #D9EF73; border-style: solid; border-width: 4px 4px 0 0; border-radius: 0 28px 0 0"></div>
+<div style="position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; border-color: #D9EF73; border-style: solid; border-width: 0 0 4px 4px; border-radius: 0 0 0 28px"></div>
+<div style="position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border-color: #D9EF73; border-style: solid; border-width: 0 4px 4px 0; border-radius: 0 0 28px 0"></div>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 670px; display: flex; justify-content: center">
+<p aria-live="polite" style="margin: 0; padding: 8px 16px; border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 700">{{hint}}</p>
+</div>
+
+</sc-if>
+<sc-if value="{{cameraDenied}}" hint-placeholder-val="{{false}}">
+<main style="position: absolute; left: 24px; right: 24px; top: 150px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<div aria-hidden="true" style="flex: none; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/><path d="M3 3l18 18"/></svg></div>
+<h1 style="margin: 0; font-size: 24px; font-weight: 800">Camera access is needed</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">BSProof reads the label with your camera. Allow camera access in your browser settings and try again, or choose a photo from your gallery. You can also look up a graded supplement from the list.</p>
+<button type="button" onClick="{{allowCamera}}" style="align-self: stretch; margin-top: 8px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">Allow camera</button>
+<button type="button" onClick="{{toList}}" style="align-self: stretch; min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; padding: 0 20px">Choose from the list</button>
+</main>
+
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 32px; display: flex; justify-content: center">
+<button type="button" aria-label="Take a picture" disabled="{{shutterOff}}" onClick="{{shoot}}" style="width: 84px; height: 84px; border-radius: 50%; border: 4px solid {{shutterBorder}}; background: transparent; padding: 5px; cursor: pointer; opacity: {{shutterOpacity}}">
+<span style="display: block; width: 100%; height: 100%; border-radius: 50%; background: #D9EF73"></span>
+</button>
+</div>
+<div style="position: absolute; right: 48px; bottom: 46px">
+<button type="button" aria-label="Choose a photo from your gallery" onClick="{{gallery}}" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg></button>
+</div>
+<sc-if value="{{flash}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: #ffffff; opacity: 0.85; pointer-events: none"></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+<main style="position: absolute; inset: 0; background: var(--surface)">
+<sc-if value="{{listReady}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: 20px; right: 20px; top: 148px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: var(--muted)">Supplement</span>
+<button type="button" aria-expanded="{{sOpen}}" disabled="{{sDisabled}}" onClick="{{sToggle}}" style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border-radius: 16px; border: 1px solid {{sBorder}}; background: var(--field); color: {{sColor}}; font-family: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer"><span>{{sText}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{sOpen}}" hint-placeholder-val="{{false}}">
+<div role="group" aria-label="Supplement options" style="display: flex; flex-direction: column; gap: 4px; padding: 6px; max-height: 280px; overflow-y: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--field); box-shadow: 0 12px 28px rgba(0,0,0,0.18)">
+<sc-for list="{{sOptions}}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="flex: none; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-family: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer">{{o.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: var(--muted)">Form</span>
+<button type="button" aria-expanded="{{fOpen}}" disabled="{{fDisabled}}" onClick="{{fToggle}}" style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border-radius: 16px; border: 1px solid {{fBorder}}; background: var(--field); color: {{fColor}}; font-family: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer"><span>{{fText}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{fOpen}}" hint-placeholder-val="{{false}}">
+<div role="group" aria-label="Form options" style="display: flex; flex-direction: column; gap: 4px; padding: 6px; max-height: 280px; overflow-y: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--field); box-shadow: 0 12px 28px rgba(0,0,0,0.18)">
+<sc-for list="{{fOptions}}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="flex: none; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-family: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer">{{o.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+
+</sc-if>
+<sc-if value="{{listLoading}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 20px; right: 20px; top: 148px; display: flex; flex-direction: column; gap: 20px" aria-busy="true">
+<div data-motion="" style="display: flex; flex-direction: column; gap: 6px; animation: bspulse 1.4s ease-in-out infinite"><div style="width: 90px; height: 13px; border-radius: 6px; background: var(--line)"></div><div style="height: 56px; border-radius: 16px; background: var(--line)"></div></div>
+<div data-motion="" style="display: flex; flex-direction: column; gap: 6px; animation: bspulse 1.4s ease-in-out infinite"><div style="width: 90px; height: 13px; border-radius: 6px; background: var(--line)"></div><div style="height: 56px; border-radius: 16px; background: var(--line)"></div></div>
+</div>
+</sc-if>
+<sc-if value="{{listProblem}}" hint-placeholder-val="{{false}}">
+<main style="position: absolute; left: 24px; right: 24px; top: 170px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<sc-if value="{{listFailed}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+</sc-if>
+<sc-if value="{{listEmpty}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+</sc-if>
+<h1 style="margin: 0; font-size: 24px; font-weight: 800">{{listTitle}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">{{listBody}}</p>
+<button type="button" onClick="{{listAction}}" style="align-self: stretch; margin-top: 8px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">{{listActionLabel}}</button>
+</main>
+</sc-if>
+<sc-if value="{{listShowHint}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: 0; right: 0; top: 670px; display: flex; justify-content: center; pointer-events: none">
+<p aria-live="polite" style="margin: 0; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); font-size: 14px; font-weight: 700">{{listHint}}</p>
+</div>
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 32px; display: flex; justify-content: center">
+<button type="button" aria-label="Search grades" disabled="{{searchDisabled}}" onClick="{{search}}" style="width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--ink); background: transparent; padding: 5px; cursor: pointer; opacity: {{searchOpacity}}">
+<span style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: #D9EF73; color: #10201A"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>
+</button>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isHow}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: var(--surface)"></div>
+<main style="position: absolute; left: 0; right: 0; top: 96px; bottom: 0; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 4px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 8px 0 0; font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -0.5px">How a grade is made</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">Each letter answers one question: for this group of people, taking this form, does this ingredient change this outcome, by how much, and how sure are we?</p>
+<div role="note" style="flex: none; display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #FFE58A; border: 1px solid #B58900; color: #2B2200; font-size: 13px; line-height: 1.5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong>Draft grades, not validated.</strong> They are AI-assessed and no human has signed them yet.</div></div>
+<h2 style="margin: 12px 0 4px; font-size: 22px; font-weight: 800">From label to letter</h2>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{howSteps}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 14px; align-items: flex-start"><div aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #D9EF73; color: #10201A; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800">{{s.n}}</div><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 800">{{s.title}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.55">{{s.body}}</p></div></div>
+</sc-for>
+</div>
+<h2 style="margin: 12px 0 0; font-size: 22px; font-weight: 800">The details</h2>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.matrix.open}}" onClick="{{p.matrix.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>How the letter is made</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.matrix.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.matrix.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Two things decide a letter: <strong>how big</strong> the effect is, and <strong>how sure</strong> we are. Each combination gives one letter.</p>
+<div role="img" aria-label="Grid of letters. Rows: certainty from High to Very low. Columns: size of the effect from Large to Unclear." style="display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center">
+<span></span><span style="grid-column: 2 / span 5; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted)">Size of the effect</span>
+<span style="font-size: 11px; font-weight: 700; color: var(--muted)">Certainty</span><span style="text-align: center; font-size: 11px; font-weight: 700">Large</span><span style="text-align: center; font-size: 11px; font-weight: 700">Small</span><span style="text-align: center; font-size: 11px; font-weight: 700">Trivial</span><span style="text-align: center; font-size: 11px; font-weight: 700">None</span><span style="text-align: center; font-size: 11px; font-weight: 700">Unclear</span>
+<span style="font-size: 12px; font-weight: 700">High</span><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">A</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">B</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">F</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div>
+<span style="font-size: 12px; font-weight: 700">Moderate</span><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">A</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">C</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">F</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div>
+<span style="font-size: 12px; font-weight: 700">Low</span><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">C</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">D</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div>
+<span style="font-size: 12px; font-weight: 700">Very low</span><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div><div style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px dashed var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">?</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><strong>How big:</strong> the result is compared with the smallest change that would matter for that outcome (for example 1 kg of lean body mass).</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><strong>How sure:</strong> the GRADE certainty. It starts high for randomised trials and goes down for risk of bias, inconsistent results, wide uncertainty, a different form or population than yours, and publication bias.</p>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.letters.open}}" onClick="{{p.letters.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>What the letters mean</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.letters.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.letters.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{howLetters}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; gap: 14px; align-items: flex-start"><div aria-hidden="true" style="flex: none; width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px {{r.dash}} var(--ink); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">{{r.l}}</div><p style="margin: 0; padding-top: 2px; font-size: 15px; line-height: 1.5"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Grade </span>{{r.t}}</p></div>
+</sc-for>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Every group of people gets its own letter, so one ingredient can be an A for one group and a D for another.</p>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.cards.open}}" onClick="{{p.cards.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>What you will see on a card</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.cards.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.cards.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{howStates}}" as="s" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line)"><strong style="font-size: 15px">{{s.title}}</strong><span style="font-size: 14px; line-height: 1.5">{{s.body}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.example.open}}" onClick="{{p.example.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>A worked example</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.example.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.example.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><strong>Vitamin D3, any fracture, older adults who are not deficient.</strong></p>
+<div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">The review</strong><span style="font-size: 14px; line-height: 1.5">7 trials, 71,899 people. Risk ratio 1.03, 95% CI 0.93 to 1.14.</span></div><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">How big</strong><span style="font-size: 14px; line-height: 1.5">Even the best case, about 7% fewer fractures, is less than half of the 25% change we count as meaningful. So: no benefit.</span></div><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">How sure</strong><span style="font-size: 14px; line-height: 1.5">High. The trials are large and mostly low risk of bias.</span></div></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700">High certainty</span><span aria-hidden="true">×</span><span style="padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700">No benefit</span><span aria-hidden="true">=</span><div aria-label="Grade F" style="width: 44px; height: 44px; border-radius: 12px; background: var(--thumb); color: var(--onthumb); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">F</div></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">We are fairly sure vitamin D does not prevent fractures in people who are not deficient. Example from the current draft data.</p>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.limits.open}}" onClick="{{p.limits.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>What grades can't tell you yet</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.limits.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.limits.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1px solid #B58900; color: #2B2200; font-size: 13px; line-height: 1.5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong>Draft grades.</strong> Please read these limits before relying on a letter.</div></div>
+<sc-for list="{{howLimits}}" as="x" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line)"><strong style="font-size: 15px">{{x.t}}</strong><span style="font-size: 14px; line-height: 1.5">{{x.b}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<h2 style="margin: 0"><button type="button" aria-expanded="{{p.honest.open}}" onClick="{{p.honest.toggle}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>What keeps it honest</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{p.honest.turn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+<sc-if value="{{p.honest.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{howHonest}}" as="x" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line)"><strong style="font-size: 15px">{{x.t}}</strong><span style="font-size: 14px; line-height: 1.5">{{x.b}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+<button type="button" onClick="{{howDone}}" style="flex: none; margin-top: 18px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Scan a supplement</button>
+</main>
+</sc-if>
+
+<sc-if value="{{isSplash}}" hint-placeholder-val="{{false}}">
+<main role="status" aria-label="Loading BSProof" style="position: absolute; inset: 0; background: var(--surface); display: flex; flex-direction: column; align-items: center; padding: 0 24px 40px; box-sizing: border-box">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px">
+<div aria-hidden="true" style="position: relative; width: 112px; height: 112px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line)">
+<div data-motion="" style="position: absolute; inset: 0; animation: bspop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both"><svg viewBox="0 0 512 512" width="112" height="112" aria-hidden="true" style="display: block">
+  <rect width="512" height="512" fill="#0B0F14"/>
+  <g transform="translate(0 0) scale(1)">
+    <g fill="none" stroke="#12B76A" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77 192V111Q77 77 111 77H192"/>
+      <path d="M320 77H401Q435 77 435 111V192"/>
+      <path d="M77 320V401Q77 435 111 435H192"/>
+      <path d="M320 435H401Q435 435 435 401V320"/>
+    </g>
+    <g fill="none" stroke="#4ADE80" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M85 181V114Q85 86 113 86H181"/><path d="M331 86H398Q421 86 427 109"/>
+    </g>
+    <path d="M214 183H282V195H291V213H300V235H292V258H302V282H291V307H285V341Q285 371 255 376H221Q189 371 189 339V225Q189 203 207 195Z" fill="#FFFFFF" stroke="none" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M198 226Q198 207 214 201H226V365H218Q198 359 198 338Z" fill="#DCE3EA" opacity=".34"/>
+    <rect x="207" y="156" width="80" height="31" rx="7" fill="#1A73F0"/>
+    <rect x="205" y="239" width="79" height="42" rx="8" fill="#1A73F0"/>
+    <rect x="205" y="299" width="55" height="10" rx="5" fill="#1A73F0"/>
+    <rect x="205" y="321" width="67" height="10" rx="5" fill="#1A73F0"/>
+
+    <rect x="285" y="224" width="22" height="22" rx="3" fill="#1A73F0"/>
+    <rect x="313" y="251" width="17" height="17" rx="2" fill="#1A73F0"/>
+    <rect x="288" y="280" width="18" height="18" rx="2" fill="#1A73F0"/>
+    <rect x="318" y="310" width="14" height="14" rx="2" fill="#1A73F0"/>
+  </g>
+</svg></div>
+<div data-motion="" style="position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #D9EF73; box-shadow: 0 0 14px 2px #D9EF73; opacity: 0; animation: bssweep 0.9s ease-in-out 0.6s both"></div>
+</div>
+<h1 aria-label="BSProof" style="margin: 0; display: flex; font-size: 44px; letter-spacing: -1.5px; line-height: 1">
+<sc-for list="{{letters}}" as="l" hint-placeholder-count="7">
+<span aria-hidden="true" data-motion="" style="display: inline-block; font-weight: {{l.w}}; animation: bsrise 0.5s ease-out {{l.delay}} both">{{l.c}}</span>
+</sc-for>
+</h1>
+</div>
+<div data-motion="" style="animation: bsfade 0.6s ease-out 1.8s both"><div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: var(--muted)">Powered by</span><div style="padding: 8px 12px; border-radius: 10px; background: {{partnerBg}}"><img src="../assets/lithuaniabio.png" alt="Lithuania BIO" style="display: block; width: 110px; height: auto"></div></div></div>
+</main>
+</sc-if>
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{false}}">
+<main style="position: absolute; inset: 0; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 40px; text-align: center">
+<div aria-hidden="true" style="position: relative; width: 160px; height: 160px">
+<div style="position: absolute; left: 0; top: 0; width: 36px; height: 36px; border: solid var(--ink); border-width: 4px 0 0 4px; border-radius: 20px 0 0 0"></div>
+<div style="position: absolute; right: 0; top: 0; width: 36px; height: 36px; border: solid var(--ink); border-width: 4px 4px 0 0; border-radius: 0 20px 0 0"></div>
+<div style="position: absolute; left: 0; bottom: 0; width: 36px; height: 36px; border: solid var(--ink); border-width: 0 0 4px 4px; border-radius: 0 0 0 20px"></div>
+<div style="position: absolute; right: 0; bottom: 0; width: 36px; height: 36px; border: solid var(--ink); border-width: 0 4px 4px 0; border-radius: 0 0 20px 0"></div>
+<div data-motion="" style="position: absolute; left: 20px; right: 20px; top: 18px; height: 5px; border-radius: 3px; background: var(--thumb); animation: bsline 2s ease-in-out infinite"></div>
+</div>
+<p role="status" style="margin: 0; font-size: 20px; font-weight: 800">Grading your supplement…</p>
+<div aria-hidden="true" style="width: 220px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden"><div data-motion="" style="width: 100%; height: 100%; background: var(--thumb); transform-origin: left; animation: bsfill 2s linear forwards"></div></div>
+</main>
+</sc-if>
+
+<sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+<main style="position: absolute; inset: 0; background: var(--surface); box-sizing: border-box; padding: 96px 24px 32px; display: flex; flex-direction: column">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center">
+<sc-if value="{{errIconLabel}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 13l5 5M14.5 13l-5 5"/></svg></div>
+</sc-if>
+<sc-if value="{{errIconOffline}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-8.4-3.7M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2.7-2"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M3 3l18 18"/></svg></div>
+</sc-if>
+<sc-if value="{{errIconAlert}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="flex: none; width: 104px; height: 104px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+</sc-if>
+<h1 style="margin: 0; font-size: 26px; font-weight: 800">{{errTitle}}</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">{{errBody}}</p>
+<sc-if value="{{errHasTips}}" hint-placeholder-val="{{false}}">
+<ul style="margin: 0; padding: 14px 18px; list-style: none; align-self: stretch; text-align: left; border-radius: 16px; border: 1px solid var(--line); background: var(--field); display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{errTips}}" as="t" hint-placeholder-count="3">
+<li style="display: flex; gap: 10px; font-size: 15px; font-weight: 600; line-height: 1.4"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--ink)"></span><span>{{t.t}}</span></li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button type="button" onClick="{{errPrimary}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">{{errPrimaryLabel}}</button>
+<sc-if value="{{errHasSecondary}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{errSecondary}}" style="min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; padding: 0 20px">{{errSecondaryLabel}}</button>
+</sc-if>
+</div>
+</main>
+
+</sc-if>
+
+<sc-if value="{{isGrades}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: var(--surface)"></div>
+<main style="position: absolute; left: 0; right: 0; top: 96px; bottom: 0; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 4px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<button type="button" aria-expanded="{{aboutOpen}}" onClick="{{toggleAbout}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>{{aboutTitle}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{aboutTurn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{aboutOpen}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{fromPhoto}}" hint-placeholder-val="{{true}}">
+<div role="img" aria-label="Your photo of the label" style="height: 180px; border-radius: 14px; background: #6b6a65; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">Your photo</div>
+</sc-if>
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 700">{{aboutBasis}}</span>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<sc-for list="{{aboutRows}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px"><dt style="color: var(--muted); font-weight: 600">{{r.k}}</dt><dd style="margin: 0; font-weight: 700; text-align: right">{{r.v}}</dd></div>
+</sc-for>
+</dl>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">{{aboutNote}}</p>
+</div>
+</sc-if>
+</section>
+
+<section style="border-radius: 20px; border: 1px solid var(--line); background: var(--field); overflow: hidden; flex: none">
+<button type="button" aria-expanded="{{productOpen}}" onClick="{{toggleProduct}}" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer"><span>Your Product Grade</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{productTurn}}); transition: transform 0.2s"><path d="M6 9l6 6 6-6"/></svg></button>
+<sc-if value="{{productOpen}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; padding: 0 18px 18px; font-size: 15px; line-height: 1.55">This feature is still in development. In here you would find the grade assigned to your product based on current literature and an analysis of your label.</p>
+</sc-if>
+</section>
+
+<h1 style="margin: 12px 0 0; font-size: 24px; font-weight: 800">Ingredients</h1>
+<div role="note" style="flex: none; display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #FFE58A; border: 1px solid #B58900; color: #2B2200; font-size: 13px; line-height: 1.5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div><strong>Draft grades, not validated.</strong> AI-read and unsigned. Risk of bias comes from the source reviews. Safety is not assessed. Your dose is not compared. {{typedNote}}</div></div>
+
+<sc-for list="{{ingredients}}" as="g" hint-placeholder-count="2">
+<section aria-label="{{g.title}}" style="flex: none; display: flex; flex-direction: column; gap: 12px; margin-top: 10px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 800">{{g.title}}</h2>
+<sc-if value="{{g.graded}}" hint-placeholder-val="{{true}}">
+<div onPointerDown="{{g.down}}" onPointerMove="{{g.move}}" onPointerUp="{{g.up}}" onPointerCancel="{{g.cancel}}" style="position: relative; height: 452px; touch-action: pan-y; user-select: none; cursor: grab">
+<sc-for list="{{g.cards}}" as="c" hint-placeholder-count="3">
+<article aria-hidden="{{c.hidden}}" style="position: absolute; left: 0; right: 0; top: 0; height: 424px; box-sizing: border-box; padding: 18px; border-radius: 24px; border: 1px solid var(--line); background: var(--field); box-shadow: 0 6px 18px rgba(0,0,0,0.16); display: flex; flex-direction: column; gap: 12px; z-index: {{c.z}}; opacity: {{c.opacity}}; transform: {{c.transform}}; transform-origin: bottom center; transition: {{c.transition}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 800">{{c.outcome}}</h3><span style="flex: none; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted)">Sample data</span></div>
+<span style="align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: var(--surface); font-size: 12px; font-weight: 700">{{c.group}}</span>
+</div>
+<sc-if value="{{c.rated}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; gap: 16px">
+<div style="flex: none; width: 88px; height: 88px; box-sizing: border-box; border-radius: 22px; border: 3px {{c.tileStyle}} var(--thumb); background: {{c.tileBg}}; color: {{c.tileFg}}; display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 800">{{c.letter}}</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px">{{c.headline}}</strong><span style="font-size: 13px; line-height: 1.4; color: var(--muted)">{{c.sub}}</span></div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 11px; font-weight: 700; color: var(--muted)">{{c.effectLabel}}</dt><dd style="margin: 0; font-size: 15px; font-weight: 800">{{c.effect}}</dd></div><div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 11px; font-weight: 700; color: var(--muted)">95% CI</dt><dd style="margin: 0; font-size: 15px; font-weight: 800">{{c.ci}}</dd></div><div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 11px; font-weight: 700; color: var(--muted)">Trials · people</dt><dd style="margin: 0; font-size: 15px; font-weight: 800">{{c.k}}</dd></div><div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 11px; font-weight: 700; color: var(--muted)">Certainty</dt><dd style="margin: 0; font-size: 15px; font-weight: 800">{{c.certainty}}</dd></div>
+</dl>
+</sc-if>
+<sc-if value="{{c.unrated}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 16px; border-radius: 16px; background: var(--surface); text-align: center"><strong style="font-size: 20px">{{c.headline}}</strong><span style="font-size: 14px; line-height: 1.5">{{c.sub}}</span></div>
+</sc-if>
+<div role="note" style="display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: #FFE58A; border: 1px solid #B58900; color: #2B2200; font-size: 12px; font-weight: 600; line-height: 1.4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>{{c.flag}}</span></div>
+<span style="margin-top: auto; font-size: 11px; font-weight: 700; color: var(--muted)">{{c.basis}}</span>
+</article>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button type="button" aria-label="Previous card" onClick="{{g.prev}}" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<span aria-live="polite" style="font-size: 14px; font-weight: 700; color: var(--muted)">{{g.counter}}</span>
+<button type="button" aria-label="Next card" onClick="{{g.next}}" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--field); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{g.ungraded}}" hint-placeholder-val="{{false}}">
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 18px; background: #FFE58A; border: 1px solid #B58900; color: #2B2200"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">Not graded yet</strong><span style="font-size: 14px; line-height: 1.5">This ingredient or form hasn't been graded yet. We are analysing more supplements, so it may appear here in the future. Not being graded does not mean it doesn't work.</span></div></div>
+</sc-if>
+</section>
+</sc-for>
+
+<button type="button" onClick="{{again}}" style="flex: none; margin-top: 18px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Scan another supplement</button>
+<sc-if value="{{showWaitBtn}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{openWait}}" style="flex: none; margin-top: 12px; min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Waiting List</button>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{showHeader}}" hint-placeholder-val="{{true}}">
+<header style="position: absolute; left: 20px; right: 20px; top: 24px; display: flex; align-items: center; justify-content: space-between">
+<button type="button" aria-label="Open menu" onClick="{{openMenu}}" style="width: 48px; height: 48px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<sc-if value="{{showSwitch}}" hint-placeholder-val="{{true}}">
+<div role="group" aria-label="Screen" style="position: relative; display: flex; padding: 3px; height: 48px; box-sizing: border-box; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 4px 14px rgba(0,0,0,0.25)">
+<div style="position: absolute; left: 3px; top: 3px; width: 60px; height: 40px; border-radius: 13px; background: var(--thumb); transform: translateX({{thumbX}}); transition: transform 0.25s ease"></div>
+<button type="button" aria-label="Scan" aria-pressed="{{isScan}}" onClick="{{toScan}}" style="position: relative; width: 60px; height: 40px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: {{scanColor}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></button>
+<button type="button" aria-label="Graded supplements list" aria-pressed="{{isList}}" onClick="{{toList}}" style="position: relative; width: 60px; height: 40px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: {{listColor}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+</div>
+</sc-if>
+<button type="button" aria-label="Profile (coming soon)" style="width: 48px; height: 48px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.500 1.500 8 5.500"/></svg></button>
+</header>
+</sc-if>
+
+<sc-if value="{{showPill}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: 0; right: 0; top: 84px; display: flex; justify-content: center; pointer-events: none">
+<button type="button" onClick="{{openWait}}" style="pointer-events: auto; height: 44px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(8,16,13,0.28)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/></svg><span>Waiting List</span></button>
+</div>
+</sc-if>
+<sc-if value="{{wOpen}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Close" onClick="{{closeWait}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(8,16,13,0.6); cursor: pointer"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="pwt" style="position: absolute; left: 16px; right: 16px; top: 112px; box-sizing: border-box; padding: 22px 20px 20px; border-radius: 24px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h2 id="pwt" style="margin: 0; font-size: @Spx; line-height: 1.2; font-weight: 800">{{wTitle}}</h2><button type="button" aria-label="Close" onClick="{{closeWait}}" style="flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<sc-if value="{{wForm}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">Leave your email address to join the waiting list for BSProof.</p>
+<form novalidate onSubmit="{{wSubmit}}" style="display: flex; flex-direction: column; gap: 12px">
+<label for="pwe" style="font-size: 13px; font-weight: 700; color: var(--muted)">Email address</label>
+<input id="pwe" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" value="{{emailVal}}" onInput="{{onEmail}}" disabled="{{wBusy}}" aria-invalid="{{wInvalid}}" style="height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 2px solid {{wBorder}}; background: var(--field); color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 600">
+<sc-if value="{{wAlertOn}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1.5px solid #B58900; color: #2B2200; font-size: 14px; font-weight: 700; line-height: 1.45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>{{wAlertMsg}}</span></div>
+</sc-if>
+<button type="submit" disabled="{{wBusy}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px; opacity: {{wBtnOpacity}}">{{wBtn}}</button>
+</form>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">We save only your email address and the time you joined. We don't send a confirmation email.</p>
+</sc-if>
+<sc-if value="{{wDoneView}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{wGood}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #D9EF73; color: #10201A; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+</sc-if>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">{{wDoneText}}</p>
+<button type="button" onClick="{{wDone}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">{{wDoneLabel}}</button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Close menu" onClick="{{closeMenu}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(8,16,13,0.55); cursor: pointer"></button>
+<nav aria-label="Menu" style="position: absolute; left: 0; top: 0; bottom: 0; width: 300px; box-sizing: border-box; padding: 24px 20px; background: var(--surface); border-radius: 0 28px 28px 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 12px"><svg viewBox="0 0 512 512" width="44" height="44" aria-hidden="true" style="border-radius: 12px; flex: none">
+  <rect width="512" height="512" fill="#0B0F14"/>
+  <g transform="translate(0 0) scale(1)">
+    <g fill="none" stroke="#12B76A" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77 192V111Q77 77 111 77H192"/>
+      <path d="M320 77H401Q435 77 435 111V192"/>
+      <path d="M77 320V401Q77 435 111 435H192"/>
+      <path d="M320 435H401Q435 435 435 401V320"/>
+    </g>
+    <g fill="none" stroke="#4ADE80" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M85 181V114Q85 86 113 86H181"/><path d="M331 86H398Q421 86 427 109"/>
+    </g>
+    <path d="M214 183H282V195H291V213H300V235H292V258H302V282H291V307H285V341Q285 371 255 376H221Q189 371 189 339V225Q189 203 207 195Z" fill="#FFFFFF" stroke="none" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M198 226Q198 207 214 201H226V365H218Q198 359 198 338Z" fill="#DCE3EA" opacity=".34"/>
+    <rect x="207" y="156" width="80" height="31" rx="7" fill="#1A73F0"/>
+    <rect x="205" y="239" width="79" height="42" rx="8" fill="#1A73F0"/>
+    <rect x="205" y="299" width="55" height="10" rx="5" fill="#1A73F0"/>
+    <rect x="205" y="321" width="67" height="10" rx="5" fill="#1A73F0"/>
+
+    <rect x="285" y="224" width="22" height="22" rx="3" fill="#1A73F0"/>
+    <rect x="313" y="251" width="17" height="17" rx="2" fill="#1A73F0"/>
+    <rect x="288" y="280" width="18" height="18" rx="2" fill="#1A73F0"/>
+    <rect x="318" y="310" width="14" height="14" rx="2" fill="#1A73F0"/>
+  </g>
+</svg><span style="font-size: 22px; font-weight: 800; letter-spacing: -0.3px">BSProof</span></div>
+<button type="button" aria-label="Close menu" onClick="{{closeMenu}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<button type="button" aria-current="{{howCurrent}}" onClick="{{openHow}}" style="min-height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; border-radius: 12px; background: {{howBg}}; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink); font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer"><span>How it works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 24px">
+<div role="group" aria-label="Appearance" style="display: flex; padding: 4px; gap: 4px; border-radius: 16px; border: 1px solid var(--line)">
+<button type="button" aria-pressed="{{isLight}}" onClick="{{setLight}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{lightBg}}; color: {{lightFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Light</button>
+<button type="button" aria-pressed="{{isDark}}" onClick="{{setDark}}" style="flex: 1; height: 44px; border: 0; border-radius: 12px; background: {{darkBg}}; color: {{darkFg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Dark</button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: var(--muted)">Powered by</span>
+<div style="padding: 8px 12px; border-radius: 10px; background: {{partnerBg}}"><img src="../assets/lithuaniabio.png" alt="Lithuania BIO" style="display: block; width: 110px; height: auto"></div>
+</div>
+</div>
+</nav>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{isWaitPage}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: var(--surface); display: flex; flex-direction: column; align-items: center">
+<header style="width: 1120px; height: 72px; margin-top: 24px; display: flex; align-items: center; justify-content: space-between; flex: none">
+<div style="display: flex; align-items: center; gap: 12px"><svg viewBox="0 0 512 512" width="44" height="44" aria-hidden="true" style="border-radius: 12px; flex: none">
+  <rect width="512" height="512" fill="#0B0F14"/>
+  <g transform="translate(0 0) scale(1)">
+    <g fill="none" stroke="#12B76A" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77 192V111Q77 77 111 77H192"/>
+      <path d="M320 77H401Q435 77 435 111V192"/>
+      <path d="M77 320V401Q77 435 111 435H192"/>
+      <path d="M320 435H401Q435 435 435 401V320"/>
+    </g>
+    <g fill="none" stroke="#4ADE80" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M85 181V114Q85 86 113 86H181"/><path d="M331 86H398Q421 86 427 109"/>
+    </g>
+    <path d="M214 183H282V195H291V213H300V235H292V258H302V282H291V307H285V341Q285 371 255 376H221Q189 371 189 339V225Q189 203 207 195Z" fill="#FFFFFF" stroke="none" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M198 226Q198 207 214 201H226V365H218Q198 359 198 338Z" fill="#DCE3EA" opacity=".34"/>
+    <rect x="207" y="156" width="80" height="31" rx="7" fill="#1A73F0"/>
+    <rect x="205" y="239" width="79" height="42" rx="8" fill="#1A73F0"/>
+    <rect x="205" y="299" width="55" height="10" rx="5" fill="#1A73F0"/>
+    <rect x="205" y="321" width="67" height="10" rx="5" fill="#1A73F0"/>
+
+    <rect x="285" y="224" width="22" height="22" rx="3" fill="#1A73F0"/>
+    <rect x="313" y="251" width="17" height="17" rx="2" fill="#1A73F0"/>
+    <rect x="288" y="280" width="18" height="18" rx="2" fill="#1A73F0"/>
+    <rect x="318" y="310" width="14" height="14" rx="2" fill="#1A73F0"/>
+  </g>
+</svg><span style="font-size: 24px; font-weight: 800; letter-spacing: -0.3px">BSProof</span></div>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{openHow}}" style="height: 48px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">How it works</button>
+<button type="button" onClick="{{toggleTheme}}" style="height: 48px; padding: 0 18px; border-radius: 16px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{themeLabel}}</button>
+<button type="button" onClick="{{toApp}}" style="height: 48px; padding: 0 22px; border: 0; border-radius: 16px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Scan a supplement</button>
+</nav>
+</header>
+<main style="width: 1120px; margin-top: 72px; display: flex; gap: 80px; align-items: flex-start; flex: none">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 800">Early access</span>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 800; letter-spacing: -1.2px">Supplement grades, built from the research.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">BSProof reads a supplement label and grades each ingredient, for each effect and each group of people. Every grade comes from published systematic reviews and fixed rules, never from a model's opinion.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">It is an early draft, supported by Lithuania BIO. Join the waiting list to hear when it opens to more people.</p>
+</div>
+<section aria-label="Waiting list" style="flex: none; width: 440px; box-sizing: border-box; padding: 28px; border-radius: 24px; border: 1px solid var(--line); background: var(--field); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h2 id="pdt" style="margin: 0; font-size: @Spx; line-height: 1.2; font-weight: 800">{{wTitle}}</h2></div>
+<sc-if value="{{wForm}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">Leave your email address to join the waiting list for BSProof.</p>
+<form novalidate onSubmit="{{wSubmit}}" style="display: flex; flex-direction: column; gap: 12px">
+<label for="pde" style="font-size: 13px; font-weight: 700; color: var(--muted)">Email address</label>
+<input id="pde" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" value="{{emailVal}}" onInput="{{onEmail}}" disabled="{{wBusy}}" aria-invalid="{{wInvalid}}" style="height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 2px solid {{wBorder}}; background: var(--field); color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 600">
+<sc-if value="{{wAlertOn}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1.5px solid #B58900; color: #2B2200; font-size: 14px; font-weight: 700; line-height: 1.45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>{{wAlertMsg}}</span></div>
+</sc-if>
+<button type="submit" disabled="{{wBusy}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px; opacity: {{wBtnOpacity}}">{{wBtn}}</button>
+</form>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">We save only your email address and the time you joined. We don't send a confirmation email.</p>
+</sc-if>
+<sc-if value="{{wDoneView}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{wGood}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #D9EF73; color: #10201A; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+</sc-if>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">{{wDoneText}}</p>
+<button type="button" onClick="{{wDone}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">{{wDoneLabel}}</button>
+</sc-if>
+</section>
+</main>
+<section aria-label="About BSProof" style="width: 1120px; margin-top: 80px; display: flex; gap: 40px; flex: none">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink)"><span style="font-size: 13px; font-weight: 800; color: var(--muted)">01</span><strong style="font-size: 19px; font-weight: 800">Scan or choose</strong><span style="font-size: 15px; line-height: 1.55; color: var(--muted)">Photograph the back of a bottle, or pick a graded supplement from the list.</span></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink)"><span style="font-size: 13px; font-weight: 800; color: var(--muted)">02</span><strong style="font-size: 19px; font-weight: 800">A letter for each goal</strong><span style="font-size: 15px; line-height: 1.55; color: var(--muted)">Grades from A to F, for each effect and each group of people. A "?" means the evidence cannot say yet.</span></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink)"><span style="font-size: 13px; font-weight: 800; color: var(--muted)">03</span><strong style="font-size: 19px; font-weight: 800">Honest about limits</strong><span style="font-size: 15px; line-height: 1.55; color: var(--muted)">Grades are drafts, not medical advice, and they say nothing about whether a supplement is safe.</span></div>
+</section>
+<footer style="margin-top: auto; padding-bottom: 32px; display: flex; align-items: center; gap: 12px; flex: none">
+<span style="font-size: 12px; font-weight: 600; color: var(--muted)">Powered by</span>
+<div style="padding: 8px 12px; border-radius: 10px; background: {{partnerBg}}"><img src="../assets/lithuaniabio.png" alt="Lithuania BIO" style="display: block; width: 110px; height: auto"></div>
+</footer>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error","splash","how","waitlist"],"default":"scan"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"ok"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"ready"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844},"layout":{"editor":"enum","options":["phone","desktop"],"default":"phone"},"wait":{"editor":"enum","options":["form","sending","joined","already","invalid","failed","offline","unavailable"],"default":"unavailable"},"waitOpen":{"editor":"enum","options":["closed","open"],"default":"open"}}'>
+class Component extends DCLogic {
+state = { wopen: null, wstate: null, email: null, theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null, howOpen: { matrix: true, limits: true } };
+componentWillUnmount() { this.clearTimers(); }
+clearTimers() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.t4); }
+startGrading(source) {
+this.clearTimers();
+this.setState({ mode: 'loading', source, flash: false, open: null, about: false, product: true, top: {}, drag: null, out: null });
+this.t2 = setTimeout(() => this.setState({ mode: 'grades' }), 2000);
+}
+slide(id, count, dir, step) {
+if (this.state.out) return;
+this.setState({ drag: null, out: { id, dir } });
+this.t3 = setTimeout(() => this.setState((s) => ({ out: null, top: { ...s.top, [id]: ((s.top[id] || 0) + step + count) % count } })), 220);
+}
+gradeVals({ dark, thumb, onthumb, supp, form }) {
+const st = this.state;
+const photo = (st.source ?? 'photo') === 'photo';
+// All values below are samples to show the layout. Real ones come from the backend.
+const adults = 'Adults 18\u201360 \u00b7 healthy';
+const older = 'Adults 60+ \u00b7 healthy';
+const draft = 'Draft grade. ';
+const card = (o) => ({ rated: true, basis: 'Basis: evidence run', effectLabel: 'Effect (SMD)', ...o });
+const data = {
+creatine_monohydrate: { title: 'Creatine monohydrate', cards: [
+card({ outcome: 'Memory', group: adults, letter: 'D', headline: 'Grade D', sub: 'Draft grade for this effect and group', effect: '+0.20', ci: '0.02 to 0.38', k: '8 \u00b7 225', certainty: 'Low', flag: draft + 'Imprecise: the interval is wide.' }),
+card({ outcome: 'Lean body mass', group: adults, letter: 'B', headline: 'Grade B', sub: 'Draft grade for this effect and group', effect: '+0.30', ci: '0.18 to 0.42', k: '30 \u00b7 1100', certainty: 'Moderate', flag: draft + 'Trials differ from each other.' }),
+card({ outcome: 'Muscle power', group: older, rated: false, headline: 'No usable review', sub: 'Not graded for this group. This does not mean it does not work.', flag: draft }) ] },
+vitamin_d3: { title: 'Vitamin D3 (cholecalciferol)', cards: [
+card({ outcome: 'Any fracture', group: older, letter: '?', headline: 'At most C', sub: 'Incomplete: one part of the rating could not be assessed (sample reason).', effect: '1.02', ci: '0.94 to 1.10', k: '12 \u00b7 not reported', certainty: 'Low', flag: draft + 'Incomplete rating.' }),
+card({ outcome: 'Muscle strength', group: adults, rated: false, headline: 'Not graded', sub: 'Reason shown here (sample).', flag: draft }),
+card({ outcome: 'Any fracture', group: adults, rated: false, headline: 'No usable review', sub: 'Not graded for this group. This does not mean it does not work.', flag: draft }) ] }
+};
+data.vitamin_d3.cards[0].effectLabel = 'Effect (ratio)';
+data.magnesium_glycinate = { title: 'Magnesium glycinate', cards: [] };
+const ids = photo ? ['creatine_monohydrate', 'vitamin_d3', 'magnesium_glycinate'] : [data[st.form] ? st.form : 'creatine_monohydrate'];
+const ingredients = ids.map((id) => {
+const g = data[id]; const n = g.cards.length;
+if (!n) return { title: g.title, graded: false, ungraded: true, cards: [] }; const top = st.top[id] || 0;
+const cards = g.cards.map((c, i) => {
+const pos = (i - top + n) % n;
+const dragging = pos === 0 && st.drag && st.drag.id === id;
+const leaving = pos === 0 && st.out && st.out.id === id;
+const x = leaving ? st.out.dir * 105 : 0;
+const transform = dragging ? 'translateX(' + st.drag.dx + 'px) rotate(' + st.drag.dx / 25 + 'deg)'
+: leaving ? 'translateX(' + x + '%) rotate(' + st.out.dir * 8 + 'deg)'
+: 'translateY(' + Math.min(pos, 2) * 14 + 'px) scale(' + (1 - Math.min(pos, 2) * 0.05) + ')';
+const q = c.letter === '?';
+return { ...c, unrated: !c.rated, hidden: pos !== 0, z: 10 - pos, opacity: pos < 3 ? 1 : 0, transform,
+transition: dragging ? 'none' : 'transform 0.22s ease, opacity 0.22s ease',
+tileStyle: q ? 'dashed' : 'solid', tileBg: q ? 'transparent' : thumb, tileFg: q ? (dark ? '#F4F0E7' : '#10201A') : onthumb };
+});
+return { title: g.title, graded: true, ungraded: false, cards, counter: (top + 1) + ' of ' + n,
+next: () => this.slide(id, n, -1, 1), prev: () => this.slide(id, n, 1, -1),
+down: (e) => { if (this.state.out) return; this.startX = e.clientX; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); this.setState({ drag: { id, dx: 0 } }); },
+move: (e) => { if (this.state.drag && this.state.drag.id === id) this.setState({ drag: { id, dx: e.clientX - this.startX } }); },
+up: (e) => { const d = this.state.drag; if (!d || d.id !== id) return; const dx = e.clientX - this.startX; if (Math.abs(dx) > 60) this.slide(id, n, dx > 0 ? 1 : -1, 1); else this.setState({ drag: null }); },
+cancel: () => this.setState({ drag: null }) };
+});
+const row = (k, v) => ({ k, v });
+return {
+ingredients, fromPhoto: photo, typedNote: photo ? '' : 'Typed, not verified from a label.',
+aboutTitle: photo ? 'About your photo' : 'About your selection',
+aboutBasis: photo ? 'Read from your label \u00b7 sample' : 'Your input',
+aboutRows: photo ? [row('Brand', 'Sample Brand'), row('Active ingredients', 'Creatine monohydrate, Vitamin D3, Magnesium glycinate'), row('Amount per serving', '5 g \u00b7 25 mcg \u00b7 200 mg'), row('Serving size', '1 scoop'), row('Servings per container', '60'), row('Seals', 'None printed'), row('Claims', '\u201cSupports strength\u201d'), row('Read confidence', 'High')]
+: [row('Supplement', supp ? supp.label : 'Creatine'), row('Form', form ? form.label : 'Monohydrate')],
+aboutNote: photo ? 'Check these against your bottle.' : 'Chosen from the list, not read from a label, so your product was not verified.',
+aboutOpen: st.about, aboutTurn: st.about ? '180deg' : '0deg', toggleAbout: () => this.setState({ about: !st.about }),
+productOpen: st.product, productTurn: st.product ? '180deg' : '0deg', toggleProduct: () => this.setState({ product: !st.product }),
+again: () => { this.clearTimers(); this.setState({ mode: 'scan', source: null, supp: null, form: null, open: null }); }
+};
+}
+howPanels() {
+const st = this.state; const o = st.howOpen || {};
+const out = {};
+['matrix', 'letters', 'cards', 'example', 'limits', 'honest'].forEach((k) => {
+out[k] = { open: !!o[k], turn: o[k] ? '180deg' : '0deg', toggle: () => this.setState((s) => ({ howOpen: { ...(s.howOpen || {}), [k]: !(s.howOpen || {})[k] } })) };
+});
+return out;
+}
+stateVals(screen, supp, form) {
+const st = this.state;
+const go = (mode) => () => this.setState({ mode, errorKind: null });
+const retry = () => this.startGrading(st.source ?? 'photo');
+const cam = st.camera ?? this.props.camera ?? 'ok';
+const denied = screen === 'scan' && cam === 'denied';
+const ls = st.lstate ?? this.props.listState ?? 'ready';
+const ready = ls === 'ready';
+const kind = st.errorKind ?? this.props.error ?? 'generic';
+const L = 'Choose from the list', T = 'Try again';
+const E = {
+not_label: { icon: 'label', title: "That doesn't look like a supplement label", body: "We couldn't find a Supplement Facts panel in your photo. Aim the camera at the back of the bottle, where the ingredients table is.", tips: [], p: [T, go('scan')], s: [L, go('list')] },
+unreadable: { icon: 'label', title: "We couldn't read the label", body: 'The photo may be blurry, too dark or cut off. A few things help:', tips: ['Good light, without glare', 'Phone steady and facing the label', 'The whole panel inside the frame'], p: [T, go('scan')], s: [L, go('list')] },
+rejected: { icon: 'label', title: "That photo can't be used", body: 'Photos can be PNG, JPEG, WebP or GIF, up to 12 MB. Try another one, or take a new photo.', tips: [], p: [T, go('scan')], s: [L, go('list')] },
+unavailable: { icon: 'alert', title: 'Photo scanning is paused', body: "We can't read labels right now. You can still look up any graded supplement from the list.", tips: [], p: [L, go('list')], s: [T, retry] },
+offline: { icon: 'offline', title: 'No connection', body: 'Check your internet connection and try again. Nothing was lost.', tips: [], p: [T, retry], s: null },
+generic: { icon: 'alert', title: 'Something went wrong', body: "We couldn't grade your supplement. It's on our side, not yours. Please try again in a moment.", tips: [], p: [T, retry], s: ['Back to scan', go('scan')] }
+};
+const e = E[kind] || E.generic;
+return {
+isHow: screen === 'how',
+p: this.howPanels(),
+howCurrent: screen === 'how' ? 'page' : 'false',
+howBg: screen === 'how' ? 'var(--line)' : 'transparent',
+openHow: () => this.setState({ mode: 'how', menu: false, errorKind: null }),
+howDone: () => this.setState({ mode: 'scan', menu: false }),
+howSteps: [
+{ n: '1', title: 'We read your label', body: 'An AI model reads the Supplement Facts panel and names the ingredient and its form. We check both against our own list. Nothing it says ever becomes part of a grade.' },
+{ n: '2', title: 'We look up the grade', body: 'Grades are made in advance from published research, not at the moment you scan. If an ingredient has no grade yet, you see that instead of a guess.' },
+{ n: '3', title: 'Two readers, one quote', body: "Behind each grade are published systematic reviews. Two AI models each copy a review's result together with a word-for-word quote. A number is kept only when both copied the same one and the quote confirms it." },
+{ n: '4', title: 'Fixed rules choose the letter', body: 'Code, not a model, combines how big the effect is with how sure we are. That combination is the letter.' }
+],
+howLetters: [
+{ l: 'A', dash: 'solid', t: 'A large benefit, and we are fairly sure of it.' },
+{ l: 'B', dash: 'solid', t: 'A smaller benefit, but we are fairly sure of it.' },
+{ l: 'C', dash: 'solid', t: 'A smaller benefit we are moderately sure of, or a large one we are less sure of.' },
+{ l: 'D', dash: 'solid', t: 'A small or trivial benefit, or a result with weak support.' },
+{ l: 'F', dash: 'solid', t: 'We are fairly sure there is no meaningful benefit. An F is a finding, not a gap.' },
+{ l: '?', dash: 'dashed', t: 'No letter: the evidence is too uncertain, or part of the rating could not be assessed.' }
+],
+howStates: [
+{ title: 'A letter, A to F', body: 'A complete grade. It always comes with its numbers: the effect, its 95% confidence interval, the trials and people behind it, and the certainty.' },
+{ title: '? with a cautious letter', body: 'Part of the rating could not be assessed, for example risk of bias. The cautious letter is what the grade would become if every missing part counted against it. It is a pessimistic reading, not an upper limit.' },
+{ title: '? with no letter', body: 'We have the numbers, but the evidence is too uncertain to give a letter for this group.' },
+{ title: 'No usable review', body: 'We found no review we could use for this group. That does not mean it does not work.' },
+{ title: 'Not graded', body: "This product is not graded, and the card says why. For example, creatine HCl is a different molecule from the one most trials tested, so it can only be judged on its own trials." }
+],
+howLimits: [
+{ t: 'Not validated', b: 'The rules were tuned on creatine and vitamin D and have not yet been tested on ingredients they have not seen. All grades are AI-assessed and unsigned.' },
+{ t: 'Many grades are incomplete', b: 'Reviews often show risk of bias only in figures we cannot read reliably. That is why "?" is common.' },
+{ t: 'Your dose is ignored', b: 'A label with 1 g of creatine gets the same letter as one with 5 g.' },
+{ t: 'Not about safety', b: 'A letter says nothing about whether a product is safe, or how it interacts with other things you take.' },
+{ t: 'One review decides', b: 'The most suitable review sets the grade. Reviews that disagree are flagged, never averaged in.' },
+{ t: 'Few ingredients so far', b: 'Only creatine and vitamin D are graded today. More are being processed.' }
+],
+howHonest: [
+{ t: 'Models read, code decides', b: 'No model ever writes a letter, a size or a certainty level.' },
+{ t: 'Two readers and a quote', b: 'If they disagree, the value becomes unknown. It is never averaged or replaced by the higher one.' },
+{ t: 'Unknown stays unknown', b: 'A missing piece makes a grade incomplete instead of being guessed.' },
+{ t: 'Reviews are never mixed', b: 'Each grade comes from one review. Reviews are not pooled with each other.' },
+{ t: 'Rules are signed first', b: 'Every rule is signed off before it is used, and the code refuses one that was changed.' },
+{ t: 'Reproducible', b: 'Each grade stores its inputs, so it can be regenerated exactly.' }
+],
+isSplash: screen === 'splash',
+letters: 'BSProof'.split('').map((c, i) => ({ c, w: i < 2 ? 800 : 500, delay: (0.9 + i * 0.07).toFixed(2) + 's' })),
+cameraOk: !denied, cameraDenied: denied,
+gallery: () => this.startGrading('photo'),
+allowCamera: () => this.setState({ camera: 'ok' }),
+shutterOff: denied, shutterOpacity: denied ? 0.4 : 1, shutterBorder: denied ? 'var(--ink)' : 'var(--surface)',
+errIconLabel: e.icon === 'label', errIconOffline: e.icon === 'offline', errIconAlert: e.icon === 'alert',
+errTitle: e.title, errBody: e.body, errHasTips: e.tips.length > 0, errTips: e.tips.map((t) => ({ t })),
+errPrimaryLabel: e.p[0], errPrimary: e.p[1], errHasSecondary: !!e.s, errSecondaryLabel: e.s ? e.s[0] : '', errSecondary: e.s ? e.s[1] : () => {},
+listReady: ready, listLoading: ls === 'loading', listFailed: ls === 'failed', listEmpty: ls === 'empty', listProblem: ls === 'failed' || ls === 'empty', listShowHint: ready || ls === 'loading',
+listHint: ls === 'loading' ? 'Loading supplements\u2026' : !supp ? 'Choose a supplement' : !form ? 'Now choose its form' : 'Ready to search',
+searchDisabled: !form || !ready, searchOpacity: form && ready ? 1 : 0.4,
+listTitle: ls === 'failed' ? "Couldn't load the list" : 'No graded supplements yet',
+listBody: ls === 'failed' ? 'Check your internet connection and try again.' : "We are analysing more supplements. Check back soon, or scan a label.",
+listActionLabel: ls === 'failed' ? 'Try again' : 'Scan a label',
+listAction: ls === 'failed' ? () => this.setState({ lstate: 'ready' }) : go('scan')
+};
+}
+submitWait(email) {
+clearTimeout(this.t4);
+const v = (email || '').trim();
+if (v === '' || v.indexOf('@') < 0) { this.setState({ wstate: 'invalid', email }); return; }
+this.setState({ wstate: 'sending', email });
+this.t4 = setTimeout(() => this.setState({ wstate: /taken|already/i.test(v) ? 'already' : /offline/i.test(v) ? 'offline' : /fail/i.test(v) ? 'failed' : 'joined' }), 1200);
+}
+waitVals(screen, dark) {
+const st = this.state;
+const ps = this.props.screen ?? 'scan';
+const desk = (this.props.layout ?? 'phone') === 'desktop';
+const ws = st.wstate ?? this.props.wait ?? 'unavailable';
+const mail = st.email ?? (ws === 'invalid' ? 'jan.example.com' : (ws === 'form' || ws === 'unavailable') ? '' : 'jan@example.com');
+const wOpen = !desk && (st.wopen ?? ((this.props.waitOpen ?? 'open') === 'open'));
+const bad = ws === 'invalid' || ws === 'failed' || ws === 'offline';
+const msg = ws === 'invalid' ? (mail.trim() === '' ? 'Enter your email address.' : mail.indexOf('@') < 0 ? 'That address is missing an @.' : "That doesn't look like a valid email address.") : ws === 'failed' ? "We couldn't save your address. Please try again in a moment." : 'No connection. Check your internet and try again.';
+const phoneH = (ps === 'grades' && screen === 'grades') ? 2040 : (ps === 'how' && screen === 'how') ? 2300 : 844;
+const rh = desk ? (ps === 'waitlist' ? 1040 : 844) : phoneH;
+const good = ws === 'joined' || ws === 'already';
+const closed = ws === 'unavailable';
+const avail = !closed;
+const toApp = () => this.setState({ mode: 'scan', menu: false });
+const closeWait = () => { clearTimeout(this.t4); this.setState({ wopen: false, wstate: null, email: null }); };
+return {
+rootW: (desk ? 1280 : 390) + 'px', rootH: rh + 'px', colH: rh + 'px', colX: (desk ? 445 : 0) + 'px',
+colShadow: desk ? '0 0 0 1px ' + (dark ? 'rgba(244,240,231,0.18)' : 'rgba(16,32,26,0.14)') : 'none',
+isWaitPage: screen === 'waitlist', showApp: screen !== 'waitlist',
+showPill: avail && (screen === 'scan' || screen === 'list'), showWaitBtn: avail,
+wOpen, wForm: !good && !closed && ws !== 'joined', wDoneView: good || closed, wGood: good,
+wTitle: ws === 'joined' ? "You're on the list" : ws === 'already' ? "You're already on the list" : closed ? 'The waiting list is closed' : 'Join the waiting list',
+wDoneText: ws === 'joined' ? "We saved your email address. We don't send a confirmation email, so there is nothing to look for in your inbox." : ws === 'already' ? "This address is already on the list. You don't need to do anything else." : "We aren't taking sign-ups right now. Please check back later.",
+wDoneLabel: desk ? 'Scan a supplement' : 'Done', wDone: desk ? toApp : closeWait,
+emailVal: mail, wBusy: ws === 'sending', wInvalid: ws === 'invalid', wBorder: ws === 'invalid' ? '#B58900' : 'var(--muted)',
+wAlertOn: bad, wAlertMsg: msg, wBtn: ws === 'sending' ? 'Joining\u2026' : 'Join the waiting list', wBtnOpacity: ws === 'sending' ? 0.6 : 1,
+onEmail: (e) => { const v = e && e.target ? e.target.value : ''; this.setState({ email: v, wstate: bad ? 'form' : st.wstate }); },
+wSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.submitWait(mail); },
+openWait: () => desk ? this.setState({ mode: 'waitlist', menu: false }) : this.setState({ wopen: true, menu: false }),
+closeWait, toApp,
+toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }), themeLabel: dark ? 'Light theme' : 'Dark theme'
+};
+}
+renderVals() {
+const dark = (this.state.theme ?? this.props.theme ?? 'light') === 'dark';
+const screen = this.state.mode ?? this.props.screen ?? 'scan';
+const list = screen === 'list';
+// Placeholder data; the real list will come from the backend.
+const catalog = [
+{ id: 'creatine', label: 'Creatine', forms: [{ id: 'creatine_monohydrate', label: 'Monohydrate' }] },
+{ id: 'vitamin_d', label: 'Vitamin D', forms: [{ id: 'vitamin_d3', label: 'D3 (cholecalciferol)' }] }
+];
+const st = this.state;
+const supp = catalog.find((c) => c.id === st.supp);
+const form = supp && supp.forms.find((f) => f.id === st.form);
+const opts = (items, current, choose) => items.map((x) => ({ label: x.label, on: x.id === current, bg: x.id === current ? thumb : 'transparent', fg: x.id === current ? onthumb : ink, pick: () => choose(x.id) }));
+const muted = dark ? '#B4C0B8' : '#4C5A53';
+const line = dark ? 'rgba(244,240,231,0.18)' : 'rgba(16,32,26,0.14)';
+const thumb = dark ? '#D9EF73' : '#10201A';
+const onthumb = dark ? '#10201A' : '#D9EF73';
+const ink = dark ? '#F4F0E7' : '#10201A';
+return {
+surface: dark ? '#10201A' : '#F4F0E7', ink, thumb, onthumb,
+muted, line,
+field: dark ? '#1A2E26' : '#FFFFFF',
+sOpen: st.open === 's', sDisabled: false, sText: supp ? supp.label : 'Select supplement',
+sColor: supp ? ink : muted, sBorder: st.open === 's' ? ink : line,
+sToggle: () => this.setState({ open: st.open === 's' ? null : 's' }),
+sOptions: opts(catalog, st.supp, (id) => this.setState({ supp: id, form: id === st.supp ? st.form : null, open: null, searching: false })),
+fOpen: st.open === 'f' && !!supp, fDisabled: !supp, fText: form ? form.label : 'Select form',
+fColor: form ? ink : muted, fBorder: st.open === 'f' ? ink : line,
+fToggle: () => this.setState({ open: st.open === 'f' ? null : 'f' }),
+fOptions: opts(supp ? supp.forms : [], st.form, (id) => this.setState({ form: id, open: null, searching: false })),
+search: () => this.startGrading('list'),
+partnerBg: dark ? '#F4F0E7' : 'transparent',
+isScan: screen === 'scan', isList: list, isError: screen === 'error', isLoading: screen === 'loading', isGrades: screen === 'grades',
+showHeader: screen !== 'loading' && screen !== 'splash', showSwitch: screen === 'scan' || screen === 'list',
+...this.waitVals(screen, dark),
+...this.gradeVals({ dark, thumb, onthumb, supp, form }),
+...this.stateVals(screen, supp, form),
+thumbX: list ? '60px' : '0px',
+scanColor: list ? ink : onthumb, listColor: list ? onthumb : ink,
+menuOpen: this.state.menu, flash: this.state.flash,
+hint: 'Fit the back label in the frame',
+toScan: () => this.setState({ mode: 'scan' }),
+toList: () => this.setState({ mode: 'list' }),
+openMenu: () => this.setState({ menu: true }),
+closeMenu: () => this.setState({ menu: false }),
+isLight: !dark, isDark: dark,
+setLight: () => this.setState({ theme: 'light' }),
+setDark: () => this.setState({ theme: 'dark' }),
+lightBg: dark ? 'transparent' : thumb, lightFg: dark ? ink : onthumb,
+darkBg: dark ? thumb : 'transparent', darkFg: dark ? onthumb : ink,
+shoot: () => {
+if (this.state.flash) return;
+this.setState({ flash: true });
+this.t1 = setTimeout(() => this.startGrading('photo'), 180);
+}
+};
+}
+}
+</script>
+</body>
+</html>

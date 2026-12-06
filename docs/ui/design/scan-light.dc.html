@@ -21,7 +21,9 @@ body{margin:0}
 @media (prefers-reduced-motion: reduce){[data-motion]{animation:none !important}}
 </style>
 </helmet>
-<div style="--surface: {{surface}}; --field: {{field}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --thumb: {{thumb}}; --onthumb: {{onthumb}}; width: 390px; height: {{rootH}}; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif; color: var(--ink); background: var(--surface)">
+<div style="--surface: {{surface}}; --field: {{field}}; --ink: {{ink}}; --muted: {{muted}}; --line: {{line}}; --thumb: {{thumb}}; --onthumb: {{onthumb}}; width: {{rootW}}; height: {{rootH}}; position: relative; overflow: hidden; font-family: Manrope, system-ui, sans-serif; color: var(--ink); background: var(--surface)">
+<sc-if value="{{showApp}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: {{colX}}; top: 0; width: 390px; height: {{colH}}; overflow: hidden; background: var(--surface); box-shadow: {{colShadow}}">
 
 <sc-if value="{{cameraOk}}" hint-placeholder-val="{{true}}">
 <div role="img" aria-label="Live camera preview" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, #6b6a65 0%, #474641 55%, #2b2a27 100%)"></div>
@@ -66,7 +68,7 @@ body{margin:0}
 <sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
 <main style="position: absolute; inset: 0; background: var(--surface)">
 <sc-if value="{{listReady}}" hint-placeholder-val="{{true}}">
-<div style="position: absolute; left: 20px; right: 20px; top: 104px; display: flex; flex-direction: column; gap: 20px">
+<div style="position: absolute; left: 20px; right: 20px; top: 148px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 700; color: var(--muted)">Supplement</span>
 <button type="button" aria-expanded="{{sOpen}}" disabled="{{sDisabled}}" onClick="{{sToggle}}" style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border-radius: 16px; border: 1px solid {{sBorder}}; background: var(--field); color: {{sColor}}; font-family: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer"><span>{{sText}}</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -93,7 +95,7 @@ body{margin:0}
 
 </sc-if>
 <sc-if value="{{listLoading}}" hint-placeholder-val="{{false}}">
-<div style="position: absolute; left: 20px; right: 20px; top: 104px; display: flex; flex-direction: column; gap: 20px" aria-busy="true">
+<div style="position: absolute; left: 20px; right: 20px; top: 148px; display: flex; flex-direction: column; gap: 20px" aria-busy="true">
 <div data-motion="" style="display: flex; flex-direction: column; gap: 6px; animation: bspulse 1.4s ease-in-out infinite"><div style="width: 90px; height: 13px; border-radius: 6px; background: var(--line)"></div><div style="height: 56px; border-radius: 16px; background: var(--line)"></div></div>
 <div data-motion="" style="display: flex; flex-direction: column; gap: 6px; animation: bspulse 1.4s ease-in-out infinite"><div style="width: 90px; height: 13px; border-radius: 6px; background: var(--line)"></div><div style="height: 56px; border-radius: 16px; background: var(--line)"></div></div>
 </div>
@@ -372,6 +374,9 @@ body{margin:0}
 </sc-for>
 
 <button type="button" onClick="{{again}}" style="flex: none; margin-top: 18px; min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Scan another supplement</button>
+<sc-if value="{{showWaitBtn}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{openWait}}" style="flex: none; margin-top: 12px; min-height: 56px; border: 2px solid var(--ink); border-radius: 18px; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Waiting List</button>
+</sc-if>
 </main>
 </sc-if>
 
@@ -389,6 +394,36 @@ body{margin:0}
 </header>
 </sc-if>
 
+<sc-if value="{{showPill}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: 0; right: 0; top: 84px; display: flex; justify-content: center; pointer-events: none">
+<button type="button" onClick="{{openWait}}" style="pointer-events: auto; height: 44px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(8,16,13,0.28)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/></svg><span>Waiting List</span></button>
+</div>
+</sc-if>
+<sc-if value="{{wOpen}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Close" onClick="{{closeWait}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(8,16,13,0.6); cursor: pointer"></button>
+<div role="dialog" aria-modal="true" aria-labelledby="pwt" style="position: absolute; left: 16px; right: 16px; top: 112px; box-sizing: border-box; padding: 22px 20px 20px; border-radius: 24px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h2 id="pwt" style="margin: 0; font-size: @Spx; line-height: 1.2; font-weight: 800">{{wTitle}}</h2><button type="button" aria-label="Close" onClick="{{closeWait}}" style="flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<sc-if value="{{wForm}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">Leave your email address to join the waiting list for BSProof.</p>
+<form novalidate onSubmit="{{wSubmit}}" style="display: flex; flex-direction: column; gap: 12px">
+<label for="pwe" style="font-size: 13px; font-weight: 700; color: var(--muted)">Email address</label>
+<input id="pwe" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" value="{{emailVal}}" onInput="{{onEmail}}" disabled="{{wBusy}}" aria-invalid="{{wInvalid}}" style="height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 2px solid {{wBorder}}; background: var(--field); color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 600">
+<sc-if value="{{wAlertOn}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1.5px solid #B58900; color: #2B2200; font-size: 14px; font-weight: 700; line-height: 1.45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>{{wAlertMsg}}</span></div>
+</sc-if>
+<button type="submit" disabled="{{wBusy}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px; opacity: {{wBtnOpacity}}">{{wBtn}}</button>
+</form>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">We save only your email address and the time you joined. We don't send a confirmation email.</p>
+</sc-if>
+<sc-if value="{{wDoneView}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{wGood}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #D9EF73; color: #10201A; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+</sc-if>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">{{wDoneText}}</p>
+<button type="button" onClick="{{wDone}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">{{wDoneLabel}}</button>
+</sc-if>
+</div>
+</sc-if>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
 <button type="button" aria-label="Close menu" onClick="{{closeMenu}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(8,16,13,0.55); cursor: pointer"></button>
 <nav aria-label="Menu" style="position: absolute; left: 0; top: 0; bottom: 0; width: 300px; box-sizing: border-box; padding: 24px 20px; background: var(--surface); border-radius: 0 28px 28px 0; display: flex; flex-direction: column; gap: 24px">
@@ -434,12 +469,87 @@ body{margin:0}
 </nav>
 </sc-if>
 </div>
+</sc-if>
+<sc-if value="{{isWaitPage}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: var(--surface); display: flex; flex-direction: column; align-items: center">
+<header style="width: 1120px; height: 72px; margin-top: 24px; display: flex; align-items: center; justify-content: space-between; flex: none">
+<div style="display: flex; align-items: center; gap: 12px"><svg viewBox="0 0 512 512" width="44" height="44" aria-hidden="true" style="border-radius: 12px; flex: none">
+  <rect width="512" height="512" fill="#0B0F14"/>
+  <g transform="translate(0 0) scale(1)">
+    <g fill="none" stroke="#12B76A" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77 192V111Q77 77 111 77H192"/>
+      <path d="M320 77H401Q435 77 435 111V192"/>
+      <path d="M77 320V401Q77 435 111 435H192"/>
+      <path d="M320 435H401Q435 435 435 401V320"/>
+    </g>
+    <g fill="none" stroke="#4ADE80" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M85 181V114Q85 86 113 86H181"/><path d="M331 86H398Q421 86 427 109"/>
+    </g>
+    <path d="M214 183H282V195H291V213H300V235H292V258H302V282H291V307H285V341Q285 371 255 376H221Q189 371 189 339V225Q189 203 207 195Z" fill="#FFFFFF" stroke="none" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M198 226Q198 207 214 201H226V365H218Q198 359 198 338Z" fill="#DCE3EA" opacity=".34"/>
+    <rect x="207" y="156" width="80" height="31" rx="7" fill="#1A73F0"/>
+    <rect x="205" y="239" width="79" height="42" rx="8" fill="#1A73F0"/>
+    <rect x="205" y="299" width="55" height="10" rx="5" fill="#1A73F0"/>
+    <rect x="205" y="321" width="67" height="10" rx="5" fill="#1A73F0"/>
+
+    <rect x="285" y="224" width="22" height="22" rx="3" fill="#1A73F0"/>
+    <rect x="313" y="251" width="17" height="17" rx="2" fill="#1A73F0"/>
+    <rect x="288" y="280" width="18" height="18" rx="2" fill="#1A73F0"/>
+    <rect x="318" y="310" width="14" height="14" rx="2" fill="#1A73F0"/>
+  </g>
+</svg><span style="font-size: 24px; font-weight: 800; letter-spacing: -0.3px">BSProof</span></div>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{openHow}}" style="height: 48px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">How it works</button>
+<button type="button" onClick="{{toggleTheme}}" style="height: 48px; padding: 0 18px; border-radius: 16px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{themeLabel}}</button>
+<button type="button" onClick="{{toApp}}" style="height: 48px; padding: 0 22px; border: 0; border-radius: 16px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Scan a supplement</button>
+</nav>
+</header>
+<main style="width: 1120px; margin-top: 72px; display: flex; gap: 80px; align-items: flex-start; flex: none">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 800">Early access</span>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 800; letter-spacing: -1.2px">Supplement grades, built from the research.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">BSProof reads a supplement label and grades each ingredient, for each effect and each group of people. Every grade comes from published systematic reviews and fixed rules, never from a model's opinion.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">It is an early draft, supported by Lithuania BIO. Join the waiting list to hear when it opens to more people.</p>
+</div>
+<section aria-label="Waiting list" style="flex: none; width: 440px; box-sizing: border-box; padding: 28px; border-radius: 24px; border: 1px solid var(--line); background: var(--field); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h2 id="pdt" style="margin: 0; font-size: @Spx; line-height: 1.2; font-weight: 800">{{wTitle}}</h2></div>
+<sc-if value="{{wForm}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted)">Leave your email address to join the waiting list for BSProof.</p>
+<form novalidate onSubmit="{{wSubmit}}" style="display: flex; flex-direction: column; gap: 12px">
+<label for="pde" style="font-size: 13px; font-weight: 700; color: var(--muted)">Email address</label>
+<input id="pde" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" value="{{emailVal}}" onInput="{{onEmail}}" disabled="{{wBusy}}" aria-invalid="{{wInvalid}}" style="height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 2px solid {{wBorder}}; background: var(--field); color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 600">
+<sc-if value="{{wAlertOn}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFE58A; border: 1.5px solid #B58900; color: #2B2200; font-size: 14px; font-weight: 700; line-height: 1.45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>{{wAlertMsg}}</span></div>
+</sc-if>
+<button type="submit" disabled="{{wBusy}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px; opacity: {{wBtnOpacity}}">{{wBtn}}</button>
+</form>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">We save only your email address and the time you joined. We don't send a confirmation email.</p>
+</sc-if>
+<sc-if value="{{wDoneView}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{wGood}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #D9EF73; color: #10201A; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+</sc-if>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted)">{{wDoneText}}</p>
+<button type="button" onClick="{{wDone}}" style="min-height: 60px; border: 0; border-radius: 18px; background: #D9EF73; color: #10201A; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer; padding: 0 20px">{{wDoneLabel}}</button>
+</sc-if>
+</section>
+</main>
+<section aria-label="About BSProof" style="width: 1120px; margin-top: 80px; display: flex; gap: 40px; flex: none">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink)"><span style="font-size: 13px; font-weight: 800; color: var(--muted)">01</span><strong style="font-size: 19px; font-weight: 800">Scan or choose</strong><span style="font-size: 15px; line-height: 1.55; color: var(--muted)">Photograph the back of a bottle, or pick a graded supplement from the list.</span></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink)"><span style="font-size: 13px; font-weight: 800; color: var(--muted)">02</span><strong style="font-size: 19px; font-weight: 800">A letter for each goal</strong><span style="font-size: 15px; line-height: 1.55; color: var(--muted)">Grades from A to F, for each effect and each group of people. A "?" means the evidence cannot say yet.</span></div><div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink)"><span style="font-size: 13px; font-weight: 800; color: var(--muted)">03</span><strong style="font-size: 19px; font-weight: 800">Honest about limits</strong><span style="font-size: 15px; line-height: 1.55; color: var(--muted)">Grades are drafts, not medical advice, and they say nothing about whether a supplement is safe.</span></div>
+</section>
+<footer style="margin-top: auto; padding-bottom: 32px; display: flex; align-items: center; gap: 12px; flex: none">
+<span style="font-size: 12px; font-weight: 600; color: var(--muted)">Powered by</span>
+<div style="padding: 8px 12px; border-radius: 10px; background: {{partnerBg}}"><img src="../assets/lithuaniabio.png" alt="Lithuania BIO" style="display: block; width: 110px; height: auto"></div>
+</footer>
+</div>
+</sc-if>
+</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error","splash","how"],"default":"scan"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"ok"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"ready"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["scan","list","loading","grades","error","splash","how","waitlist"],"default":"scan"},"error":{"editor":"enum","options":["not_label","unreadable","rejected","unavailable","offline","generic"],"default":"generic"},"camera":{"editor":"enum","options":["ok","denied"],"default":"ok"},"listState":{"editor":"enum","options":["ready","loading","failed","empty"],"default":"ready"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844},"layout":{"editor":"enum","options":["phone","desktop"],"default":"phone"},"wait":{"editor":"enum","options":["form","sending","joined","already","invalid","failed","offline","unavailable"],"default":"form"},"waitOpen":{"editor":"enum","options":["closed","open"],"default":"closed"}}'>
 class Component extends DCLogic {
-state = { theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null, howOpen: { matrix: true, limits: true } };
+state = { wopen: null, wstate: null, email: null, theme: null, mode: null, supp: null, form: null, open: null, menu: false, flash: false, source: null, about: false, product: true, top: {}, drag: null, out: null, errorKind: null, camera: null, lstate: null, howOpen: { matrix: true, limits: true } };
 componentWillUnmount() { this.clearTimers(); }
-clearTimers() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); }
+clearTimers() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); clearTimeout(this.t4); }
 startGrading(source) {
 this.clearTimers();
 this.setState({ mode: 'loading', source, flash: false, open: null, about: false, product: true, top: {}, drag: null, out: null });
@@ -596,6 +706,47 @@ listActionLabel: ls === 'failed' ? 'Try again' : 'Scan a label',
 listAction: ls === 'failed' ? () => this.setState({ lstate: 'ready' }) : go('scan')
 };
 }
+submitWait(email) {
+clearTimeout(this.t4);
+const v = (email || '').trim();
+if (v === '' || v.indexOf('@') < 0) { this.setState({ wstate: 'invalid', email }); return; }
+this.setState({ wstate: 'sending', email });
+this.t4 = setTimeout(() => this.setState({ wstate: /taken|already/i.test(v) ? 'already' : /offline/i.test(v) ? 'offline' : /fail/i.test(v) ? 'failed' : 'joined' }), 1200);
+}
+waitVals(screen, dark) {
+const st = this.state;
+const ps = this.props.screen ?? 'scan';
+const desk = (this.props.layout ?? 'phone') === 'desktop';
+const ws = st.wstate ?? this.props.wait ?? 'form';
+const mail = st.email ?? (ws === 'invalid' ? 'jan.example.com' : (ws === 'form' || ws === 'unavailable') ? '' : 'jan@example.com');
+const wOpen = !desk && (st.wopen ?? ((this.props.waitOpen ?? 'closed') === 'open'));
+const bad = ws === 'invalid' || ws === 'failed' || ws === 'offline';
+const msg = ws === 'invalid' ? (mail.trim() === '' ? 'Enter your email address.' : mail.indexOf('@') < 0 ? 'That address is missing an @.' : "That doesn't look like a valid email address.") : ws === 'failed' ? "We couldn't save your address. Please try again in a moment." : 'No connection. Check your internet and try again.';
+const phoneH = (ps === 'grades' && screen === 'grades') ? 2040 : (ps === 'how' && screen === 'how') ? 2300 : 844;
+const rh = desk ? (ps === 'waitlist' ? 1040 : 844) : phoneH;
+const good = ws === 'joined' || ws === 'already';
+const closed = ws === 'unavailable';
+const avail = !closed;
+const toApp = () => this.setState({ mode: 'scan', menu: false });
+const closeWait = () => { clearTimeout(this.t4); this.setState({ wopen: false, wstate: null, email: null }); };
+return {
+rootW: (desk ? 1280 : 390) + 'px', rootH: rh + 'px', colH: rh + 'px', colX: (desk ? 445 : 0) + 'px',
+colShadow: desk ? '0 0 0 1px ' + (dark ? 'rgba(244,240,231,0.18)' : 'rgba(16,32,26,0.14)') : 'none',
+isWaitPage: screen === 'waitlist', showApp: screen !== 'waitlist',
+showPill: avail && (screen === 'scan' || screen === 'list'), showWaitBtn: avail,
+wOpen, wForm: !good && !closed && ws !== 'joined', wDoneView: good || closed, wGood: good,
+wTitle: ws === 'joined' ? "You're on the list" : ws === 'already' ? "You're already on the list" : closed ? 'The waiting list is closed' : 'Join the waiting list',
+wDoneText: ws === 'joined' ? "We saved your email address. We don't send a confirmation email, so there is nothing to look for in your inbox." : ws === 'already' ? "This address is already on the list. You don't need to do anything else." : "We aren't taking sign-ups right now. Please check back later.",
+wDoneLabel: desk ? 'Scan a supplement' : 'Done', wDone: desk ? toApp : closeWait,
+emailVal: mail, wBusy: ws === 'sending', wInvalid: ws === 'invalid', wBorder: ws === 'invalid' ? '#B58900' : 'var(--muted)',
+wAlertOn: bad, wAlertMsg: msg, wBtn: ws === 'sending' ? 'Joining\u2026' : 'Join the waiting list', wBtnOpacity: ws === 'sending' ? 0.6 : 1,
+onEmail: (e) => { const v = e && e.target ? e.target.value : ''; this.setState({ email: v, wstate: bad ? 'form' : st.wstate }); },
+wSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.submitWait(mail); },
+openWait: () => desk ? this.setState({ mode: 'waitlist', menu: false }) : this.setState({ wopen: true, menu: false }),
+closeWait, toApp,
+toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }), themeLabel: dark ? 'Light theme' : 'Dark theme'
+};
+}
 renderVals() {
 const dark = (this.state.theme ?? this.props.theme ?? 'light') === 'dark';
 const screen = this.state.mode ?? this.props.screen ?? 'scan';
@@ -630,7 +781,7 @@ search: () => this.startGrading('list'),
 partnerBg: dark ? '#F4F0E7' : 'transparent',
 isScan: screen === 'scan', isList: list, isError: screen === 'error', isLoading: screen === 'loading', isGrades: screen === 'grades',
 showHeader: screen !== 'loading' && screen !== 'splash', showSwitch: screen === 'scan' || screen === 'list',
-rootH: (((this.props.screen ?? 'scan') === 'grades' && screen === 'grades') ? 2040 : ((this.props.screen ?? 'scan') === 'how' && screen === 'how') ? 2300 : 844) + 'px',
+...this.waitVals(screen, dark),
 ...this.gradeVals({ dark, thumb, onthumb, supp, form }),
 ...this.stateVals(screen, supp, form),
 thumbX: list ? '60px' : '0px',

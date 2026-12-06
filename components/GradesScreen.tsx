@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { CardPile } from "./CardPile";
 import { DraftNote } from "./DraftNote";
 import styles from "./GradesScreen.module.css";
+import buttons from "./StateMessage.module.css";
 import { Panel } from "./Panel";
 import { WarningIcon } from "./icons";
 import type { ScanResponse } from "@/lib/api/contract";
@@ -22,9 +23,11 @@ interface Props {
   /** An object URL of the photo that was sent; null for a typed scan. */
   photoUrl: string | null;
   onAgain: () => void;
+  /** The Waiting List button (UPDATES-05 §4); absent while the list is unavailable. */
+  onWaitlist?: () => void;
 }
 
-export function GradesScreen({ result, photoUrl, onAgain }: Props) {
+export function GradesScreen({ result, photoUrl, onAgain, onWaitlist }: Props) {
   const g = strings.grades;
   const [aboutOpen, setAboutOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(true);
@@ -97,6 +100,11 @@ export function GradesScreen({ result, photoUrl, onAgain }: Props) {
         <button type="button" className={styles.again} onClick={onAgain}>
           {g.again}
         </button>
+        {onWaitlist && (
+          <button type="button" className={`${buttons.secondary} ${styles.waitlist}`} onClick={onWaitlist}>
+            {strings.waitlist.button}
+          </button>
+        )}
       </div>
     </main>
   );

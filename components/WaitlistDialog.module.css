@@ -1,0 +1,41 @@
+/* The pop-up (docs/ui/UPDATES-05.md §3): 16 px margins, 112 px from the top, over a dim layer. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+}
+
+.dim {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(8, 16, 13, 0.6);
+  cursor: pointer;
+}
+
+.dialog {
+  position: relative;
+  margin: calc(112px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
+  padding: 22px 20px 20px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Wider than a phone (a tablet below the PC breakpoint): no wider than a phone's. */
+@media (min-width: 560px) {
+  .dialog {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

@@ -133,6 +133,12 @@
   line-height: 1.5;
 }
 
+/* Waiting List, 12 px under "Scan another supplement" (UPDATES-05 §4). */
+.waitlist {
+  flex: none;
+  margin-top: 12px;
+}
+
 .again {
   flex: none;
   margin-top: 18px;

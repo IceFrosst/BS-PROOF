@@ -132,3 +132,19 @@ export const ListOutlineIcon = ({ size = 38 }: Sized) => (
     <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
   </Icon>
 );
+
+/* The Waiting List button's "person with a plus" (UPDATES-05 §2). */
+export const PersonPlusIcon = () => (
+  <Icon size={20} width={2.2}>
+    <circle cx="9" cy="8" r="4" />
+    <path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+    <path d="M19 8v6M16 11h6" />
+  </Icon>
+);
+
+/* The joined / already-joined check (UPDATES-05 §3). */
+export const CheckIcon = () => (
+  <Icon size={32} width={2.6}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Icon>
+);

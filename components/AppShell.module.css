@@ -4,3 +4,16 @@
   inset: 0;
   overflow: hidden;
 }
+
+/*
+ * PC (docs/ui/UPDATES-05.md §5): until PC screens are designed, the phone screens in a centered
+ * 390 px column with a 1 px line outline. The transform makes the column the box that every
+ * fixed-position layer inside (the page, the menu, the pop-up) is placed in.
+ */
+.app[data-column] {
+  left: 50%;
+  right: auto;
+  width: 390px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px var(--line);
+}

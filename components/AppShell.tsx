@@ -30,6 +30,13 @@
  * blank surface: the server cannot know it. The menu's How it works opens its screen from
  * every screen with the header; from Grades or an error screen that leaves the flow as "Back
  * to scan" does (the answer is dropped, the List keeps its choices).
+ *
+ * Checkpoint 5 (UPDATES-05, founder 2026-12-06): the waiting list. GET /api/waitlist once on
+ * load; only when it says available do the Waiting List buttons show (Scan, List, Grades). On a
+ * phone they open the pop-up; on PC (lib/ui/waitlist.ts WIDE_QUERY) they switch to the waiting
+ * list page, which is also PC's first screen (from Grades that leaves the flow as How it works
+ * does). Until PC screens are designed, the other screens show in a centered 390 px column.
+ * Narrowing the window on the PC page goes to Scan. The source tag (?source=) is read once.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -43,13 +50,18 @@ import { Header, type Screen } from "./Header";
 import { ListScreen } from "./ListScreen";
 import { MenuDrawer, type Theme } from "./MenuDrawer";
 import { ScanScreen } from "./ScanScreen";
+import { WaitlistButton } from "./WaitlistButton";
+import { WaitlistDialog } from "./WaitlistDialog";
+import { WaitlistPage } from "./WaitlistPage";
 import { useIntroPhase } from "./useIntro";
+import { useWide } from "./useWide";
 import type { ManualScanRequest, ScanResponse } from "@/lib/api/contract";
 import { checkPhoto, fitPhoto } from "@/lib/ui/photo";
 import { readScanAnswer, type ErrorAction, type ErrorKind, type ScanAnswer, type ScanOrigin } from "@/lib/ui/scan-answer";
 import { strings } from "@/lib/ui/strings";
+import { JOIN_TIMEOUT_MS, WIDE_QUERY, readAvailability, readSource, type WaitlistAnswer } from "@/lib/ui/waitlist";
 
-type View = Screen | "how" | "grading" | "grades" | "error";
+type View = Screen | "how" | "grading" | "grades" | "error" | "waitlist";
 
 /** The Grading screen stays at least this long, even when the answer is faster (UPDATES-02 §2). */
 const MIN_GRADING_MS = 2000;
@@ -67,7 +79,7 @@ interface ScanRequest {
 }
 
 interface Leave {
-  screen: Screen | "how";
+  screen: Screen | "how" | "waitlist";
   /** "Scan another supplement" and Back on Grades clear the List's choices; errors keep them. */
   clear: boolean;
 }
@@ -82,7 +94,10 @@ function requestInit(req: ScanRequest): RequestInit {
 }
 
 export function AppShell() {
-  const [view, setView] = useState<View>("scan");
+  // null until the person moves: the first screen is the waiting list page on PC, Scan on a phone.
+  const [chosen, setView] = useState<View | null>(null);
+  const wide = useWide();
+  const view: View = chosen ?? (wide ? "waitlist" : "scan");
   const [theme, setTheme] = useState<Theme>("light");
   const [menuOpen, setMenuOpen] = useState(false);
   // The List stays mounted once opened, so its choices survive a trip to Scan (as in the design).
@@ -92,6 +107,11 @@ export function AppShell() {
   const [error, setError] = useState<ErrorKind | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const intro = useIntroPhase();
+  // The waiting list: null until GET /api/waitlist answers.
+  const [available, setAvailable] = useState<boolean | null>(null);
+  const [waitOpen, setWaitOpen] = useState(false);
+  const waitOpener = useRef<HTMLElement | null>(null);
+  const [source] = useState(() => (typeof window === "undefined" ? undefined : readSource(window.location.search)));
 
   const inFlow = useRef(false);
   const viewRef = useRef<View>("scan");
@@ -107,6 +127,56 @@ export function AppShell() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  // Is the waiting list open? Asked once (UPDATES-05 §6).
+  useEffect(() => {
+    const controller = new AbortController();
+    let timedOut = false;
+    const timer = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, JOIN_TIMEOUT_MS);
+    void (async () => {
+      let answer: WaitlistAnswer;
+      try {
+        const res = await fetch("/api/waitlist/", { cache: "no-store", signal: controller.signal });
+        answer = { http: res.status, body: await res.json().catch(() => null) };
+      } catch {
+        if (controller.signal.aborted && !timedOut) return; // unmounted
+        answer = timedOut ? "timeout" : "no_answer";
+      } finally {
+        window.clearTimeout(timer);
+      }
+      setAvailable(readAvailability(answer, navigator.onLine));
+    })();
+    return () => controller.abort();
+  }, []);
+
+  // Crossing the breakpoint keeps the screen shown, except that narrowed on the PC page (there
+  // is no phone page) it is Scan. The first screen is fixed here too, so widening never
+  // jumps to the page.
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE_QUERY);
+    const onChange = (e: MediaQueryListEvent) => {
+      setView((v) => {
+        const shown = v ?? (e.matches ? "scan" : "waitlist");
+        return !e.matches && shown === "waitlist" ? "scan" : shown;
+      });
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Back to the button that opened the pop-up once it is gone and the page is no longer inert.
+  const waitWasOpen = useRef(false);
+  useEffect(() => {
+    if (waitWasOpen.current && !waitOpen) {
+      const opener = waitOpener.current;
+      if (opener?.isConnected) opener.focus();
+      else menuButton.current?.focus();
+    }
+    waitWasOpen.current = waitOpen;
+  }, [waitOpen]);
 
   // Back to the menu button once the menu is gone and the page is no longer inert,
   // unless the menu opened a screen (How it works), which takes the focus itself.
@@ -260,6 +330,19 @@ export function AppShell() {
   }
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const closeWaitlist = useCallback(() => setWaitOpen(false), []);
+  const waitlistClosed = useCallback(() => setAvailable(false), []);
+
+  /** A Waiting List button: the pop-up on a phone, the page on PC (UPDATES-05 §5). */
+  function openWaitlist() {
+    if (wide) {
+      if (inFlow.current) leave({ screen: "waitlist", clear: false });
+      else setView("waitlist");
+      return;
+    }
+    waitOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setWaitOpen(true);
+  }
 
   /** The menu's How it works (UPDATES-04 §3); from Grades or an error it leaves the flow. */
   function openHow() {
@@ -276,20 +359,38 @@ export function AppShell() {
   if (intro === "intro") return <IntroScreen />;
 
   return (
-    <div className={styles.app}>
-      <h1 className="sr-only">{strings.appName}</h1>
-      {/* While the menu is open the page behind it is inert: no focus, no taps. */}
-      <div className={styles.page} inert={menuOpen}>
+    // On PC, every screen but the waiting list page sits in the 390 px column (data-column).
+    <div className={styles.app} data-column={(wide && view !== "waitlist") || undefined}>
+      {view !== "waitlist" && <h1 className="sr-only">{strings.appName}</h1>}
+      {/* While the menu or the pop-up is open the page behind it is inert: no focus, no taps. */}
+      <div className={styles.page} inert={menuOpen || waitOpen}>
         {/* The camera runs only while Scan is mounted. */}
         {view === "scan" && <ScanScreen onPhoto={(p) => void gradePhoto(p)} onGallery={gradeGallery} onList={() => showScreen("list")} />}
         {(listOpened || view === "list") && <ListScreen hidden={view !== "list"} onSearch={gradeChoice} onScan={() => showScreen("scan")} />}
         {view === "grading" && <GradingScreen />}
         {view === "grades" && result && (
-          <GradesScreen result={result} photoUrl={photoUrl} onAgain={() => leave({ screen: "scan", clear: true })} />
+          <GradesScreen
+            result={result}
+            photoUrl={photoUrl}
+            onAgain={() => leave({ screen: "scan", clear: true })}
+            onWaitlist={available ? openWaitlist : undefined}
+          />
         )}
         {view === "error" && error && <ErrorScreen kind={error} onAction={onErrorAction} />}
         {view === "how" && <HowScreen onDone={() => showScreen("scan")} />}
-        {view !== "grading" && (
+        {view === "waitlist" && (
+          <WaitlistPage
+            available={available}
+            source={source}
+            onUnavailable={waitlistClosed}
+            theme={theme}
+            onTheme={setTheme}
+            onHowItWorks={() => setView("how")}
+            onScan={() => showScreen("scan")}
+          />
+        )}
+        {available && (view === "scan" || view === "list") && <WaitlistButton onOpen={openWaitlist} />}
+        {view !== "grading" && view !== "waitlist" && (
           <Header
             screen={view === "list" ? "list" : "scan"}
             showSwitch={view === "scan" || view === "list"}
@@ -299,6 +400,7 @@ export function AppShell() {
           />
         )}
       </div>
+      {waitOpen && <WaitlistDialog available={available !== false} source={source} onUnavailable={waitlistClosed} onClose={closeWaitlist} />}
       {menuOpen && <MenuDrawer theme={theme} onTheme={setTheme} onClose={closeMenu} howCurrent={view === "how"} onHowItWorks={openHow} />}
     </div>
   );

@@ -27,8 +27,10 @@ export default defineConfig({
   },
   projects: [
     {
+      // A desktop browser just below the PC breakpoint (1024 px, lib/ui/waitlist.ts): the phone
+      // screens with a mouse. The PC layout is tested at 1280 px in checkpoint5.spec.ts.
       name: "desktop-chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1000, height: 720 } },
     },
     {
       name: "mobile-chromium",

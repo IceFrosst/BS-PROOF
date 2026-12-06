@@ -37,8 +37,8 @@ contract is what must survive that redesign.
 | `POST /api/scan` (multipart) | scan a label photo: one `image` field, PNG/JPEG/WebP/GIF, ≤ 12 MB (on Vercel the whole request must stay under 4.5 MB, below) | form data | `ScanResponse` or `ScanError` |
 | `POST /api/scan` (JSON) | grade a typed product | `ManualScanRequest` | `ScanResponse` or `ScanError` |
 | `POST /api/scan/claim` | attach a signed-in user to a scan run (no caller today) | `ClaimRequest` + `Authorization: Bearer <Supabase token>` | `ClaimResponse` |
-| `POST /api/waitlist` | join the waitlist (no caller today) | `WaitlistRequest` | `WaitlistResponse` |
-| `GET /api/waitlist` | is the waitlist configured? | — | `WaitlistCapabilities` |
+| `POST /api/waitlist` | join the waiting list (the waiting list form, checkpoint 5) | `WaitlistRequest` | `WaitlistResponse` |
+| `GET /api/waitlist` | is the waiting list configured? (asked once on load) | — | `WaitlistCapabilities` |
 
 Next.js answers every route without its trailing slash with a 308 redirect (`/api/scan` →
 `/api/scan/`, `/api/graded` → `/api/graded/`); a client follows it or calls the slashed path
@@ -244,7 +244,10 @@ them, with a test:
 
 ## `POST /api/scan/claim` and `/api/waitlist`
 
-Kept working for a future sign-in and waitlist; nothing calls them since 2026-11-30.
+The claim is kept working for a future sign-in; nothing calls it since 2026-11-30. The
+waiting list is called by the frontend since checkpoint 5 (2026-12-06, `docs/APP.md` §1):
+which answer shows which state is `lib/ui/waitlist.ts`, and only `invalid_email`'s `error` is
+ever shown.
 
 - **Claim** (`ClaimRequest {run_id}` + bearer token): 200 `claimed`; 400 `bad_request`; 401
   `unauthorized` (example `claim-unauthorized.json`); 404 `not_found`; 503 `unavailable`
