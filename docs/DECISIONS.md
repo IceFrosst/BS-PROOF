@@ -15,39 +15,6 @@ Last swept: 2026-11-02.
 
 ## Open
 
-### O6. Omega-3 (fish oil): outcomes, forms, groups and search (proposed 2026-12-12; to sign)
-
-Drafted as `proposal` / `open` items (`python3 -m v3.vocab` lists them). Sign before the
-first run: until then the readers are not offered the shared outcomes (blood pressure,
-mortality, depression).
-
-- **Outcomes.** New: `cardiovascular_events` (heart attack, stroke or cardiovascular death;
-  yes/no, relative fallback RR 0.75 / 1.25) and `triglycerides` (a blood marker, shown as
-  such). Shared, on signing (`omega_3_shared_outcomes_proposed`): `blood_pressure_systolic`
-  (MID 5 mmHg), `mortality_all_cause` (relative fallback), `depressive_symptoms` (SMD
-  fallback); each is re-signed with omega_3 added.
-- **Open: the triglyceride MID** (`mids.json triglycerides`, no value). No value without a
-  quoted source: a published minimal important difference or a guideline target, else a
-  platform-set value stated as such (as lean mass). Until then a mean difference in mmol/L
-  is refused and only an SMD grades.
-- **Forms** (`forms.json omega_3`). Dose = EPA + DHA, never total oil. Triglyceride and ethyl
-  ester forms the same (0): the same fatty acids after digestion, and most outcome trials
-  used ethyl esters while most supplements are triglycerides. Krill, algal (mostly DHA) and
-  prescription EPA-only (icosapent ethyl, REDUCE-IT) rule (a), −1 when more than half the
-  weight is from other forms. Choice to check: EPA-only as −1, since REDUCE-IT (EPA only,
-  positive) and STRENGTH (EPA + DHA, null) disagree.
-- **Groups** (`nodes.json starter_nodes_proposed.omega_3`): cardiovascular events and
-  mortality → adults in general (primary prevention or mixed), adults with established
-  cardiovascular disease (heart failure and atrial fibrillation excluded); triglycerides →
-  adults with high triglycerides, healthy adults; blood pressure → hypertensive,
-  normotensive; depressive symptoms → adults with depression (postpartum, perinatal,
-  bipolar excluded).
-- **Search (built; changes no other ingredient):** reviews titled "fish oil", "n-3 fatty
-  acids", "eicosapentaenoic", etc. count as omega-3 (`retrieve.TITLE_SYNONYMS`). Measured
-  2026-12-12: 662 reviews → 874; with the five outcome terms, 366.
-- **Not proposed:** fish oil for rheumatoid arthritis, dry eye, pregnancy outcomes or
-  cognition (each a later set of groups); the Cochrane reviews (cited, not read).
-
 ### O3. Vitamin D3 and muscle strength as the negative control (approved 2026-11-03)
 
 Replaces O2 as the next negative control (O2 is on hold: k ≈ 1). Founder
@@ -238,6 +205,7 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-12-12 | **Omega-3 (fish oil) set up** (founder, Claude's recommendation; was O6; `outcomes.json cardiovascular_events`, `triglycerides`; `blood_pressure_systolic`, `mortality_all_cause`, `depressive_symptoms` re-signed with omega_3 added; `forms.json omega_3`; `nodes.json starter_nodes` re-signed). Outcomes: heart attack, stroke or cardiovascular death (yes/no, relative fallback), triglycerides (a blood marker, shown as such), and the shared blood pressure (5 mmHg), mortality (relative fallback) and depressive symptoms (SMD fallback). Forms: dose = EPA + DHA, never total oil; triglyceride and ethyl ester the same (0); krill, algal and prescription EPA-only (icosapent ethyl) rule (a), −1 (REDUCE-IT, EPA only, positive vs STRENGTH, EPA + DHA, null). Groups: cardiovascular events and mortality → adults in general, adults with cardiovascular disease (heart failure, atrial fibrillation excluded); triglycerides → high, healthy; blood pressure → hypertensive, normotensive; depressive symptoms → adults with depression (postpartum, perinatal, bipolar excluded). Search: omega-3 reviews also by "fish oil", "n-3 fatty acids", etc. in the title (`retrieve.TITLE_SYNONYMS`; 662 → 874 reviews, 366 with the five outcome terms). Still open: the triglyceride MID (`mids.json`, no sourced value; until then only an SMD grades triglycerides). |
 | 2026-12-12 | **An age range that only touches a group's edge is not that group** (founder, Claude's recommendation; was O5; `vocab/v3/nodes.json age_edge`, signed; `v3.nodes.age_match`). A population range that meets a group's ages only at the boundary year ("3 months to 18 years" vs 18+; "18-55" vs 55+) is disjoint, not "contains" (direct); an overlap of a year or more still contains ("12-19" vs 18+). Group ages are whole years ([0, 17], [18, ...]). Trigger: vitamin C run `20261212_150640`, a children's review (itself retracted) that would have graded adults. Measured by cache-only replay: 0 of 14 creatine and 0 of 27 vitamin D grades change; the export changes only in its ruleset stamp. |
 | 2026-12-12 | **Magnesium groups per outcome, and the vitamin C setup** (founder, Claude's recommendation; was O4; `nodes.json starter_nodes` re-signed, `outcomes.json common_cold_incidence` / `common_cold_duration`, `forms.json vitamin_c`). Magnesium: the four blood pressure groups limited to blood pressure; sleep → adults with insomnia, adults without; cramps → adults with idiopathic or nocturnal leg cramps (not pregnancy, cirrhosis, dialysis or menstrual), pregnancy leg cramps; migraine → adults with migraine. Conditions may be named by words (`condition_terms` / `condition_not`, `v3.nodes.same_condition`; every reader's wording must match). Vitamin C: catching a cold (yes/no, relative fallback RR 0.75 / 1.25) and cold duration; ascorbic acid the reference form, sodium and calcium ascorbate the same molecule (0), liposomal rule (a) (−1); groups healthy adults and children. Still open: the cold duration MID (`mids.json`, no sourced value; recommended: a common-cold sufficiently-important-difference study, read and quoted first). Not adopted: "people under heavy physical stress" (needs a new axis value), vitamin C started at a cold's onset. Trigger: magnesium run `20261212_035933`, whose sleep result every group refused. |
 | 2026-12-12 | **A disputed defining trait gives that group no grade** (founder, Claude's recommendation; `vocab/v3/nodes.json match_rules.disputed_axis`, re-signed). When the two readers disagree on a population trait a group is defined by (sex, training, nutrient status, health, age), that result is refused for the group ("the readers disagree on a trait that defines this group"); another review may still grade it; groups that do not specify the trait are unaffected. Replaces 2026-11-10 (2), which kept the result and only made the grade incomplete: the magnesium run `20261212_020216` still showed **A** for "low in magnesium" from a result whose magnesium status the readers disputed (it was a magnesium chloride subgroup). The live creatine and vitamin D runs have no such grade (checked); their export changes only in the ruleset stamp. |

@@ -10,6 +10,18 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-12 — v3: O6 signed (omega-3)
+
+- Founder signed O6. Signed: `cardiovascular_events`, `triglycerides`, `forms.json omega_3`;
+  `blood_pressure_systolic`, `mortality_all_cause`, `depressive_symptoms` re-signed with
+  omega_3 added; `starter_nodes` re-signed with the 7 omega-3 groups; both proposal items
+  removed. Open: `mids.json triglycerides` (with `sleep_onset`, `common_cold_duration`).
+- Ruleset `772991a8880b1781` → `f0627df85912a547`; export and API examples changed only in the stamp.
+- Vitamin C re-run from cache with O4/O5 signed: `20261212_203420` (0 model calls; 3
+  retracted dropped; incidence F, duration C for adults and children, all from one abstract,
+  incomplete). Magnesium re-run from cache stopped at the per-trial table reads (new calls):
+  the founder's run.
+
 ## 2026-12-12 — v3: omega-3 drafted (DECISIONS O6)
 
 - Drafted, unsigned: `outcomes.json cardiovascular_events`, `triglycerides`,

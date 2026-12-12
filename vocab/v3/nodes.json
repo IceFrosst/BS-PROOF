@@ -402,12 +402,106 @@
             ],
             "health": "healthy"
           }
+        ],
+        "omega_3": [
+          {
+            "id": "adult_general",
+            "outcomes": [
+              "cardiovascular_events",
+              "mortality_all_cause"
+            ],
+            "age": [
+              18,
+              null
+            ]
+          },
+          {
+            "id": "adult_cardiovascular_disease",
+            "outcomes": [
+              "cardiovascular_events",
+              "mortality_all_cause"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "coronary",
+              "cardiovascular disease",
+              "myocardial infarction",
+              "atherosclero"
+            ],
+            "condition_not": [
+              "heart failure",
+              "atrial fibrillation"
+            ]
+          },
+          {
+            "id": "adult_hypertriglyceridaemia",
+            "outcomes": [
+              "triglycerides"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "triglycerid"
+            ]
+          },
+          {
+            "id": "adult_healthy",
+            "outcomes": [
+              "triglycerides"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "healthy"
+          },
+          {
+            "id": "adult_hypertensive",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ],
+            "health": "condition",
+            "condition": "hypertension"
+          },
+          {
+            "id": "adult_normotensive",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ],
+            "health": "healthy"
+          },
+          {
+            "id": "adult_depression",
+            "outcomes": [
+              "depressive_symptoms"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "depress"
+            ],
+            "condition_not": [
+              "postpartum",
+              "perinatal",
+              "bipolar"
+            ]
+          }
         ]
       },
       "status": "signed",
       "source": "ideal, Examples 1-3 (the population rows of each worked example)",
-      "note": "Axes not listed on a node are 'mixed'. 'outcomes' limits a node to those outcomes (absent = every outcome): founder 2026-11-10, after the first creatine report graded memory on training nodes (one all-ages estimate, C everywhere). Cognition nodes split by age only, as the literature does (Prokopidis 2023: 11-31 vs 66-76 years). older_rt was 55-64 and became 55+ (reviews of older adults print >=60, which lies inside 55+). 2026-12-12 (founder, DECISIONS O4): magnesium nodes per outcome (blood pressure, sleep, cramps, migraine; conditions may be named by words, v3.nodes.same_condition), vitamin C adults and children for the common cold.",
-      "signed_by": "founder (per-outcome nodes and numeric ages 2026-11-10, Claude's recommendation); founder (2026-12-12, Claude's recommendation; DECISIONS O4)",
+      "note": "Axes not listed on a node are 'mixed'. 'outcomes' limits a node to those outcomes (absent = every outcome): founder 2026-11-10, after the first creatine report graded memory on training nodes (one all-ages estimate, C everywhere). Cognition nodes split by age only, as the literature does (Prokopidis 2023: 11-31 vs 66-76 years). older_rt was 55-64 and became 55+ (reviews of older adults print >=60, which lies inside 55+). 2026-12-12 (founder, DECISIONS O4): magnesium nodes per outcome (blood pressure, sleep, cramps, migraine; conditions may be named by words, v3.nodes.same_condition), vitamin C adults and children for the common cold. 2026-12-12 (founder, DECISIONS O6): omega-3 groups per outcome (cardiovascular events and mortality: adults in general, adults with cardiovascular disease; triglycerides: high, healthy; blood pressure: hypertensive, normotensive; depressive symptoms: adults with depression).",
+      "signed_by": "founder (per-outcome nodes and numeric ages 2026-11-10, Claude's recommendation); founder (2026-12-12, Claude's recommendation; DECISIONS O4); founder (2026-12-12, Claude's recommendation; DECISIONS O6)",
       "signed_on": "2026-12-12",
       "signed_value": {
         "creatine": [
@@ -657,11 +751,7 @@
             ],
             "health": "healthy"
           }
-        ]
-      }
-    },
-    "starter_nodes_proposed": {
-      "value": {
+        ],
         "omega_3": [
           {
             "id": "adult_general",
@@ -756,10 +846,7 @@
             ]
           }
         ]
-      },
-      "status": "proposal",
-      "source": "Claude's recommendation 2026-12-12 (DECISIONS O6)",
-      "note": "Per outcome, as magnesium (O4). Cardiovascular events and mortality: adults in general (health not specified: a primary-prevention or mixed population grades it; a disease-only population does not), and adults with established cardiovascular disease (secondary prevention; heart failure and atrial fibrillation excluded: different questions). Triglycerides: adults with high triglycerides, and healthy adults. Blood pressure: hypertensive and normotensive adults (as magnesium). Depressive symptoms: adults with depression (postpartum, perinatal and bipolar excluded). On signing, the list is added to starter_nodes as omega_3, starter_nodes is re-signed and this item removed."
+      }
     }
   }
 }

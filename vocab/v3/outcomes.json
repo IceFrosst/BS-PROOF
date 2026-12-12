@@ -182,20 +182,22 @@
         "kind": "binary",
         "event": "unwanted",
         "ingredients": [
-          "vitamin_d"
+          "vitamin_d",
+          "omega_3"
         ]
       },
       "status": "signed",
       "source": "ideal Example 2",
-      "signed_by": "founder",
-      "signed_on": "2026-11-09",
+      "signed_by": "founder; omega_3 added: founder (2026-12-12, Claude's recommendation; DECISIONS O6)",
+      "signed_on": "2026-12-12",
       "signed_value": {
         "label": "All-cause mortality",
         "definition": "Death from any cause.",
         "kind": "binary",
         "event": "unwanted",
         "ingredients": [
-          "vitamin_d"
+          "vitamin_d",
+          "omega_3"
         ]
       }
     },
@@ -230,20 +232,22 @@
         "kind": "continuous",
         "direction": "lower_better",
         "ingredients": [
-          "vitamin_d"
+          "vitamin_d",
+          "omega_3"
         ]
       },
       "status": "signed",
       "source": "v2 vocab/outcome.json depressive_symptoms",
-      "signed_by": "founder",
-      "signed_on": "2026-11-09",
+      "signed_by": "founder; omega_3 added: founder (2026-12-12, Claude's recommendation; DECISIONS O6)",
+      "signed_on": "2026-12-12",
       "signed_value": {
         "label": "Depressive symptoms",
         "definition": "Score on a depression scale (lower is better).",
         "kind": "continuous",
         "direction": "lower_better",
         "ingredients": [
-          "vitamin_d"
+          "vitamin_d",
+          "omega_3"
         ]
       }
     },
@@ -255,13 +259,14 @@
         "direction": "lower_better",
         "ingredients": [
           "magnesium",
-          "vitamin_d"
+          "vitamin_d",
+          "omega_3"
         ]
       },
       "status": "signed",
       "source": "ideal Example 3; mids.json",
-      "signed_by": "founder",
-      "signed_on": "2026-11-09",
+      "signed_by": "founder; omega_3 added: founder (2026-12-12, Claude's recommendation; DECISIONS O6)",
+      "signed_on": "2026-12-12",
       "signed_value": {
         "label": "Systolic blood pressure",
         "definition": "Systolic blood pressure in mmHg (office or ambulatory).",
@@ -269,7 +274,8 @@
         "direction": "lower_better",
         "ingredients": [
           "magnesium",
-          "vitamin_d"
+          "vitamin_d",
+          "omega_3"
         ]
       }
     },
@@ -406,9 +412,20 @@
           "omega_3"
         ]
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Claude's recommendation 2026-12-12 (DECISIONS O6); the composite as the large omega-3 trials (VITAL, ASCEND, REDUCE-IT, STRENGTH) and their meta-analyses report it",
-      "note": "The patient-important outcome for omega-3. Yes/no: the binary_outcomes relative fallback (RR 0.75 / 1.25) applies until an absolute MID is sourced."
+      "note": "The patient-important outcome for omega-3. Yes/no: the binary_outcomes relative fallback (RR 0.75 / 1.25) applies until an absolute MID is sourced.",
+      "signed_by": "founder (2026-12-12, Claude's recommendation; DECISIONS O6)",
+      "signed_on": "2026-12-12",
+      "signed_value": {
+        "label": "Heart attack, stroke or cardiovascular death",
+        "definition": "Participants with at least one major adverse cardiovascular event: cardiovascular death, non-fatal myocardial infarction or non-fatal stroke (or the review's composite of these).",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "omega_3"
+        ]
+      }
     },
     "triglycerides": {
       "value": {
@@ -420,22 +437,20 @@
           "omega_3"
         ]
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Claude's recommendation 2026-12-12 (DECISIONS O6)",
-      "note": "A surrogate (a blood marker, not a health outcome), so the app must say so; the effect is large and well studied (prescription omega-3 lowers high triglycerides). Its MID is open (mids.json)."
-    },
-    "omega_3_shared_outcomes_proposed": {
-      "value": {
-        "add_ingredient": "omega_3",
-        "to": [
-          "blood_pressure_systolic",
-          "mortality_all_cause",
-          "depressive_symptoms"
+      "note": "A surrogate (a blood marker, not a health outcome), so the app must say so; the effect is large and well studied (prescription omega-3 lowers high triglycerides). Its MID is open (mids.json).",
+      "signed_by": "founder (2026-12-12, Claude's recommendation; DECISIONS O6)",
+      "signed_on": "2026-12-12",
+      "signed_value": {
+        "label": "Blood triglycerides",
+        "definition": "Fasting serum or plasma triglyceride concentration (lower is better).",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "omega_3"
         ]
-      },
-      "status": "proposal",
-      "source": "Claude's recommendation 2026-12-12 (DECISIONS O6)",
-      "note": "These outcomes are signed for magnesium / vitamin D; omega-3 joins them on signing (their 'ingredients' list gains omega_3, each is re-signed and this item removed). Their MIDs are unchanged: systolic BP 5 mmHg; mortality the relative fallback; depressive symptoms the SMD fallback."
+      }
     }
   }
 }
