@@ -200,6 +200,8 @@ def merge_population(p1: dict, p2: dict) -> dict:
         x, y = _blank(p1.get(a)), _blank(p2.get(a))
         if a == "condition" and x != y:
             merged[a] = None      # free-text wording ('critically ill' vs 'critical illness')
+            if x is not None and y is not None:
+                merged["conditions"] = [x, y]   # both kept: v3.nodes.same_condition needs both
             continue
         if x is not None and y is not None and x != y:
             merged[a] = None

@@ -262,6 +262,41 @@
         },
         "pooling": "one pool across salts on elemental Mg dose; trials of the product's own salt are direct (0); -1 (rule a) when more than half the weight is from other salts"
       }
+    },
+    "vitamin_c": {
+      "value": {
+        "active_basis": "ascorbic acid equivalent (mg)",
+        "reference_form": "ascorbic_acid",
+        "forms": {
+          "ascorbic_acid": {
+            "rule": "reference",
+            "formula": "C6H8O6",
+            "molar_mass_g_mol": 176.124,
+            "active_mass_g_mol": 176.124
+          },
+          "sodium_ascorbate": {
+            "rule": "same_molecule",
+            "formula": "C6H7NaO6",
+            "molar_mass_g_mol": 198.106,
+            "active_mass_g_mol": 176.124,
+            "why": "dissolves to the same ascorbate ion as ascorbic acid"
+          },
+          "calcium_ascorbate": {
+            "rule": "same_molecule",
+            "formula": null,
+            "why": "dissolves to the same ascorbate ion; the dihydrate is common and usually unstated, so no safe molar mass (vocab/form.json conversion_safe false)"
+          },
+          "liposomal_vitamin_c": {
+            "rule": "rule_a",
+            "formula": null,
+            "why": "a delivery formulation of ascorbate; 'better absorbed' is a pharmacokinetic claim, not a clinical one (as magnesium bisglycinate): -1 when the evidence is from other forms"
+          }
+        },
+        "pooling": "one pool on ascorbic acid equivalent dose; trials of the product's own form are direct (0); liposomal -1 (rule a) when more than half the weight is from other forms; a form not stated is unknown (the grade incomplete)"
+      },
+      "status": "proposal",
+      "source": "Claude's recommendation 2026-12-12, on the model of the signed magnesium and vitamin D entries; molar masses and forms from vocab/form.json (the app's form list)",
+      "note": "Choice to check: mineral ascorbates as the same molecule (no penalty) vs rule (a) (-1). Recommendation: same molecule, since the body sees the same ascorbate ion; the mineral (sodium, calcium) is a minor co-intake at supplement doses."
     }
   }
 }

@@ -145,7 +145,7 @@ class DedupIdentity(unittest.TestCase):
 
 
 # IUPAC standard atomic weights, abridged (4-5 significant figures).
-ATOMIC = {"H": 1.008, "C": 12.011, "N": 14.007, "O": 15.999, "Mg": 24.305, "Cl": 35.45}
+ATOMIC = {"H": 1.008, "C": 12.011, "N": 14.007, "O": 15.999, "Na": 22.990, "Mg": 24.305, "Cl": 35.45}
 
 
 def formula_mass(formula: str) -> float:

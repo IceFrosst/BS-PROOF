@@ -80,6 +80,25 @@ def axis_matches(evidence: dict, node: dict) -> dict:
     return out
 
 
+def same_condition(evidence: dict, node: dict) -> bool:
+    """Is the evidence's disease population the node's? A node names its condition either
+    exactly ('condition': 'hypertension', compared as printed) or by words
+    ('condition_terms': ['insomnia'], 'condition_not': ['pregnan']): every name the readers
+    gave must contain one term and no excluded one. Readers word a condition freely
+    ('nocturnal leg cramps', 'idiopathic leg cramps'); when the two disagree on the wording
+    both are kept in 'conditions' (v3.reviews.merge_population) and both must match, so a
+    match never rests on one reader. Proposed 2026-12-12 with magnesium's per-outcome nodes."""
+    names = [evidence["condition"]] if evidence.get("condition") else list(evidence.get("conditions") or [])
+    names = [str(n).strip().lower() for n in names if n and str(n).strip()]
+    if not names:
+        return False
+    terms = [t.lower() for t in node.get("condition_terms") or []]
+    if not terms:
+        return node.get("condition") is not None and len(names) == 1 and evidence.get("condition") == node.get("condition")
+    nots = [t.lower() for t in node.get("condition_not") or []]
+    return all(any(t in n for t in terms) and not any(x in n for x in nots) for n in names)
+
+
 def match(evidence: dict, node: dict) -> str:
     """same | contains | unknown | disjoint | excluded.
 
@@ -90,7 +109,7 @@ def match(evidence: dict, node: dict) -> str:
     if "health" not in set(evidence.get("disputed") or ()):
         e_health, n_health = _axis(evidence, "health"), _axis(node, "health")
         if e_health == "condition":
-            if n_health != "condition" or evidence.get("condition") != node.get("condition"):
+            if n_health != "condition" or not same_condition(evidence, node):
                 return "excluded"
         elif n_health == "condition" and e_health == "healthy":
             return "excluded"

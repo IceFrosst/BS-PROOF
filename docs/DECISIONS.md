@@ -15,6 +15,33 @@ Last swept: 2026-11-02.
 
 ## Open
 
+### O4. Magnesium groups per outcome, and the vitamin C setup (proposed 2026-12-12; to sign)
+
+Drafted as `proposal` items, which nothing grades with until signed (`python3 -m v3.vocab` lists them):
+
+- **Magnesium groups** (`nodes.json starter_nodes_proposed.magnesium`). The four blood
+  pressure groups stay as signed, limited to blood pressure. New: sleep → adults with
+  insomnia, and adults without (healthy); cramps → adults with idiopathic or nocturnal leg
+  cramps (not pregnancy, cirrhosis, dialysis or menstrual), and pregnancy leg cramps;
+  migraine → adults with migraine. Why: run `20261212_035933` read the sleep result
+  correctly (older adults with insomnia, −17.36 min) and every group refused it, because a
+  disease population is never used for a healthy group and magnesium had only blood
+  pressure groups. The pre-registered goldens already name these populations.
+- **Conditions by words** (`v3/nodes.py same_condition`, built; changes nothing signed): a
+  group may list words for its condition (`condition_terms`, `condition_not`); every
+  reader's wording must contain one (both readers' wordings are now kept when they differ).
+  Groups that name a condition exactly (hypertension) match as before.
+- **Vitamin C** (the second blind ingredient, V3 §5): outcomes `common_cold_incidence`
+  (yes/no; the relative fallback RR 0.75 / 1.25 applies) and `common_cold_duration`;
+  forms (ascorbic acid reference; sodium and calcium ascorbate the same molecule, 0;
+  liposomal rule (a), −1); groups adults and children (healthy). **Open:** the duration MID
+  has no sourced value (recommended: a common-cold sufficiently-important-difference study,
+  read and quoted first). Not proposed: "people under heavy physical stress" (needs a new
+  axis value) and vitamin C started at the onset of a cold.
+- **On signing:** the magnesium list replaces `starter_nodes.magnesium`, vitamin C is added,
+  `starter_nodes` is re-signed and the proposal item removed. The live creatine and vitamin
+  D grades change only in their ruleset stamp.
+
 ### O3. Vitamin D3 and muscle strength as the negative control (approved 2026-11-03)
 
 Replaces O2 as the next negative control (O2 is on hold: k ≈ 1). Founder

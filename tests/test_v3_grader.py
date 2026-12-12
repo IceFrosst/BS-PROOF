@@ -202,6 +202,20 @@ class Nodes(unittest.TestCase):
         htn = {"health": "condition", "condition": "hypertension"}
         self.assertEqual(nodes.match({"health": "condition", "condition": "hypertension"}, htn), "same")
         self.assertEqual(nodes.match({"health": "condition", "condition": "ckd"}, htn), "excluded")
+        # an exact condition still needs one agreed wording
+        self.assertEqual(nodes.match({"health": "condition", "conditions": ["hypertension", "hypertensive adults"]}, htn), "excluded")
+
+    def test_condition_by_words(self):
+        # proposed 2026-12-12 with magnesium's per-outcome nodes (nodes.json starter_nodes_proposed)
+        cramps = {"health": "condition", "condition_terms": ["cramp"], "condition_not": ["pregnan"]}
+        self.assertEqual(nodes.match({"health": "condition", "condition": "Nocturnal leg cramps"}, cramps), "same")
+        self.assertEqual(nodes.match({"health": "condition", "condition": "leg cramps in pregnancy"}, cramps), "excluded")
+        self.assertEqual(nodes.match({"health": "condition", "condition": "insomnia"}, cramps), "excluded")
+        # two readers' wordings: both must match, never one alone
+        self.assertEqual(nodes.match({"health": "condition", "conditions": ["idiopathic leg cramps", "nocturnal cramps"]}, cramps), "same")
+        self.assertEqual(nodes.match({"health": "condition", "conditions": ["leg cramps", "restless legs"]}, cramps), "excluded")
+        self.assertEqual(nodes.match({"health": "condition"}, cramps), "excluded")      # condition not named
+        self.assertEqual(nodes.match({"health": "healthy"}, cramps), "excluded")        # healthy for a disease node
 
     def test_direct_enough_and_unconfirmed_flag(self):
         self.assertFalse(nodes.direct_enough(1, False))

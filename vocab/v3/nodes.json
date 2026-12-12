@@ -434,6 +434,148 @@
           }
         ]
       }
+    },
+    "starter_nodes_proposed": {
+      "value": {
+        "magnesium": [
+          {
+            "id": "adult_normotensive_replete",
+            "nutrient_status": "replete",
+            "health": "healthy",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ]
+          },
+          {
+            "id": "adult_hypertensive",
+            "nutrient_status": "mixed",
+            "health": "condition",
+            "condition": "hypertension",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ]
+          },
+          {
+            "id": "adult_hypomagnesaemic",
+            "nutrient_status": "deficient",
+            "health": "mixed",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ]
+          },
+          {
+            "id": "older_adult",
+            "age": [
+              65,
+              null
+            ],
+            "nutrient_status": "mixed",
+            "health": "healthy",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ]
+          },
+          {
+            "id": "adult_insomnia",
+            "outcomes": [
+              "sleep_onset"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "insomnia"
+            ]
+          },
+          {
+            "id": "adult_good_sleepers",
+            "outcomes": [
+              "sleep_onset"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "healthy"
+          },
+          {
+            "id": "adult_leg_cramps",
+            "outcomes": [
+              "muscle_cramps"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "cramp"
+            ],
+            "condition_not": [
+              "pregnan",
+              "cirrho",
+              "dialys",
+              "menstrua"
+            ]
+          },
+          {
+            "id": "pregnancy_leg_cramps",
+            "outcomes": [
+              "muscle_cramps"
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "pregnan"
+            ],
+            "sex": "female"
+          },
+          {
+            "id": "adult_migraine",
+            "outcomes": [
+              "migraine_frequency"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "migraine"
+            ]
+          }
+        ],
+        "vitamin_c": [
+          {
+            "id": "adult_general",
+            "outcomes": [
+              "common_cold_incidence",
+              "common_cold_duration"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "healthy"
+          },
+          {
+            "id": "child_general",
+            "outcomes": [
+              "common_cold_incidence",
+              "common_cold_duration"
+            ],
+            "age": [
+              0,
+              17
+            ],
+            "health": "healthy"
+          }
+        ]
+      },
+      "status": "proposal",
+      "source": "Claude's recommendation 2026-12-12 (founder asked for magnesium groups per outcome and the vitamin C setup). Magnesium: the 4 blood pressure nodes unchanged, limited to blood pressure; sleep, cramps and migraine get the populations their reviews study, as the pre-registered goldens already name them (tests/v3_goldens/examples.json mg_sleep_latency_glycinate 'older adults with insomnia', mg_cramps 'older adults with idiopathic cramps'). Vitamin C: the Cochrane review's general-population split (adults, children), named in docs/V3.md §5 as the negative-control anchor ('vitamin C cold incidence -> D/F').",
+      "note": "On signing, these lists replace starter_nodes.magnesium and add starter_nodes.vitamin_c, and this item is removed (starter_nodes is re-signed). Until then nothing reads it: grading uses the signed starter_nodes. Choices to check: (1) adult_good_sleepers gets no grade from insomnia trials (a disease population is never used for a healthy node, match_rules.disease_population), so it will say 'no evidence' unless a review of healthy adults exists: kept so the app never implies the insomnia result applies to everyone; drop it if you prefer. (2) Cramps: idiopathic or nocturnal leg cramps in adults, excluding pregnancy, cirrhosis, dialysis and menstrual cramps (those are different causes; Cochrane CD009402 splits idiopathic from pregnancy-associated); pregnancy-associated cramps are their own node. (3) Conditions match by words (v3.nodes.same_condition: every reader's wording must contain a term). (4) Vitamin C 'people under heavy physical stress' (marathon runners, soldiers; Cochrane's other split) does not fit the current axes (training means resistance training): not proposed; it would need a new axis value, a separate decision."
     }
   }
 }

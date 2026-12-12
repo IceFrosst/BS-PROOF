@@ -10,6 +10,21 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-12 — v3: magnesium groups per outcome and the vitamin C setup, drafted (DECISIONS O4)
+
+- Magnesium run `20261212_035933` (after the minus fix): 50 results kept, 19 refused (was
+  48 / 24). Blood pressure as before except "low in magnesium", now no grade (a borrowed
+  null is never shown). Sleep read correctly (−17.36 min) but refused by every group: the
+  population is older adults with insomnia, and magnesium had only blood pressure groups.
+- Drafted, unsigned (`proposal` / `open`; grading unaffected): `nodes.json
+  starter_nodes_proposed` (magnesium per outcome; vitamin C adults, children),
+  `outcomes.json common_cold_incidence` / `common_cold_duration`, `forms.json vitamin_c`,
+  `mids.json common_cold_duration` (open: no sourced value).
+- Built: `v3/nodes.py same_condition` (a group may name its condition by words; both
+  readers' wordings must match; exact conditions unchanged) and `merge_population` keeps
+  both wordings in `conditions`. Tests in `test_v3_grader.py` and `test_v3_reviews.py`;
+  sodium added to the molar-mass test's atomic table.
+
 ## 2026-12-12 — v3: the spaced minus sign, and no grade from a disputed population (magnesium run)
 
 - First magnesium run `20261212_020216` (founder): 476 reviews found, 25 read (11 full

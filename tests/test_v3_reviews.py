@@ -177,6 +177,13 @@ class Reconcile(unittest.TestCase):
         self.assertIsNone(kept[0]["population"]["training"])
         self.assertTrue(any("did not report" in why for _, why in refused))
 
+    def test_two_wordings_of_a_condition_are_both_kept(self):
+        m = RV.merge_population({"health": "condition", "condition": "nocturnal leg cramps"},
+                                {"health": "condition", "condition": "idiopathic leg cramps"})
+        self.assertIsNone(m["condition"])
+        self.assertEqual(m["conditions"], ["nocturnal leg cramps", "idiopathic leg cramps"])
+        self.assertNotIn("disputed", m)
+
     def test_disputed_age_bound_makes_age_unknown(self):
         a, b = copy.deepcopy(OVERALL), copy.deepcopy(OVERALL)
         a["population"].update(age_min=60, age_max=None)
