@@ -51,7 +51,7 @@ step's numbers below are from the pinned creatine run.
 |---|---|---|---|
 | 1. Find | Europe PMC: systematic reviews and meta-analyses with the ingredient in the title | code | 106 found |
 | 2. Screen | two models (Sonnet, Opus) say "relevant?"; excluded only when **both** say no | models, tie = include | 36 kept |
-| 3. Read | full text when open (methods, results, tables), else the abstract. Cochrane is never sent to a model, only cited | code | 26 full, 10 abstract |
+| 3. Read | full text when open (methods, results, tables), else the abstract. Cochrane is never sent to a model, only cited. A retracted paper or retraction notice (Europe PMC types) is never read, only counted | code | 26 full, 10 abstract |
 | 4. Copy results | two models each copy every pooled result: estimate, CI, k, N, I², population, forms, with a **verbatim quote**; a third question set scores review quality (AMSTAR 2) | models copy, code checks | 300 kept, 40 refused |
 | 5. Check | each number must be in its quote (sign included); a result is kept only when **both** readers copied the same numbers; a count they disagree on becomes unknown | code | |
 | 6. Pick the index review | per outcome and population group: passes the quality gate (≤ 1 AMSTAR critical flaw) → matches the group → most recent search → largest k. Other reviews are shown as concordance, **never pooled together** | code | |

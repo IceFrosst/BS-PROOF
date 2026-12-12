@@ -15,6 +15,22 @@ Last swept: 2026-11-02.
 
 ## Open
 
+### O5. An age range that only touches a group's edge is not that group (proposed 2026-12-12; to sign)
+
+`nodes.json age_edge` (proposal). Today `v3.nodes.age_match` (signed 2026-11-10) says:
+inside the group = same, any overlap = contains (graded as direct), none = disjoint.
+Vitamin C run `20261212_150640` read a review of "3135 children aged 3 months to 18 years"
+(doi:10.1007/s00228-018-2601-7). With the ages read correctly (0.25 to 18, the reading fix
+of 2026-12-12) the range still meets the adult groups (18+) at 18, which counts as overlap,
+so the children's estimate would grade adults as direct evidence.
+
+Recommendation: a range that meets a group only at its boundary year (it ends at the
+group's first year, or starts at its last) is **disjoint**. Group ages are whole years
+([0, 17], then [18, ...]), so one shared boundary year is not a shared population. An
+overlap of a year or more stays "contains" ("12-19 years" still contains 18+; "18-55"
+no longer contains 55+). Built only after signing (an unsigned item stops grading); the
+effect on the live creatine and vitamin D grades is measured before then.
+
 ### O4. Magnesium groups per outcome, and the vitamin C setup (proposed 2026-12-12; to sign)
 
 Drafted as `proposal` items, which nothing grades with until signed (`python3 -m v3.vocab` lists them):

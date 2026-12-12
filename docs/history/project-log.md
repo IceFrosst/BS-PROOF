@@ -10,6 +10,28 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-12 — v3: retracted papers are never read; ages verified bound by bound, months read (DECISIONS O5 drafted)
+
+- Retractions (`v3_extract/retrieve.is_retracted`): Europe PMC types "Retracted Publication",
+  "Retraction of Publication", "Retraction Notice", or a title starting "Retracted:" /
+  "Retraction:", drop a review (and a newer trial) before screening; listed in the run as
+  `retracted_not_read`, counted in `census.retracted`, shown in the summary. Trigger: vitamin
+  C run `20261212_150640` read two retracted meta-analyses (doi:10.1155/2018/1837634 and
+  doi:10.1007/s00228-018-2601-7, the children's review its only letters came from).
+- Ages (`v3/reviews.check_age`): each printed bound is verified on its own (a misread bound
+  is wiped alone, the others kept); a quote printing months verifies the years they equal
+  ('3 months' = 0.25), and a number printed as months never verifies the same number of years.
+- Cache-only replays (a guard blocked any uncached call; 0 calls; output in the scratchpad,
+  not `reports/`): creatine 20261123_035741 — 14 of 14 grades unchanged, 4 off-topic
+  retracted records now dropped; vitamin D 20261123_053157 (reviews, graded with the pinned
+  trial records) — 27 of 27 unchanged, but the live run had read a retracted review
+  (doi:10.3390/ph16010130, Argano, COVID outcomes; no grade used it). Vitamin C with O4 in a
+  scratch vocabulary: 3 retracted dropped; incidence F (RR 0.94 [0.87, 1.01]) and duration C
+  (SMD −0.36), both from one abstract (doi:10.2174/2772432817666211230100723) with age and
+  health unstated, so one estimate grades adults and children alike.
+- Drafted O5 (`nodes.json age_edge`, proposal): a range meeting a group only at its boundary
+  year is disjoint. Measured: changes 0 creatine and 0 vitamin D grades.
+
 ## 2026-12-12 — v3: a MID written as text no longer crashes the grader
 
 - Magnesium run `20261212_134553` and vitamin C run `20261212_150640` ran before O4 was

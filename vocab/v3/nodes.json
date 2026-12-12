@@ -78,6 +78,12 @@
       "signed_on": "2026-11-17",
       "signed_value": 55
     },
+    "age_edge": {
+      "value": "a population whose printed age range meets a node's only at its edge (no ages in common beyond the boundary year: the range ends at the node's first year, or starts at its last) is disjoint from that node, not 'contains'",
+      "status": "proposal",
+      "source": "Claude, 2026-12-12 (DECISIONS O5)",
+      "note": "Trigger: vitamin C run 20261212_150640, doi:10.1007/s00228-018-2601-7, '3135 children aged 3 months to 18 years'. Read correctly ([0.25, 18]) the range still touches the adult nodes ([18, open)) at 18, and age_match (inside = same, overlap = contains, none = disjoint) calls that 'contains', which grades as direct: a review of children would grade adults. Node ages are whole years ([0, 17] then [18, ...]), so a shared boundary year is not a shared population. An overlap of a year or more keeps 'contains' ('12-19 years' still contains 18+)."
+    },
     "nutrient_status_thresholds": {
       "value": {
         "vitamin_d": {

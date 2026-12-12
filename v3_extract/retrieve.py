@@ -43,6 +43,20 @@ def is_cochrane(record: dict) -> bool:
     return (record.get("doi") or "").lower().startswith(COCHRANE_DOI_PREFIX)
 
 
+# A retracted paper, or the notice retracting one, is never read (vitamin C run
+# 20261212_150640 read "Extra Dose of Vitamin C ... Shortens the Common Cold", Hindawi 2018,
+# retracted 2023; Europe PMC types it "Retracted Publication", the notice "Retraction of
+# Publication"). The title prefix catches a notice whose types are missing.
+RETRACTION_TYPES = ("retracted publication", "retraction of publication", "retraction notice")
+RETRACTION_TITLES = ("retracted:", "retraction:", "retraction note", "retraction notice")
+
+
+def is_retracted(record: dict) -> bool:
+    types = {str(t).strip().lower() for t in record.get("pub_types") or ()}
+    title = (record.get("title") or "").strip().lower()
+    return bool(types & set(RETRACTION_TYPES)) or title.startswith(RETRACTION_TITLES)
+
+
 def discover(ingredient: str, *, extra_terms: tuple[str, ...] = (), max_records: int = 400) -> list[dict]:
     """Normalised records, one per publication (DOI, else PMID)."""
     seen, out = set(), []

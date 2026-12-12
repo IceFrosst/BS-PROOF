@@ -121,6 +121,22 @@ class AgeRanges(unittest.TestCase):
         self.assertEqual(nodes.unstated_axes(pop, {"age": [55, None]}), [])
         self.assertEqual(nodes.unstated_axes({**pop, "age_mean": 40}, {"age": [55, None]}), ["age"])
 
+    def test_months_and_one_wrong_bound(self):
+        # vitamin C run 20261212_150640, doi:10.1007/s00228-018-2601-7: '3 months' (0.25
+        # years) failed, both bounds were wiped and a children's review counted as adults.
+        text = "Results: 3135 children aged 3 months to 18 years were included."
+        pop = {**OVERALL["population"], "age_min": 0.25, "age_max": 18,
+               "age_quote": "3135 children aged 3 months to 18 years"}
+        self.assertEqual(RV.check_age({**OVERALL, "population": pop}, text)[1], [])
+        # a misread bound is wiped alone; the printed one stays
+        fixed, notes = RV.check_age({**OVERALL, "population": {**pop, "age_min": 3}}, text)
+        self.assertEqual((fixed["population"]["age_min"], fixed["population"]["age_max"]), (None, 18))
+        self.assertEqual(notes, ["age age_min 3 not in the age quote; that bound treated as not stated"])
+        # months are read only when the quote speaks of months
+        years = {**pop, "age_min": 0.25, "age_quote": "children aged 3 to 18 years"}
+        fixed, _ = RV.check_age({**OVERALL, "population": years}, "children aged 3 to 18 years")
+        self.assertIsNone(fixed["population"]["age_min"])
+
     def test_mean_age_must_be_printed(self):
         text = "Seven RCTs enrolled postmenopausal women (mean age ≈ 62 y)."
         r = {**OVERALL, "population": {**OVERALL["population"], "age_mean": 62,
@@ -532,7 +548,13 @@ class RunEndToEnd(SignedOutcomes):
     def test_full_run_writes_a_report_and_demo_does_not(self):
         from v3_extract import retrieve, run
         out = Path(tempfile.mkdtemp())
-        with mock.patch.object(retrieve, "discover", return_value=[dict(self.RECORD)]), \
+        # vitamin C run 20261212_150640 read a retracted review (Europe PMC types, 2026-12-12)
+        retracted = {"doi": "10.1155/2018/1837634", "pmid": "30069463", "title": "Extra Dose of Vitamin C ...",
+                     "pub_types": ["Meta-Analysis", "Retracted Publication", "review-article"]}
+        notice = {"doi": "10.1155/2023/9848057", "pmid": "37078007", "title": "Retracted: Extra Dose ...",
+                  "pub_types": ["Retraction of Publication", "Retraction Notice"]}
+        with mock.patch.object(retrieve, "discover",
+                               return_value=[dict(self.RECORD), retracted, notice]), \
                 mock.patch.object(retrieve, "text", return_value=(TEXT, "full_text")), \
                 mock.patch.object(run, "OUT", out):
             self.assertEqual(run.main(["creatine", "--demo", "--as-of", "2026-11-09"], call=self.stub_call), 0)
@@ -542,6 +564,10 @@ class RunEndToEnd(SignedOutcomes):
         self.assertEqual(len(files), 2)
         data = json.loads((out / files[0]).read_text())
         self.assertEqual(data["census"]["results_kept"], 2)
+        self.assertEqual((data["census"]["found"], data["census"]["retracted"]), (1, 2))
+        self.assertEqual([r["id"] for r in data["retracted_not_read"]],
+                         ["doi:10.1155/2018/1837634", "doi:10.1155/2023/9848057"])
+        self.assertIn("+2 retracted", (out / files[1]).read_text())
         letters = {(g["outcome"], g["node"]): g["record"]["letter"] for g in data["grades"]}
         self.assertEqual(letters[("lean_body_mass", "adult_rt_male")], "A")
         self.assertIn("**A**", (out / files[1]).read_text())

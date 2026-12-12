@@ -128,8 +128,12 @@ def check_counts(result: dict) -> tuple[dict, list[str]]:
 
 def check_age(result: dict, text: str) -> tuple[dict, list[str]]:
     """The age range (or mean) must be printed: age_quote in the text and each number in the quote.
-    Otherwise the age is treated as not stated (nodes.json unknown_axis), with a note;
-    the result itself is kept (its estimate is verified separately)."""
+    A quote not in the text wipes every bound; a number not in the quote wipes that bound
+    only (the others are verified). Ages are in years: a quote that prints months verifies
+    the years it equals ('3 months to 18 years' -> 0.25, 18). A wiped age is treated as not
+    stated (nodes.json unknown_axis), with a note; the result itself is kept (its estimate
+    is verified separately). Vitamin C run 20261212_150640: age_min 0.25 ('3 months') failed,
+    both bounds were wiped, and a review of children was taken to include adults."""
     pop = dict(result.get("population") or {})
     notes = []
     if pop.get("age_mean") is not None and (pop.get("age_min") is not None or pop.get("age_max") is not None):
@@ -144,21 +148,33 @@ def check_age(result: dict, text: str) -> tuple[dict, list[str]]:
     if not bounds:
         return result, notes
     q = pop.get("age_quote")
-    why = None
+    bad = bounds
     if not q:
         why = "age range without a quote"
     elif not all(quote_in(part, text) for part in _quote_parts(q)):
         why = "age quote not found in the review text"
     else:
-        bad = [b for b in bounds if not _number_in(pop[b], q)]
-        if bad:
-            why = "age " + ", ".join(f"{b} {pop[b]}" for b in bad) + " not in the age quote"
-    if why is None:
+        bad = [b for b in bounds if not _age_in(pop[b], q)]
+        why = "age " + ", ".join(f"{b} {pop[b]}" for b in bad) + " not in the age quote"
+    if not bad:
         return result, notes
-    pop["age_min"] = pop["age_max"] = None
-    if "age_mean" in pop:
-        pop["age_mean"] = None
-    return {**result, "population": pop}, notes + [why + "; age treated as not stated"]
+    for b in bad:
+        pop[b] = None
+    return {**result, "population": pop}, notes + [why + "; " + (
+        "age treated as not stated" if len(bad) == len(bounds) else "that bound treated as not stated")]
+
+
+_AGE_MONTHS = re.compile(r"(\d+(?:\.\d+)?)(?:\s*(?:-|\u2013|to)\s*(\d+(?:\.\d+)?))?\s*months?\b")
+
+
+def _age_in(years: float, quote: str) -> bool:
+    """The age as printed: in years, or in months where the quote prints months. A number
+    printed as months ('3 months', '6-24 months') never verifies the same number of years."""
+    q = norm(quote)
+    months = [float(x) for m in _AGE_MONTHS.finditer(q) for x in m.groups() if x]
+    if any(abs(m / 12 - years) < 1e-6 for m in months):
+        return True
+    return _number_in(years, _AGE_MONTHS.sub(" ", q))
 
 
 def _quote_parts(q: str) -> list[str]:

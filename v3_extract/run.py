@@ -425,6 +425,9 @@ def run_trials(ingredient: str, grades: list, facts: list, review_ids: set, as_o
                      "error": str(e)[:300], "outcomes": sorted(windows)}]
             _sleep(RETRY_WAIT_S)
     found = [r for r in found if r["id"] not in review_ids]
+    retracted = [{"id": r["id"], "title": r.get("title"), "pub_types": r.get("pub_types")}
+                 for r in found if retrieve.is_retracted(r)]
+    found = [r for r in found if not retrieve.is_retracted(r)]
     outcomes = agents.outcome_list(ingredient)
     to_screen = found[:10] if demo else found
     screened = [(r, _with_quota(lambda r=r: agents.trial_screen(r, ingredient, outcomes, call)))
@@ -473,6 +476,7 @@ def run_trials(ingredient: str, grades: list, facts: list, review_ids: set, as_o
         records += got[0]
         logs.append(got[1])
     phase = {"windows": windows, "no_search_date": undated, "found": len(found),
+             "retracted_not_read": retracted,
              "screening": [{"id": r["id"], "title": r.get("title"), "published": r.get("published"), **s}
                            for r, s in screened],
              "reads": logs,
@@ -532,7 +536,10 @@ def summary_md(run: dict) -> str:
                   for e in run["errors"]]
         lines.append("")
     lines += [
-             f"- Reviews found: {run['census']['found']}; screened in: {run['census']['included']} "
+             f"- Reviews found: {run['census']['found']}"
+        + (f" (+{run['census']['retracted']} retracted or retraction notices, not read)"
+           if run['census'].get('retracted') else "")
+        + f"; screened in: {run['census']['included']} "
              f"(screeners disagreed on {run['census']['screen_disagree']}); read: {run['census']['read']} "
              f"(full text {run['census']['full_text']}, abstract only {run['census']['abstract_only']})",
              f"- Results kept (both readers, quotes verified): {run['census']['results_kept']}; "
@@ -602,10 +609,13 @@ def main(argv=None, call=None) -> int:
     records = retrieve.discover(args.ingredient, extra_terms=tuple(args.terms), max_records=args.max_records)
     cochrane = [r for r in records if retrieve.is_cochrane(r)]
     records = [r for r in records if not retrieve.is_cochrane(r)]
+    retracted = [r for r in records if retrieve.is_retracted(r)]
+    records = [r for r in records if not retrieve.is_retracted(r)]
     for r in records:
         r["abstract_plain"] = retrieve.plain(r.get("abstract"))
     print(f"found {len(records)} candidate reviews for {args.ingredient} "
-          f"(+{len(cochrane)} Cochrane reviews: cited, never sent to a model)")
+          f"(+{len(cochrane)} Cochrane reviews: cited, never sent to a model; "
+          f"+{len(retracted)} retracted or retraction notices: not read)")
     to_screen = records[:20] if args.demo else records
     screened = [(r, _with_quota(lambda r=r: agents.screen(r, args.ingredient, call))) for r in to_screen]
     included = [r for r, s in screened if s["include"]]
@@ -734,7 +744,7 @@ def main(argv=None, call=None) -> int:
     run = {"run_id": run_id, "ingredient": args.ingredient, "as_of": args.as_of,
            "method": "evidence-v3", "status": "partial" if errors else "draft", "errors": errors,
            "ruleset": rules.ruleset_hash(),
-           "census": {"found": len(records), "included": len(included), "no_listed_outcome": len(no_outcome),
+           "census": {"found": len(records), "retracted": len(retracted), "included": len(included), "no_listed_outcome": len(no_outcome),
                       "screen_disagree": sum(s["disagree"] for _, s in screened),
                       "read": len(logs), "full_text": sum(l["text_tier"] == "full_text" for l in logs),
                       "abstract_only": sum(l["text_tier"] == "abstract_only" for l in logs),
@@ -750,6 +760,8 @@ def main(argv=None, call=None) -> int:
                           "trials_included": sum(s["include"] and bool(s["outcome_ids"]) for s in trial_phase["screening"]),
                           "trials_read": len(trial_phase["reads"]),
                           "trials_with_results": sum(bool(l.get("results")) for l in trial_phase["reads"])})},
+           "retracted_not_read": [{"id": retrieve.review_id(r), "title": r.get("title"),
+                                   "pub_types": r.get("pub_types")} for r in retracted],
            "cochrane_cited_not_ingested": [{"id": retrieve.review_id(r), "title": r.get("title")} for r in cochrane],
            "screening": [{"id": retrieve.review_id(r), "title": r.get("title"), **s} for r, s in screened],
            "reviews": logs, "tables": list(table_logs.values()), "rob_bound": bound_log, "trials": trial_phase, "facts": [asdict(f) for f in facts], "grading_blocked": blocked, "grades": grades}
