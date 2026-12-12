@@ -104,7 +104,9 @@ def _indirectness(ev: Evidence, r: Rating, vocab_dir) -> int:
         down += -d
         r.changes.append(("indirectness: population", d, "evidence borrowed from a neighbouring node"))
     elif ev.population_match == "unknown":
-        # Founder 2026-11-10: readers disagree on a trait the node specifies.
+        # Founder 2026-11-10: readers disagree on a trait the node specifies. Since
+        # 2026-12-12 v3.reviews never grades a node from such a result (disputed_axis);
+        # kept so a caller that passes 'unknown' still gets an incomplete grade, never a clean one.
         r.not_assessed.append(("indirectness: population", "the two readers disagree on the population"))
     elif ev.population_match not in ("same", "contains"):
         raise ValueError(f"unknown population match {ev.population_match!r}")

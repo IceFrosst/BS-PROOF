@@ -85,7 +85,7 @@ def match(evidence: dict, node: dict) -> str:
 
     excluded: a disease population used for a healthy node or another disease
     (match_rules.disease_population). unknown: the readers disagree on an axis the
-    node specifies (the grade is then incomplete, never published)."""
+    node specifies (match_rules.disputed_axis: the result gives that node no grade)."""
     rules.item("nodes", "match_rules")  # fails closed if unsigned
     if "health" not in set(evidence.get("disputed") or ()):
         e_health, n_health = _axis(evidence, "health"), _axis(node, "health")

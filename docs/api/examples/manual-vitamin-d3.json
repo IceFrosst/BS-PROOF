@@ -832,7 +832,7 @@
           "incomplete: 1 domain(s) not assessed; not publishable",
           "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -1048,7 +1048,7 @@
           "incomplete: 3 domain(s) not assessed; not publishable",
           "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -1260,7 +1260,7 @@
           "incomplete: 1 domain(s) not assessed; not publishable",
           "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -1455,7 +1455,7 @@
           "null result borrowed from another population: not shown in this one",
           "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -1650,7 +1650,7 @@
           "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)",
           "I^2 0% computed from the review's per-trial table"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -1833,7 +1833,7 @@
          "record_flags": [
           "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -2047,7 +2047,7 @@
           "incomplete: 4 domain(s) not assessed; not publishable",
           "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -2249,7 +2249,7 @@
           "incomplete: 4 domain(s) not assessed; not publishable",
           "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -2451,7 +2451,7 @@
           "incomplete: 4 domain(s) not assessed; not publishable",
           "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -2715,7 +2715,7 @@
           "review searched 7.9 years ago (older than 5)",
           "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -2968,7 +2968,7 @@
           "review searched 7.9 years ago (older than 5)",
           "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -3226,7 +3226,7 @@
           "review searched 7.9 years ago (older than 5)",
           "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -3326,7 +3326,7 @@
           "trivial result borrowed from another population: not shown in this one",
           "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -3414,7 +3414,7 @@
          "record_flags": [
           "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -3508,7 +3508,7 @@
           "trivial result borrowed from another population: not shown in this one",
           "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -3652,7 +3652,7 @@
           "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
           "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -3790,7 +3790,7 @@
           "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
           "2 newer trial(s) not incorporated (the review prints no usable per-trial table), direction mixed"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -3922,7 +3922,7 @@
           "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
           "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -4139,7 +4139,7 @@
           "incomplete: 1 domain(s) not assessed; not publishable",
           "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -4353,7 +4353,7 @@
           "incomplete: 2 domain(s) not assessed; not publishable",
           "review searched 10.9 years ago (older than 5)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -4567,7 +4567,7 @@
           "incomplete: 2 domain(s) not assessed; not publishable",
           "review searched 10.9 years ago (older than 5)"
          ],
-         "ruleset": "cfb7246d4d527205",
+         "ruleset": "3d35a26175563b26",
          "scale": {
           "full": 0.2876820724517809,
           "half": 0.14384103622589045,
@@ -5363,7 +5363,7 @@
         "incomplete: 1 domain(s) not assessed; not publishable",
         "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -5579,7 +5579,7 @@
         "incomplete: 3 domain(s) not assessed; not publishable",
         "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -5791,7 +5791,7 @@
         "incomplete: 1 domain(s) not assessed; not publishable",
         "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -5986,7 +5986,7 @@
         "null result borrowed from another population: not shown in this one",
         "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -6181,7 +6181,7 @@
         "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)",
         "I^2 0% computed from the review's per-trial table"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -6364,7 +6364,7 @@
        "record_flags": [
         "population: the review does not state nutrient_status; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -6578,7 +6578,7 @@
         "incomplete: 4 domain(s) not assessed; not publishable",
         "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -6780,7 +6780,7 @@
         "incomplete: 4 domain(s) not assessed; not publishable",
         "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -6982,7 +6982,7 @@
         "incomplete: 4 domain(s) not assessed; not publishable",
         "population: the review does not state nutrient_status, health, age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -7246,7 +7246,7 @@
         "review searched 7.9 years ago (older than 5)",
         "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -7499,7 +7499,7 @@
         "review searched 7.9 years ago (older than 5)",
         "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -7757,7 +7757,7 @@
         "review searched 7.9 years ago (older than 5)",
         "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -7857,7 +7857,7 @@
         "trivial result borrowed from another population: not shown in this one",
         "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -7945,7 +7945,7 @@
        "record_flags": [
         "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -8039,7 +8039,7 @@
         "trivial result borrowed from another population: not shown in this one",
         "a trial has several comparisons in the table; total N not summed (between 354 and 365)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -8183,7 +8183,7 @@
         "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
         "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -8321,7 +8321,7 @@
         "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
         "2 newer trial(s) not incorporated (the review prints no usable per-trial table), direction mixed"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -8453,7 +8453,7 @@
         "population: the review does not state nutrient_status, health; assumed to include this group (nodes.json unknown_axis)",
         "1 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -8670,7 +8670,7 @@
         "incomplete: 1 domain(s) not assessed; not publishable",
         "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -8884,7 +8884,7 @@
         "incomplete: 2 domain(s) not assessed; not publishable",
         "review searched 10.9 years ago (older than 5)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,
@@ -9098,7 +9098,7 @@
         "incomplete: 2 domain(s) not assessed; not publishable",
         "review searched 10.9 years ago (older than 5)"
        ],
-       "ruleset": "cfb7246d4d527205",
+       "ruleset": "3d35a26175563b26",
        "scale": {
         "full": 0.2876820724517809,
         "half": 0.14384103622589045,

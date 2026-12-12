@@ -49,9 +49,14 @@ def quote_in(quote: str, text: str) -> bool:
 
 
 def _number_in(value: float, quote: str) -> bool:
-    """The number as printed, sign included: '0.68', '−5.97', '1·04', '.94'. A hyphen
-    between two digits is a range ('0.26-1.11'), never a minus sign."""
-    q = re.sub(r"(\d)\s*-\s*(?=\d)", r"\1 to ", norm(quote))
+    """The number as printed, sign included: '0.68', '−5.97', '− 5.97', '1·04', '.94'. A
+    hyphen between two digits is a range ('0.26-1.11'), never a minus sign. A minus sign
+    set apart from its number by a space ('− 17.36 min (95% CI: − 27.27 to − 7.44)', BMC
+    typesetting) is still its sign: magnesium run 20261212_020216 refused that sleep
+    result as +17.36. Only the true minus (U+2212) is joined so: a spaced en dash or
+    hyphen after a word ('lean mass – 0.68 kg') is punctuation."""
+    q = re.sub(r"\u2212\s+(?=\.?\d)", "\u2212", quote or "")
+    q = re.sub(r"(\d)\s*-\s*(?=\d)", r"\1 to ", norm(q))
     for tok in re.findall(r"-?\d*\.?\d+", q):
         try:
             if abs(float(tok) - value) < 1e-9:
@@ -509,6 +514,13 @@ def _offer(review: ReviewFacts, outcome: str, node: dict) -> tuple[Optional[dict
         m = nodes.match(pop, node)
         if m not in rank:
             why = f"population {m} for this node"
+            continue
+        if m == "unknown":
+            # nodes.json match_rules.disputed_axis (founder 2026-12-12): the readers disagree
+            # on a trait this group is defined by, so the result says nothing certain about
+            # the group: no grade from it. Trigger: magnesium run 20261212_020216 graded
+            # 'low in magnesium' A from a magnesium chloride subgroup.
+            why = "the readers disagree on a trait that defines this group"
             continue
         # rules.json measures.selection (D4): only a measure with a usable MID qualifies.
         _, not_gradable = _grade_input(outcome, r, Evidence())

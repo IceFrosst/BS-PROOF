@@ -10,6 +10,29 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-12 — v3: the spaced minus sign, and no grade from a disputed population (magnesium run)
+
+- First magnesium run `20261212_020216` (founder): 476 reviews found, 25 read (11 full
+  text), 48 results kept, 24 refused. Blood pressure graded (hypertensive C, low magnesium
+  A, normotensive and older F); sleep, cramps and migraine no grade. Not pinned for the app.
+- **Bug fixed** (`v3/reviews.py _number_in`): a true minus sign (U+2212) set apart from its
+  number by a space ("− 17.36 min (95% CI: − 27.27 to − 7.44)", BMC typesetting) was read
+  as positive, so correct quotes were refused. A spaced en dash or hyphen after a word stays
+  punctuation. Measured on the stored runs, refused results that now pass the number check:
+  magnesium 5 (the sleep onset result, −17.36 min, the golden's numbers; 2 blood pressure),
+  vitamin D `20261123_053157` 21 (3 reviews, mostly doi:10.1038/s41598-020-71271-9),
+  creatine `20261123_035741` none. They enter a grade only on a re-run (the live vitamin D
+  grades may change then).
+- **Rule changed** (founder, DECISIONS 2026-12-12): `nodes.json match_rules.disputed_axis`
+  re-signed: a result whose defining trait the readers dispute gives that group no grade
+  (was: an incomplete grade with a letter). Trigger: magnesium "low in magnesium" A came
+  from a magnesium chloride subgroup. The live creatine and vitamin D runs had no such
+  grade; `data/v3/grades/` and `docs/api/examples/` regenerated, only the ruleset stamp
+  changed (`cfb7246d4d527205` → `3d35a26175563b26`); `tests/test_v3_export.py` now compares
+  a pinned record without its stamp.
+- Tests: `tests/test_v3_reviews.py` (spaced minus, ranges, dash after a word; no grade from
+  a disputed trait, another review still grades the group).
+
 ## 2026-12-06 — UI checkpoint 7: the language switch EN / LT / CA (branch `ideas-for-later`)
 
 - From `docs/ui/UPDATES-07.md` and the founder-approved plan. The switch in the menu (above

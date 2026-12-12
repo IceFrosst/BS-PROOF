@@ -38,7 +38,12 @@ class Export(unittest.TestCase):
             run = json.loads((ROOT / pin["run"]).read_text(encoding="utf-8"))
             for g in run["grades"]:
                 if g.get("inputs"):
-                    self.assertEqual(product.regrade(g["inputs"]), g["record"], (ing, g["outcome"], g["node"]))
+                    # The ruleset stamp follows today's signed rules; the pinned run carries the one
+                    # it was graded under. A rule change that moves no pinned letter (2026-12-12,
+                    # disputed_axis) changes only the stamp; anything else must still reproduce.
+                    now = {k: v for k, v in product.regrade(g["inputs"]).items() if k != "ruleset"}
+                    then = {k: v for k, v in g["record"].items() if k != "ruleset"}
+                    self.assertEqual(now, then, (ing, g["outcome"], g["node"]))
 
     def test_a_letter_never_travels_without_its_parts(self):
         for ing in self.pins:

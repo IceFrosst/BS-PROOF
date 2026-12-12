@@ -124,13 +124,13 @@
         "direct_subset": "trials whose inclusion criteria match the node (at least 2) are direct evidence for it, including a review's estimate for exactly that subset of trials",
         "unconfirmed_difference_flag": "when two nodes' letters differ and no interaction test confirms the difference, the card says 'difference between groups not confirmed'",
         "deficient_node_direct_only_from": "populations the review states are deficient, or a deficient subgroup; mixed, replete or unstated status is borrowed (-1)",
-        "disputed_axis": "an axis the two readers disagree on is unknown, not mixed: for a node that specifies it the grade is incomplete (not publishable, sensitivity -1); the result is kept; nodes that do not specify it are unaffected"
+        "disputed_axis": "an axis the two readers disagree on is unknown, not mixed: a node that specifies it gets no grade from that result (it is refused for that node: 'the readers disagree on a trait that defines this group'; another result may still grade the node); nodes that do not specify it are unaffected"
       },
       "status": "signed",
       "source": "Founder choice 2026-11-09; ideal, Population ('Subgroup differences should be used only when the interaction test is significant and was pre-specified') and Axis 1 table (population differs: -1). D1 (founder 2026-11-09): direct trial subsets beat the interaction-test rule, which applies to within-trial splits; found on Argeros 2025, which reports hypertensive (k = 17) and normotensive (k = 8) estimates without an interaction test. Deficiency rule: founder 2026-11-09, after the vitamin D demo graded falls F for deficient adults from a mostly non-deficient pool (BMJ 2025); the ideal: 'very few data on people with 25(OH)D <50 nmol/L'",
-      "note": "Corrects the first draft, which gave -1 to an overall estimate applied to a subgroup (contradicting the mixed-population rule). Consequence: the ideal's creatine lean mass men A / women ? holds only if the review reports a credible sex interaction; otherwise both read the overall +0.68 kg (C). M1 checks.",
-      "signed_by": "founder (disputed_axis added 2026-11-10, Claude's recommendation)",
-      "signed_on": "2026-11-10",
+      "note": "Corrects the first draft, which gave -1 to an overall estimate applied to a subgroup (contradicting the mixed-population rule). Consequence: the ideal's creatine lean mass men A / women ? holds only if the review reports a credible sex interaction; otherwise both read the overall +0.68 kg (C). M1 checks. disputed_axis 2026-12-12 (founder): was 'the grade is incomplete'; the magnesium run 20261212_020216 still showed a letter (A for low magnesium) from a result whose magnesium status the readers disputed (it was a magnesium chloride subgroup).",
+      "signed_by": "founder (disputed_axis added 2026-11-10, changed 2026-12-12 to 'no grade for that group', both Claude's recommendation)",
+      "signed_on": "2026-12-12",
       "signed_value": {
         "mixed_population_containing_node": 0,
         "subgroup_estimate_used_when": "for splits by a characteristic measured within trials (not by trial inclusion criteria): the review reports the interaction test as significant (p < 0.05) and the subgroup analysis as pre-specified",
@@ -141,7 +141,7 @@
         "direct_subset": "trials whose inclusion criteria match the node (at least 2) are direct evidence for it, including a review's estimate for exactly that subset of trials",
         "unconfirmed_difference_flag": "when two nodes' letters differ and no interaction test confirms the difference, the card says 'difference between groups not confirmed'",
         "deficient_node_direct_only_from": "populations the review states are deficient, or a deficient subgroup; mixed, replete or unstated status is borrowed (-1)",
-        "disputed_axis": "an axis the two readers disagree on is unknown, not mixed: for a node that specifies it the grade is incomplete (not publishable, sensitivity -1); the result is kept; nodes that do not specify it are unaffected"
+        "disputed_axis": "an axis the two readers disagree on is unknown, not mixed: a node that specifies it gets no grade from that result (it is refused for that node: 'the readers disagree on a trait that defines this group'; another result may still grade the node); nodes that do not specify it are unaffected"
       }
     },
     "starter_nodes": {

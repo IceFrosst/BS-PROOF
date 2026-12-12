@@ -55,6 +55,19 @@ class Verify(unittest.TestCase):
         r = {**OVERALL, "estimate": 0.29, "ci_low": 0.43, "ci_high": 1.01, "quote": q}
         self.assertIn("ci_low 0.43 not in the quote", RV.verify(r, q))
 
+    def test_minus_sign_set_apart_by_a_space_is_still_the_sign(self):
+        # magnesium run 20261212_020216 (BMC typesetting): refused as +17.36 before
+        q = "The mean post-intervention SOL in the intervention group was − 17.36 min lower (95% CI: − 27.27 to − 7.44, p = 0.0006)"
+        r = {"quote": q, "estimate": -17.36, "ci_low": -27.27, "ci_high": -7.44}
+        self.assertEqual(RV.verify(r, q), [])
+        self.assertIn("estimate 17.36 not in the quote", RV.verify({**r, "estimate": 17.36}, q))
+        # a range written with spaced hyphens is still a range, not a negative bound
+        q2 = "SMD 0.30 (95% CI 0.10 - 0.50)"
+        self.assertEqual(RV.verify({"quote": q2, "estimate": 0.30, "ci_low": 0.10, "ci_high": 0.50}, q2), [])
+        # a word followed by a dash is not a sign
+        q3 = "lean mass – 0.68 kg (0.26 to 1.11)"
+        self.assertEqual(RV.verify({"quote": q3, "estimate": 0.68, "ci_low": 0.26, "ci_high": 1.11}, q3), [])
+
     def test_table_row_quoted_cell_by_cell_matches_run_together_text(self):
         # Measured 2026-11-10 (doi:10.3390/nu18060909): cells arrive without separators.
         text = "gender 0.0910.76<1%44.79%*male370.55[0.32, 0.79] <0.001 female40.45[-0.18, 1.09] 0.16"
@@ -391,14 +404,20 @@ class GradeFromReviews(SignedOutcomes):
                           date(2026, 11, 9))
         self.assertEqual(g.result["estimate"], 0.68)
 
-    def test_disputed_trait_the_node_specifies_makes_the_grade_incomplete(self):
+    def test_disputed_trait_the_node_specifies_gives_that_node_no_grade(self):
+        # founder 2026-12-12 (nodes.json match_rules.disputed_axis): was 'incomplete'
         rt = copy.deepcopy(RT)
         rt["population"].update(training=None, disputed=["training"])
         node = {"id": "adult_rt_male", "sex": "male", "training": "resistance_training", "health": "healthy"}
         g = RV.grade_node("creatine", "lean_body_mass", node, [self.review(results=[rt])], date(2026, 11, 9))
-        self.assertEqual(g.record["status"], "incomplete")
-        self.assertIn(["indirectness: population", "the two readers disagree on the population"],
-                      [list(x) for x in g.record["certainty"]["not_assessed"]])
+        self.assertIsNone(g.index)
+        self.assertEqual(g.record["letter"], "?")
+        self.assertIn("the readers disagree on a trait that defines this group",
+                      [why for _, why in g.refused])
+        # another review whose population is not disputed still grades the node
+        g3 = RV.grade_node("creatine", "lean_body_mass", node,
+                           [self.review(results=[rt]), self.review(rid="doi:other", results=[RT])], date(2026, 11, 9))
+        self.assertIsNotNone(g3.index)
         # a node that does not specify training is unaffected
         anyone = {"id": "adults", "health": "healthy"}
         g2 = RV.grade_node("creatine", "lean_body_mass", anyone, [self.review(results=[rt])], date(2026, 11, 9))
