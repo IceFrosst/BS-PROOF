@@ -15,6 +15,39 @@ Last swept: 2026-11-02.
 
 ## Open
 
+### O6. Omega-3 (fish oil): outcomes, forms, groups and search (proposed 2026-12-12; to sign)
+
+Drafted as `proposal` / `open` items (`python3 -m v3.vocab` lists them). Sign before the
+first run: until then the readers are not offered the shared outcomes (blood pressure,
+mortality, depression).
+
+- **Outcomes.** New: `cardiovascular_events` (heart attack, stroke or cardiovascular death;
+  yes/no, relative fallback RR 0.75 / 1.25) and `triglycerides` (a blood marker, shown as
+  such). Shared, on signing (`omega_3_shared_outcomes_proposed`): `blood_pressure_systolic`
+  (MID 5 mmHg), `mortality_all_cause` (relative fallback), `depressive_symptoms` (SMD
+  fallback); each is re-signed with omega_3 added.
+- **Open: the triglyceride MID** (`mids.json triglycerides`, no value). No value without a
+  quoted source: a published minimal important difference or a guideline target, else a
+  platform-set value stated as such (as lean mass). Until then a mean difference in mmol/L
+  is refused and only an SMD grades.
+- **Forms** (`forms.json omega_3`). Dose = EPA + DHA, never total oil. Triglyceride and ethyl
+  ester forms the same (0): the same fatty acids after digestion, and most outcome trials
+  used ethyl esters while most supplements are triglycerides. Krill, algal (mostly DHA) and
+  prescription EPA-only (icosapent ethyl, REDUCE-IT) rule (a), −1 when more than half the
+  weight is from other forms. Choice to check: EPA-only as −1, since REDUCE-IT (EPA only,
+  positive) and STRENGTH (EPA + DHA, null) disagree.
+- **Groups** (`nodes.json starter_nodes_proposed.omega_3`): cardiovascular events and
+  mortality → adults in general (primary prevention or mixed), adults with established
+  cardiovascular disease (heart failure and atrial fibrillation excluded); triglycerides →
+  adults with high triglycerides, healthy adults; blood pressure → hypertensive,
+  normotensive; depressive symptoms → adults with depression (postpartum, perinatal,
+  bipolar excluded).
+- **Search (built; changes no other ingredient):** reviews titled "fish oil", "n-3 fatty
+  acids", "eicosapentaenoic", etc. count as omega-3 (`retrieve.TITLE_SYNONYMS`). Measured
+  2026-12-12: 662 reviews → 874; with the five outcome terms, 366.
+- **Not proposed:** fish oil for rheumatoid arthritis, dry eye, pregnancy outcomes or
+  cognition (each a later set of groups); the Cochrane reviews (cited, not read).
+
 ### O3. Vitamin D3 and muscle strength as the negative control (approved 2026-11-03)
 
 Replaces O2 as the next negative control (O2 is on hold: k ≈ 1). Founder

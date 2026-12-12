@@ -14,13 +14,20 @@ REVIEW_SECTIONS = ("methods", "results", "discussion", "limitations")
 # Marker mentions that share the ingredient's word (v2 measured the same trap in its
 # relevance gate: "creatine kinase", "creatine clearance" are lab markers, not the supplement).
 MARKER_TITLES = {"creatine": ("creatine kinase", "creatine clearance")}
+# Other names a review may put in its title instead of the ingredient (DECISIONS O6).
+# Measured 2026-12-12 (Europe PMC, reviews): TITLE:"omega 3" 662; with these 874 (84 more
+# say only "fish oil", 73 only "n-3 fatty acids").
+TITLE_SYNONYMS = {"omega_3": ("omega-3", "fish oil", "n-3 fatty acids", "n-3 polyunsaturated",
+                              "eicosapentaenoic", "docosahexaenoic", "krill oil", "marine omega")}
 
 
 def query(ingredient: str, extra_terms: tuple[str, ...] = ()) -> str:
     """The ingredient in the TITLE (a review that pools it names it there), AND any
     outcome terms in title or abstract, AND a review/meta-analysis filter."""
     term = P.search_term(ingredient)
-    q = f'TITLE:"{term}"'
+    q = " OR ".join(f'TITLE:"{t}"' for t in (term, *TITLE_SYNONYMS.get(ingredient, ())))
+    if ingredient in TITLE_SYNONYMS:
+        q = f"({q})"
     for marker in MARKER_TITLES.get(ingredient, ()):
         q += f' NOT TITLE:"{marker}"'
     if extra_terms:

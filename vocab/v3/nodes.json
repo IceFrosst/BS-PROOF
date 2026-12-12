@@ -659,6 +659,107 @@
           }
         ]
       }
+    },
+    "starter_nodes_proposed": {
+      "value": {
+        "omega_3": [
+          {
+            "id": "adult_general",
+            "outcomes": [
+              "cardiovascular_events",
+              "mortality_all_cause"
+            ],
+            "age": [
+              18,
+              null
+            ]
+          },
+          {
+            "id": "adult_cardiovascular_disease",
+            "outcomes": [
+              "cardiovascular_events",
+              "mortality_all_cause"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "coronary",
+              "cardiovascular disease",
+              "myocardial infarction",
+              "atherosclero"
+            ],
+            "condition_not": [
+              "heart failure",
+              "atrial fibrillation"
+            ]
+          },
+          {
+            "id": "adult_hypertriglyceridaemia",
+            "outcomes": [
+              "triglycerides"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "triglycerid"
+            ]
+          },
+          {
+            "id": "adult_healthy",
+            "outcomes": [
+              "triglycerides"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "healthy"
+          },
+          {
+            "id": "adult_hypertensive",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ],
+            "health": "condition",
+            "condition": "hypertension"
+          },
+          {
+            "id": "adult_normotensive",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ],
+            "health": "healthy"
+          },
+          {
+            "id": "adult_depression",
+            "outcomes": [
+              "depressive_symptoms"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "depress"
+            ],
+            "condition_not": [
+              "postpartum",
+              "perinatal",
+              "bipolar"
+            ]
+          }
+        ]
+      },
+      "status": "proposal",
+      "source": "Claude's recommendation 2026-12-12 (DECISIONS O6)",
+      "note": "Per outcome, as magnesium (O4). Cardiovascular events and mortality: adults in general (health not specified: a primary-prevention or mixed population grades it; a disease-only population does not), and adults with established cardiovascular disease (secondary prevention; heart failure and atrial fibrillation excluded: different questions). Triglycerides: adults with high triglycerides, and healthy adults. Blood pressure: hypertensive and normotensive adults (as magnesium). Depressive symptoms: adults with depression (postpartum, perinatal and bipolar excluded). On signing, the list is added to starter_nodes as omega_3, starter_nodes is re-signed and this item removed."
     }
   }
 }

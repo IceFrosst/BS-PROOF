@@ -329,6 +329,43 @@
         },
         "pooling": "one pool on ascorbic acid equivalent dose; trials of the product's own form are direct (0); liposomal -1 (rule a) when more than half the weight is from other forms; a form not stated is unknown (the grade incomplete)"
       }
+    },
+    "omega_3": {
+      "value": {
+        "active_basis": "EPA + DHA (mg)",
+        "reference_form": null,
+        "forms": {
+          "fish_oil_triglyceride": {
+            "rule": "same_molecule",
+            "formula": null,
+            "why": "EPA and DHA bound to glycerol (natural or re-esterified); digestion releases the same free fatty acids as the ethyl ester"
+          },
+          "fish_oil_ethyl_ester": {
+            "rule": "same_molecule",
+            "formula": null,
+            "why": "EPA and DHA as ethyl esters (most trial capsules, e.g. Omacor / Lovaza); the same free fatty acids after digestion; absorption with a fatty meal differs (pharmacokinetic)"
+          },
+          "krill_oil": {
+            "rule": "rule_a",
+            "formula": null,
+            "why": "phospholipid-bound, far less EPA + DHA per gram; few outcome trials: -1 when the evidence is from fish oil"
+          },
+          "algal_oil": {
+            "rule": "rule_a",
+            "formula": null,
+            "why": "mostly DHA with little EPA, a different mix from fish oil: -1 when the evidence is from fish oil"
+          },
+          "icosapent_ethyl": {
+            "rule": "rule_a",
+            "formula": null,
+            "why": "prescription EPA only (Vascepa, REDUCE-IT, 4 g/day); not sold as a supplement; evidence from it is indirect for an EPA + DHA product: -1 when it is more than half the weight"
+          }
+        },
+        "pooling": "one pool on EPA + DHA dose; triglyceride and ethyl ester forms are the same (0); krill, algal and EPA-only rule (a), -1 when more than half the weight is from other forms; a form or EPA + DHA dose not stated is unknown (the grade incomplete). Total oil mass is never the dose (vocab/form.json omega_3 note: 1000 mg fish oil is about 300 mg EPA + DHA)."
+      },
+      "status": "proposal",
+      "source": "Claude's recommendation 2026-12-12 (DECISIONS O6); forms from vocab/form.json omega_3 (the app's list) plus icosapent_ethyl (evidence only)",
+      "note": "Choices to check: triglyceride and ethyl ester as the same (0) rather than rule (a) (-1), since most outcome trials used ethyl esters and most supplements are triglycerides; EPA-only (icosapent ethyl) as -1 for EPA + DHA products, because REDUCE-IT (EPA only, positive) and STRENGTH (EPA + DHA, null) disagree."
     }
   }
 }

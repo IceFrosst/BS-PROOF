@@ -705,6 +705,11 @@ class Retrieval(unittest.TestCase):
                       'ABSTRACT:"fractures")', q)                            # terms narrow, never widen
         self.assertNotIn('"fracturess"', retrieve.query("vitamin_d", ("fractures",)))   # plurals (Jolliffe 2025)
         self.assertIn('NOT TITLE:"creatine kinase"', retrieve.query("creatine"))
+        # DECISIONS O6: omega-3 reviews titled "fish oil" or "n-3 fatty acids" are found too
+        q3 = retrieve.query("omega_3", ("triglyceride",))
+        self.assertTrue(q3.startswith('((TITLE:"omega 3" OR TITLE:"omega-3" OR TITLE:"fish oil"'))
+        self.assertIn('TITLE:"n-3 fatty acids"', q3)
+        self.assertTrue(retrieve.query("creatine").startswith('(TITLE:"creatine" NOT'))
         self.assertIn("meta-analysis", q)
         self.assertEqual(retrieve.plain("<h4>Background</h4>Creatine <i>is</i> safe."), "Background Creatine is safe.")
 

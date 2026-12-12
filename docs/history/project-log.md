@@ -10,6 +10,16 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-12 — v3: omega-3 drafted (DECISIONS O6)
+
+- Drafted, unsigned: `outcomes.json cardiovascular_events`, `triglycerides`,
+  `omega_3_shared_outcomes_proposed` (BP, mortality, depression gain omega_3 on signing);
+  `mids.json triglycerides` (open, no sourced value); `forms.json omega_3`; `nodes.json
+  starter_nodes_proposed.omega_3` (7 groups).
+- Built: `v3_extract/retrieve.TITLE_SYNONYMS` (omega-3 title names). Measured (Europe PMC,
+  reviews): 662 → 874; with terms triglyceride, cardiovascular, blood pressure, depression,
+  mortality: 366. Test in `test_v3_reviews.py`.
+
 ## 2026-12-12 — v3: O4 and O5 signed (magnesium groups, vitamin C setup, the age edge rule)
 
 - Founder signed O4 and O5 (Claude's recommendation). `starter_nodes` re-signed with the

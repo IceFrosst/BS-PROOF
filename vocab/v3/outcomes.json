@@ -395,6 +395,47 @@
           "vitamin_c"
         ]
       }
+    },
+    "cardiovascular_events": {
+      "value": {
+        "label": "Heart attack, stroke or cardiovascular death",
+        "definition": "Participants with at least one major adverse cardiovascular event: cardiovascular death, non-fatal myocardial infarction or non-fatal stroke (or the review's composite of these).",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "omega_3"
+        ]
+      },
+      "status": "proposal",
+      "source": "Claude's recommendation 2026-12-12 (DECISIONS O6); the composite as the large omega-3 trials (VITAL, ASCEND, REDUCE-IT, STRENGTH) and their meta-analyses report it",
+      "note": "The patient-important outcome for omega-3. Yes/no: the binary_outcomes relative fallback (RR 0.75 / 1.25) applies until an absolute MID is sourced."
+    },
+    "triglycerides": {
+      "value": {
+        "label": "Blood triglycerides",
+        "definition": "Fasting serum or plasma triglyceride concentration (lower is better).",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "omega_3"
+        ]
+      },
+      "status": "proposal",
+      "source": "Claude's recommendation 2026-12-12 (DECISIONS O6)",
+      "note": "A surrogate (a blood marker, not a health outcome), so the app must say so; the effect is large and well studied (prescription omega-3 lowers high triglycerides). Its MID is open (mids.json)."
+    },
+    "omega_3_shared_outcomes_proposed": {
+      "value": {
+        "add_ingredient": "omega_3",
+        "to": [
+          "blood_pressure_systolic",
+          "mortality_all_cause",
+          "depressive_symptoms"
+        ]
+      },
+      "status": "proposal",
+      "source": "Claude's recommendation 2026-12-12 (DECISIONS O6)",
+      "note": "These outcomes are signed for magnesium / vitamin D; omega-3 joins them on signing (their 'ingredients' list gains omega_3, each is re-signed and this item removed). Their MIDs are unchanged: systolic BP 5 mmHg; mortality the relative fallback; depressive symptoms the SMD fallback."
     }
   }
 }

@@ -153,6 +153,16 @@
       "status": "open",
       "source": "not yet sourced",
       "note": "No value is proposed without a quoted source. Options: (a) a sufficiently-important-difference study for the common cold (Barrett and colleagues have published such studies; to be opened and quoted before any value is set); (b) the SMD fallback, which most cold-duration reviews cannot feed because they report percentages, not SDs (the outcome would be not gradable). Recommendation: (a), once a source is read. Incidence needs nothing new: binary_outcomes covers it (relative fallback RR 0.75 / 1.25)."
+    },
+    "triglycerides": {
+      "value": {
+        "mid": null,
+        "unit": "mmol/L",
+        "direction": "lower_better"
+      },
+      "status": "open",
+      "source": "not yet sourced",
+      "note": "No sourced value yet (2026-12-12). Recommended: search for a published minimal important difference or a guideline treatment target for triglycerides and quote it; if none exists, a platform-set value stated as such (as lean_body_mass). Until then a mean difference in mmol/L or mg/dL is refused and only an SMD can grade (rules.json magnitude.smd_fallback)."
     }
   }
 }
