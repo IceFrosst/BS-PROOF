@@ -567,7 +567,10 @@ def _grade_input(outcome: str, r: dict, ev: Evidence) -> tuple[Optional[grading.
         mid = rules.item("mids", outcome)
     except UnsignedRule:
         mid = None
-    if not isinstance(mid, dict) or mid.get("mid") is None:
+    # A MID that is text, not a number (muscle_cramps: "binary_outcomes fallback for the
+    # first measure; none for the others") is no natural-unit MID: refused, never divided.
+    if not isinstance(mid, dict) or isinstance(mid.get("mid"), bool) \
+            or not isinstance(mid.get("mid"), (int, float)):
         return None, "mean difference without a signed natural-unit MID (needs an SMD)"
     if norm(r.get("unit") or "").replace(" ", "") != norm(mid.get("unit") or "").replace(" ", ""):
         return None, f"unit {r.get('unit')!r} differs from the MID's {mid.get('unit')!r}"

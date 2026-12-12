@@ -10,6 +10,21 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-12 — v3: a MID written as text no longer crashes the grader
+
+- Magnesium run `20261212_134553` and vitamin C run `20261212_150640` ran before O4 was
+  signed: magnesium graded blood pressure only (hypertensive C, normotensive and older F,
+  hypomagnesaemic ?); vitamin C stopped at "Grading blocked" (unsigned outcomes), as designed.
+- Re-graded offline with O4 applied to a scratch copy of `vocab/v3/`: the cramp groups crashed
+  the grader. `mids.json muscle_cramps` is a sentence, and a "cramps per week" mean difference
+  (unit None, like the MID's) reached the natural scale and was divided. `reviews._grade_input`
+  and `magnitude.scale_for` now need a numeric MID; a text MID refuses the measure ("mean
+  difference without a signed natural-unit MID"). Test in `test_v3_reviews.py`.
+- With O4 and the fix, those runs give no new magnesium letter (sleep: MID open; adult cramps:
+  only a D1-refused subgroup; pregnancy cramps: OR 0.47 [0.14, 1.52], uncertain; migraine:
+  no result with a CI). Vitamin C: duration D, incidence ?, but both from a children's review
+  that also graded adults (age wiped), and a retracted review was read. Fixes follow.
+
 ## 2026-12-12 — v3: magnesium groups per outcome and the vitamin C setup, drafted (DECISIONS O4)
 
 - Magnesium run `20261212_035933` (after the minus fix): 50 results kept, 19 refused (was

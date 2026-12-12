@@ -37,7 +37,8 @@ def scale_for(outcome: str, kind: str, vocab_dir=None) -> Scale:
         return Scale("ratio", m / 2, m, math.log(b["rr_harm"]), "log RR", "binary_outcomes fallback")
     if kind == "natural":
         v = rules.item("mids", outcome, vocab_dir)
-        if v == "smd_fallback" or not isinstance(v, dict) or v.get("mid") is None:
+        if not isinstance(v, dict) or isinstance(v.get("mid"), bool) \
+                or not isinstance(v.get("mid"), (int, float)):
             raise ValueError(f"outcome {outcome!r} has no natural-unit MID; use the smd scale")
         return Scale("natural", v["mid"] / 2, v["mid"], v["mid"], v.get("unit", ""), f"mids.json {outcome}")
     raise ValueError(f"unknown scale {kind!r}")

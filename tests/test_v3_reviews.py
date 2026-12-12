@@ -403,6 +403,19 @@ class GradeFromReviews(SignedOutcomes):
         self.assertEqual(g.result["effect_type"], "SMD")
         self.assertIsNotNone(g.record["category"])
 
+    def test_a_mid_written_as_text_refuses_a_mean_difference(self):
+        # magnesium run 20261212_134553 re-graded with the O4 cramp groups: muscle_cramps'
+        # signed MID is a sentence ("binary_outcomes fallback ...; none for the others"), and
+        # "cramps per week" (MD, unit None) reached the natural scale and crashed dividing it.
+        md = {**OVERALL, "outcome_id": "muscle_cramps", "effect_type": "MD", "unit": None,
+              "estimate": -0.47, "ci_low": -1.14, "ci_high": 0.2}
+        inp, why = RV._grade_input("muscle_cramps", md, None)
+        self.assertIsNone(inp)
+        self.assertIn("natural-unit MID", why)
+        from v3 import magnitude
+        with self.assertRaises(ValueError):
+            magnitude.scale_for("muscle_cramps", "natural")
+
     def test_a_non_population_subgroup_does_not_beat_the_overall(self):
         short = {**RT, "population": OVERALL["population"], "estimate": 2.0, "ci_low": 1.0,
                  "ci_high": 3.0, "outcome_text": "LBM, studies < 8 weeks"}
