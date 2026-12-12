@@ -95,6 +95,11 @@ class AgeRanges(unittest.TestCase):
         self.assertEqual(self.m(18, 30, self.ADULT), "same")
         self.assertEqual(self.m(None, None, self.ADULT), "contains") # not stated: mixed
         self.assertEqual(self.m(None, 40, self.ADULT), "contains")   # 'under 40'
+        # nodes.json age_edge (founder 2026-12-12): meeting only at the boundary year is disjoint
+        self.assertEqual(self.m(0.25, 18, {"age": [18, None]}), "disjoint")  # '3 months to 18 years'
+        self.assertEqual(self.m(0.25, 18, {"age": [0, 17]}), "contains")
+        self.assertEqual(self.m(18, 55, self.OLDER), "disjoint")
+        self.assertEqual(self.m(12, 19, {"age": [18, None]}), "contains")
 
     def test_age_must_be_printed(self):
         text = "Older adults (≥60 years); 10 effect sizes"

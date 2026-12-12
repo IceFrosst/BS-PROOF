@@ -10,6 +10,17 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-12 — v3: O4 and O5 signed (magnesium groups, vitamin C setup, the age edge rule)
+
+- Founder signed O4 and O5 (Claude's recommendation). `starter_nodes` re-signed with the
+  magnesium per-outcome groups and the vitamin C groups (the proposal item removed);
+  `common_cold_incidence`, `common_cold_duration`, `forms.json vitamin_c` and
+  `nodes.json age_edge` signed. Built: `v3.nodes.age_match` reads `age_edge` (fails closed).
+  The scaffold test now allows `condition_terms` / `condition_not` on disease groups.
+- Ruleset `3d35a26175563b26` → `772991a8880b1781`; the export and the API examples changed
+  only in that stamp. Still open: `mids.json sleep_onset`, `common_cold_duration`.
+- Gates: pytest 580, vitest 410, typecheck, invariants, selftest, export check.
+
 ## 2026-12-12 — v3: retracted papers are never read; ages verified bound by bound, months read (DECISIONS O5 drafted)
 
 - Retractions (`v3_extract/retrieve.is_retracted`): Europe PMC types "Retracted Publication",

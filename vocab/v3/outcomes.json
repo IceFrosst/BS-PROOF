@@ -356,9 +356,20 @@
           "vitamin_c"
         ]
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "docs/V3.md §5 anchor ('vitamin C cold incidence -> D/F'); the outcome as Cochrane 'Vitamin C for preventing and treating the common cold' (Hemilä & Chalker) defines it (regular supplementation, incidence)",
-      "note": "Prevention only: vitamin C taken regularly before a cold. Started at the onset of a cold is a different question (therapeutic), not proposed."
+      "note": "Prevention only: vitamin C taken regularly before a cold. Started at the onset of a cold is a different question (therapeutic), not proposed.",
+      "signed_by": "founder (2026-12-12, Claude's recommendation; DECISIONS O4)",
+      "signed_on": "2026-12-12",
+      "signed_value": {
+        "label": "Catching a cold",
+        "definition": "Participants with at least one common cold (or upper respiratory tract infection reported as a cold) during the supplementation period.",
+        "kind": "binary",
+        "event": "unwanted",
+        "ingredients": [
+          "vitamin_c"
+        ]
+      }
     },
     "common_cold_duration": {
       "value": {
@@ -370,9 +381,20 @@
           "vitamin_c"
         ]
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Cochrane 'Vitamin C for preventing and treating the common cold' (Hemilä & Chalker): duration of colds under regular supplementation",
-      "note": "Reviews report it mostly as a percentage difference, not in SD units; the MID is open (mids.json common_cold_duration)."
+      "note": "Reviews report it mostly as a percentage difference, not in SD units; the MID is open (mids.json common_cold_duration).",
+      "signed_by": "founder (2026-12-12, Claude's recommendation; DECISIONS O4)",
+      "signed_on": "2026-12-12",
+      "signed_value": {
+        "label": "How long a cold lasts",
+        "definition": "Duration of common cold episodes in participants taking vitamin C regularly, in days or as a percentage of the control group's duration.",
+        "kind": "continuous",
+        "direction": "lower_better",
+        "ingredients": [
+          "vitamin_c"
+        ]
+      }
     }
   }
 }

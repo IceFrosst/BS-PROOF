@@ -80,9 +80,12 @@
     },
     "age_edge": {
       "value": "a population whose printed age range meets a node's only at its edge (no ages in common beyond the boundary year: the range ends at the node's first year, or starts at its last) is disjoint from that node, not 'contains'",
-      "status": "proposal",
+      "status": "signed",
       "source": "Claude, 2026-12-12 (DECISIONS O5)",
-      "note": "Trigger: vitamin C run 20261212_150640, doi:10.1007/s00228-018-2601-7, '3135 children aged 3 months to 18 years'. Read correctly ([0.25, 18]) the range still touches the adult nodes ([18, open)) at 18, and age_match (inside = same, overlap = contains, none = disjoint) calls that 'contains', which grades as direct: a review of children would grade adults. Node ages are whole years ([0, 17] then [18, ...]), so a shared boundary year is not a shared population. An overlap of a year or more keeps 'contains' ('12-19 years' still contains 18+)."
+      "note": "Trigger: vitamin C run 20261212_150640, doi:10.1007/s00228-018-2601-7, '3135 children aged 3 months to 18 years'. Read correctly ([0.25, 18]) the range still touches the adult nodes ([18, open)) at 18, and age_match (inside = same, overlap = contains, none = disjoint) calls that 'contains', which grades as direct: a review of children would grade adults. Node ages are whole years ([0, 17] then [18, ...]), so a shared boundary year is not a shared population. An overlap of a year or more keeps 'contains' ('12-19 years' still contains 18+).",
+      "signed_by": "founder (2026-12-12, Claude's recommendation; DECISIONS O5)",
+      "signed_on": "2026-12-12",
+      "signed_value": "a population whose printed age range meets a node's only at its edge (no ages in common beyond the boundary year: the range ends at the node's first year, or starts at its last) is disjoint from that node, not 'contains'"
     },
     "nutrient_status_thresholds": {
       "value": {
@@ -269,18 +272,27 @@
           {
             "id": "adult_normotensive_replete",
             "nutrient_status": "replete",
-            "health": "healthy"
+            "health": "healthy",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ]
           },
           {
             "id": "adult_hypertensive",
             "nutrient_status": "mixed",
             "health": "condition",
-            "condition": "hypertension"
+            "condition": "hypertension",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ]
           },
           {
             "id": "adult_hypomagnesaemic",
             "nutrient_status": "deficient",
-            "health": "mixed"
+            "health": "mixed",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ]
           },
           {
             "id": "older_adult",
@@ -289,15 +301,114 @@
               null
             ],
             "nutrient_status": "mixed",
+            "health": "healthy",
+            "outcomes": [
+              "blood_pressure_systolic"
+            ]
+          },
+          {
+            "id": "adult_insomnia",
+            "outcomes": [
+              "sleep_onset"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "insomnia"
+            ]
+          },
+          {
+            "id": "adult_good_sleepers",
+            "outcomes": [
+              "sleep_onset"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "healthy"
+          },
+          {
+            "id": "adult_leg_cramps",
+            "outcomes": [
+              "muscle_cramps"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "cramp"
+            ],
+            "condition_not": [
+              "pregnan",
+              "cirrho",
+              "dialys",
+              "menstrua"
+            ]
+          },
+          {
+            "id": "pregnancy_leg_cramps",
+            "outcomes": [
+              "muscle_cramps"
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "pregnan"
+            ],
+            "sex": "female"
+          },
+          {
+            "id": "adult_migraine",
+            "outcomes": [
+              "migraine_frequency"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "condition",
+            "condition_terms": [
+              "migraine"
+            ]
+          }
+        ],
+        "vitamin_c": [
+          {
+            "id": "adult_general",
+            "outcomes": [
+              "common_cold_incidence",
+              "common_cold_duration"
+            ],
+            "age": [
+              18,
+              null
+            ],
+            "health": "healthy"
+          },
+          {
+            "id": "child_general",
+            "outcomes": [
+              "common_cold_incidence",
+              "common_cold_duration"
+            ],
+            "age": [
+              0,
+              17
+            ],
             "health": "healthy"
           }
         ]
       },
       "status": "signed",
       "source": "ideal, Examples 1-3 (the population rows of each worked example)",
-      "note": "Axes not listed on a node are 'mixed'. 'outcomes' limits a node to those outcomes (absent = every outcome): founder 2026-11-10, after the first creatine report graded memory on training nodes (one all-ages estimate, C everywhere). Cognition nodes split by age only, as the literature does (Prokopidis 2023: 11-31 vs 66-76 years). older_rt was 55-64 and became 55+ (reviews of older adults print >=60, which lies inside 55+).",
-      "signed_by": "founder (per-outcome nodes and numeric ages 2026-11-10, Claude's recommendation)",
-      "signed_on": "2026-11-10",
+      "note": "Axes not listed on a node are 'mixed'. 'outcomes' limits a node to those outcomes (absent = every outcome): founder 2026-11-10, after the first creatine report graded memory on training nodes (one all-ages estimate, C everywhere). Cognition nodes split by age only, as the literature does (Prokopidis 2023: 11-31 vs 66-76 years). older_rt was 55-64 and became 55+ (reviews of older adults print >=60, which lies inside 55+). 2026-12-12 (founder, DECISIONS O4): magnesium nodes per outcome (blood pressure, sleep, cramps, migraine; conditions may be named by words, v3.nodes.same_condition), vitamin C adults and children for the common cold.",
+      "signed_by": "founder (per-outcome nodes and numeric ages 2026-11-10, Claude's recommendation); founder (2026-12-12, Claude's recommendation; DECISIONS O4)",
+      "signed_on": "2026-12-12",
       "signed_value": {
         "creatine": [
           {
@@ -412,37 +523,6 @@
             "health": "healthy"
           }
         ],
-        "magnesium": [
-          {
-            "id": "adult_normotensive_replete",
-            "nutrient_status": "replete",
-            "health": "healthy"
-          },
-          {
-            "id": "adult_hypertensive",
-            "nutrient_status": "mixed",
-            "health": "condition",
-            "condition": "hypertension"
-          },
-          {
-            "id": "adult_hypomagnesaemic",
-            "nutrient_status": "deficient",
-            "health": "mixed"
-          },
-          {
-            "id": "older_adult",
-            "age": [
-              65,
-              null
-            ],
-            "nutrient_status": "mixed",
-            "health": "healthy"
-          }
-        ]
-      }
-    },
-    "starter_nodes_proposed": {
-      "value": {
         "magnesium": [
           {
             "id": "adult_normotensive_replete",
@@ -578,10 +658,7 @@
             "health": "healthy"
           }
         ]
-      },
-      "status": "proposal",
-      "source": "Claude's recommendation 2026-12-12 (founder asked for magnesium groups per outcome and the vitamin C setup). Magnesium: the 4 blood pressure nodes unchanged, limited to blood pressure; sleep, cramps and migraine get the populations their reviews study, as the pre-registered goldens already name them (tests/v3_goldens/examples.json mg_sleep_latency_glycinate 'older adults with insomnia', mg_cramps 'older adults with idiopathic cramps'). Vitamin C: the Cochrane review's general-population split (adults, children), named in docs/V3.md §5 as the negative-control anchor ('vitamin C cold incidence -> D/F').",
-      "note": "On signing, these lists replace starter_nodes.magnesium and add starter_nodes.vitamin_c, and this item is removed (starter_nodes is re-signed). Until then nothing reads it: grading uses the signed starter_nodes. Choices to check: (1) adult_good_sleepers gets no grade from insomnia trials (a disease population is never used for a healthy node, match_rules.disease_population), so it will say 'no evidence' unless a review of healthy adults exists: kept so the app never implies the insomnia result applies to everyone; drop it if you prefer. (2) Cramps: idiopathic or nocturnal leg cramps in adults, excluding pregnancy, cirrhosis, dialysis and menstrual cramps (those are different causes; Cochrane CD009402 splits idiopathic from pregnancy-associated); pregnancy-associated cramps are their own node. (3) Conditions match by words (v3.nodes.same_condition: every reader's wording must contain a term). (4) Vitamin C 'people under heavy physical stress' (marathon runners, soldiers; Cochrane's other split) does not fit the current axes (training means resistance training): not proposed; it would need a new axis value, a separate decision."
+      }
     }
   }
 }

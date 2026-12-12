@@ -142,6 +142,10 @@ class VocabSignOff(unittest.TestCase):
                                 self.assertIn(ing, outcomes[o]["value"]["ingredients"])
                         elif axis in axes:
                             self.assertIn(val, axes[axis])
+                        elif axis in ("condition_terms", "condition_not"):
+                            # v3.nodes.same_condition (DECISIONS O4): lowercase words, on a disease node
+                            self.assertEqual(n.get("health"), "condition")
+                            self.assertTrue(val and all(isinstance(w, str) and w == w.lower() and w for w in val))
                         else:
                             self.assertIn(axis, ("id", "condition"))
 

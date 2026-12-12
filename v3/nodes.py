@@ -42,7 +42,9 @@ def _age_range(pop: dict) -> Optional[tuple]:
 
 def age_match(evidence: dict, node: dict) -> str:
     """same: the population's range lies inside the node's; contains: they overlap
-    (a mixed population including the node); disjoint: no overlap."""
+    (a mixed population including the node); disjoint: no overlap, or they meet only at
+    the boundary year (nodes.json age_edge, founder 2026-12-12: '3 months to 18 years'
+    is not the 18+ node; vitamin C run 20261212_150640)."""
     if not node.get("age"):
         return "same"
     lo, hi = node["age"]
@@ -53,6 +55,9 @@ def age_match(evidence: dict, node: dict) -> str:
     if e[0] >= n[0] and e[1] <= n[1]:
         return "same"
     if e[1] < n[0] or e[0] > n[1]:
+        return "disjoint"
+    rules.item("nodes", "age_edge")       # signed, or grading stops (fails closed)
+    if e[1] == n[0] or e[0] == n[1]:
         return "disjoint"
     return "contains"
 

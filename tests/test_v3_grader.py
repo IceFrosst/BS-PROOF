@@ -206,7 +206,7 @@ class Nodes(unittest.TestCase):
         self.assertEqual(nodes.match({"health": "condition", "conditions": ["hypertension", "hypertensive adults"]}, htn), "excluded")
 
     def test_condition_by_words(self):
-        # proposed 2026-12-12 with magnesium's per-outcome nodes (nodes.json starter_nodes_proposed)
+        # signed 2026-12-12 with magnesium's per-outcome nodes (nodes.json starter_nodes, DECISIONS O4)
         cramps = {"health": "condition", "condition_terms": ["cramp"], "condition_not": ["pregnan"]}
         self.assertEqual(nodes.match({"health": "condition", "condition": "Nocturnal leg cramps"}, cramps), "same")
         self.assertEqual(nodes.match({"health": "condition", "condition": "leg cramps in pregnancy"}, cramps), "excluded")

@@ -15,49 +15,6 @@ Last swept: 2026-11-02.
 
 ## Open
 
-### O5. An age range that only touches a group's edge is not that group (proposed 2026-12-12; to sign)
-
-`nodes.json age_edge` (proposal). Today `v3.nodes.age_match` (signed 2026-11-10) says:
-inside the group = same, any overlap = contains (graded as direct), none = disjoint.
-Vitamin C run `20261212_150640` read a review of "3135 children aged 3 months to 18 years"
-(doi:10.1007/s00228-018-2601-7). With the ages read correctly (0.25 to 18, the reading fix
-of 2026-12-12) the range still meets the adult groups (18+) at 18, which counts as overlap,
-so the children's estimate would grade adults as direct evidence.
-
-Recommendation: a range that meets a group only at its boundary year (it ends at the
-group's first year, or starts at its last) is **disjoint**. Group ages are whole years
-([0, 17], then [18, ...]), so one shared boundary year is not a shared population. An
-overlap of a year or more stays "contains" ("12-19 years" still contains 18+; "18-55"
-no longer contains 55+). Built only after signing (an unsigned item stops grading); the
-effect on the live creatine and vitamin D grades is measured before then.
-
-### O4. Magnesium groups per outcome, and the vitamin C setup (proposed 2026-12-12; to sign)
-
-Drafted as `proposal` items, which nothing grades with until signed (`python3 -m v3.vocab` lists them):
-
-- **Magnesium groups** (`nodes.json starter_nodes_proposed.magnesium`). The four blood
-  pressure groups stay as signed, limited to blood pressure. New: sleep → adults with
-  insomnia, and adults without (healthy); cramps → adults with idiopathic or nocturnal leg
-  cramps (not pregnancy, cirrhosis, dialysis or menstrual), and pregnancy leg cramps;
-  migraine → adults with migraine. Why: run `20261212_035933` read the sleep result
-  correctly (older adults with insomnia, −17.36 min) and every group refused it, because a
-  disease population is never used for a healthy group and magnesium had only blood
-  pressure groups. The pre-registered goldens already name these populations.
-- **Conditions by words** (`v3/nodes.py same_condition`, built; changes nothing signed): a
-  group may list words for its condition (`condition_terms`, `condition_not`); every
-  reader's wording must contain one (both readers' wordings are now kept when they differ).
-  Groups that name a condition exactly (hypertension) match as before.
-- **Vitamin C** (the second blind ingredient, V3 §5): outcomes `common_cold_incidence`
-  (yes/no; the relative fallback RR 0.75 / 1.25 applies) and `common_cold_duration`;
-  forms (ascorbic acid reference; sodium and calcium ascorbate the same molecule, 0;
-  liposomal rule (a), −1); groups adults and children (healthy). **Open:** the duration MID
-  has no sourced value (recommended: a common-cold sufficiently-important-difference study,
-  read and quoted first). Not proposed: "people under heavy physical stress" (needs a new
-  axis value) and vitamin C started at the onset of a cold.
-- **On signing:** the magnesium list replaces `starter_nodes.magnesium`, vitamin C is added,
-  `starter_nodes` is re-signed and the proposal item removed. The live creatine and vitamin
-  D grades change only in their ruleset stamp.
-
 ### O3. Vitamin D3 and muscle strength as the negative control (approved 2026-11-03)
 
 Replaces O2 as the next negative control (O2 is on hold: k ≈ 1). Founder
@@ -248,6 +205,8 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-12-12 | **An age range that only touches a group's edge is not that group** (founder, Claude's recommendation; was O5; `vocab/v3/nodes.json age_edge`, signed; `v3.nodes.age_match`). A population range that meets a group's ages only at the boundary year ("3 months to 18 years" vs 18+; "18-55" vs 55+) is disjoint, not "contains" (direct); an overlap of a year or more still contains ("12-19" vs 18+). Group ages are whole years ([0, 17], [18, ...]). Trigger: vitamin C run `20261212_150640`, a children's review (itself retracted) that would have graded adults. Measured by cache-only replay: 0 of 14 creatine and 0 of 27 vitamin D grades change; the export changes only in its ruleset stamp. |
+| 2026-12-12 | **Magnesium groups per outcome, and the vitamin C setup** (founder, Claude's recommendation; was O4; `nodes.json starter_nodes` re-signed, `outcomes.json common_cold_incidence` / `common_cold_duration`, `forms.json vitamin_c`). Magnesium: the four blood pressure groups limited to blood pressure; sleep → adults with insomnia, adults without; cramps → adults with idiopathic or nocturnal leg cramps (not pregnancy, cirrhosis, dialysis or menstrual), pregnancy leg cramps; migraine → adults with migraine. Conditions may be named by words (`condition_terms` / `condition_not`, `v3.nodes.same_condition`; every reader's wording must match). Vitamin C: catching a cold (yes/no, relative fallback RR 0.75 / 1.25) and cold duration; ascorbic acid the reference form, sodium and calcium ascorbate the same molecule (0), liposomal rule (a) (−1); groups healthy adults and children. Still open: the cold duration MID (`mids.json`, no sourced value; recommended: a common-cold sufficiently-important-difference study, read and quoted first). Not adopted: "people under heavy physical stress" (needs a new axis value), vitamin C started at a cold's onset. Trigger: magnesium run `20261212_035933`, whose sleep result every group refused. |
 | 2026-12-12 | **A disputed defining trait gives that group no grade** (founder, Claude's recommendation; `vocab/v3/nodes.json match_rules.disputed_axis`, re-signed). When the two readers disagree on a population trait a group is defined by (sex, training, nutrient status, health, age), that result is refused for the group ("the readers disagree on a trait that defines this group"); another review may still grade it; groups that do not specify the trait are unaffected. Replaces 2026-11-10 (2), which kept the result and only made the grade incomplete: the magnesium run `20261212_020216` still showed **A** for "low in magnesium" from a result whose magnesium status the readers disputed (it was a magnesium chloride subgroup). The live creatine and vitamin D runs have no such grade (checked); their export changes only in the ruleset stamp. |
 | 2026-12-06 | **Sign-in before a photo scan, and a personal History** (founder: only the photo scan needs sign-in, the List stays open; anyone may sign in; History is personal, the List the same for everyone; a scan can be deleted). Claude per founder rule, in the approved plan: History holds only scans that showed Grades (`graded_draft`, `not_graded`, `ingredient_not_supported`), never errors; **20 a page** (`HISTORY_PAGE_SIZE`); a photo link lasts **5 minutes** (`PHOTO_LINK_SECONDS`), minted for the owner only; delete removes the photo first and keeps the row if that fails; the photo gate is on unless `SCAN_REQUIRE_SIGN_IN=0` and fails closed when sign-in cannot be checked; a typed scan is never refused for sign-in; the old `POST /api/scan/claim` is removed. `docs/APP.md` §6-7, `docs/API.md` "History". |
 | 2026-11-23 | **v3 shown in the app as a draft with flags** (founder 2026-11-23: "I don't need a perfect algorithm, i can make with something structuraly good but with flaged isues and warnings"; `vocab/v3/display.json display.policy`, signed). `/scan` shows evidence method v3 grades from ONE pinned run per ingredient (`live.<ingredient>`) before M5. Every response carries the method flags (draft, AI-read and unsigned, RoB from the reviews, safety not assessed, dose not compared). An incomplete grade shows "?" with the letter it would have if every missing part counted against it ("at most X") — founder's choice over "? only" and "hide"; this supersedes "incomplete grades are never published" for the app only. Scope before wiring: minimum (product-form re-grade, flags, export); the supplement RoB reader, the V3F form re-read, gold-set RoB, M5 and M6 continue after. `docs/V3.md` §13, `docs/APP.md` §4. |
