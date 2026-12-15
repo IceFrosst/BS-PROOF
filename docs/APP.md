@@ -250,8 +250,9 @@ menu, History, a past scan and deleting it. Server side: §6, §7.
   Signed out: a fresh browser profile, or Log out. Session ended: in devtools, Application →
   Local Storage, delete the `sb-<project>-auth-token` entry while the tile still shows the
   initial, then take a photo (or open History). Delete failed: devtools Network → right-click
-  a `DELETE /api/history/…` request → Block request URL, then delete again. Without Supabase
-  set up, run with `SCAN_REQUIRE_SIGN_IN=0` (no gate, no account).
+  a `DELETE /api/history/…` request → Block request URL, then delete again. Without any
+  sign-in value set, photos need no sign-in (no gate, no account); `SCAN_REQUIRE_SIGN_IN=0`
+  does the same when some are set.
 - **Tests:** `tests/ui-account.test.ts` (initial, dates, lines, the note rule, answers, copy,
   the auth store with supabase-js faked) and `tests/e2e/checkpoint6.spec.ts`: no test switch
   in the app; the e2e build carries fake public values (`https://e2e-fake.supabase.co`, also
@@ -478,9 +479,13 @@ personal. Server side below; the browser side is checkpoint 6 (§1).
   decoding it, and requires a Google identity read from server-controlled fields. The user id
   and email come only from that answer.
 - `POST /api/scan`, photo: checked after the kill switch and before the body is read or any
-  model is called. No token, or one Supabase rejects: 401 `sign_in_required`. Sign-in not
+  model is called. No token, or one Supabase rejects: 401 `sign_in_required`. Sign-in partly
   configured, or Supabase not answering: 503 `sign_in_unavailable` (fail closed).
-  `SCAN_REQUIRE_SIGN_IN=0` turns the gate off (local development, tests); unset means on.
+  `SCAN_REQUIRE_SIGN_IN=0` turns the gate off (local development, tests); `1` forces it on.
+  Unset: on, except on a deployment with none of the five sign-in values (`SUPABASE_URL`,
+  `SUPABASE_SERVICE_ROLE_KEY`, the three `NEXT_PUBLIC_*`), where photos stay open and no
+  sign-in is shown, as before sign-in existed (founder 2026-12-15: `main` merged before the
+  accounts exist; setting the values later turns the gate on with no new release).
   `GET /api/scan` says which (`photo_sign_in_required`).
 - `POST /api/scan`, typed: never refused for sign-in. A valid token saves the scan to that
   person's History; none, an ended session or an Auth outage still answers.

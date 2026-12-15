@@ -45,15 +45,29 @@ export function supabaseServerConfig(): SupabaseServerConfig | null {
   return { url, serviceKey: key };
 }
 
+/** The five values sign-in needs: the server's two and the browser build's three. */
+const SIGN_IN_VARS = [
+  "SUPABASE_URL",
+  "SUPABASE_SERVICE_ROLE_KEY",
+  "NEXT_PUBLIC_SUPABASE_URL",
+  "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+  "NEXT_PUBLIC_GOOGLE_CLIENT_ID",
+] as const;
+
 /**
- * Does a photo scan need a verified Google sign-in? (SCAN_REQUIRE_SIGN_IN, founder 2026-12-06.)
- * ON unless explicitly switched off (`0`, `false`, `no`, `off`), for local development and
- * tests without a Supabase project. A typo leaves it on: it errs towards protecting the model
- * budget, never towards serving anonymous photo scans.
+ * Does a photo scan need a verified Google sign-in? (SCAN_REQUIRE_SIGN_IN, founder 2026-12-06,
+ * amended 2026-12-15.) Switched off (`0`, `false`, `no`, `off`): never. Unset or anything else:
+ * yes, EXCEPT on a deployment where sign-in is not set up at all (none of the five values in
+ * SIGN_IN_VARS), where photo scans stay open as they were before sign-in existed, and the app
+ * shows no sign-in. Founder 2026-12-15: main could then be merged before the accounts exist.
+ * A deployment with ANY of the five set meant to have sign-in, so it stays on and a missing or
+ * unreachable piece fails closed (503 sign_in_unavailable), never towards anonymous photo scans.
  */
 export function photoSignInRequired(): boolean {
   const raw = (process.env.SCAN_REQUIRE_SIGN_IN ?? "").trim().toLowerCase();
-  return !(raw === "0" || raw === "false" || raw === "no" || raw === "off");
+  if (raw === "0" || raw === "false" || raw === "no" || raw === "off") return false;
+  if (raw) return true;
+  return SIGN_IN_VARS.some((name) => (process.env[name] ?? "").trim() !== "");
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

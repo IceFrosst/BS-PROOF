@@ -46,7 +46,7 @@ export interface ScanCapabilities {
   manual_available: boolean;
   grading_active: boolean;
   grading_status: "v3_draft";
-  /** Whether a photo scan needs a Google sign-in on this deployment (SCAN_REQUIRE_SIGN_IN). Typed scans never do. */
+  /** Whether a photo scan needs a Google sign-in on this deployment (SCAN_REQUIRE_SIGN_IN; false where sign-in is not set up at all). Typed scans never do. */
   photo_sign_in_required: boolean;
   sections: Array<"label" | "evidence_prior" | "compatibility" | "company" | "literature_warnings">;
   basis_legend: typeof BASIS_LEGEND;

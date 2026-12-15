@@ -10,6 +10,18 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-15 — Photo scans stay open where sign-in is not set up; merge to main
+
+- Founder: merge `ideas-for-later` to `main` before the Supabase and Google accounts exist
+  (the partners hold the Vercel and Supabase passwords). Merged as-is, every photo scan on
+  production would have answered 503 `sign_in_unavailable`. Now the gate (unset
+  `SCAN_REQUIRE_SIGN_IN`) is on only when any of the five sign-in values is set; with none,
+  photos need no sign-in and the app shows none (DECISIONS 2026-12-15). Tests: nothing set
+  → photo 200, `photo_sign_in_required` false; one value set → 503; `=1` → 503. The
+  `sign_in_unavailable` API example now sets `=1`.
+- Unverified until the accounts exist: sign-in, History, the waitlist table and scan
+  history against a real Supabase and Google project, and a real phone.
+
 ## 2026-12-15 — v3: omega-3 run; the triglyceride MID drafted (DECISIONS O7)
 
 - Founder's omega-3 run `20261214_234426` (after the search-date fix): 337 reviews (2

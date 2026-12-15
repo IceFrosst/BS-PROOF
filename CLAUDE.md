@@ -359,6 +359,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   thinking disabled, prompt `label-v1.4`. Backend: working, needs redesign.
 - **Optional infra, unverified:** Supabase scan history, Google sign-in and History
   (built and tested against fakes; never run against a real Supabase or Google project).
+  Merged to `main` 2026-12-15 before the accounts exist: with no sign-in value set on Vercel,
+  photos need no sign-in and none is shown; setting the values turns it on (`docs/APP.md` §7).
 
 ## Next
 
@@ -377,8 +379,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    contract is done (`docs/API.md`, enforced by `tests/api-contract.test.ts`);
    checkpoints 1 (Scan, List), 2 (Grading, Grades), 3 (gallery, error screens,
    camera denied, List states), 4 (opening screen, How it works), 5 (the waiting
-   list), 6 (sign-in, account menu, History) and 7 (the language switch; all three on branch
-   `ideas-for-later`) are built; the Lithuanian and Catalan text is due from the founder; next, the founder's other "ideas for later"
+   list), 6 (sign-in, account menu, History) and 7 (the language switch; all three built on branch
+   `ideas-for-later`, merged to `main` 2026-12-15) are built; the Lithuanian and Catalan text is due from the founder; next, the founder's other "ideas for later"
    (`docs/history/main-features.md`), the waiting list's removal line, `human_review`
    wording and the open points in UPDATES-04 §4, only when asked (APP §1).
 2. **Backend redesign** (later): repo structure, retiring v2/v14 leftovers,

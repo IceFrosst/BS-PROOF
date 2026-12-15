@@ -20,7 +20,7 @@
     },
     "photo_sign_in_required": {
      "type": "boolean",
-     "description": "Whether a photo scan needs a Google sign-in on this deployment (SCAN_REQUIRE_SIGN_IN). Typed scans never do."
+     "description": "Whether a photo scan needs a Google sign-in on this deployment (SCAN_REQUIRE_SIGN_IN; false where sign-in is not set up at all). Typed scans never do."
     },
     "sections": {
      "type": "array",

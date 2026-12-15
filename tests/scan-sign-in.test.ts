@@ -35,7 +35,8 @@ vi.mock("@/lib/analyze/vision", async (importOriginal) => {
 
 const { GET, POST } = await import("@/app/api/scan/route");
 
-const KEYS = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SCAN_REQUIRE_SIGN_IN", "SCAN_HISTORY_REQUIRED", "LABEL_ANALYZER_ENABLED"] as const;
+const KEYS = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SCAN_REQUIRE_SIGN_IN", "SCAN_HISTORY_REQUIRED", "LABEL_ANALYZER_ENABLED",
+  "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "NEXT_PUBLIC_GOOGLE_CLIENT_ID"] as const;
 const saved: Record<string, string | undefined> = {};
 let sb: FakeSupabase;
 
@@ -157,6 +158,36 @@ describe("a photo scan needs sign-in", () => {
   it("a typo in the switch leaves sign-in on", async () => {
     process.env.SCAN_REQUIRE_SIGN_IN = "disabled";
     expect((await POST(photo(null))).status).toBe(401);
+  });
+
+  // Founder 2026-12-15: main merged before the accounts exist. A deployment with no sign-in
+  // value at all keeps photo scans open, as before sign-in; any one value set keeps the gate.
+  it("sign-in not set up at all (none of the five values): a photo goes through, signed out", async () => {
+    delete process.env.SUPABASE_URL;
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const res = await POST(photo(null));
+    expect(res.status).toBe(200);
+    expect((await res.json()).history).toEqual({ saved: false, reason: "signed_out" });
+    expect((await (await GET()).json()).photo_sign_in_required).toBe(false);
+  });
+
+  it("any one sign-in value set: the gate stays on and fails closed", async () => {
+    delete process.env.SUPABASE_URL;
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID = "client.apps.googleusercontent.com";
+    const res = await POST(photo(null));
+    expect(res.status).toBe(503);
+    expect((await res.json()).status).toBe("sign_in_unavailable");
+    expect((await (await GET()).json()).photo_sign_in_required).toBe(true);
+    expect(edge.labelReads).toBe(0);
+  });
+
+  it("SCAN_REQUIRE_SIGN_IN=1 keeps the gate on even with nothing set up", async () => {
+    delete process.env.SUPABASE_URL;
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    process.env.SCAN_REQUIRE_SIGN_IN = "1";
+    expect((await POST(photo(null))).status).toBe(503);
+    expect(edge.labelReads).toBe(0);
   });
 
   it("GET /api/scan says whether a photo needs sign-in", async () => {

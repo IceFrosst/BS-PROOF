@@ -109,7 +109,7 @@ the model-written blocks come back `unavailable` (example `manual-no-model-provi
 | 415 | `bad_request` | an image type other than PNG, JPEG, WebP or GIF | `error-photo-unsupported-type.json` |
 | 503 | `analyzer_unavailable` | a photo without a model key, or the kill switch | `error-photo-analyzer-unavailable.json` |
 | 401 | `sign_in_required` | a photo with no sign-in, or a session Supabase rejects (sign in again) | `error-photo-sign-in-required.json` |
-| 503 | `sign_in_unavailable` | a photo when sign-in cannot be checked (not configured, or Supabase not answering) | `error-photo-sign-in-unavailable.json` |
+| 503 | `sign_in_unavailable` | a photo when sign-in cannot be checked (partly configured, or Supabase not answering; with no sign-in value set at all, photos need no sign-in) | `error-photo-sign-in-unavailable.json` |
 | 503 / 500 | `scan_history_required_unavailable` / `_failed` | only when the deployment requires durable history | — |
 | 500 | `analyzer_failed` | the analysis threw (a `ScanResponse` with `error`) | — |
 

@@ -282,7 +282,9 @@ const CASES: Case[] = [
   {
     name: "error-photo-sign-in-unavailable", schema: "ScanError", http: 503,
     run: async () => {
-      delete process.env.SCAN_REQUIRE_SIGN_IN;
+      // A deployment meant to have sign-in whose Supabase is missing (with nothing set up at
+      // all, photos stay open: founder 2026-12-15).
+      process.env.SCAN_REQUIRE_SIGN_IN = "1";
       return (await scanRoute()).POST(photo());
     },
   },
