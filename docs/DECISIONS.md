@@ -15,37 +15,6 @@ Last swept: 2026-11-02.
 
 ## Open
 
-### O7. The triglyceride MID: 0.6 mmol/L, and mg/dL converted (proposed 2026-12-15; to sign)
-
-Drafted as `mids.json triglycerides` (`proposal`; `python3 -m v3.vocab` lists it). Trigger:
-omega-3 run `20261214_234426`, 53 reviews report triglycerides and none could grade them;
-about 10 were refused only because no MID was signed, and of the 121 kept mean
-differences 74 are in mg/dL, 39 in mmol/L and 8 give no unit.
-
-- **No published minimal important difference exists** (Claude search 2026-12-15). Proposed,
-  anchored the way blood pressure's 5 mmHg is (BPLTTC: about 10 % fewer major cardiovascular
-  events): **0.6 mmol/L**, the triglyceride fall that goes with about 10 % fewer major
-  vascular events in Marston et al., Circulation 2019 (trial-level meta-regression of
-  fibrates, niacin and omega-3, adjusted for LDL-C: RR 0.84 per 1 mmol/L; ln 0.90 / ln 0.84
-  = 0.60; quoted in the item). Shown with the label "set by the platform from a
-  cardiovascular-risk anchor", as lean mass's 1 kg is. Thresholds then: trivial below 0.3,
-  important at 0.6, large at 1.2 mmol/L.
-- **Alternative, not recommended:** 1.1 mmol/L, from the same paper without REDUCE-IT (RR
-  0.91, CI 0.81-1.006): not significant, and it drops the largest trial.
-- **Unit conversion** (`convert`, `v3.reviews.to_mid_unit`): a mean difference in mg/dL is
-  divided by 88.57 (quoted conversion table). Only a conversion the signed MID lists is
-  applied; any other unit, or none, is still refused. Unit spellings `mmol l-1` and `mmol/l`
-  are read as `mmol/L` for every MID (code; no grade of creatine or vitamin D changes).
-- **Effect, measured offline** (the run's stored facts re-graded with O7 signed in a scratch
-  copy; 0 model calls; newer trials not re-applied): high triglycerides **?** → **D**,
-  trivial, −0.10 mmol/L [−0.19, −0.02], from doi:10.1016/j.clnesp.2025.01.022 (abstract
-  only, health not stated); healthy adults **?** → **D**, trivial, −0.20 mmol/L [−0.27,
-  −0.14], k = 11, doi:10.3945/jn.111.148973. Both incomplete. The reviews with larger falls
-  in people with high triglycerides (about −0.45 to −1.3 mmol/L: doi:10.1161/jaha.123.029512,
-  doi:10.1186/s13643-023-02426-8, doi:10.3389/fnut.2022.1039056 and others) are refused by
-  the signed AMSTAR 2 gate (2-4 critical flaws), not by O7.
-- No other grade moves.
-
 ### O3. Vitamin D3 and muscle strength as the negative control (approved 2026-11-03)
 
 Replaces O2 as the next negative control (O2 is on hold: k ≈ 1). Founder
@@ -236,6 +205,7 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-12-15 | **The triglyceride MID: 0.6 mmol/L, mg/dL converted** (founder, Claude's recommendation; was O7; `vocab/v3/mids.json triglycerides`, signed; `v3.reviews.to_mid_unit`). No published minimal important difference exists; anchored as blood pressure's 5 mmHg (about 10 % fewer major cardiovascular events): Marston et al., Circulation 2019, RR 0.84 per 1 mmol/L lower triglycerides (adjusted for LDL-C), so ln 0.90 / ln 0.84 = 0.60 mmol/L; shown as "set by the platform". Not adopted: 1.1 mmol/L (the estimate without REDUCE-IT, not significant). A mean difference in mg/dL is divided by 88.57 (quoted table); only a unit the signed MID lists is converted, any other is refused; `mmol l-1` / `mmol/l` read as `mmol/L` for every MID. Measured offline on omega-3 run `20261214_234426`: both triglyceride groups ? → D (trivial; high triglycerides −0.10 mmol/L from an abstract-only review, healthy −0.20, k = 11); the large falls in high-triglyceride reviews are refused by the AMSTAR 2 gate. Ruleset `f0627df85912a547` → `d9f4a9a51b17339f`; the export changes only in its stamp. |
 | 2026-12-12 | **Omega-3 (fish oil) set up** (founder, Claude's recommendation; was O6; `outcomes.json cardiovascular_events`, `triglycerides`; `blood_pressure_systolic`, `mortality_all_cause`, `depressive_symptoms` re-signed with omega_3 added; `forms.json omega_3`; `nodes.json starter_nodes` re-signed). Outcomes: heart attack, stroke or cardiovascular death (yes/no, relative fallback), triglycerides (a blood marker, shown as such), and the shared blood pressure (5 mmHg), mortality (relative fallback) and depressive symptoms (SMD fallback). Forms: dose = EPA + DHA, never total oil; triglyceride and ethyl ester the same (0); krill, algal and prescription EPA-only (icosapent ethyl) rule (a), −1 (REDUCE-IT, EPA only, positive vs STRENGTH, EPA + DHA, null). Groups: cardiovascular events and mortality → adults in general, adults with cardiovascular disease (heart failure, atrial fibrillation excluded); triglycerides → high, healthy; blood pressure → hypertensive, normotensive; depressive symptoms → adults with depression (postpartum, perinatal, bipolar excluded). Search: omega-3 reviews also by "fish oil", "n-3 fatty acids", etc. in the title (`retrieve.TITLE_SYNONYMS`; 662 → 874 reviews, 366 with the five outcome terms). Still open: the triglyceride MID (`mids.json`, no sourced value; until then only an SMD grades triglycerides). |
 | 2026-12-12 | **An age range that only touches a group's edge is not that group** (founder, Claude's recommendation; was O5; `vocab/v3/nodes.json age_edge`, signed; `v3.nodes.age_match`). A population range that meets a group's ages only at the boundary year ("3 months to 18 years" vs 18+; "18-55" vs 55+) is disjoint, not "contains" (direct); an overlap of a year or more still contains ("12-19" vs 18+). Group ages are whole years ([0, 17], [18, ...]). Trigger: vitamin C run `20261212_150640`, a children's review (itself retracted) that would have graded adults. Measured by cache-only replay: 0 of 14 creatine and 0 of 27 vitamin D grades change; the export changes only in its ruleset stamp. |
 | 2026-12-12 | **Magnesium groups per outcome, and the vitamin C setup** (founder, Claude's recommendation; was O4; `nodes.json starter_nodes` re-signed, `outcomes.json common_cold_incidence` / `common_cold_duration`, `forms.json vitamin_c`). Magnesium: the four blood pressure groups limited to blood pressure; sleep → adults with insomnia, adults without; cramps → adults with idiopathic or nocturnal leg cramps (not pregnancy, cirrhosis, dialysis or menstrual), pregnancy leg cramps; migraine → adults with migraine. Conditions may be named by words (`condition_terms` / `condition_not`, `v3.nodes.same_condition`; every reader's wording must match). Vitamin C: catching a cold (yes/no, relative fallback RR 0.75 / 1.25) and cold duration; ascorbic acid the reference form, sodium and calcium ascorbate the same molecule (0), liposomal rule (a) (−1); groups healthy adults and children. Still open: the cold duration MID (`mids.json`, no sourced value; recommended: a common-cold sufficiently-important-difference study, read and quoted first). Not adopted: "people under heavy physical stress" (needs a new axis value), vitamin C started at a cold's onset. Trigger: magnesium run `20261212_035933`, whose sleep result every group refused. |

@@ -166,7 +166,7 @@
           }
         }
       },
-      "status": "proposal",
+      "status": "signed",
       "source": "Proposed 2026-12-15 (DECISIONS O7). No anchor-based MID for triglycerides found (Claude search 2026-12-15). Anchored as blood_pressure_systolic is (5 mmHg, about 10 % fewer major cardiovascular events): the triglyceride fall that goes with about 10 % fewer major vascular events in Marston et al. 2019 (quoted): ln 0.90 / ln 0.84 = 0.60 mmol/L. Unit: triglycerides mg/dL divided by 88.57 = mmol/L (quoted).",
       "quotes": [
         {
@@ -182,7 +182,20 @@
           "text": "Triglycerides Multiply by 88.57 Divide by 88.57 or multiply by 0.011"
         }
       ],
-      "note": "Alternative (stricter): 1.1 mmol/L from the estimate without REDUCE-IT (ln 0.90 / ln 0.91), not recommended: that estimate is not significant (CI to 1.006) and drops the largest trial. A mean difference in another unit, or with no unit, is still refused; SMDs grade on the SMD fallback as before. Shown to users with the label, like lean_body_mass's 1 kg."
+      "note": "Alternative (stricter): 1.1 mmol/L from the estimate without REDUCE-IT (ln 0.90 / ln 0.91), not recommended: that estimate is not significant (CI to 1.006) and drops the largest trial. A mean difference in another unit, or with no unit, is still refused; SMDs grade on the SMD fallback as before. Shown to users with the label, like lean_body_mass's 1 kg.",
+      "signed_by": "founder (2026-12-15, Claude's recommendation; DECISIONS O7)",
+      "signed_on": "2026-12-15",
+      "signed_value": {
+        "mid": 0.6,
+        "unit": "mmol/L",
+        "direction": "lower_better",
+        "label": "set by the platform from a cardiovascular-risk anchor, no published minimal important difference",
+        "convert": {
+          "mg/dL": {
+            "divide_by": 88.57
+          }
+        }
+      }
     }
   }
 }

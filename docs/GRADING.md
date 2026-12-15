@@ -6,7 +6,7 @@ define. The rules themselves live in `vocab/v3/rules.json` (signed), the design 
 history in `docs/V3.md`, and the API fields in `docs/API.md`. When this file and those
 disagree, they win and this file is out of date.
 
-Snapshot: 2026-12-03, ruleset `f0627df85912a547` (2026-12-12: the disputed-population rule, magnesium, vitamin C and omega-3 setups and the age edge rule changed; no live letter moved), runs pinned in `vocab/v3/display.json`
+Snapshot: 2026-12-03, ruleset `d9f4a9a51b17339f` (2026-12-12/15: the disputed-population rule, magnesium, vitamin C and omega-3 setups, the age edge rule and the triglyceride MID changed; no live letter moved), runs pinned in `vocab/v3/display.json`
 (creatine `20261123_035741`, vitamin D `20261123_053157`).
 
 ## 1. In one paragraph

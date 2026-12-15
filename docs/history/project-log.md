@@ -24,6 +24,8 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
   signed MID lists (dormant until signed). Offline re-grade with O7 signed: both
   triglyceride groups ? → D (trivial); the large falls in high-triglyceride reviews are
   refused by the AMSTAR 2 gate. Gates: pytest 581, invariants, selftest, export check.
+- O7 signed by the founder the same day: ruleset `f0627df85912a547` → `d9f4a9a51b17339f`;
+  export and API examples changed only in the stamp.
 
 ## 2026-12-13 — v3: a search date with a day the month lacks no longer stops a run
 
