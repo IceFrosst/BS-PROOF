@@ -403,10 +403,19 @@ _MONTHS = {m.lower(): i for i, m in enumerate(calendar.month_name) if m}
 _MONTHS.update({m.lower(): i for i, m in enumerate(calendar.month_abbr) if m})
 
 
+def _day(y: int, mo: int, d: Optional[int]) -> date:
+    """That day; for no day, or a day the month does not have ('September 31, 2024',
+    printed so in doi:10.3389/fnut.2025.1524830), the month's last day, as for a month
+    named alone: the day is never moved to a neighbouring one, and never crashes."""
+    last = calendar.monthrange(y, mo)[1]
+    return date(y, mo, d if d and 1 <= d <= last else last)
+
+
 def search_date(text: Optional[str]) -> Optional[str]:
     """The END of the search: the LATEST date the words name ('between May 1, 2020 and
     April 30, 2024' -> 2024-04-30), and for a month or year alone its last day ('until
-    May 2022' -> 2022-05-31; '2021' -> 2021-12-31). None if no date is named."""
+    May 2022' -> 2022-05-31; '2021' -> 2021-12-31). A day the month does not have counts
+    as the month alone. None if no date is named."""
     if not text:
         return None
     t = norm(text)
@@ -415,12 +424,11 @@ def search_date(text: Optional[str]) -> Optional[str]:
     for m in re.finditer(r"\b(\d{4})-(\d{2})(?:-(\d{2}))?\b", t):      # ISO, as a reader may write it
         y, mo = int(m.group(1)), int(m.group(2))
         if 1 <= mo <= 12:
-            d = int(m.group(3)) if m.group(3) else calendar.monthrange(y, mo)[1]
-            found.append(date(y, mo, d)); spans.append(m.span())
+            found.append(_day(y, mo, int(m.group(3)) if m.group(3) else None)); spans.append(m.span())
     for m in re.finditer(rf"(\d{{1,2}})(?:st|nd|rd|th)? ({months})\.? (\d{{4}})", t):
-        found.append(date(int(m.group(3)), _MONTHS[m.group(2)], int(m.group(1)))); spans.append(m.span())
+        found.append(_day(int(m.group(3)), _MONTHS[m.group(2)], int(m.group(1)))); spans.append(m.span())
     for m in re.finditer(rf"({months})\.? (\d{{1,2}}),? (\d{{4}})", t):
-        found.append(date(int(m.group(3)), _MONTHS[m.group(1)], int(m.group(2)))); spans.append(m.span())
+        found.append(_day(int(m.group(3)), _MONTHS[m.group(1)], int(m.group(2)))); spans.append(m.span())
     for m in re.finditer(rf"({months})\.? (\d{{4}})", t):
         if any(a <= m.start() < b for a, b in spans):
             continue

@@ -10,6 +10,18 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-13 — v3: a search date with a day the month lacks no longer stops a run
+
+- The founder's omega-3 run stopped at 04:22 reading doi:10.3389/fnut.2025.1524830 (fish oil
+  and MASLD), whose search ran "up to September 31, 2024": `v3.reviews.search_date` built
+  `date(2024, 9, 31)` and raised. A day the month does not have now counts as the month alone
+  (its last day, 2024-09-30), as "until September 2024" already did. Reproduced and checked by
+  cache-only replay (0 model calls); tests added. The screening and the reviews read before
+  the stop are cached; a re-run calls the model again only for reviews whose text changed.
+  Measured on the second replay: doi:10.1016/j.numecd.2026.104765, read as abstract only by
+  the founder's run, this time found a free full text (a preprint copy, now pinned),
+  the 2026-11-23 effect, so it and its re-reads are new calls.
+
 ## 2026-12-12 — v3: O6 signed (omega-3)
 
 - Founder signed O6. Signed: `cardiovascular_events`, `triglycerides`, `forms.json omega_3`;

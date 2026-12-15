@@ -311,6 +311,10 @@ class AmstarAndDates(unittest.TestCase):
         self.assertEqual(RV.search_date("from 1966 to 2011"), "2011-12-31")
         self.assertEqual(RV.search_date("from database inception to 5th August 2025"), "2025-08-05")
         self.assertIsNone(RV.search_date("not stated"))
+        # A day the month lacks (a review printed "September 31, 2024") is the month alone.
+        self.assertEqual(RV.search_date("up to September 31, 2024"), "2024-09-30")
+        self.assertEqual(RV.search_date("to 31 June 2023"), "2023-06-30")
+        self.assertEqual(RV.search_date("until 2023-02-30"), "2023-02-28")
         self.assertEqual(RV.search_date("2025-08-28"), "2025-08-28")            # ISO, as reader 2 wrote it
         self.assertEqual(RV.search_date("2025-08"), "2025-08-31")
 
