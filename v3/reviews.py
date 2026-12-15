@@ -596,9 +596,30 @@ def _grade_input(outcome: str, r: dict, ev: Evidence) -> tuple[Optional[grading.
     if not isinstance(mid, dict) or isinstance(mid.get("mid"), bool) \
             or not isinstance(mid.get("mid"), (int, float)):
         return None, "mean difference without a signed natural-unit MID (needs an SMD)"
-    if norm(r.get("unit") or "").replace(" ", "") != norm(mid.get("unit") or "").replace(" ", ""):
+    factor = to_mid_unit(r.get("unit"), mid)
+    if factor is None:
         return None, f"unit {r.get('unit')!r} differs from the MID's {mid.get('unit')!r}"
+    est, lo, hi = est * factor, lo * factor, hi * factor
     return grading.GradeInput(outcome, "natural", est, (lo, hi), evidence=ev), ""
+
+
+def _unit_key(unit: Optional[str]) -> str:
+    """'mmol/L', 'mmol l-1' and 'mmol/l' are one unit; 'mg dL-1' is 'mg/dL'."""
+    return norm(unit or "").replace(" ", "").replace("dl-1", "/dl").replace("l-1", "/l")
+
+
+def to_mid_unit(unit: Optional[str], mid: dict) -> Optional[float]:
+    """The factor that turns a value printed in `unit` into the MID's unit: 1 for the
+    same unit, 1 / divide_by for a unit the signed MID lists under `convert`
+    (mids.json triglycerides: mg/dL divided by 88.57), None otherwise (refused)."""
+    if not unit:
+        return None
+    if _unit_key(unit) == _unit_key(mid.get("unit")):
+        return 1.0
+    for u, c in (mid.get("convert") or {}).items():
+        if _unit_key(u) == _unit_key(unit):
+            return 1 / c["divide_by"]
+    return None
 
 
 def _no_grade(outcome: str, refused: list) -> dict:

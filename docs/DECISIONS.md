@@ -15,6 +15,37 @@ Last swept: 2026-11-02.
 
 ## Open
 
+### O7. The triglyceride MID: 0.6 mmol/L, and mg/dL converted (proposed 2026-12-15; to sign)
+
+Drafted as `mids.json triglycerides` (`proposal`; `python3 -m v3.vocab` lists it). Trigger:
+omega-3 run `20261214_234426`, 53 reviews report triglycerides and none could grade them;
+about 10 were refused only because no MID was signed, and of the 121 kept mean
+differences 74 are in mg/dL, 39 in mmol/L and 8 give no unit.
+
+- **No published minimal important difference exists** (Claude search 2026-12-15). Proposed,
+  anchored the way blood pressure's 5 mmHg is (BPLTTC: about 10 % fewer major cardiovascular
+  events): **0.6 mmol/L**, the triglyceride fall that goes with about 10 % fewer major
+  vascular events in Marston et al., Circulation 2019 (trial-level meta-regression of
+  fibrates, niacin and omega-3, adjusted for LDL-C: RR 0.84 per 1 mmol/L; ln 0.90 / ln 0.84
+  = 0.60; quoted in the item). Shown with the label "set by the platform from a
+  cardiovascular-risk anchor", as lean mass's 1 kg is. Thresholds then: trivial below 0.3,
+  important at 0.6, large at 1.2 mmol/L.
+- **Alternative, not recommended:** 1.1 mmol/L, from the same paper without REDUCE-IT (RR
+  0.91, CI 0.81-1.006): not significant, and it drops the largest trial.
+- **Unit conversion** (`convert`, `v3.reviews.to_mid_unit`): a mean difference in mg/dL is
+  divided by 88.57 (quoted conversion table). Only a conversion the signed MID lists is
+  applied; any other unit, or none, is still refused. Unit spellings `mmol l-1` and `mmol/l`
+  are read as `mmol/L` for every MID (code; no grade of creatine or vitamin D changes).
+- **Effect, measured offline** (the run's stored facts re-graded with O7 signed in a scratch
+  copy; 0 model calls; newer trials not re-applied): high triglycerides **?** → **D**,
+  trivial, −0.10 mmol/L [−0.19, −0.02], from doi:10.1016/j.clnesp.2025.01.022 (abstract
+  only, health not stated); healthy adults **?** → **D**, trivial, −0.20 mmol/L [−0.27,
+  −0.14], k = 11, doi:10.3945/jn.111.148973. Both incomplete. The reviews with larger falls
+  in people with high triglycerides (about −0.45 to −1.3 mmol/L: doi:10.1161/jaha.123.029512,
+  doi:10.1186/s13643-023-02426-8, doi:10.3389/fnut.2022.1039056 and others) are refused by
+  the signed AMSTAR 2 gate (2-4 critical flaws), not by O7.
+- No other grade moves.
+
 ### O3. Vitamin D3 and muscle strength as the negative control (approved 2026-11-03)
 
 Replaces O2 as the next negative control (O2 is on hold: k ≈ 1). Founder

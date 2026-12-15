@@ -10,6 +10,21 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-15 — v3: omega-3 run; the triglyceride MID drafted (DECISIONS O7)
+
+- Founder's omega-3 run `20261214_234426` (after the search-date fix): 337 reviews (2
+  retracted dropped), 200 read (95 full text), 505 results kept; 50 newer trials read.
+  Mortality F (general, cardiovascular disease; RR about 0.97, same index review for both,
+  health not stated); cardiovascular events D (trivial, RR about 0.95; 0.92 in
+  cardiovascular disease); systolic BP D (hypertensive −2.7 mmHg, low; normotensive −0.8
+  mmHg); depression F (SMD −0.01; 3 newer trials not incorporated, direction benefit);
+  triglycerides ? in both groups. All incomplete (no table used, no RoB 2 read).
+- O7 drafted: `mids.json triglycerides` 0.6 mmol/L (Marston 2019 anchor, as blood
+  pressure's 5 mmHg) with mg/dL ÷ 88.57; `v3.reviews.to_mid_unit` converts only a unit the
+  signed MID lists (dormant until signed). Offline re-grade with O7 signed: both
+  triglyceride groups ? → D (trivial); the large falls in high-triglyceride reviews are
+  refused by the AMSTAR 2 gate. Gates: pytest 581, invariants, selftest, export check.
+
 ## 2026-12-13 — v3: a search date with a day the month lacks no longer stops a run
 
 - The founder's omega-3 run stopped at 04:22 reading doi:10.3389/fnut.2025.1524830 (fish oil

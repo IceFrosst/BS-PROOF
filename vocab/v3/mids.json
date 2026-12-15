@@ -156,13 +156,33 @@
     },
     "triglycerides": {
       "value": {
-        "mid": null,
+        "mid": 0.6,
         "unit": "mmol/L",
-        "direction": "lower_better"
+        "direction": "lower_better",
+        "label": "set by the platform from a cardiovascular-risk anchor, no published minimal important difference",
+        "convert": {
+          "mg/dL": {
+            "divide_by": 88.57
+          }
+        }
       },
-      "status": "open",
-      "source": "not yet sourced",
-      "note": "No sourced value yet (2026-12-12). Recommended: search for a published minimal important difference or a guideline treatment target for triglycerides and quote it; if none exists, a platform-set value stated as such (as lean_body_mass). Until then a mean difference in mmol/L or mg/dL is refused and only an SMD can grade (rules.json magnitude.smd_fallback)."
+      "status": "proposal",
+      "source": "Proposed 2026-12-15 (DECISIONS O7). No anchor-based MID for triglycerides found (Claude search 2026-12-15). Anchored as blood_pressure_systolic is (5 mmHg, about 10 % fewer major cardiovascular events): the triglyceride fall that goes with about 10 % fewer major vascular events in Marston et al. 2019 (quoted): ln 0.90 / ln 0.84 = 0.60 mmol/L. Unit: triglycerides mg/dL divided by 88.57 = mmol/L (quoted).",
+      "quotes": [
+        {
+          "where": "Marston NA et al., Circulation 2019;140:1308-1317, doi:10.1161/circulationaha.119.041998, PMC6791781, abstract (Results)",
+          "text": "In a multivariable meta-regression model that included terms for both LDL-C and triglyceride (surrogates for low-density lipoproteins and very-low-density lipoproteins, respectively), the RR was 0.80 (95% CI, 0.76-0.85; P<0.0001) per 1-mmol/L (0.79 per 40 mg/dL) reduction in LDL-C and 0.84 (95% CI, 0.75-0.94; P=0.0026) per 1-mmol/L (0.92 per 40 mg/dL) reduction in triglycerides."
+        },
+        {
+          "where": "Marston NA et al. 2019, abstract (Results)",
+          "text": "REDUCE-IT (Reduction of Cardiovascular Events With Icosapent Ethyl-Intervention Trial) was a significant outlier and strongly influential trial in the meta-regression. When removed, the RRs became 0.79 (95% CI, 0.76-0.83; P<0.0001) per 1-mmol/L (0.78 per 40 mg/dL) reduction in LDL-C and 0.91 (95% CI, 0.81-1.006; P=0.06) per 1-mmol/L (0.96 per 40 mg/dL) reduction in triglycerides."
+        },
+        {
+          "where": "Diabetes Metab Syndr Obes 2010, 'Type 2 diabetes mellitus and the cardiometabolic syndrome: impact of incretin-based therapies', doi:10.2147/dmsott.s11389, PMC3047965, unit conversion table",
+          "text": "Triglycerides Multiply by 88.57 Divide by 88.57 or multiply by 0.011"
+        }
+      ],
+      "note": "Alternative (stricter): 1.1 mmol/L from the estimate without REDUCE-IT (ln 0.90 / ln 0.91), not recommended: that estimate is not significant (CI to 1.006) and drops the largest trial. A mean difference in another unit, or with no unit, is still refused; SMDs grade on the SMD fallback as before. Shown to users with the label, like lean_body_mass's 1 kg."
     }
   }
 }

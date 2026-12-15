@@ -441,6 +441,20 @@ class GradeFromReviews(SignedOutcomes):
         with self.assertRaises(ValueError):
             magnitude.scale_for("muscle_cramps", "natural")
 
+    def test_a_unit_the_mid_lists_is_converted_and_others_refused(self):
+        # DECISIONS O7 (omega-3 run 20261214_234426): 74 triglyceride mean differences in mg/dL
+        # and 39 in mmol/L. Only a conversion the signed MID itself lists is applied.
+        tg = {"mid": 0.6, "unit": "mmol/L", "convert": {"mg/dL": {"divide_by": 88.57}}}
+        self.assertEqual(RV.to_mid_unit("mmol/L", tg), 1.0)
+        self.assertEqual(RV.to_mid_unit("mmol l-1", tg), 1.0)
+        self.assertEqual(RV.to_mid_unit("mmol/l", tg), 1.0)
+        self.assertAlmostEqual(88.57 * RV.to_mid_unit("mg/dl", tg), 1.0)
+        self.assertAlmostEqual(88.57 * RV.to_mid_unit("mg dL-1", tg), 1.0)
+        self.assertIsNone(RV.to_mid_unit("mg/dL", {"mid": 5.0, "unit": "mmHg"}))
+        self.assertIsNone(RV.to_mid_unit("%", tg))
+        self.assertIsNone(RV.to_mid_unit(None, tg))
+        self.assertEqual(RV.to_mid_unit("mm Hg", {"mid": 5.0, "unit": "mmHg"}), 1.0)
+
     def test_a_non_population_subgroup_does_not_beat_the_overall(self):
         short = {**RT, "population": OVERALL["population"], "estimate": 2.0, "ci_low": 1.0,
                  "ci_high": 3.0, "outcome_text": "LBM, studies < 8 weeks"}
