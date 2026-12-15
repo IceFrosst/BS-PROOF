@@ -36,7 +36,7 @@ doesn't match the specific product as weaker (GRADE indirectness). Two parts:
 2. **App** (Next.js 16 on Vercel) = **backend API + a frontend rebuilt from
    Claude Design** (founder 2026-11-30, `docs/APP.md`). The API (`POST /api/scan`) reads a
    supplement label (photo or typed) and answers with v3 draft grades
-   (`graded_draft`, creatine and vitamin D) or `not_graded`, plus label facts
+   (`graded_draft`: creatine, vitamin D, vitamin C, omega-3) or `not_graded`, plus label facts
    and model-written background (basis `model_prior`). The old UI was deleted;
    the frontend is rebuilt feature by feature from Claude Design handoffs
    (`docs/ui/`) only when the founder asks, keeping the display rules (APP §11).
@@ -353,7 +353,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   menu, History, past scans and deleting one (`/api/history`, `docs/APP.md` §1, §6-7);
   checkpoint 7 (2026-12-06, same branch): the EN / LT / CA language switch (Lithuanian and
   Catalan text not yet provided: they show English);
-  `POST /api/scan` answers `graded_draft` for creatine and vitamin D (v3 draft
+  `POST /api/scan` answers `graded_draft` for creatine, vitamin D, vitamin C and omega-3
+  (2026-12-15) (v3 draft
   grades from the export, with method and grade flags, `docs/APP.md` §4) and
   `not_graded` for every other supported product. Label reads: DeepSeek,
   thinking disabled, prompt `label-v1.4`. Backend: working, needs redesign.

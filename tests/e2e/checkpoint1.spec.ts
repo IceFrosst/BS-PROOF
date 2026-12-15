@@ -82,7 +82,7 @@ test.describe("List", () => {
     await expect(hint(page)).toHaveText("Choose a supplement");
     await supplementField(page).click();
     const supplements = page.getByRole("group", { name: "Supplement options" }).getByRole("button");
-    await expect(supplements).toHaveText(["Creatine", "Vitamin D"]);
+    await expect(supplements).toHaveText(["Creatine", "Omega-3", "Vitamin C", "Vitamin D"]);
     await supplements.first().click();
     await formField(page).click();
     await expect(page.getByRole("group", { name: "Form options" }).getByRole("button")).toHaveText([

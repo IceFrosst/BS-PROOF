@@ -98,7 +98,7 @@ the model-written blocks come back `unavailable` (example `manual-no-model-provi
 
 | HTTP | `status` | When | Example |
 |---|---|---|---|
-| 200 | `graded_draft` | the ingredient has v3 draft grades (creatine, vitamin D today) | `manual-creatine-monohydrate.json`, `manual-vitamin-d3.json`, `manual-creatine-hcl.json`, `photo-creatine-label.json`, `photo-two-ingredients.json` |
+| 200 | `graded_draft` | the ingredient has v3 draft grades (creatine, vitamin D, vitamin C, omega-3 today) | `manual-creatine-monohydrate.json`, `manual-vitamin-d3.json`, `manual-creatine-hcl.json`, `photo-creatine-label.json`, `photo-two-ingredients.json` |
 | 200 | `not_graded` | a supported ingredient with no grades yet | `manual-magnesium-not-graded.json` |
 | 200 | `ingredient_not_supported` | the photo's ingredient is outside the vocabulary (still gets the model-written blocks) | `photo-ingredient-not-supported.json` |
 | 200 | `not_a_supplement_label` | the photo is not a Supplement Facts panel (only `label` comes back) | `photo-not-a-supplement-label.json` |

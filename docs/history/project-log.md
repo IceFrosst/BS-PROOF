@@ -10,6 +10,22 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-15 — Vitamin C and omega-3 in the app
+
+- Founder asked for the newly graded ingredients on the List. Pinned vitamin C
+  `20261212_203420` and omega-3 `20261214_234426` (`display.json`); exports
+  `data/v3/grades/vitamin_c.json`, `omega_3.json`; How it works says four ingredients.
+- Omega-3 cache-only re-run under O7 stopped at review 117 of 200 (cache miss, a review's
+  text changed), so the founder's pre-O7 run is pinned: triglycerides not gradable until
+  the next run. Magnesium not shown (its full run predates the O4 groups; re-run needs new
+  calls: `.venv/bin/python -m v3_extract.run magnesium`).
+- Group names: vitamin C's children read "Children 0–17" (was "Adults 0–17"), and condition
+  groups name the condition ("Adults 18+ · with high triglycerides"), so omega-3's five
+  condition groups are no longer all "with a health condition".
+- Live check after the 0c94f6e merge: production already had every sign-in value from the
+  old site, so photo scans ask for a Google sign-in there; typed scans, the List and the
+  waitlist answer; scans are stored. Google sign-in itself not yet tested by a person.
+
 ## 2026-12-15 — Photo scans stay open where sign-in is not set up; merge to main
 
 - Founder: merge `ideas-for-later` to `main` before the Supabase and Google accounts exist

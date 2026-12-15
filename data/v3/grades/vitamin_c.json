@@ -1,0 +1,2238 @@
+{
+ "forms": {
+  "ascorbic_acid": {
+   "outcomes": {
+    "common_cold_duration": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "ascorbic_acid",
+       "product_rule": "reference"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "ascorbic_acid",
+       "product_rule": "reference"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "common_cold_incidence": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "ascorbic_acid",
+       "product_rule": "reference"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "ascorbic_acid",
+       "product_rule": "reference"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ]
+   },
+   "product_rule": "reference"
+  },
+  "calcium_ascorbate": {
+   "outcomes": {
+    "common_cold_duration": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "calcium_ascorbate",
+       "product_rule": "same_molecule"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "calcium_ascorbate",
+       "product_rule": "same_molecule"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "common_cold_incidence": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "calcium_ascorbate",
+       "product_rule": "same_molecule"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "calcium_ascorbate",
+       "product_rule": "same_molecule"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ]
+   },
+   "product_rule": "same_molecule"
+  },
+  "liposomal_vitamin_c": {
+   "outcomes": {
+    "common_cold_duration": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "liposomal_vitamin_c",
+       "product_rule": "rule_a"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "liposomal_vitamin_c",
+       "product_rule": "rule_a"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "common_cold_incidence": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "liposomal_vitamin_c",
+       "product_rule": "rule_a"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "liposomal_vitamin_c",
+       "product_rule": "rule_a"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ]
+   },
+   "product_rule": "rule_a"
+  },
+  "sodium_ascorbate": {
+   "outcomes": {
+    "common_cold_duration": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "sodium_ascorbate",
+       "product_rule": "same_molecule"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "sodium_ascorbate",
+       "product_rule": "same_molecule"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "common_cold_incidence": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "sodium_ascorbate",
+       "product_rule": "same_molecule"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "sodium_ascorbate",
+       "product_rule": "same_molecule"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ]
+   },
+   "product_rule": "same_molecule"
+  },
+  "vitamin_c_unspecified": {
+   "outcomes": {
+    "common_cold_duration": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "form_not_in_vocab",
+        "level": "warning",
+        "text": "This product's form is not in the v3 form list, so form match is not assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "vitamin_c_unspecified",
+       "product_rule": "unknown"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.09,
+       0.62
+      ],
+      "concordance": [],
+      "effect_as_printed": {
+       "ci": [
+        -0.62,
+        -0.09
+       ],
+       "estimate": -0.36,
+       "outcome_text": "duration of respiratory infection",
+       "quote": "vitamin C group had a considerably shorter duration of respiratory infection (SMD -0.36, 95% CI -0.62 to -0.09, P = 0.01)",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": 0.36,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "form_not_in_vocab",
+        "level": "warning",
+        "text": "This product's form is not in the v3 form list, so form match is not assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "vitamin_c_unspecified",
+       "product_rule": "unknown"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "C",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "common_cold_incidence": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "form_not_in_vocab",
+        "level": "warning",
+        "text": "This product's form is not in the v3 form list, so form match is not assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "vitamin_c_unspecified",
+       "product_rule": "unknown"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ],
+        [
+         "indirectness: form",
+         "the review does not state the forms pooled"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.009950330853168092,
+       0.13926206733350766
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.93,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1017/s0007114500002889"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.87,
+        1.01
+       ],
+       "estimate": 0.94,
+       "outcome_text": "respiratory illness incidence",
+       "quote": "The pooled risk ratio (RR) of developing respiratory illness when taking vitamin C regularly across the study period was 0.94 (with a 95% confidence interval of 0.87 to 1.01)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.06187540371808753,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported); indirectness: form (the review does not state the forms pooled). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "form_not_in_vocab",
+        "level": "warning",
+        "text": "This product's form is not in the v3 form list, so form match is not assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "unknown",
+       "evidence_rule": "unknown",
+       "product_form": "vitamin_c_unspecified",
+       "product_rule": "unknown"
+      },
+      "index_review": "doi:10.2174/2772432817666211230100723",
+      "k": null,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "child_general",
+      "record_flags": [
+       "incomplete: 6 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ]
+   },
+   "product_rule": "unknown"
+  }
+ },
+ "ingredient": "vitamin_c",
+ "method": {
+  "as_of": "2026-12-12",
+  "display": {
+   "incomplete": "question_mark_with_cautious_letter",
+   "mode": "draft_with_flags"
+  },
+  "flags": [
+   {
+    "code": "method_draft",
+    "level": "caution",
+    "text": "Evidence method v3 is a draft: it has not passed its held-out validation."
+   },
+   {
+    "code": "ai_assessed",
+    "level": "warning",
+    "text": "Papers are read by AI models and graded by code; no human has signed these grades."
+   },
+   {
+    "code": "rob_partial",
+    "level": "warning",
+    "text": "Risk of bias comes from the reviews' own judgements; our own trial-by-trial risk-of-bias reading is not yet accurate enough to use."
+   },
+   {
+    "code": "safety_not_built",
+    "level": "warning",
+    "text": "Safety (upper limits, interactions, who should avoid it) is not assessed in these grades."
+   },
+   {
+    "code": "dose_generic",
+    "level": "info",
+    "text": "Grades are for the ingredient and form, not for this product's dose: trial doses are not compared yet."
+   }
+  ],
+  "name": "evidence method v3",
+  "ruleset": "772991a8880b1781",
+  "run_file": "reports/v3/20261212_203420_vitamin_c.json",
+  "run_id": "20261212_203420",
+  "status": "draft"
+ },
+ "nodes": {
+  "adult_general": {
+   "age": [
+    18,
+    null
+   ],
+   "health": "healthy",
+   "id": "adult_general",
+   "outcomes": [
+    "common_cold_incidence",
+    "common_cold_duration"
+   ]
+  },
+  "child_general": {
+   "age": [
+    0,
+    17
+   ],
+   "health": "healthy",
+   "id": "child_general",
+   "outcomes": [
+    "common_cold_incidence",
+    "common_cold_duration"
+   ]
+  }
+ },
+ "reviews": {
+  "doi:10.1017/s0007114500002889": {
+   "search_date": null,
+   "text_tier": "full_text",
+   "title": "Vitamin C intake and susceptibility to the common cold."
+  },
+  "doi:10.2174/2772432817666211230100723": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Effect of Vitamin C Supplements on Respiratory Tract Infections: A Systematic Review and Meta-Analysis."
+  }
+ },
+ "schema": "v3_grades_export/1"
+}

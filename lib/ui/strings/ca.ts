@@ -368,7 +368,7 @@ export const ca: Translation<typeof en> = {
       },
       {
         title: UNTRANSLATED, // "Few ingredients so far"
-        body: UNTRANSLATED, // "Only creatine and vitamin D are graded today. More are being processed."
+        body: UNTRANSLATED, // "Only creatine, vitamin D, vitamin C and omega-3 are graded today. More are being processed."
       },
     ],
     honest: [
@@ -470,6 +470,7 @@ export const ca: Translation<typeof en> = {
     men: UNTRANSLATED, // "Men"
     women: UNTRANSLATED, // "Women"
     adults: UNTRANSLATED, // "Adults"
+    children: UNTRANSLATED, // "Children"
     ageRange: UNTRANSLATED, // (low , high ) => `${low}–${high}`
     ageFrom: UNTRANSLATED, // (low ) => `${low}+`
     ageTo: UNTRANSLATED, // (high ) => `up to ${high}`
@@ -478,5 +479,15 @@ export const ca: Translation<typeof en> = {
     deficient: UNTRANSLATED, // (ingredient ) => `low ${ingredient}`
     replete: UNTRANSLATED, // (ingredient ) => `enough ${ingredient}`
     condition: UNTRANSLATED, // "with a health condition"
+    conditions: {
+      adult_cardiovascular_disease: UNTRANSLATED, // "with heart or artery disease"
+      adult_hypertriglyceridaemia: UNTRANSLATED, // "with high triglycerides"
+      adult_hypertensive: UNTRANSLATED, // "with high blood pressure"
+      adult_depression: UNTRANSLATED, // "with depression"
+      adult_insomnia: UNTRANSLATED, // "with insomnia"
+      adult_leg_cramps: UNTRANSLATED, // "with leg cramps"
+      pregnancy_leg_cramps: UNTRANSLATED, // "pregnant, with leg cramps"
+      adult_migraine: UNTRANSLATED, // "with migraine"
+    },
   },
 };

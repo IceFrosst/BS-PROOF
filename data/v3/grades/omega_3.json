@@ -1,0 +1,6936 @@
+{
+ "forms": {
+  "algal_oil": {
+   "outcomes": {
+    "blood_pressure_systolic": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "inconsistency",
+         -1,
+         "I^2 89% > 60%"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "low",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.17,
+       5.26
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -6.02,
+         -3.05
+        ],
+        "effect_type": "MD",
+        "estimate": -4.54,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -5.26,
+        -0.17
+       ],
+       "estimate": -2.71,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 2.71,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 4,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_hypertensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.06,
+       1.51
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -3.57,
+         -1.65
+        ],
+        "effect_type": "MD",
+        "estimate": -2.61,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -1.51,
+        -0.06
+       ],
+       "estimate": -0.78,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 0.78,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 3,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_normotensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "cardiovascular_events": [
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "risk of bias",
+         "6% of the trials (by count; no per-trial weights printed) at high risk"
+        ],
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.0,
+       0.1743533871447778
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.86,
+         0.93
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.85,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.92,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.eclinm.2021.100997"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.93,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.89,
+         1.09
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1001/archinternmed.2012.262"
+       },
+       {
+        "ci": [
+         0.86,
+         1.01
+        ],
+        "effect_type": "OR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2013.12.004"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.5,
+         1.2
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.84,
+        1
+       ],
+       "estimate": 0.92,
+       "outcome_text": "CVD-attributable mortality",
+       "quote": "this effect was less for EPA/DHA (HR: 0.92 [95% CI: 0.84-1.00]; P = 0.044)",
+       "type": "HR",
+       "unit": null
+      },
+      "estimate": 0.08338160893905101,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.jacadv.2025.102149",
+      "k": 12,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review search date not stated"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.020202707317519466,
+       0.08338160893905101
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.89,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.92,
+        0.98
+       ],
+       "estimate": 0.95,
+       "outcome_text": "major adverse cardiovascular events (MACE)",
+       "quote": "Omega-3 FA was associated with reducing MACE (-1.0 incident cases per 1000 person-years; RR, 0.95 [0.92–0.98]; p = 0.002; moderate certainty; Appendix p 16)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.05129329438755058,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 17,
+      "label": null,
+      "letter": "D",
+      "n": 135019,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "depressive_symptoms": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.09,
+       0.07
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -0.41,
+         -0.11
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.26,
+        "review": "doi:10.1016/j.jad.2025.03.006"
+       },
+       {
+        "ci": [
+         -0.55,
+         -0.12
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.34,
+        "review": "doi:10.3390/nu13041070"
+       },
+       {
+        "ci": [
+         -0.47,
+         -0.09
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.28,
+        "review": "doi:10.1038/s41398-019-0515-5"
+       },
+       {
+        "ci": [
+         -0.463,
+         0.06
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.202,
+        "review": "doi:10.1016/j.jad.2018.07.057"
+       },
+       {
+        "ci": [
+         -1.43,
+         0.53
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.45,
+        "review": "doi:10.1186/s13034-019-0296-x"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -0.07,
+        0.09
+       ],
+       "estimate": 0.01,
+       "outcome_text": "Depression scores",
+       "quote": "5 studies used the BDI scale, and the results indicated that the test group was not able to reduce depression scale scores in contrast to the placebo group [SMD = 0.01 (95% CI: -0.07, 0.09)]",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": -0.01,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "newer_trials_not_incorporated",
+        "level": "warning",
+        "text": "3 trial(s) published after the review are not included (direction: +)."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "3 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fpsyt.2024.1368007",
+      "k": 5,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_depression",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
+       "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "mortality_all_cause": [
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.83,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.83,
+         0.97
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.72,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.86,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.91,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.78,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1016/s1567-5688(13)70005-9"
+       },
+       {
+        "ci": [
+         0.79,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1007/s10557-011-6306-8"
+       },
+       {
+        "ci": [
+         0.64,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/1471-2261-10-24"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.58,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.77,
+        "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.7,
+         0.9
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.92,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "triglycerides": [
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_healthy",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     },
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_hypertriglyceridaemia",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     }
+    ]
+   },
+   "product_rule": "own"
+  },
+  "fish_oil_ethyl_ester": {
+   "outcomes": {
+    "blood_pressure_systolic": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "inconsistency",
+         -1,
+         "I^2 89% > 60%"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "low",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.17,
+       5.26
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -6.02,
+         -3.05
+        ],
+        "effect_type": "MD",
+        "estimate": -4.54,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -5.26,
+        -0.17
+       ],
+       "estimate": -2.71,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 2.71,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 4,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_hypertensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.06,
+       1.51
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -3.57,
+         -1.65
+        ],
+        "effect_type": "MD",
+        "estimate": -2.61,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -1.51,
+        -0.06
+       ],
+       "estimate": -0.78,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 0.78,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 3,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_normotensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "cardiovascular_events": [
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "risk of bias",
+         "6% of the trials (by count; no per-trial weights printed) at high risk"
+        ],
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.0,
+       0.1743533871447778
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.86,
+         0.93
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.85,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.92,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.eclinm.2021.100997"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.93,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.89,
+         1.09
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1001/archinternmed.2012.262"
+       },
+       {
+        "ci": [
+         0.86,
+         1.01
+        ],
+        "effect_type": "OR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2013.12.004"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.5,
+         1.2
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.84,
+        1
+       ],
+       "estimate": 0.92,
+       "outcome_text": "CVD-attributable mortality",
+       "quote": "this effect was less for EPA/DHA (HR: 0.92 [95% CI: 0.84-1.00]; P = 0.044)",
+       "type": "HR",
+       "unit": null
+      },
+      "estimate": 0.08338160893905101,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.jacadv.2025.102149",
+      "k": 12,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review search date not stated"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.020202707317519466,
+       0.08338160893905101
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.89,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.92,
+        0.98
+       ],
+       "estimate": 0.95,
+       "outcome_text": "major adverse cardiovascular events (MACE)",
+       "quote": "Omega-3 FA was associated with reducing MACE (-1.0 incident cases per 1000 person-years; RR, 0.95 [0.92–0.98]; p = 0.002; moderate certainty; Appendix p 16)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.05129329438755058,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 17,
+      "label": null,
+      "letter": "D",
+      "n": 135019,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "depressive_symptoms": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.09,
+       0.07
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -0.41,
+         -0.11
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.26,
+        "review": "doi:10.1016/j.jad.2025.03.006"
+       },
+       {
+        "ci": [
+         -0.55,
+         -0.12
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.34,
+        "review": "doi:10.3390/nu13041070"
+       },
+       {
+        "ci": [
+         -0.47,
+         -0.09
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.28,
+        "review": "doi:10.1038/s41398-019-0515-5"
+       },
+       {
+        "ci": [
+         -0.463,
+         0.06
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.202,
+        "review": "doi:10.1016/j.jad.2018.07.057"
+       },
+       {
+        "ci": [
+         -1.43,
+         0.53
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.45,
+        "review": "doi:10.1186/s13034-019-0296-x"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -0.07,
+        0.09
+       ],
+       "estimate": 0.01,
+       "outcome_text": "Depression scores",
+       "quote": "5 studies used the BDI scale, and the results indicated that the test group was not able to reduce depression scale scores in contrast to the placebo group [SMD = 0.01 (95% CI: -0.07, 0.09)]",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": -0.01,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "newer_trials_not_incorporated",
+        "level": "warning",
+        "text": "3 trial(s) published after the review are not included (direction: +)."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "3 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fpsyt.2024.1368007",
+      "k": 5,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_depression",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
+       "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "mortality_all_cause": [
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.83,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.83,
+         0.97
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.72,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.86,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.91,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.78,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1016/s1567-5688(13)70005-9"
+       },
+       {
+        "ci": [
+         0.79,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1007/s10557-011-6306-8"
+       },
+       {
+        "ci": [
+         0.64,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/1471-2261-10-24"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.58,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.77,
+        "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.7,
+         0.9
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.92,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "triglycerides": [
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_healthy",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     },
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_hypertriglyceridaemia",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     }
+    ]
+   },
+   "product_rule": "own"
+  },
+  "fish_oil_triglyceride": {
+   "outcomes": {
+    "blood_pressure_systolic": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "inconsistency",
+         -1,
+         "I^2 89% > 60%"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "low",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.17,
+       5.26
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -6.02,
+         -3.05
+        ],
+        "effect_type": "MD",
+        "estimate": -4.54,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -5.26,
+        -0.17
+       ],
+       "estimate": -2.71,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 2.71,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 4,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_hypertensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.06,
+       1.51
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -3.57,
+         -1.65
+        ],
+        "effect_type": "MD",
+        "estimate": -2.61,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -1.51,
+        -0.06
+       ],
+       "estimate": -0.78,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 0.78,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 3,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_normotensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "cardiovascular_events": [
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "risk of bias",
+         "6% of the trials (by count; no per-trial weights printed) at high risk"
+        ],
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.0,
+       0.1743533871447778
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.86,
+         0.93
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.85,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.92,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.eclinm.2021.100997"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.93,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.89,
+         1.09
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1001/archinternmed.2012.262"
+       },
+       {
+        "ci": [
+         0.86,
+         1.01
+        ],
+        "effect_type": "OR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2013.12.004"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.5,
+         1.2
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.84,
+        1
+       ],
+       "estimate": 0.92,
+       "outcome_text": "CVD-attributable mortality",
+       "quote": "this effect was less for EPA/DHA (HR: 0.92 [95% CI: 0.84-1.00]; P = 0.044)",
+       "type": "HR",
+       "unit": null
+      },
+      "estimate": 0.08338160893905101,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.jacadv.2025.102149",
+      "k": 12,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review search date not stated"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.020202707317519466,
+       0.08338160893905101
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.89,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.92,
+        0.98
+       ],
+       "estimate": 0.95,
+       "outcome_text": "major adverse cardiovascular events (MACE)",
+       "quote": "Omega-3 FA was associated with reducing MACE (-1.0 incident cases per 1000 person-years; RR, 0.95 [0.92–0.98]; p = 0.002; moderate certainty; Appendix p 16)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.05129329438755058,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 17,
+      "label": null,
+      "letter": "D",
+      "n": 135019,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "depressive_symptoms": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.09,
+       0.07
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -0.41,
+         -0.11
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.26,
+        "review": "doi:10.1016/j.jad.2025.03.006"
+       },
+       {
+        "ci": [
+         -0.55,
+         -0.12
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.34,
+        "review": "doi:10.3390/nu13041070"
+       },
+       {
+        "ci": [
+         -0.47,
+         -0.09
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.28,
+        "review": "doi:10.1038/s41398-019-0515-5"
+       },
+       {
+        "ci": [
+         -0.463,
+         0.06
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.202,
+        "review": "doi:10.1016/j.jad.2018.07.057"
+       },
+       {
+        "ci": [
+         -1.43,
+         0.53
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.45,
+        "review": "doi:10.1186/s13034-019-0296-x"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -0.07,
+        0.09
+       ],
+       "estimate": 0.01,
+       "outcome_text": "Depression scores",
+       "quote": "5 studies used the BDI scale, and the results indicated that the test group was not able to reduce depression scale scores in contrast to the placebo group [SMD = 0.01 (95% CI: -0.07, 0.09)]",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": -0.01,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "newer_trials_not_incorporated",
+        "level": "warning",
+        "text": "3 trial(s) published after the review are not included (direction: +)."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "3 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fpsyt.2024.1368007",
+      "k": 5,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_depression",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
+       "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "mortality_all_cause": [
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.83,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.83,
+         0.97
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.72,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.86,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.91,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.78,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1016/s1567-5688(13)70005-9"
+       },
+       {
+        "ci": [
+         0.79,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1007/s10557-011-6306-8"
+       },
+       {
+        "ci": [
+         0.64,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/1471-2261-10-24"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.58,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.77,
+        "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.7,
+         0.9
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.92,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "triglycerides": [
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_healthy",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     },
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_hypertriglyceridaemia",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     }
+    ]
+   },
+   "product_rule": "own"
+  },
+  "krill_oil": {
+   "outcomes": {
+    "blood_pressure_systolic": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "inconsistency",
+         -1,
+         "I^2 89% > 60%"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "low",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.17,
+       5.26
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -6.02,
+         -3.05
+        ],
+        "effect_type": "MD",
+        "estimate": -4.54,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -5.26,
+        -0.17
+       ],
+       "estimate": -2.71,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 2.71,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 4,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_hypertensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.06,
+       1.51
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -3.57,
+         -1.65
+        ],
+        "effect_type": "MD",
+        "estimate": -2.61,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -1.51,
+        -0.06
+       ],
+       "estimate": -0.78,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 0.78,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 3,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_normotensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "cardiovascular_events": [
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "risk of bias",
+         "6% of the trials (by count; no per-trial weights printed) at high risk"
+        ],
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.0,
+       0.1743533871447778
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.86,
+         0.93
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.85,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.92,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.eclinm.2021.100997"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.93,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.89,
+         1.09
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1001/archinternmed.2012.262"
+       },
+       {
+        "ci": [
+         0.86,
+         1.01
+        ],
+        "effect_type": "OR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2013.12.004"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.5,
+         1.2
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.84,
+        1
+       ],
+       "estimate": 0.92,
+       "outcome_text": "CVD-attributable mortality",
+       "quote": "this effect was less for EPA/DHA (HR: 0.92 [95% CI: 0.84-1.00]; P = 0.044)",
+       "type": "HR",
+       "unit": null
+      },
+      "estimate": 0.08338160893905101,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.jacadv.2025.102149",
+      "k": 12,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review search date not stated"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.020202707317519466,
+       0.08338160893905101
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.89,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.92,
+        0.98
+       ],
+       "estimate": 0.95,
+       "outcome_text": "major adverse cardiovascular events (MACE)",
+       "quote": "Omega-3 FA was associated with reducing MACE (-1.0 incident cases per 1000 person-years; RR, 0.95 [0.92–0.98]; p = 0.002; moderate certainty; Appendix p 16)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.05129329438755058,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 17,
+      "label": null,
+      "letter": "D",
+      "n": 135019,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "depressive_symptoms": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.09,
+       0.07
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -0.41,
+         -0.11
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.26,
+        "review": "doi:10.1016/j.jad.2025.03.006"
+       },
+       {
+        "ci": [
+         -0.55,
+         -0.12
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.34,
+        "review": "doi:10.3390/nu13041070"
+       },
+       {
+        "ci": [
+         -0.47,
+         -0.09
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.28,
+        "review": "doi:10.1038/s41398-019-0515-5"
+       },
+       {
+        "ci": [
+         -0.463,
+         0.06
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.202,
+        "review": "doi:10.1016/j.jad.2018.07.057"
+       },
+       {
+        "ci": [
+         -1.43,
+         0.53
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.45,
+        "review": "doi:10.1186/s13034-019-0296-x"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -0.07,
+        0.09
+       ],
+       "estimate": 0.01,
+       "outcome_text": "Depression scores",
+       "quote": "5 studies used the BDI scale, and the results indicated that the test group was not able to reduce depression scale scores in contrast to the placebo group [SMD = 0.01 (95% CI: -0.07, 0.09)]",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": -0.01,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "newer_trials_not_incorporated",
+        "level": "warning",
+        "text": "3 trial(s) published after the review are not included (direction: +)."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "3 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fpsyt.2024.1368007",
+      "k": 5,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_depression",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
+       "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "mortality_all_cause": [
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.83,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.83,
+         0.97
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.72,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.86,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.91,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.78,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1016/s1567-5688(13)70005-9"
+       },
+       {
+        "ci": [
+         0.79,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1007/s10557-011-6306-8"
+       },
+       {
+        "ci": [
+         0.64,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/1471-2261-10-24"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.58,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.77,
+        "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.7,
+         0.9
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.92,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "triglycerides": [
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_healthy",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     },
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_hypertriglyceridaemia",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     }
+    ]
+   },
+   "product_rule": "own"
+  },
+  "omega_3_unspecified": {
+   "outcomes": {
+    "blood_pressure_systolic": [
+     {
+      "category": "small",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ],
+        [
+         "inconsistency",
+         -1,
+         "I^2 89% > 60%"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "low",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.17,
+       5.26
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -6.02,
+         -3.05
+        ],
+        "effect_type": "MD",
+        "estimate": -4.54,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -5.26,
+        -0.17
+       ],
+       "estimate": -2.71,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 2.71,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 4,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_hypertensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.06,
+       1.51
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -7.79,
+         -2.16
+        ],
+        "effect_type": "MD",
+        "estimate": -4.09,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -3.57,
+         -1.65
+        ],
+        "effect_type": "MD",
+        "estimate": -2.61,
+        "review": "doi:10.1161/jaha.121.025071"
+       },
+       {
+        "ci": [
+         -4.5,
+         -1.5
+        ],
+        "effect_type": "MD",
+        "estimate": -3,
+        "review": "doi:10.1161/01.cir.88.2.523"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -1.51,
+        -0.06
+       ],
+       "estimate": -0.78,
+       "outcome_text": "Systolic blood pressure",
+       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "type": "MD",
+       "unit": "mmHg"
+      },
+      "estimate": 0.78,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fnut.2022.985451",
+      "k": 3,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_normotensive",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 5.0,
+       "half": 2.5,
+       "harm": 5.0,
+       "kind": "natural",
+       "source": "mids.json blood_pressure_systolic",
+       "unit": "mmHg"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "cardiovascular_events": [
+     {
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
+        ]
+       ],
+       "level": "moderate",
+       "not_assessed": [
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "risk of bias",
+         "6% of the trials (by count; no per-trial weights printed) at high risk"
+        ],
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.0,
+       0.1743533871447778
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.86,
+         0.93
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.85,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.92,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.eclinm.2021.100997"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.93,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.89,
+         1.09
+        ],
+        "effect_type": "RR",
+        "estimate": 0.99,
+        "review": "doi:10.1001/archinternmed.2012.262"
+       },
+       {
+        "ci": [
+         0.86,
+         1.01
+        ],
+        "effect_type": "OR",
+        "estimate": 0.93,
+        "review": "doi:10.1016/j.numecd.2013.12.004"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.5,
+         1.2
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.84,
+        1
+       ],
+       "estimate": 0.92,
+       "outcome_text": "CVD-attributable mortality",
+       "quote": "this effect was less for EPA/DHA (HR: 0.92 [95% CI: 0.84-1.00]; P = 0.044)",
+       "type": "HR",
+       "unit": null
+      },
+      "estimate": 0.08338160893905101,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.jacadv.2025.102149",
+      "k": 12,
+      "label": null,
+      "letter": "D",
+      "n": null,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review search date not stated"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "trivial",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.020202707317519466,
+       0.08338160893905101
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.81,
+         0.95
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.89,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.91,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1007/s10557-022-07379-z"
+       },
+       {
+        "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.94,
+         0.99
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1161/jaha.119.013543"
+       },
+       {
+        "ci": [
+         0.85,
+         1.05
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.85,
+         0.96
+        ],
+        "effect_type": "OR",
+        "estimate": 0.9,
+        "review": "doi:10.1017/s0007114512001596"
+       },
+       {
+        "ci": [
+         0.82,
+         1.12
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.92,
+        0.98
+       ],
+       "estimate": 0.95,
+       "outcome_text": "major adverse cardiovascular events (MACE)",
+       "quote": "Omega-3 FA was associated with reducing MACE (-1.0 incident cases per 1000 person-years; RR, 0.95 [0.92–0.98]; p = 0.002; moderate certainty; Appendix p 16)",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.05129329438755058,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 17,
+      "label": null,
+      "letter": "D",
+      "n": 135019,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "depressive_symptoms": [
+     {
+      "category": "null",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.09,
+       0.07
+      ],
+      "concordance": [
+       {
+        "ci": [
+         -0.41,
+         -0.11
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.26,
+        "review": "doi:10.1016/j.jad.2025.03.006"
+       },
+       {
+        "ci": [
+         -0.55,
+         -0.12
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.34,
+        "review": "doi:10.3390/nu13041070"
+       },
+       {
+        "ci": [
+         -0.47,
+         -0.09
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.28,
+        "review": "doi:10.1038/s41398-019-0515-5"
+       },
+       {
+        "ci": [
+         -0.463,
+         0.06
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.202,
+        "review": "doi:10.1016/j.jad.2018.07.057"
+       },
+       {
+        "ci": [
+         -1.43,
+         0.53
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.45,
+        "review": "doi:10.1186/s13034-019-0296-x"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        -0.07,
+        0.09
+       ],
+       "estimate": 0.01,
+       "outcome_text": "Depression scores",
+       "quote": "5 studies used the BDI scale, and the results indicated that the test group was not able to reduce depression scale scores in contrast to the placebo group [SMD = 0.01 (95% CI: -0.07, 0.09)]",
+       "type": "SMD",
+       "unit": null
+      },
+      "estimate": -0.01,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "subgroup_index",
+        "level": "info",
+        "text": "The estimate is a subgroup of the source review, not its main result."
+       },
+       {
+        "code": "newer_trials_not_incorporated",
+        "level": "warning",
+        "text": "3 trial(s) published after the review are not included (direction: +)."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "3 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3389/fpsyt.2024.1368007",
+      "k": 5,
+      "label": null,
+      "letter": "F",
+      "n": null,
+      "node": "adult_depression",
+      "record_flags": [
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
+       "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.5,
+       "half": 0.2,
+       "harm": 0.5,
+       "kind": "smd",
+       "source": "smd_fallback",
+       "unit": "SD"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "mortality_all_cause": [
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.83,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1039/d3fo02522e"
+       },
+       {
+        "ci": [
+         0.83,
+         0.97
+        ],
+        "effect_type": "RR",
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.72,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.86,
+        "review": "doi:10.1186/s12872-019-1086-3"
+       },
+       {
+        "ci": [
+         0.91,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/jamacardio.2017.5205"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.78,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1016/s1567-5688(13)70005-9"
+       },
+       {
+        "ci": [
+         0.79,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.89,
+        "review": "doi:10.1007/s10557-011-6306-8"
+       },
+       {
+        "ci": [
+         0.64,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.88,
+        "review": "doi:10.1186/1471-2261-10-24"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       },
+       {
+        "ci": [
+         0.58,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.77,
+        "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.7,
+         0.9
+        ],
+        "effect_type": "RR",
+        "estimate": 0.8,
+        "review": "doi:10.1016/s0002-9343(01)01114-7"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "1 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_cardiovascular_disease",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     },
+     {
+      "category": "null",
+      "cautious_letter": "D",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       -0.01980262729617973,
+       0.07257069283483537
+      ],
+      "concordance": [
+       {
+        "ci": [
+         0.91,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1186/s12937-024-01051-y"
+       },
+       {
+        "ci": [
+         0.92,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.1097/md.0000000000029556"
+       },
+       {
+        "ci": [
+         0.37,
+         1.16
+        ],
+        "effect_type": "OR",
+        "estimate": 0.65,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
+         0.91,
+         1.02
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1001/2012.jama.11374"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
+       },
+       {
+        "ci": [
+         0.88,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
+       }
+      ],
+      "effect_as_printed": {
+       "ci": [
+        0.93,
+        1.02
+       ],
+       "estimate": 0.97,
+       "outcome_text": "all-cause mortality",
+       "quote": "not all-cause mortality (-0.6 incident cases per 1000-person years [-1.4, 0.4]; RR, 0.97 [0.93–1.02]; p = 0.27; low certainty; Appendix p 15).",
+       "type": "RR",
+       "unit": null
+      },
+      "estimate": 0.030459207484708574,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the grade would be at most D."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.eclinm.2021.100997",
+      "k": 24,
+      "label": null,
+      "letter": "F",
+      "n": 140983,
+      "node": "adult_general",
+      "record_flags": [
+       "incomplete: 2 domain(s) not assessed; not publishable",
+       "review searched 5.5 years ago (older than 5)",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
+      ],
+      "ruleset": "d9f4a9a51b17339f",
+      "scale": {
+       "full": 0.2876820724517809,
+       "half": 0.14384103622589045,
+       "harm": 0.22314355131420976,
+       "kind": "ratio",
+       "source": "binary_outcomes fallback",
+       "unit": "log RR"
+      },
+      "status": "incomplete"
+     }
+    ],
+    "triglycerides": [
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_healthy",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     },
+     {
+      "category": null,
+      "cautious_letter": null,
+      "certainty": null,
+      "ci": null,
+      "concordance": [],
+      "effect_as_printed": null,
+      "estimate": null,
+      "flags": [
+       {
+        "code": "not_gradable",
+        "level": "info",
+        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+       }
+      ],
+      "form": null,
+      "index_review": null,
+      "k": 0,
+      "label": "not_gradable",
+      "letter": "?",
+      "n": null,
+      "node": "adult_hypertriglyceridaemia",
+      "record_flags": [
+       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+      ],
+      "ruleset": "f0627df85912a547",
+      "scale": null,
+      "status": "complete"
+     }
+    ]
+   },
+   "product_rule": "own"
+  }
+ },
+ "ingredient": "omega_3",
+ "method": {
+  "as_of": "2026-12-14",
+  "display": {
+   "incomplete": "question_mark_with_cautious_letter",
+   "mode": "draft_with_flags"
+  },
+  "flags": [
+   {
+    "code": "method_draft",
+    "level": "caution",
+    "text": "Evidence method v3 is a draft: it has not passed its held-out validation."
+   },
+   {
+    "code": "ai_assessed",
+    "level": "warning",
+    "text": "Papers are read by AI models and graded by code; no human has signed these grades."
+   },
+   {
+    "code": "rob_partial",
+    "level": "warning",
+    "text": "Risk of bias comes from the reviews' own judgements; our own trial-by-trial risk-of-bias reading is not yet accurate enough to use."
+   },
+   {
+    "code": "safety_not_built",
+    "level": "warning",
+    "text": "Safety (upper limits, interactions, who should avoid it) is not assessed in these grades."
+   },
+   {
+    "code": "dose_generic",
+    "level": "info",
+    "text": "Grades are for the ingredient and form, not for this product's dose: trial doses are not compared yet."
+   }
+  ],
+  "name": "evidence method v3",
+  "ruleset": "f0627df85912a547",
+  "run_file": "reports/v3/20261214_234426_omega_3.json",
+  "run_id": "20261214_234426",
+  "status": "draft"
+ },
+ "nodes": {
+  "adult_cardiovascular_disease": {
+   "age": [
+    18,
+    null
+   ],
+   "condition_not": [
+    "heart failure",
+    "atrial fibrillation"
+   ],
+   "condition_terms": [
+    "coronary",
+    "cardiovascular disease",
+    "myocardial infarction",
+    "atherosclero"
+   ],
+   "health": "condition",
+   "id": "adult_cardiovascular_disease",
+   "outcomes": [
+    "cardiovascular_events",
+    "mortality_all_cause"
+   ]
+  },
+  "adult_depression": {
+   "age": [
+    18,
+    null
+   ],
+   "condition_not": [
+    "postpartum",
+    "perinatal",
+    "bipolar"
+   ],
+   "condition_terms": [
+    "depress"
+   ],
+   "health": "condition",
+   "id": "adult_depression",
+   "outcomes": [
+    "depressive_symptoms"
+   ]
+  },
+  "adult_general": {
+   "age": [
+    18,
+    null
+   ],
+   "id": "adult_general",
+   "outcomes": [
+    "cardiovascular_events",
+    "mortality_all_cause"
+   ]
+  },
+  "adult_healthy": {
+   "age": [
+    18,
+    null
+   ],
+   "health": "healthy",
+   "id": "adult_healthy",
+   "outcomes": [
+    "triglycerides"
+   ]
+  },
+  "adult_hypertensive": {
+   "condition": "hypertension",
+   "health": "condition",
+   "id": "adult_hypertensive",
+   "outcomes": [
+    "blood_pressure_systolic"
+   ]
+  },
+  "adult_hypertriglyceridaemia": {
+   "age": [
+    18,
+    null
+   ],
+   "condition_terms": [
+    "triglycerid"
+   ],
+   "health": "condition",
+   "id": "adult_hypertriglyceridaemia",
+   "outcomes": [
+    "triglycerides"
+   ]
+  },
+  "adult_normotensive": {
+   "health": "healthy",
+   "id": "adult_normotensive",
+   "outcomes": [
+    "blood_pressure_systolic"
+   ]
+  }
+ },
+ "reviews": {
+  "doi:10.1001/2012.jama.11374": {
+   "search_date": "2012-08-31",
+   "text_tier": "abstract_only",
+   "title": "Association between omega-3 fatty acid supplementation and risk of major cardiovascular disease events: a systematic review and meta-analysis."
+  },
+  "doi:10.1001/archinternmed.2012.262": {
+   "search_date": "2011-04-30",
+   "text_tier": "abstract_only",
+   "title": "Efficacy of omega-3 fatty acid supplements (eicosapentaenoic acid and docosahexaenoic acid) in the secondary prevention of cardiovascular disease: a meta-analysis of randomized, double-blind, placebo-controlled trials."
+  },
+  "doi:10.1001/jamacardio.2017.5205": {
+   "search_date": null,
+   "text_tier": "full_text",
+   "title": "Associations of Omega-3 Fatty Acid Supplement Use With Cardiovascular Disease Risks: Meta-analysis of 10 Trials Involving 77 917 Individuals."
+  },
+  "doi:10.1007/s10557-011-6306-8": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Effects of omega-3 fatty acid for sudden cardiac death prevention in patients with cardiovascular disease: a contemporary meta-analysis of randomized, controlled trials."
+  },
+  "doi:10.1007/s10557-022-07379-z": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Efficacy and Safety of Omega-3 Fatty Acids in the Prevention of Cardiovascular Disease: A Systematic Review and Meta-analysis."
+  },
+  "doi:10.1016/j.clnesp.2025.01.022": {
+   "search_date": "2023-04-05",
+   "text_tier": "abstract_only",
+   "title": "The combined effects of omega-3 polyunsaturated fatty acid supplementation and exercise training on body composition and cardiometabolic health in adults: A systematic review and meta-analysis."
+  },
+  "doi:10.1016/j.eclinm.2021.100997": {
+   "search_date": "2021-06-07",
+   "text_tier": "full_text",
+   "title": "Effect of omega-3 fatty acids on cardiovascular outcomes: A systematic review and meta-analysis."
+  },
+  "doi:10.1016/j.jacadv.2025.102149": {
+   "search_date": null,
+   "text_tier": "full_text",
+   "title": "Effects of Eicosapentaenoic Acid vs Eicosapentaenoic/Docosahexaenoic Acids on Cardiovascular Mortality: Meta-Analysis of Clinical Trials."
+  },
+  "doi:10.1016/j.jad.2018.07.057": {
+   "search_date": "2018-06-04",
+   "text_tier": "abstract_only",
+   "title": "Omega-3 polyunsaturated fatty acids and reduction of depressive symptoms in older adults: A systematic review and meta-analysis."
+  },
+  "doi:10.1016/j.jad.2025.03.006": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Exploration of the optimized portrait of omega-3 polyunsaturated fatty acids in treating depression: A meta-analysis of randomized-controlled trials."
+  },
+  "doi:10.1016/j.mayocp.2016.10.018": {
+   "search_date": "2015-11-02",
+   "text_tier": "abstract_only",
+   "title": "A Meta-Analysis of Randomized Controlled Trials and Prospective Cohort Studies of Eicosapentaenoic and Docosahexaenoic Long-Chain Omega-3 Fatty Acids and Coronary Heart Disease Risk."
+  },
+  "doi:10.1016/j.mayocp.2020.08.034": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Effect of Omega-3 Dosage on Cardiovascular Outcomes: An Updated Meta-Analysis and Meta-Regression of Interventional Trials."
+  },
+  "doi:10.1016/j.numecd.2013.12.004": {
+   "search_date": "2013-05-31",
+   "text_tier": "abstract_only",
+   "title": "Effects of Omega-3 fatty acid on major cardiovascular events and mortality in patients with coronary heart disease: a meta-analysis of randomized controlled trials."
+  },
+  "doi:10.1016/j.numecd.2023.10.035": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Effect of omega-3 fatty acids supplementation on the prognosis of coronary artery disease: A meta-analysis of randomized controlled trials."
+  },
+  "doi:10.1016/s0002-9343(01)01114-7": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "N-3 polyunsaturated fatty acids in coronary heart disease: a meta-analysis of randomized controlled trials."
+  },
+  "doi:10.1016/s1567-5688(13)70005-9": {
+   "search_date": "2013-03-31",
+   "text_tier": "abstract_only",
+   "title": "Long-term effect of high dose omega-3 fatty acid supplementation for secondary prevention of cardiovascular outcomes: A meta-analysis of randomized, placebo controlled trials [corrected]."
+  },
+  "doi:10.1017/s0007114512001596": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Long chain omega-3 fatty acids and cardiovascular disease: a systematic review."
+  },
+  "doi:10.1038/s41398-019-0515-5": {
+   "search_date": "2017-12-20",
+   "text_tier": "full_text",
+   "title": "Efficacy of omega-3 PUFAs in depression: A meta-analysis."
+  },
+  "doi:10.1039/d3fo02522e": {
+   "search_date": "2022-11-30",
+   "text_tier": "abstract_only",
+   "title": "Effects of omega-3, omega-6, and total dietary polyunsaturated fatty acid supplementation in patients with atherosclerotic cardiovascular disease: a systematic review and meta-analysis."
+  },
+  "doi:10.1080/07853890802698834": {
+   "search_date": "2007-12-31",
+   "text_tier": "abstract_only",
+   "title": "Prevention of sudden cardiac death with omega-3 fatty acids in patients with coronary heart disease: a meta-analysis of randomized controlled trials."
+  },
+  "doi:10.1097/md.0000000000027253": {
+   "search_date": "2020-01-31",
+   "text_tier": "full_text",
+   "title": "The efficacy of fish oil in preventing coronary heart disease: A systematic review and meta-analysis."
+  },
+  "doi:10.1097/md.0000000000029556": {
+   "search_date": "2020-09-30",
+   "text_tier": "full_text",
+   "title": "Effects of omega-3 fatty acid on major cardiovascular outcomes: A systematic review and meta-analysis."
+  },
+  "doi:10.1097/mjt.0000000000000048": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Statin Use Mitigate the Benefit of Omega-3 Fatty Acids Supplementation-A Meta-Regression of Randomized Trials."
+  },
+  "doi:10.1136/bmj.38755.366331.2f": {
+   "search_date": "2002-02-28",
+   "text_tier": "abstract_only",
+   "title": "Risks and benefits of omega 3 fats for mortality, cardiovascular disease, and cancer: systematic review."
+  },
+  "doi:10.1136/ejhpharm-2020-002207": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Omega-3 for the prevention of cardiovascular diseases: meta-analysis and trial-sequential analysis."
+  },
+  "doi:10.1161/01.cir.88.2.523": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Does fish oil lower blood pressure? A meta-analysis of controlled trials."
+  },
+  "doi:10.1161/circoutcomes.112.966168": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Omega 3 Fatty acids and cardiovascular outcomes: systematic review and meta-analysis."
+  },
+  "doi:10.1161/jaha.119.013543": {
+   "search_date": null,
+   "text_tier": "full_text",
+   "title": "Marine Omega-3 Supplementation and Cardiovascular Disease: An Updated Meta-Analysis of 13 Randomized Controlled Trials Involving 127 477 Participants."
+  },
+  "doi:10.1161/jaha.121.025071": {
+   "search_date": "2021-05-07",
+   "text_tier": "full_text",
+   "title": "Omega-3 Polyunsaturated Fatty Acids Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials."
+  },
+  "doi:10.1186/1471-2261-10-24": {
+   "search_date": "2008-09-30",
+   "text_tier": "full_text",
+   "title": "Omega-3 fatty acids in high-risk cardiovascular patients: a meta-analysis of randomized controlled trials."
+  },
+  "doi:10.1186/1471-2458-14-204": {
+   "search_date": "2013-02-28",
+   "text_tier": "full_text",
+   "title": "Effect of omega-3 fatty acid supplementation on cancer incidence, non-vascular death, and total mortality: a meta-analysis of randomized controlled trials."
+  },
+  "doi:10.1186/s12872-019-1086-3": {
+   "search_date": "2018-05-31",
+   "text_tier": "full_text",
+   "title": "Omega 3 fatty acid supplementation after myocardial infarction: a systematic review and meta-analysis."
+  },
+  "doi:10.1186/s12937-024-01051-y": {
+   "search_date": "2023-09-30",
+   "text_tier": "full_text",
+   "title": "The effect of omega-3 Polyunsaturated Fatty Acid (PUFA) prescription preparations on the prevention of clinical cardiovascular disease: a meta-analysis of RCTs."
+  },
+  "doi:10.1186/s13034-019-0296-x": {
+   "search_date": "2019-07-31",
+   "text_tier": "full_text",
+   "title": "Omega-3 fatty acids for the treatment of depressive disorders in children and adolescents: a meta-analysis of randomized placebo-controlled trials."
+  },
+  "doi:10.3389/fnut.2022.985451": {
+   "search_date": "2022-05-31",
+   "text_tier": "full_text",
+   "title": "The beneficial effects of omega-3 polyunsaturated fatty acids on controlling blood pressure: An umbrella meta-analysis."
+  },
+  "doi:10.3389/fpsyt.2024.1368007": {
+   "search_date": "2023-02-28",
+   "text_tier": "full_text",
+   "title": "Omega-3 PUFAs' efficacy in the therapy of coronary artery disease combined with anxiety or depression: a meta-analysis."
+  },
+  "doi:10.3390/nu12103203": {
+   "search_date": "2019-12-22",
+   "text_tier": "full_text",
+   "title": "All-Cause Mortality and Cardiovascular Death between Statins and Omega-3 Supplementation: A Meta-Analysis and Network Meta-Analysis from 55 Randomized Controlled Trials."
+  },
+  "doi:10.3390/nu13041070": {
+   "search_date": null,
+   "text_tier": "full_text",
+   "title": "Effects of n-3 Polyunsaturated Fatty Acid Supplementation in the Prevention and Treatment of Depressive Disorders-A Systematic Review and Meta-Analysis."
+  },
+  "pmid:34539977": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Effects of omega-3 polyunsaturated fatty acids supplementation for patients with cardiovascular disease risks: a dose-response meta-analysis."
+  }
+ },
+ "schema": "v3_grades_export/1"
+}

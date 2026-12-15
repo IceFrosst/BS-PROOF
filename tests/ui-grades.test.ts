@@ -146,6 +146,15 @@ describe("group chip", () => {
     const dNodes = vitaminD.ingredients![0].evidence_v3!.nodes;
     expect(groupLabel(dNodes.adult_deficient, "Vitamin D", strings)).toBe("Adults 18–54 · low vitamin D");
     expect(groupLabel(dNodes.older_replete, "Vitamin D", strings)).toBe("Adults 65+ · enough vitamin D");
+    // Groups named by their condition, and children (omega-3, vitamin C, magnesium nodes).
+    expect(groupLabel({ id: "adult_hypertriglyceridaemia", age: [18, null], health: "condition" }, "Omega-3", strings))
+      .toBe("Adults 18+ · with high triglycerides");
+    expect(groupLabel({ id: "adult_hypertensive", health: "condition" }, "Omega-3", strings)).toBe("Adults · with high blood pressure");
+    expect(groupLabel({ id: "pregnancy_leg_cramps", sex: "female", health: "condition" }, "Magnesium", strings))
+      .toBe("Women · pregnant, with leg cramps");
+    expect(groupLabel({ id: "some_new_group", age: [18, null], health: "condition" }, "X", strings))
+      .toBe("Adults 18+ · with a health condition");
+    expect(groupLabel({ id: "child_general", age: [0, 17], health: "healthy" }, "Vitamin C", strings)).toBe("Children 0–17");
   });
 });
 

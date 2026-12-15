@@ -21,18 +21,23 @@ const LETTERS = new Set(["A", "B", "C", "D", "F"]);
 export function groupLabel(node: V3Node | undefined, ingredientLabel: string, s: Strings): string {
   const g = s.group;
   if (!node) return g.adults;
-  const who = node.sex === "male" ? g.men : node.sex === "female" ? g.women : g.adults;
   const [low, high] = node.age ?? [null, null];
+  // A group that ends before 18 is children (vitamin C child_general, [0, 17]).
+  const minors = high !== null && high < 18;
+  const who = node.sex === "male" ? g.men : node.sex === "female" ? g.women : minors ? g.children : g.adults;
   const age =
     low !== null && high !== null ? g.ageRange(low, high) : low !== null ? g.ageFrom(low) : high !== null ? g.ageTo(high) : null;
   // "Men · 18–54", but "Adults 18–54": a sex is its own part, "Adults" reads with the age.
-  const parts = who === g.adults ? [age ? `${who} ${age}` : who] : age ? [who, age] : [who];
+  const parts = who === g.adults || who === g.children ? [age ? `${who} ${age}` : who] : age ? [who, age] : [who];
   if (node.training === "resistance_training") parts.push(g.resistance);
   if (node.training === "no_resistance_training") parts.push(g.noResistance);
   const nutrient = ingredientLabel.charAt(0).toLowerCase() + ingredientLabel.slice(1);
   if (node.nutrient_status === "deficient") parts.push(g.deficient(nutrient));
   if (node.nutrient_status === "replete") parts.push(g.replete(nutrient));
-  if (node.health === "condition") parts.push(g.condition);
+  if (node.health === "condition") {
+    const named = (g.conditions as Record<string, string | undefined>)[node.id];
+    parts.push(named ?? g.condition);
+  }
   return parts.join(" · ");
 }
 

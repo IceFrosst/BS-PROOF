@@ -20,5 +20,5 @@ export const HOW_GRID: Record<CertaintyRow, Record<SizeColumn, string>> = {
   very_low: { large: "?", small: "?", trivial: "?", null: "?", uncertain: "?" },
 };
 
-/** The ingredients named in "Only creatine and vitamin D are graded today" (strings.how.limits). */
-export const GRADED_TODAY = ["creatine", "vitamin_d"] as const;
+/** The ingredients named in "Only creatine, vitamin D, vitamin C and omega-3 are graded today" (strings.how.limits). */
+export const GRADED_TODAY = ["creatine", "vitamin_d", "vitamin_c", "omega_3"] as const;

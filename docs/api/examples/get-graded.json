@@ -31,6 +31,50 @@
     ]
    },
    {
+    "id": "omega_3",
+    "label": "Omega-3",
+    "forms": [
+     {
+      "id": "fish_oil_triglyceride",
+      "label": "Fish oil, triglyceride form"
+     },
+     {
+      "id": "fish_oil_ethyl_ester",
+      "label": "Fish oil, ethyl ester form"
+     },
+     {
+      "id": "krill_oil",
+      "label": "Krill oil"
+     },
+     {
+      "id": "algal_oil",
+      "label": "Algal oil"
+     }
+    ]
+   },
+   {
+    "id": "vitamin_c",
+    "label": "Vitamin C",
+    "forms": [
+     {
+      "id": "ascorbic_acid",
+      "label": "Ascorbic acid"
+     },
+     {
+      "id": "sodium_ascorbate",
+      "label": "Sodium ascorbate"
+     },
+     {
+      "id": "calcium_ascorbate",
+      "label": "Calcium ascorbate"
+     },
+     {
+      "id": "liposomal_vitamin_c",
+      "label": "Liposomal vitamin C"
+     }
+    ]
+   },
+   {
     "id": "vitamin_d",
     "label": "Vitamin D",
     "forms": [

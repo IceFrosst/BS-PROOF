@@ -30,6 +30,18 @@
         "run": "reports/v3/20261123_035741_creatine.json"
       }
     },
+    "live.omega_3": {
+      "value": {
+        "run": "reports/v3/20261214_234426_omega_3.json"
+      },
+      "status": "signed",
+      "source": "Founder 2026-12-15 (\"add the new ones we've been grading\"). The founder's full omega-3 run, graded before O7 (ruleset f0627df85912a547): triglycerides are not gradable here; the O7 MID applies from the next run (a cache-only re-run missed the cache at review 117 of 200: a review's text changed).",
+      "signed_by": "founder (2026-12-15)",
+      "signed_on": "2026-12-15",
+      "signed_value": {
+        "run": "reports/v3/20261214_234426_omega_3.json"
+      }
+    },
     "live.vitamin_d": {
       "value": {
         "run": "reports/v3/20261123_053157_vitamin_d.json"
@@ -40,6 +52,18 @@
       "signed_on": "2026-11-23",
       "signed_value": {
         "run": "reports/v3/20261123_053157_vitamin_d.json"
+      }
+    },
+    "live.vitamin_c": {
+      "value": {
+        "run": "reports/v3/20261212_203420_vitamin_c.json"
+      },
+      "status": "signed",
+      "source": "Founder 2026-12-15 (\"add the new ones we've been grading\"). Run 20261212_203420 is the cache-only re-run of 20261212_150640 with O4 and O5 signed (0 model calls); O6 and O7 change no vitamin C rule.",
+      "signed_by": "founder (2026-12-15)",
+      "signed_on": "2026-12-15",
+      "signed_value": {
+        "run": "reports/v3/20261212_203420_vitamin_c.json"
       }
     },
     "watch.creatine_rt_lean_mass_subgroup": {

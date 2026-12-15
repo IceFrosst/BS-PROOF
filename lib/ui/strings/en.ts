@@ -349,7 +349,7 @@ export const en = {
         // Stale fact: the graded ingredients of the pinned runs (GRADED_TODAY in lib/ui/how.ts,
         // checked against GET /api/graded's source by tests/ui-how.test.ts).
         title: "Few ingredients so far",
-        body: "Only creatine and vitamin D are graded today. More are being processed.",
+        body: "Only creatine, vitamin D, vitamin C and omega-3 are graded today. More are being processed.",
       },
     ],
     honest: [
@@ -434,6 +434,7 @@ export const en = {
     men: "Men",
     women: "Women",
     adults: "Adults",
+    children: "Children",
     ageRange: (low: number, high: number) => `${low}–${high}`,
     ageFrom: (low: number) => `${low}+`,
     ageTo: (high: number) => `up to ${high}`,
@@ -442,5 +443,16 @@ export const en = {
     deficient: (ingredient: string) => `low ${ingredient}`,
     replete: (ingredient: string) => `enough ${ingredient}`,
     condition: "with a health condition",
+    /** A group defined by one condition, by its node id (vocab/v3/nodes.json); others say `condition`. */
+    conditions: {
+      adult_cardiovascular_disease: "with heart or artery disease",
+      adult_hypertriglyceridaemia: "with high triglycerides",
+      adult_hypertensive: "with high blood pressure",
+      adult_depression: "with depression",
+      adult_insomnia: "with insomnia",
+      adult_leg_cramps: "with leg cramps",
+      pregnancy_leg_cramps: "pregnant, with leg cramps",
+      adult_migraine: "with migraine",
+    },
   },
 } as const;
