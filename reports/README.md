@@ -2,7 +2,6 @@
 
 ```
 v3/         one immutable pair of files per evidence run
-v3/INDEX.md table of runs
 ```
 
 Each run (`python -m v3_extract.run <ingredient>`) writes `v3/<run>_<ingredient>.json` (every

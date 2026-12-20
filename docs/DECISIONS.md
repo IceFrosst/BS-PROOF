@@ -17,17 +17,6 @@ Last swept: 2026-12-20.
 
 ## Open
 
-### O8. Commit the runs the app is pinned to (proposed 2026-12-20)
-
-`vocab/v3/display.json` pins omega-3 to `reports/v3/20261214_234426_omega_3.json` and
-vitamin C to `reports/v3/20261212_203420_vitamin_c.json`, but neither file is committed
-(only the creatine and vitamin D pins are). So `python -m v3.export --check` and
-`tests/test_v3_export.py` cannot rebuild the export on any other machine, and the Python CI
-has failed on every push since 2026-12-15 (`FileNotFoundError` for the omega-3 run).
-**Recommendation:** commit exactly the two pinned runs and their `_summary.md` (about 4
-files), and from now on commit a run in the same commit that pins it (`docs/PIPELINE.md`
-§6). The other local `reports/v3/` runs stay uncommitted.
-
 ### Open rule items (unsigned in `vocab/v3/`, `python3 -m v3.vocab`)
 
 - `mids.json sleep_onset` (magnesium sleep): no sourced value; the AASM 2017
@@ -43,6 +32,7 @@ All accepted by the founder **"for now, may revisit"** unless stated.
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | **The runs the app is pinned to are committed** (founder; was O8). `reports/v3/20261214_234426_omega_3` and `20261212_203420_vitamin_c` (JSON + summary) were pinned in `vocab/v3/display.json` on 2026-12-15 but never committed, so `v3.export --check` and `tests/test_v3_export.py` failed in CI from then on. Now committed, and from now on a run is committed in the same commit that pins it; other local runs stay uncommitted. |
 | 2026-12-20 | **Evidence method v2 retired** (founder: "clean the main branch ... get rid of redundant/useless code", option "retire it"). The app grades with v3 only; v2's pipeline (`run_pipeline.py`, `pipeline/` except `meta_effects.py`, `dedup.py` and `invariants.py`, which v3 or the gates use), its agents S3-S8, S4R, S5N, S5R, S5F, S5FR, prompts, schemas, vocabularies, scripts, tests, `reports/runs/` and `lib/analyze/grade-v2.ts` are deleted; everything is at tag `pre-cleanup-2026-12-20`. Its method and decisions are archived (`docs/history/v2-method.md`, `v2-decisions.md`, `v2-prompt-versions.md`). Cache keys of the v3 agents are unchanged. |
 | 2026-12-20 | **The scan's model-written sections removed** (founder, option "remove them"): evidence prior, compatibility, company profile, literature warnings, and the Europe PMC census and queue. No screen showed them; each photo scan paid four extra model calls. The label read is the app's only model call. A contract change (`docs/API.md`); History scans saved before are returned without those keys. |
 | 2026-12-15 | **Vitamin C and omega-3 shown in the app** (founder: "add the new ones we've been grading"; `vocab/v3/display.json live.vitamin_c`, `live.omega_3`, signed). Vitamin C pins `20261212_203420` (cache-only re-run under O4/O5; 4 grades, all from one abstract, incomplete); omega-3 pins the founder's run `20261214_234426` (graded before O7, so triglycerides are not gradable there; a cache-only re-run under O7 missed the cache at review 117 of 200). Magnesium is not shown: its only full run predates its 2026-12-12 groups. Group names: a group ending before 18 reads "Children", and a condition group names its condition (`strings.group.conditions`, by node id; any other says "with a health condition"). |

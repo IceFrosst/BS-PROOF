@@ -37,7 +37,7 @@ per topic. Branch `cleanup`; everything before is tag `pre-cleanup-2026-12-20`.
   enforces them, grading screen, extraction, layout, commands, snapshot); `docs/PIPELINE.md`
   rewritten for v3; README, AGENTS, `vocab/README.md`, `reports/README.md`, the history index,
   `docs/V3.md` status, `docs/GRADING.md`, `docs/APP.md` and `docs/DECISIONS.md` (now v3 and
-  the app only; new O8) updated. Signed `vocab/v3/` texts that cite "METHOD §N" are left as
+  the app only) updated. Signed `vocab/v3/` texts that cite "METHOD §N" are left as
   signed.
 - **Tooling:** CI `selftest.yml` → `python.yml` (invariants, `v3.vocab`, `v3.export --check`,
   pytest, vulture as information); the constants hook and its watch list removed (every rule
@@ -46,7 +46,7 @@ per topic. Branch `cleanup`; everything before is tag `pre-cleanup-2026-12-20`.
   helper agents `run-triage` and `paper-verifier` (v2 runs and eligibility) deleted.
 - **Found:** the Python CI has failed since 2026-12-15: the omega-3 and vitamin C runs pinned
   in `vocab/v3/display.json` were never committed, so `v3.export --check` cannot rebuild the
-  export in CI (DECISIONS O8).
+  export in CI. Fixed the same day (founder): the two pinned runs are committed.
 
 ## 2026-12-20 — Live photo scans fail: the Supabase History migration was never run
 
