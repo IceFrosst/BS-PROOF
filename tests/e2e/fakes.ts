@@ -10,6 +10,17 @@ import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, type Route } from "@playwright/test";
 
+import { stringsFor, type Strings } from "../../lib/ui/strings";
+
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const each = (pick: (s: Strings) => string) => (["en", "lt", "ca"] as const).map((l) => esc(pick(stringsFor(l))));
+/** An accessible name in any of the three languages, exactly: tests switch language mid-way. */
+export const anyLang = (pick: (s: Strings) => string) => new RegExp(`^(${each(pick).join("|")})$`);
+/** The start of a name in any language (the List's pickers: "Supplement Creatine"). */
+export const anyLangStart = (pick: (s: Strings) => string) => new RegExp(`^(${each(pick).join("|")}) `);
+/** Text containing the phrase in any language. */
+export const anyLangText = (pick: (s: Strings) => string) => new RegExp(each(pick).join("|"));
+
 export const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 export const SUPABASE = "https://e2e-fake.supabase.co";
 export const STORAGE_KEY = "sb-e2e-fake-auth-token";
@@ -175,14 +186,14 @@ export async function setup(page: Page, o: Setup = {}) {
   return sent;
 }
 
-export const shutter = (page: Page) => page.getByRole("button", { name: "Take a picture" });
-export const gallery = (page: Page) => page.getByRole("button", { name: "Choose a photo from your gallery" });
-export const sheet = (page: Page) => page.getByRole("dialog", { name: "Sign in to scan" });
-export const drawer = (page: Page) => page.getByRole("navigation", { name: "Account" });
+export const shutter = (page: Page) => page.getByRole("button", { name: anyLang((s) => s.scan.shutter) });
+export const gallery = (page: Page) => page.getByRole("button", { name: anyLang((s) => s.scan.gallery) });
+export const sheet = (page: Page) => page.getByRole("dialog", { name: anyLang((s) => s.signIn.title) });
+export const drawer = (page: Page) => page.getByRole("navigation", { name: anyLang((s) => s.account.label) });
 export const google = (page: Page) => page.getByRole("button", { name: "Sign in with Google" });
-export const profileOut = (page: Page) => page.getByRole("button", { name: "Account menu, signed out" });
-export const profileIn = (page: Page) => page.getByRole("button", { name: "Account menu", exact: true });
-export const historyRegion = (page: Page) => page.getByRole("region", { name: "History" });
+export const profileOut = (page: Page) => page.getByRole("button", { name: anyLang((s) => s.header.profileOut) });
+export const profileIn = (page: Page) => page.getByRole("button", { name: anyLang((s) => s.header.profileIn) });
+export const historyRegion = (page: Page) => page.getByRole("region", { name: anyLang((s) => s.history.title) });
 
 export async function axe(page: Page) {
   const result = await new AxeBuilder({ page }).withTags(WCAG).analyze();
@@ -190,23 +201,23 @@ export async function axe(page: Page) {
 }
 
 export async function setTheme(page: Page, theme: "Light" | "Dark") {
-  await page.getByRole("button", { name: "Open menu" }).click();
-  await page.getByRole("button", { name: theme }).click();
+  await page.getByRole("button", { name: anyLang((s) => s.header.openMenu) }).click();
+  await page.getByRole("button", { name: anyLang((s) => (theme === "Light" ? s.menu.light : s.menu.dark)) }).click();
   await page.keyboard.press("Escape");
 }
 
 /** On the List: Creatine, monohydrate, Search grades (as checkpoint2.spec.ts). */
 export async function searchCreatine(page: Page) {
-  await page.getByRole("button", { name: /^Supplement / }).click();
+  await page.getByRole("button", { name: anyLangStart((s) => s.list.supplement) }).click();
   await page.getByRole("button", { name: "Creatine", exact: true }).click();
-  await page.getByRole("button", { name: /^Form / }).click();
+  await page.getByRole("button", { name: anyLangStart((s) => s.list.form) }).click();
   await page.getByRole("button", { name: "Creatine monohydrate", exact: true }).click();
-  await page.getByRole("button", { name: "Search grades" }).click();
+  await page.getByRole("button", { name: anyLang((s) => s.list.search) }).click();
 }
 
 export async function openHistory(page: Page) {
   await profileIn(page).click();
-  await drawer(page).getByRole("button", { name: "History" }).click();
+  await drawer(page).getByRole("button", { name: anyLang((s) => s.account.history) }).click();
   await expect(historyRegion(page)).toBeVisible();
 }
 

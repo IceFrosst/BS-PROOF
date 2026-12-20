@@ -1,19 +1,22 @@
 /*
  * UI checkpoint 7 (docs/ui/UPDATES-07.md, founder-approved plan 2026-12-06): the language switch.
- * Lithuanian and Catalan are not translated yet (they show English), so a change of language is
- * seen in <html lang>, the switch itself, the History dates and Google's button; the long-text
- * rule is checked with test-side pseudo-text at 320 px and doubled font sizes.
+ * Lithuanian and Catalan are translated (2026-12-20), so elements are found by their name in any
+ * of the three languages (anyLang) and a change of language is checked by its visible text too;
+ * the long-text rule is checked with the real text plus test-side pseudo-text at 320 px and
+ * doubled font sizes.
  */
 import { expect, test, type Page } from "@playwright/test";
 
-import { ITEMS, STORAGE_KEY, axe, drawer, google, historyRegion, openHistory, profileIn, searchCreatine, setTheme, setup, sheet, shutter } from "./fakes";
+import { ITEMS, STORAGE_KEY, anyLang, anyLangStart, anyLangText, axe, drawer, google, historyRegion, openHistory, profileIn, searchCreatine, setTheme, setup, sheet, shutter } from "./fakes";
 
 test.describe.configure({ timeout: 120_000 });
 
 const LANG_KEY = "bsproof.lang";
-const menuButton = (page: Page) => page.getByRole("button", { name: "Open menu" });
-const menu = (page: Page) => page.getByRole("navigation", { name: "Menu" });
-const switchIn = (scope: ReturnType<Page["getByRole"]> | Page) => scope.getByRole("group", { name: "Language" });
+const menuButton = (page: Page) => page.getByRole("button", { name: anyLang((s) => s.header.openMenu) });
+const menu = (page: Page) => page.getByRole("navigation", { name: anyLang((s) => s.menu.label) });
+const switchIn = (scope: ReturnType<Page["getByRole"]> | Page) => scope.getByRole("group", { name: anyLang((s) => s.menu.language) });
+const ingredientsHeading = (page: Page) => page.getByRole("heading", { name: anyLang((s) => s.grades.ingredients), level: 1 });
+const listButton = (page: Page) => page.getByRole("button", { name: anyLang((s) => s.header.list) });
 const button = (scope: ReturnType<Page["getByRole"]> | Page, name: "English" | "Lietuvių" | "Català") => switchIn(scope).getByRole("button", { name });
 const htmlLang = (page: Page) => page.evaluate(() => document.documentElement.lang);
 
@@ -54,8 +57,11 @@ test.describe("the switch in the menu", () => {
     await expect(menu(page)).toBeVisible();
     await expectSwitch(menu(page), "lt");
     await expect.poll(() => htmlLang(page)).toBe("lt");
+    await expect(menu(page).getByRole("button", { name: "Kaip tai veikia" })).toBeVisible();
     await button(menu(page), "Català").click();
     await expect.poll(() => htmlLang(page)).toBe("ca");
+    await expect(menu(page).getByRole("button", { name: "Com funciona" })).toBeVisible();
+    await expect.poll(() => page.title()).toBe("BSProof · Notes de suplements basades en la recerca");
     await stillMarked(page);
   });
 
@@ -74,9 +80,9 @@ test.describe("the switch in the menu", () => {
     await expectSwitch(menu(page), "lt");
     // Searching the List afterwards: the choice is in no request (address, body or header).
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: "Graded supplements list" }).click();
+    await listButton(page).click();
     await searchCreatine(page);
-    await expect(page.getByRole("heading", { name: "Ingredients", level: 1 })).toBeVisible({ timeout: 15_000 });
+    await expect(ingredientsHeading(page)).toBeVisible({ timeout: 15_000 });
     for (const u of urls.filter((u) => u.includes("/api/"))) {
       expect(u).not.toMatch(/lang[=":]/i);
       expect(u).not.toContain(LANG_KEY);
@@ -86,23 +92,23 @@ test.describe("the switch in the menu", () => {
   test("the List's choices and a Grades answer stay when the language changes", async ({ page }) => {
     await setup(page, { gate: false });
     await page.goto("/");
-    await page.getByRole("button", { name: "Graded supplements list" }).click();
-    await page.getByRole("button", { name: /^Supplement / }).click();
+    await listButton(page).click();
+    await page.getByRole("button", { name: anyLangStart((s) => s.list.supplement) }).click();
     await page.getByRole("button", { name: "Creatine", exact: true }).click();
     await menuButton(page).click();
     await button(menu(page), "Català").click();
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("button", { name: /^Supplement / })).toContainText("Creatine");
+    await expect(page.getByRole("button", { name: anyLangStart((s) => s.list.supplement) })).toContainText("Creatine");
 
-    await page.getByRole("button", { name: /^Form / }).click();
+    await page.getByRole("button", { name: anyLangStart((s) => s.list.form) }).click();
     await page.getByRole("button", { name: "Creatine monohydrate", exact: true }).click();
-    await page.getByRole("button", { name: "Search grades" }).click();
-    await expect(page.getByRole("heading", { name: "Ingredients", level: 1 })).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: anyLang((s) => s.list.search) }).click();
+    await expect(ingredientsHeading(page)).toBeVisible({ timeout: 15_000 });
     await mark(page);
     await menuButton(page).click();
     await button(menu(page), "Lietuvių").click();
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("heading", { name: "Ingredients", level: 1 })).toBeVisible();
+    await expect(ingredientsHeading(page)).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: /Creatine/ }).first()).toBeVisible();
     await stillMarked(page);
   });
@@ -110,9 +116,9 @@ test.describe("the switch in the menu", () => {
   test("API text is marked English inside a translated screen", async ({ page }) => {
     await setup(page, { gate: false });
     await page.goto("/?lang=lt");
-    await page.getByRole("button", { name: "Graded supplements list" }).click();
+    await listButton(page).click();
     await searchCreatine(page);
-    await expect(page.getByRole("heading", { name: "Ingredients", level: 1 })).toBeVisible({ timeout: 15_000 });
+    await expect(ingredientsHeading(page)).toBeVisible({ timeout: 15_000 });
     expect(await page.locator('[role="note"] [lang="en"]').count()).toBeGreaterThan(0);
     expect(await page.locator('article h3[lang="en"]').count()).toBeGreaterThan(0);
   });
@@ -176,7 +182,7 @@ test.describe("signed in", () => {
     await setup(page, { signedIn: true, history: ITEMS });
     await page.goto("/");
     await openHistory(page);
-    const first = historyRegion(page).getByRole("button").filter({ hasText: "Photo scan" });
+    const first = historyRegion(page).getByRole("button").filter({ hasText: anyLangText((s) => s.history.photoScan) });
     await expect(first).toContainText("6 Dec 2026, 11:42");
     await page.keyboard.press("Escape");
 
@@ -193,9 +199,9 @@ test.describe("signed in", () => {
     await openHistory(page);
     await expect(first).toContainText("11:42");
     await expect(first).not.toContainText("6 Dec 2026");
-    await historyRegion(page).getByRole("button", { name: "Back to account menu" }).click();
+    await historyRegion(page).getByRole("button", { name: anyLang((s) => s.account.back) }).click();
 
-    await drawer(page).getByRole("button", { name: "Log out" }).click();
+    await drawer(page).getByRole("button", { name: anyLang((s) => s.account.logOut) }).click();
     await expect(drawer(page)).toHaveCount(0);
     expect(await page.evaluate((k) => localStorage.getItem(k), STORAGE_KEY)).toBeNull();
     await expect.poll(() => htmlLang(page)).toBe("ca");
@@ -237,18 +243,18 @@ test.describe("PC: the waiting list header", () => {
     test.skip(info.project.name !== "desktop-chromium", "PC only");
     await setup(page, { gate: false });
     await page.goto("/");
-    const nav = page.getByRole("navigation", { name: "Main" });
+    const nav = page.getByRole("navigation", { name: anyLang((s) => s.waitlistPage.nav) });
     await expectSwitch(nav, "en");
     const lang = (await switchIn(nav).boundingBox())!;
     const theme = (await nav.getByRole("button", { name: "Dark theme" }).boundingBox())!;
     expect(Math.round(theme.x - (lang.x + lang.width))).toBe(12);
 
-    await page.getByRole("textbox", { name: "Email address" }).fill("ana@example.com");
+    await page.getByRole("textbox", { name: anyLang((s) => s.waitlist.emailLabel) }).fill("ana@example.com");
     await mark(page);
     await button(nav, "Català").click();
     await expectSwitch(nav, "ca");
     await expect.poll(() => htmlLang(page)).toBe("ca");
-    await expect(page.getByRole("textbox", { name: "Email address" })).toHaveValue("ana@example.com");
+    await expect(page.getByRole("textbox", { name: anyLang((s) => s.waitlist.emailLabel) })).toHaveValue("ana@example.com");
     await stillMarked(page);
   });
 });
@@ -269,7 +275,7 @@ for (const theme of ["Light", "Dark"] as const) {
     await setup(page, { gate: false });
     await page.goto("/");
     if (theme === "Dark") await page.getByRole("button", { name: "Dark theme" }).click();
-    await button(page.getByRole("navigation", { name: "Main" }), "Català").click();
+    await button(page.getByRole("navigation", { name: anyLang((s) => s.waitlistPage.nav) }), "Català").click();
     await axe(page);
   });
 }
@@ -370,15 +376,15 @@ test.describe("long text at 320 px and 200% text size", () => {
         await expect(shutter(page)).toBeVisible();
         expect(await stress(page)).toEqual([]);
         await page.goto("/");
-        await page.getByRole("button", { name: "Graded supplements list" }).click();
-        await expect(page.getByRole("button", { name: "Search grades" })).toBeVisible();
+        await listButton(page).click();
+        await expect(page.getByRole("button", { name: anyLang((s) => s.list.search) })).toBeVisible();
         expect(await stress(page)).toEqual([]);
       });
 
       test("the waiting list pop-up", async ({ page }) => {
         await setup(page, { gate: false });
         await page.goto("/");
-        await page.getByRole("button", { name: "Waiting List" }).click();
+        await page.getByRole("button", { name: anyLang((s) => s.waitlist.button) }).click();
         await expect(page.getByRole("dialog")).toBeVisible();
         expect(await stress(page)).toEqual([]);
       });
@@ -395,7 +401,7 @@ test.describe("long text at 320 px and 200% text size", () => {
         await setup(page, { signedIn: true });
         await page.goto("/");
         await profileIn(page).click();
-        await expect(drawer(page).getByRole("button", { name: "Log out" })).toBeVisible();
+        await expect(drawer(page).getByRole("button", { name: anyLang((s) => s.account.logOut) })).toBeVisible();
         expect(await stress(page)).toEqual([]);
       });
 
@@ -403,8 +409,8 @@ test.describe("long text at 320 px and 200% text size", () => {
         await setup(page, { gate: false });
         await page.goto("/");
         await menuButton(page).click();
-        await menu(page).getByRole("button", { name: "How it works" }).click();
-        await expect(page.getByRole("heading", { name: "How a grade is made", level: 1 })).toBeVisible();
+        await menu(page).getByRole("button", { name: anyLang((s) => s.menu.howItWorks) }).click();
+        await expect(page.getByRole("heading", { name: anyLang((s) => s.how.title), level: 1 })).toBeVisible();
         expect(await stress(page)).toEqual([]);
       });
     });
@@ -417,7 +423,7 @@ test.describe("long text: the PC header at its narrowest (1024 px)", () => {
     test.skip(info.project.name !== "desktop-chromium", "PC only");
     await setup(page, { gate: false });
     await page.goto("/");
-    await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: anyLang((s) => s.waitlistPage.nav) })).toBeVisible();
     expect(await stress(page)).toEqual([]);
   });
 });

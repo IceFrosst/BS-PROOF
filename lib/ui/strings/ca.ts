@@ -1,493 +1,430 @@
 /*
- * The interface in Catalan (docs/ui/UPDATES-07.md §3): exactly the keys of en.ts. Each value is
- * the Catalan text or UNTRANSLATED, which shows the English text (in the comment beside it).
- * Text comes from the founder; never machine-translated. Function strings keep their
- * parameters and may put them anywhere in the sentence.
+ * The interface in Catalan (docs/ui/UPDATES-07.md §3): exactly the keys of en.ts, which is the
+ * source and holds the English beside which this was written. Drafted by Claude at the founder's
+ * request (2026-12-20), informal "tu" form; a native speaker's review is still due. A key may be
+ * set back to UNTRANSLATED, which shows the English text. Function strings keep their parameters
+ * and may put them anywhere in the sentence. Names that come as data (ingredients, forms) stay in
+ * English; "de" is elided before them where Catalan requires it.
  */
 import type { en } from "./en";
-import { UNTRANSLATED, type Translation } from "./translation";
+import type { Translation } from "./translation";
+
+/** "de vitamin D", but "d'omega-3": Catalan elides "de" before a vowel or a silent h. */
+const de = (name: string) => (/^[aeiouàèéíïòóúüh]/i.test(name) ? `d'${name}` : `de ${name}`);
 
 export const ca: Translation<typeof en> = {
   header: {
-    openMenu: UNTRANSLATED, // "Open menu"
-    screenGroup: UNTRANSLATED, // "Screen"
-    scan: UNTRANSLATED, // "Scan"
-    list: UNTRANSLATED, // "Graded supplements list"
-    profileOut: UNTRANSLATED, // "Account menu, signed out"
-    profileIn: UNTRANSLATED, // "Account menu"
+    openMenu: "Obre el menú",
+    screenGroup: "Pantalla",
+    scan: "Escaneja",
+    list: "Llista de suplements avaluats",
+    profileOut: "Menú del compte, sessió no iniciada",
+    profileIn: "Menú del compte",
   },
   signIn: {
-    title: UNTRANSLATED, // "Sign in to scan"
-    body: UNTRANSLATED, // "Scanning a label photo needs a Google account. The list of graded supplements works without one."
-    close: UNTRANSLATED, // "Close"
-    toList: UNTRANSLATED, // "Choose from the list"
-    waiting: UNTRANSLATED, // "Waiting for Google…"
-    cancelled: UNTRANSLATED, // "Sign-in was cancelled. You can try again whenever you like."
-    failed: UNTRANSLATED, // "Sign-in didn't work. Please try again."
-    offline: UNTRANSLATED, // "No connection. Check your internet and try again."
-    ended: UNTRANSLATED, // "Your session ended. Sign in again to continue."
-    data: UNTRANSLATED, // "We store your Google account's email and an account id, and your scans, including photos, kept private to you."
+    title: "Inicia la sessió per escanejar",
+    body: "Per escanejar la foto d'una etiqueta cal un compte de Google. La llista de suplements avaluats funciona sense compte.",
+    close: "Tanca",
+    toList: "Tria de la llista",
+    waiting: "Esperant Google…",
+    cancelled: "S'ha cancel·lat l'inici de sessió. Pots tornar-ho a provar quan vulguis.",
+    failed: "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
+    offline: "No hi ha connexió. Comprova la connexió a internet i torna-ho a provar.",
+    ended: "La sessió ha caducat. Torna a iniciar la sessió per continuar.",
+    data: "Desem l'adreça electrònica del teu compte de Google i un identificador de compte, i també els teus escanejos, fotos incloses, que només veus tu.",
   },
   account: {
-    label: UNTRANSLATED, // "Account"
-    title: UNTRANSLATED, // "Account"
-    close: UNTRANSLATED, // "Close account menu"
-    signedOutBody: UNTRANSLATED, // "Sign in to scan labels with your camera. The list of graded supplements works without an account."
-    signedInAs: UNTRANSLATED, // "Signed in as"
-    history: UNTRANSLATED, // "History"
-    settings: UNTRANSLATED, // "Settings"
-    back: UNTRANSLATED, // "Back to account menu"
-    logOut: UNTRANSLATED, // "Log out"
-    signingOut: UNTRANSLATED, // "Signing out…"
+    label: "Compte",
+    title: "Compte",
+    close: "Tanca el menú del compte",
+    signedOutBody: "Inicia la sessió per escanejar etiquetes amb la càmera. La llista de suplements avaluats funciona sense compte.",
+    signedInAs: "Sessió iniciada com a",
+    history: "Historial",
+    settings: "Configuració",
+    back: "Torna al menú del compte",
+    logOut: "Tanca la sessió",
+    signingOut: "S'està tancant la sessió…",
   },
   history: {
-    title: UNTRANSLATED, // "History"
-    photoScan: UNTRANSLATED, // "Photo scan"
-    listSearch: UNTRANSLATED, // "List search"
-    emptyTitle: UNTRANSLATED, // "No scans yet"
-    emptyBody: UNTRANSLATED, // "Scans you make while signed in appear here."
-    emptyAction: UNTRANSLATED, // "Scan a supplement"
-    failedTitle: UNTRANSLATED, // "We couldn't load your history"
-    failedBody: UNTRANSLATED, // "Check your connection and try again."
-    retry: UNTRANSLATED, // "Try again"
-    signedOutTitle: UNTRANSLATED, // "Sign in to see your history"
-    deleted: UNTRANSLATED, // "Scan deleted."
-    loading: UNTRANSLATED, // "Loading your history"
+    title: "Historial",
+    photoScan: "Escaneig de foto",
+    listSearch: "Cerca a la llista",
+    emptyTitle: "Encara no hi ha escanejos",
+    emptyBody: "Aquí apareixeran els escanejos que facis amb la sessió iniciada.",
+    emptyAction: "Escaneja un suplement",
+    failedTitle: "No hem pogut carregar el teu historial",
+    failedBody: "Comprova la connexió i torna-ho a provar.",
+    retry: "Torna-ho a provar",
+    signedOutTitle: "Inicia la sessió per veure el teu historial",
+    deleted: "S'ha suprimit l'escaneig.",
+    loading: "S'està carregant el teu historial",
   },
   past: {
-    back: UNTRANSLATED, // "History"
-    details: UNTRANSLATED, // "Scan details"
-    title: UNTRANSLATED, // "From your history"
-    when: UNTRANSLATED, // "Date and time"
-    kind: UNTRANSLATED, // "Type"
-    ingredients: UNTRANSLATED, // "Ingredients"
-    asOf: UNTRANSLATED, // (date ) => `These grades are as they were on ${date}. They may have changed since.`
-    delete: UNTRANSLATED, // "Delete this scan"
-    notSaved: UNTRANSLATED, // "This scan isn't in your History. The result is still shown here."
+    back: "Historial",
+    details: "Detalls de l'escaneig",
+    title: "Del teu historial",
+    when: "Data i hora",
+    kind: "Tipus",
+    ingredients: "Ingredients",
+    asOf: (date: string) => `Aquestes notes són les que hi havia el ${date}. Poden haver canviat des de llavors.`,
+    delete: "Suprimeix aquest escaneig",
+    notSaved: "Aquest escaneig no és al teu historial. El resultat es continua mostrant aquí.",
   },
   deleteScan: {
-    title: UNTRANSLATED, // "Delete this scan?"
-    withPhoto: UNTRANSLATED, // "This deletes the scan and its photo for good. You can't undo it."
-    withoutPhoto: UNTRANSLATED, // "This deletes the scan for good. You can't undo it."
-    confirm: UNTRANSLATED, // "Delete scan"
-    deleting: UNTRANSLATED, // "Deleting…"
-    keep: UNTRANSLATED, // "Keep it"
-    keepLabel: UNTRANSLATED, // "Keep this scan"
-    failed: UNTRANSLATED, // "We couldn't delete this scan. Please try again."
+    title: "Vols suprimir aquest escaneig?",
+    withPhoto: "Això suprimeix l'escaneig i la seva foto definitivament. No es pot desfer.",
+    withoutPhoto: "Això suprimeix l'escaneig definitivament. No es pot desfer.",
+    confirm: "Suprimeix l'escaneig",
+    deleting: "S'està suprimint…",
+    keep: "Conserva'l",
+    keepLabel: "Conserva aquest escaneig",
+    failed: "No hem pogut suprimir aquest escaneig. Torna-ho a provar.",
   },
   menu: {
-    label: UNTRANSLATED, // "Menu"
-    close: UNTRANSLATED, // "Close menu"
-    howItWorks: UNTRANSLATED, // "How it works"
-    appearance: UNTRANSLATED, // "Appearance"
-    language: UNTRANSLATED, // "Language"
-    light: UNTRANSLATED, // "Light"
-    dark: UNTRANSLATED, // "Dark"
-    poweredBy: UNTRANSLATED, // "Powered by"
+    label: "Menú",
+    close: "Tanca el menú",
+    howItWorks: "Com funciona",
+    appearance: "Aparença",
+    language: "Idioma",
+    light: "Clar",
+    dark: "Fosc",
+    poweredBy: "Amb el suport de",
   },
   intro: {
-    label: UNTRANSLATED, // "Loading BSProof"
+    label: "S'està carregant BSProof",
   },
   meta: {
-    title: UNTRANSLATED, // "BSProof · Supplement grades from the research"
-    description: UNTRANSLATED, // "BSProof reads a supplement label and grades each ingredient from published systematic reviews. An early draft: join the waiting list."
+    title: "BSProof · Notes de suplements basades en la recerca",
+    description:
+      "BSProof llegeix l'etiqueta d'un suplement i avalua cada ingredient a partir de revisions sistemàtiques publicades. Un esborrany inicial: apunta't a la llista d'espera.",
   },
   waitlist: {
-    button: UNTRANSLATED, // "Waiting List"
-    close: UNTRANSLATED, // "Close"
-    title: UNTRANSLATED, // "Join the waiting list"
-    text: UNTRANSLATED, // "Leave your email address to join the waiting list for BSProof."
-    emailLabel: UNTRANSLATED, // "Email address"
-    placeholder: UNTRANSLATED, // "name@example.com"
-    join: UNTRANSLATED, // "Join the waiting list"
-    joining: UNTRANSLATED, // "Joining…"
-    smallPrint: UNTRANSLATED, // "We save only your email address and the time you joined. We don't send a confirmation email."
-    joinedTitle: UNTRANSLATED, // "You're on the list"
-    joinedText: UNTRANSLATED, // "We saved your email address. We don't send a confirmation email, so there is nothing to look for in your inbox."
-    alreadyTitle: UNTRANSLATED, // "You're already on the list"
-    alreadyText: UNTRANSLATED, // "This address is already on the list. You don't need to do anything else."
-    closedTitle: UNTRANSLATED, // "The waiting list is closed"
-    closedText: UNTRANSLATED, // "We aren't taking sign-ups right now. Please check back later."
-    failed: UNTRANSLATED, // "We couldn't save your address. Please try again in a moment."
-    offline: UNTRANSLATED, // "No connection. Check your internet and try again."
-    done: UNTRANSLATED, // "Done"
+    button: "Llista d'espera",
+    close: "Tanca",
+    title: "Apunta't a la llista d'espera",
+    text: "Deixa la teva adreça electrònica per apuntar-te a la llista d'espera de BSProof.",
+    emailLabel: "Adreça electrònica",
+    placeholder: "nom@example.com",
+    join: "Apunta-m'hi",
+    joining: "S'està afegint…",
+    smallPrint: "Només desem la teva adreça electrònica i l'hora en què t'hi has apuntat. No enviem cap correu de confirmació.",
+    joinedTitle: "Ja ets a la llista",
+    joinedText: "Hem desat la teva adreça electrònica. No enviem cap correu de confirmació, així que no cal que miris la safata d'entrada.",
+    alreadyTitle: "Ja eres a la llista",
+    alreadyText: "Aquesta adreça ja és a la llista. No cal que facis res més.",
+    closedTitle: "La llista d'espera està tancada",
+    closedText: "Ara mateix no acceptem inscripcions. Torna-ho a mirar més endavant.",
+    failed: "No hem pogut desar la teva adreça. Torna-ho a provar d'aquí a una estona.",
+    offline: "No hi ha connexió. Comprova la connexió a internet i torna-ho a provar.",
+    done: "Fet",
   },
   waitlistPage: {
-    nav: UNTRANSLATED, // "Main"
-    howItWorks: UNTRANSLATED, // "How it works"
-    darkTheme: UNTRANSLATED, // "Dark theme"
-    lightTheme: UNTRANSLATED, // "Light theme"
-    scan: UNTRANSLATED, // "Scan a supplement"
-    earlyAccess: UNTRANSLATED, // "Early access"
-    headline: UNTRANSLATED, // "Supplement grades, built from the research."
-    lead: UNTRANSLATED, // "BSProof reads a supplement label and grades each ingredient, for each effect and each group of people. Every grade comes from published systematic reviews and fixed rules, never from a model's opinion."
-    note: UNTRANSLATED, // "It is an early draft, supported by Lithuania BIO. Join the waiting list to hear when it opens to more people."
-    card: UNTRANSLATED, // "Waiting list"
-    about: UNTRANSLATED, // "About BSProof"
+    nav: "Principal",
+    howItWorks: "Com funciona",
+    darkTheme: "Tema fosc",
+    lightTheme: "Tema clar",
+    scan: "Escaneja un suplement",
+    earlyAccess: "Accés anticipat",
+    headline: "Notes de suplements, construïdes a partir de la recerca.",
+    lead: "BSProof llegeix l'etiqueta d'un suplement i avalua cada ingredient, per a cada efecte i cada grup de persones. Cada nota surt de revisions sistemàtiques publicades i de regles fixes, mai de l'opinió d'un model.",
+    note: "És un esborrany inicial, amb el suport de Lithuania BIO. Apunta't a la llista d'espera per saber quan s'obre a més persones.",
+    card: "Llista d'espera",
+    about: "Sobre BSProof",
     points: [
+      { n: "01", title: "Escaneja o tria", text: "Fes una foto de la part posterior d'un pot o tria un suplement avaluat de la llista." },
       {
-        n: UNTRANSLATED, // "01"
-        title: UNTRANSLATED, // "Scan or choose"
-        text: UNTRANSLATED, // "Photograph the back of a bottle, or pick a graded supplement from the list."
+        n: "02",
+        title: "Una lletra per a cada objectiu",
+        text: "Notes de la A a la F, per a cada efecte i cada grup de persones. Un «?» vol dir que l'evidència encara no ho pot dir.",
       },
       {
-        n: UNTRANSLATED, // "02"
-        title: UNTRANSLATED, // "A letter for each goal"
-        text: UNTRANSLATED, // "Grades from A to F, for each effect and each group of people. A \"?\" means the evidence cannot say yet."
-      },
-      {
-        n: UNTRANSLATED, // "03"
-        title: UNTRANSLATED, // "Honest about limits"
-        text: UNTRANSLATED, // "Grades are drafts, not medical advice, and they say nothing about whether a supplement is safe."
+        n: "03",
+        title: "Honestos amb els límits",
+        text: "Les notes són esborranys, no consell mèdic, i no diuen res sobre si un suplement és segur.",
       },
     ],
   },
   scan: {
-    preview: UNTRANSLATED, // "Live camera preview"
-    hint: UNTRANSLATED, // "Fit the back label in the frame"
-    shutter: UNTRANSLATED, // "Take a picture"
-    gallery: UNTRANSLATED, // "Choose a photo from your gallery"
+    preview: "Vista prèvia de la càmera",
+    hint: "Enquadra l'etiqueta posterior",
+    shutter: "Fes una foto",
+    gallery: "Tria una foto de la galeria",
   },
   cameraDenied: {
-    title: UNTRANSLATED, // "Camera access is needed"
-    body: UNTRANSLATED, // "BSProof reads the label with your camera. Allow camera access in your browser settings and try again, or choose a photo from your gallery. You can also look up a graded supplement from the list."
-    allow: UNTRANSLATED, // "Allow camera"
-    blocked: UNTRANSLATED, // "Your browser is blocking the camera. Turn it on in the site settings (the icon next to the address), then tap Allow camera again."
-    toList: UNTRANSLATED, // "Choose from the list"
+    title: "Cal accés a la càmera",
+    body: "BSProof llegeix l'etiqueta amb la càmera. Permet l'accés a la càmera a la configuració del navegador i torna-ho a provar, o tria una foto de la galeria. També pots consultar un suplement avaluat a la llista.",
+    allow: "Permet la càmera",
+    blocked: "El navegador bloqueja la càmera. Activa-la a la configuració del lloc (la icona al costat de l'adreça) i torna a tocar «Permet la càmera».",
+    toList: "Tria de la llista",
   },
   list: {
-    supplement: UNTRANSLATED, // "Supplement"
-    supplementPlaceholder: UNTRANSLATED, // "Select supplement"
-    supplementOptions: UNTRANSLATED, // "Supplement options"
-    form: UNTRANSLATED, // "Form"
-    formPlaceholder: UNTRANSLATED, // "Select form"
-    formOptions: UNTRANSLATED, // "Form options"
-    search: UNTRANSLATED, // "Search grades"
-    chooseSupplement: UNTRANSLATED, // "Choose a supplement"
-    chooseForm: UNTRANSLATED, // "Now choose its form"
-    ready: UNTRANSLATED, // "Ready to search"
-    loading: UNTRANSLATED, // "Loading supplements…"
-    failedTitle: UNTRANSLATED, // "Couldn't load the list"
-    failedBody: UNTRANSLATED, // "Check your internet connection and try again."
-    failedAction: UNTRANSLATED, // "Try again"
-    emptyTitle: UNTRANSLATED, // "No graded supplements yet"
-    emptyBody: UNTRANSLATED, // "We are analysing more supplements. Check back soon, or scan a label."
-    emptyAction: UNTRANSLATED, // "Scan a label"
+    supplement: "Suplement",
+    supplementPlaceholder: "Selecciona un suplement",
+    supplementOptions: "Opcions de suplement",
+    form: "Forma",
+    formPlaceholder: "Selecciona una forma",
+    formOptions: "Opcions de forma",
+    search: "Cerca notes",
+    chooseSupplement: "Tria un suplement",
+    chooseForm: "Ara tria'n la forma",
+    ready: "A punt per cercar",
+    loading: "S'estan carregant els suplements…",
+    failedTitle: "No s'ha pogut carregar la llista",
+    failedBody: "Comprova la connexió a internet i torna-ho a provar.",
+    failedAction: "Torna-ho a provar",
+    emptyTitle: "Encara no hi ha suplements avaluats",
+    emptyBody: "Estem analitzant més suplements. Torna aviat o escaneja una etiqueta.",
+    emptyAction: "Escaneja una etiqueta",
   },
   grading: {
-    status: UNTRANSLATED, // "Grading your supplement…"
+    status: "S'està avaluant el teu suplement…",
   },
   errors: {
-    tryAgain: UNTRANSLATED, // "Try again"
-    toList: UNTRANSLATED, // "Choose from the list"
-    toScan: UNTRANSLATED, // "Back to scan"
+    tryAgain: "Torna-ho a provar",
+    toList: "Tria de la llista",
+    toScan: "Torna a l'escàner",
     notALabel: {
-      title: UNTRANSLATED, // "That doesn't look like a supplement label"
-      body: UNTRANSLATED, // "We couldn't find a Supplement Facts panel in your photo. Aim the camera at the back of the bottle, where the ingredients table is."
+      title: "Això no sembla l'etiqueta d'un suplement",
+      body: "No hem trobat la taula de composició del suplement a la foto. Apunta la càmera a la part posterior del pot, on hi ha la taula d'ingredients.",
     },
     unreadable: {
-      title: UNTRANSLATED, // "We couldn't read the label"
-      body: UNTRANSLATED, // "The photo may be blurry, too dark or cut off. A few things help:"
-      tips: [
-        UNTRANSLATED, // "Good light, without glare"
-        UNTRANSLATED, // "Phone steady and facing the label"
-        UNTRANSLATED, // "The whole panel inside the frame"
-      ],
+      title: "No hem pogut llegir l'etiqueta",
+      body: "Pot ser que la foto estigui borrosa, sigui massa fosca o estigui tallada. Hi ajuden unes quantes coses:",
+      tips: ["Bona llum, sense reflexos", "El mòbil quiet i de cara a l'etiqueta", "Tota la taula dins del marc"],
     },
     rejected: {
-      title: UNTRANSLATED, // "That photo can't be used"
-      body: UNTRANSLATED, // "Photos can be PNG, JPEG, WebP or GIF, up to 12 MB. Try another one, or take a new photo."
+      title: "Aquesta foto no es pot fer servir",
+      body: "Les fotos poden ser PNG, JPEG, WebP o GIF, de fins a 12 MB. Prova'n una altra o fes una foto nova.",
     },
     paused: {
-      title: UNTRANSLATED, // "Photo scanning is paused"
-      body: UNTRANSLATED, // "We can't read labels right now. You can still look up any graded supplement from the list."
+      title: "L'escaneig de fotos està en pausa",
+      body: "Ara mateix no podem llegir etiquetes. Encara pots consultar qualsevol suplement avaluat a la llista.",
     },
     offline: {
-      title: UNTRANSLATED, // "No connection"
-      body: UNTRANSLATED, // "Check your internet connection and try again. Nothing was lost."
+      title: "No hi ha connexió",
+      body: "Comprova la connexió a internet i torna-ho a provar. No s'ha perdut res.",
     },
     generic: {
-      title: UNTRANSLATED, // "Something went wrong"
-      body: UNTRANSLATED, // "We couldn't grade your supplement. It's on our side, not yours. Please try again in a moment."
+      title: "Alguna cosa ha fallat",
+      body: "No hem pogut avaluar el teu suplement. El problema és nostre, no teu. Torna-ho a provar d'aquí a una estona.",
     },
   },
   how: {
-    title: UNTRANSLATED, // "How a grade is made"
-    intro: UNTRANSLATED, // "Each letter answers one question: for this group of people, taking this form, does this ingredient change this outcome, by how much, and how sure are we?"
-    draftLead: UNTRANSLATED, // "Draft grades, not validated."
-    draftText: UNTRANSLATED, // "They are AI-assessed and no human has signed them yet."
-    stepsTitle: UNTRANSLATED, // "From label to letter"
+    title: "Com es fa una nota",
+    intro:
+      "Cada lletra respon una pregunta: per a aquest grup de persones, prenent aquesta forma, aquest ingredient canvia aquest resultat? Quant, i fins a quin punt n'estem segurs?",
+    draftLead: "Notes en esborrany, no validades.",
+    draftText: "Les ha avaluat una IA i encara no les ha signat cap persona.",
+    stepsTitle: "De l'etiqueta a la lletra",
     steps: [
       {
-        title: UNTRANSLATED, // "We read your label"
-        body: UNTRANSLATED, // "An AI model reads the Supplement Facts panel and names the ingredient and its form. We check both against our own list. Nothing it says ever becomes part of a grade."
+        title: "Llegim la teva etiqueta",
+        body: "Un model d'IA llegeix la taula de composició del suplement i identifica l'ingredient i la seva forma. Comprovem totes dues coses amb la nostra pròpia llista. Res del que diu no passa mai a formar part d'una nota.",
       },
       {
-        title: UNTRANSLATED, // "We look up the grade"
-        body: UNTRANSLATED, // "Grades are made in advance from published research, not at the moment you scan. If an ingredient has no grade yet, you see that instead of a guess."
+        title: "Busquem la nota",
+        body: "Les notes es fan per endavant a partir de recerca publicada, no en el moment d'escanejar. Si un ingredient encara no té nota, és això el que veus, i no una suposició.",
       },
       {
-        title: UNTRANSLATED, // "Two readers, one quote"
-        body: UNTRANSLATED, // "Behind each grade are published systematic reviews. Two AI models each copy a review's result together with a word-for-word quote. A number is kept only when both copied the same one and the quote confirms it."
+        title: "Dos lectors, una cita",
+        body: "Darrere de cada nota hi ha revisions sistemàtiques publicades. Dos models d'IA copien cadascun el resultat d'una revisió juntament amb una cita literal. Un número només es conserva quan tots dos han copiat el mateix i la cita el confirma.",
       },
       {
-        title: UNTRANSLATED, // "Fixed rules choose the letter"
-        body: UNTRANSLATED, // "Code, not a model, combines how big the effect is with how sure we are. That combination is the letter."
+        title: "Unes regles fixes trien la lletra",
+        body: "És el codi, no un model, qui combina la mida de l'efecte amb el grau de certesa. Aquesta combinació és la lletra.",
       },
     ],
-    detailsTitle: UNTRANSLATED, // "The details"
+    detailsTitle: "Els detalls",
     panels: {
-      matrix: UNTRANSLATED, // "How the letter is made"
-      letters: UNTRANSLATED, // "What the letters mean"
-      cards: UNTRANSLATED, // "What you will see on a card"
-      example: UNTRANSLATED, // "A worked example"
-      limits: UNTRANSLATED, // "What grades can't tell you yet"
-      honest: UNTRANSLATED, // "What keeps it honest"
+      matrix: "Com es fa la lletra",
+      letters: "Què volen dir les lletres",
+      cards: "Què veuràs en una targeta",
+      example: "Un exemple pas a pas",
+      limits: "Què no et poden dir encara les notes",
+      honest: "Què en garanteix l'honestedat",
     },
     matrix: {
-      introBefore: UNTRANSLATED, // "Two things decide a letter: "
-      howBig: UNTRANSLATED, // "how big"
-      introMiddle: UNTRANSLATED, // " the effect is, and "
-      howSure: UNTRANSLATED, // "how sure"
-      introAfter: UNTRANSLATED, // " we are. Each combination gives one letter."
-      gridLabel: UNTRANSLATED, // "Grid of letters. Rows: certainty from High to Very low. Columns: size of the effect from Large to Unclear."
-      sizeHeading: UNTRANSLATED, // "Size of the effect"
-      certaintyHeading: UNTRANSLATED, // "Certainty"
-      certainty: {
-        high: UNTRANSLATED, // "High"
-        moderate: UNTRANSLATED, // "Moderate"
-        low: UNTRANSLATED, // "Low"
-        very_low: UNTRANSLATED, // "Very low"
-      },
-      size: {
-        large: UNTRANSLATED, // "Large"
-        small: UNTRANSLATED, // "Small"
-        trivial: UNTRANSLATED, // "Trivial"
-        null: UNTRANSLATED, // "None"
-        uncertain: UNTRANSLATED, // "Unclear"
-      },
-      bigLead: UNTRANSLATED, // "How big:"
-      bigText: UNTRANSLATED, // "the result is compared with the smallest change that would matter for that outcome (for example 1 kg of lean body mass)."
-      sureLead: UNTRANSLATED, // "How sure:"
-      sureText: UNTRANSLATED, // "the GRADE certainty. It starts high for randomised trials and goes down for risk of bias, inconsistent results, wide uncertainty, a different form or population than yours, and publication bias."
+      introBefore: "Dues coses decideixen una lletra: ",
+      howBig: "com de gran",
+      introMiddle: " és l'efecte i ",
+      howSure: "fins a quin punt",
+      introAfter: " n'estem segurs. Cada combinació dona una lletra.",
+      gridLabel: "Taula de lletres. Files: certesa d'alta a molt baixa. Columnes: mida de l'efecte de gran a incert.",
+      sizeHeading: "Mida de l'efecte",
+      certaintyHeading: "Certesa",
+      certainty: { high: "Alta", moderate: "Moderada", low: "Baixa", very_low: "Molt baixa" },
+      size: { large: "Gran", small: "Petit", trivial: "Trivial", null: "Cap", uncertain: "Incert" },
+      bigLead: "Com de gran:",
+      bigText: "el resultat es compara amb el canvi més petit que importaria per a aquest resultat (per exemple, 1 kg de massa corporal magra).",
+      sureLead: "Fins a quin punt n'estem segurs:",
+      sureText:
+        "la certesa GRADE. Comença alta per als assaigs aleatoritzats i baixa pel risc de biaix, resultats inconsistents, una incertesa àmplia, una forma o població diferent de la teva i el biaix de publicació.",
     },
-    letterHidden: UNTRANSLATED, // "Grade "
+    letterHidden: "Nota ",
     letters: [
-      {
-        letter: UNTRANSLATED, // "A"
-        text: UNTRANSLATED, // "A large benefit, and we are fairly sure of it."
-      },
-      {
-        letter: UNTRANSLATED, // "B"
-        text: UNTRANSLATED, // "A smaller benefit, but we are fairly sure of it."
-      },
-      {
-        letter: UNTRANSLATED, // "C"
-        text: UNTRANSLATED, // "A smaller benefit we are moderately sure of, or a large one we are less sure of."
-      },
-      {
-        letter: UNTRANSLATED, // "D"
-        text: UNTRANSLATED, // "A small or trivial benefit, or a result with weak support."
-      },
-      {
-        letter: UNTRANSLATED, // "F"
-        text: UNTRANSLATED, // "We are fairly sure there is no meaningful benefit. An F is a finding, not a gap."
-      },
-      {
-        letter: UNTRANSLATED, // "?"
-        text: UNTRANSLATED, // "No letter: the evidence is too uncertain, or part of the rating could not be assessed."
-      },
+      { letter: "A", text: "Un benefici gran, i n'estem força segurs." },
+      { letter: "B", text: "Un benefici més petit, però n'estem força segurs." },
+      { letter: "C", text: "Un benefici més petit del qual estem moderadament segurs, o un de gran del qual estem menys segurs." },
+      { letter: "D", text: "Un benefici petit o trivial, o un resultat amb poc suport." },
+      { letter: "F", text: "Estem força segurs que no hi ha cap benefici rellevant. Una F és una troballa, no un buit." },
+      { letter: "?", text: "Sense lletra: l'evidència és massa incerta, o una part de la valoració no s'ha pogut avaluar." },
     ],
-    lettersNote: UNTRANSLATED, // "Every group of people gets its own letter, so one ingredient can be an A for one group and a D for another."
+    lettersNote: "Cada grup de persones té la seva pròpia lletra, de manera que un ingredient pot ser una A per a un grup i una D per a un altre.",
     states: [
       {
-        title: UNTRANSLATED, // "A letter, A to F"
-        body: UNTRANSLATED, // "A complete grade. It always comes with its numbers: the effect, its 95% confidence interval, the trials and people behind it, and the certainty."
+        title: "Una lletra, de la A a la F",
+        body: "Una nota completa. Sempre va acompanyada dels seus números: l'efecte, el seu interval de confiança del 95%, els assaigs i les persones que hi ha al darrere, i la certesa.",
       },
       {
-        title: UNTRANSLATED, // "? with a cautious letter"
-        body: UNTRANSLATED, // "Part of the rating could not be assessed, for example risk of bias. The cautious letter is what the grade would become if every missing part counted against it. It is a pessimistic reading, not an upper limit."
+        title: "? amb una lletra prudent",
+        body: "Una part de la valoració no s'ha pogut avaluar, per exemple el risc de biaix. La lletra prudent és la nota que hi hauria si cada part que falta comptés en contra. És una lectura pessimista, no un límit superior.",
       },
+      { title: "? sense lletra", body: "Tenim els números, però l'evidència és massa incerta per donar una lletra a aquest grup." },
+      { title: "Cap revisió utilitzable", body: "No hem trobat cap revisió que puguem fer servir per a aquest grup. Això no vol dir que no funcioni." },
       {
-        title: UNTRANSLATED, // "? with no letter"
-        body: UNTRANSLATED, // "We have the numbers, but the evidence is too uncertain to give a letter for this group."
-      },
-      {
-        title: UNTRANSLATED, // "No usable review"
-        body: UNTRANSLATED, // "We found no review we could use for this group. That does not mean it does not work."
-      },
-      {
-        title: UNTRANSLATED, // "Not graded"
-        body: UNTRANSLATED, // "This product is not graded, and the card says why. For example, creatine HCl is a different molecule from the one most trials tested, so it can only be judged on its own trials."
+        title: "Sense avaluar",
+        body: "Aquest producte no està avaluat, i la targeta diu per què. Per exemple, la creatina HCl és una molècula diferent de la que van provar la majoria d'assaigs, així que només es pot jutjar amb els seus propis assaigs.",
       },
     ],
     example: {
-      title: UNTRANSLATED, // "Vitamin D3, any fracture, older adults who are not deficient."
+      title: "Vitamina D3, qualsevol fractura, persones grans sense dèficit.",
       rows: [
+        { k: "La revisió", v: "7 assaigs, 71.899 persones. Risc relatiu 1,03, IC del 95% de 0,93 a 1,14." },
         {
-          k: UNTRANSLATED, // "The review"
-          v: UNTRANSLATED, // "7 trials, 71,899 people. Risk ratio 1.03, 95% CI 0.93 to 1.14."
+          k: "Com de gran",
+          v: "Fins i tot en el millor dels casos, aproximadament un 7% menys de fractures, és menys de la meitat del canvi del 25% que considerem rellevant. Per tant: cap benefici.",
         },
-        {
-          k: UNTRANSLATED, // "How big"
-          v: UNTRANSLATED, // "Even the best case, about 7% fewer fractures, is less than half of the 25% change we count as meaningful. So: no benefit."
-        },
-        {
-          k: UNTRANSLATED, // "How sure"
-          v: UNTRANSLATED, // "High. The trials are large and mostly low risk of bias."
-        },
+        { k: "Fins a quin punt n'estem segurs", v: "Alta. Els assaigs són grans i majoritàriament amb un risc de biaix baix." },
       ],
-      certaintyChip: UNTRANSLATED, // "High certainty"
-      sizeChip: UNTRANSLATED, // "No benefit"
-      letter: UNTRANSLATED, // "F"
-      gradeLabel: UNTRANSLATED, // "Grade F"
-      conclusion: UNTRANSLATED, // "We are fairly sure vitamin D does not prevent fractures in people who are not deficient. Example from the current draft data."
+      certaintyChip: "Certesa alta",
+      sizeChip: "Cap benefici",
+      letter: "F",
+      gradeLabel: "Nota F",
+      conclusion: "Estem força segurs que la vitamina D no prevé fractures en persones sense dèficit. Exemple de les dades actuals en esborrany.",
     },
-    limitsLead: UNTRANSLATED, // "Draft grades."
-    limitsText: UNTRANSLATED, // "Please read these limits before relying on a letter."
+    limitsLead: "Notes en esborrany.",
+    limitsText: "Llegeix aquests límits abans de refiar-te d'una lletra.",
     limits: [
       {
-        title: UNTRANSLATED, // "Not validated"
-        body: UNTRANSLATED, // "The rules were tuned on creatine and vitamin D and have not yet been tested on ingredients they have not seen. All grades are AI-assessed and unsigned."
+        title: "Sense validar",
+        body: "Les regles es van ajustar amb la creatina i la vitamina D i encara no s'han provat amb ingredients que no hagin vist. Totes les notes les ha avaluat una IA i no estan signades.",
       },
       {
-        title: UNTRANSLATED, // "Many grades are incomplete"
-        body: UNTRANSLATED, // "Reviews often show risk of bias only in figures we cannot read reliably. That is why \"?\" is common."
+        title: "Moltes notes estan incompletes",
+        body: "Les revisions sovint mostren el risc de biaix només en figures que no podem llegir de manera fiable. Per això el «?» és freqüent.",
+      },
+      { title: "No es té en compte la dosi", body: "Una etiqueta amb 1 g de creatina té la mateixa lletra que una amb 5 g." },
+      {
+        title: "No parla de seguretat",
+        body: "Una lletra no diu res sobre si un producte és segur ni sobre com interactua amb altres coses que prens.",
       },
       {
-        title: UNTRANSLATED, // "Your dose is ignored"
-        body: UNTRANSLATED, // "A label with 1 g of creatine gets the same letter as one with 5 g."
+        title: "Decideix una sola revisió",
+        body: "La revisió més adequada fixa la nota. Les revisions que discrepen s'assenyalen, però mai no entren en cap mitjana.",
       },
       {
-        title: UNTRANSLATED, // "Not about safety"
-        body: UNTRANSLATED, // "A letter says nothing about whether a product is safe, or how it interacts with other things you take."
-      },
-      {
-        title: UNTRANSLATED, // "One review decides"
-        body: UNTRANSLATED, // "The most suitable review sets the grade. Reviews that disagree are flagged, never averaged in."
-      },
-      {
-        title: UNTRANSLATED, // "Few ingredients so far"
-        body: UNTRANSLATED, // "Only creatine, vitamin D, vitamin C and omega-3 are graded today. More are being processed."
+        title: "De moment, pocs ingredients",
+        body: "Avui només estan avaluats la creatina, la vitamina D, la vitamina C i l'omega-3. N'estem processant més.",
       },
     ],
     honest: [
+      { title: "Els models llegeixen, el codi decideix", body: "Cap model no escriu mai una lletra, una mida ni un nivell de certesa." },
       {
-        title: UNTRANSLATED, // "Models read, code decides"
-        body: UNTRANSLATED, // "No model ever writes a letter, a size or a certainty level."
+        title: "Dos lectors i una cita",
+        body: "Si no coincideixen, el valor passa a ser desconegut. Mai no es fa la mitjana ni es substitueix pel més alt.",
       },
+      { title: "El desconegut continua sent desconegut", body: "Una peça que falta fa que la nota sigui incompleta; no s'endevina mai." },
+      { title: "Les revisions no es barregen mai", body: "Cada nota surt d'una sola revisió. Les revisions no es combinen entre elles." },
       {
-        title: UNTRANSLATED, // "Two readers and a quote"
-        body: UNTRANSLATED, // "If they disagree, the value becomes unknown. It is never averaged or replaced by the higher one."
+        title: "Les regles se signen primer",
+        body: "Cada regla s'aprova abans de fer-la servir, i el codi rebutja la que s'hagi modificat.",
       },
-      {
-        title: UNTRANSLATED, // "Unknown stays unknown"
-        body: UNTRANSLATED, // "A missing piece makes a grade incomplete instead of being guessed."
-      },
-      {
-        title: UNTRANSLATED, // "Reviews are never mixed"
-        body: UNTRANSLATED, // "Each grade comes from one review. Reviews are not pooled with each other."
-      },
-      {
-        title: UNTRANSLATED, // "Rules are signed first"
-        body: UNTRANSLATED, // "Every rule is signed off before it is used, and the code refuses one that was changed."
-      },
-      {
-        title: UNTRANSLATED, // "Reproducible"
-        body: UNTRANSLATED, // "Each grade stores its inputs, so it can be regenerated exactly."
-      },
+      { title: "Reproduïble", body: "Cada nota desa les seves dades d'entrada, de manera que es pot regenerar exactament." },
     ],
-    done: UNTRANSLATED, // "Scan a supplement"
+    done: "Escaneja un suplement",
   },
   grades: {
-    label: UNTRANSLATED, // "Your grades"
-    aboutPhoto: UNTRANSLATED, // "About your photo"
-    aboutSelection: UNTRANSLATED, // "About your selection"
-    photoAlt: UNTRANSLATED, // "Your photo of the label"
-    fromLabel: UNTRANSLATED, // "Read from your label"
-    yourInput: UNTRANSLATED, // "Your input"
-    brand: UNTRANSLATED, // "Brand"
-    actives: UNTRANSLATED, // "Active ingredients"
-    amount: UNTRANSLATED, // "Amount per serving"
-    servingSize: UNTRANSLATED, // "Serving size"
-    servingsPerContainer: UNTRANSLATED, // "Servings per container"
-    seals: UNTRANSLATED, // "Seals"
-    claims: UNTRANSLATED, // "Claims"
-    readConfidence: UNTRANSLATED, // "Read confidence"
-    supplement: UNTRANSLATED, // "Supplement"
-    form: UNTRANSLATED, // "Form"
-    notPrinted: UNTRANSLATED, // "Not printed"
-    nonePrinted: UNTRANSLATED, // "None printed"
-    confidence: {
-      high: UNTRANSLATED, // "High"
-      medium: UNTRANSLATED, // "Medium"
-      low: UNTRANSLATED, // "Low"
-    },
-    checkBottle: UNTRANSLATED, // "Check these against your bottle."
-    notVerified: UNTRANSLATED, // "Chosen from the list, not read from a label, so your product was not verified."
-    productTitle: UNTRANSLATED, // "Your Product Grade"
-    productText: UNTRANSLATED, // "This feature is still in development. In here you would find the grade assigned to your product based on current literature and an analysis of your label."
-    ingredients: UNTRANSLATED, // "Ingredients"
-    notGradedTitle: UNTRANSLATED, // "Not graded yet"
-    notGradedText: UNTRANSLATED, // "This ingredient or form hasn't been graded yet. We are analysing more supplements, so it may appear here in the future. Not being graded does not mean it doesn't work."
-    again: UNTRANSLATED, // "Scan another supplement"
-    previous: UNTRANSLATED, // "Previous card"
-    next: UNTRANSLATED, // "Next card"
-    counter: UNTRANSLATED, // (n , total ) => `${n} of ${total}`
-    pile: UNTRANSLATED, // (title ) => `${title} grades`
+    label: "Les teves notes",
+    aboutPhoto: "Sobre la teva foto",
+    aboutSelection: "Sobre la teva selecció",
+    photoAlt: "La teva foto de l'etiqueta",
+    fromLabel: "Llegit de la teva etiqueta",
+    yourInput: "El que has introduït",
+    brand: "Marca",
+    actives: "Ingredients actius",
+    amount: "Quantitat per dosi",
+    servingSize: "Mida de la dosi",
+    servingsPerContainer: "Dosis per envàs",
+    seals: "Segells",
+    claims: "Declaracions",
+    readConfidence: "Fiabilitat de la lectura",
+    supplement: "Suplement",
+    form: "Forma",
+    notPrinted: "No hi consta",
+    nonePrinted: "No n'hi consta cap",
+    confidence: { high: "Alta", medium: "Mitjana", low: "Baixa" },
+    checkBottle: "Comprova-ho amb el teu pot.",
+    notVerified: "Triat de la llista, no llegit d'una etiqueta, així que el teu producte no s'ha verificat.",
+    productTitle: "La nota del teu producte",
+    productText:
+      "Aquesta funció encara està en desenvolupament. Aquí hi trobaries la nota assignada al teu producte a partir de la literatura actual i d'una anàlisi de la teva etiqueta.",
+    ingredients: "Ingredients",
+    notGradedTitle: "Encara sense avaluar",
+    notGradedText:
+      "Aquest ingredient o forma encara no s'ha avaluat. Estem analitzant més suplements, així que pot ser que aparegui aquí en el futur. Que no estigui avaluat no vol dir que no funcioni.",
+    again: "Escaneja un altre suplement",
+    previous: "Targeta anterior",
+    next: "Targeta següent",
+    counter: (n: number, total: number) => `${n} de ${total}`,
+    pile: (title: string) => `${title}: notes`,
   },
   card: {
-    grade: UNTRANSLATED, // (letter ) => `Grade ${letter}`
-    gradeSub: UNTRANSLATED, // "Draft grade for this effect and group"
-    atMost: UNTRANSLATED, // (letter ) => `At most ${letter}`
-    tooUncertain: UNTRANSLATED, // "May be too uncertain"
-    couldNotAssess: UNTRANSLATED, // (parts ) => `Incomplete: could not assess ${parts}.`
-    noLetter: UNTRANSLATED, // "No letter for this group"
-    noLetterSub: UNTRANSLATED, // "The evidence does not support a letter for this group. This does not mean it does not work."
-    noReview: UNTRANSLATED, // "No usable review"
-    noReviewSub: UNTRANSLATED, // "Not graded for this group. This does not mean it does not work."
-    notGraded: UNTRANSLATED, // "Not graded"
-    notGradedSub: UNTRANSLATED, // "Not graded for this group."
-    review: UNTRANSLATED, // "Waiting for review"
-    reviewSub: UNTRANSLATED, // "A newer large trial disagrees with the review. Not graded until a person checks it."
-    effect: UNTRANSLATED, // (what ) => `Effect (${what})`
-    ci: UNTRANSLATED, // "95% CI"
-    ciRange: UNTRANSLATED, // (low , high ) => `${low} to ${high}`
-    trialsPeople: UNTRANSLATED, // "Trials · people"
-    notReported: UNTRANSLATED, // "not reported"
-    certainty: UNTRANSLATED, // "Certainty"
-    certaintyLevel: {
-      high: UNTRANSLATED, // "High"
-      moderate: UNTRANSLATED, // "Moderate"
-      low: UNTRANSLATED, // "Low"
-      very_low: UNTRANSLATED, // "Very low"
-    },
-    notAssessed: UNTRANSLATED, // "Not assessed"
-    draft: UNTRANSLATED, // "Draft grade."
-    basis: UNTRANSLATED, // "Basis: evidence run"
+    grade: (letter: string) => `Nota ${letter}`,
+    gradeSub: "Nota en esborrany per a aquest efecte i grup",
+    atMost: (letter: string) => `Com a màxim ${letter}`,
+    tooUncertain: "Pot ser massa incert",
+    couldNotAssess: (parts: string) => `Incompleta: no s'ha pogut avaluar ${parts}.`,
+    noLetter: "Sense lletra per a aquest grup",
+    noLetterSub: "L'evidència no permet donar una lletra a aquest grup. Això no vol dir que no funcioni.",
+    noReview: "Cap revisió utilitzable",
+    noReviewSub: "Sense avaluar per a aquest grup. Això no vol dir que no funcioni.",
+    notGraded: "Sense avaluar",
+    notGradedSub: "Sense avaluar per a aquest grup.",
+    review: "Pendent de revisió",
+    reviewSub: "Un assaig gran més recent contradiu la revisió. Sense avaluar fins que ho comprovi una persona.",
+    effect: (what: string) => `Efecte (${what})`,
+    ci: "IC del 95%",
+    ciRange: (low: string, high: string) => `${low} a ${high}`,
+    trialsPeople: "Assaigs · persones",
+    notReported: "no s'indica",
+    certainty: "Certesa",
+    certaintyLevel: { high: "Alta", moderate: "Moderada", low: "Baixa", very_low: "Molt baixa" },
+    notAssessed: "No avaluat",
+    draft: "Nota en esborrany.",
+    basis: "Base: anàlisi de l'evidència",
   },
   group: {
-    men: UNTRANSLATED, // "Men"
-    women: UNTRANSLATED, // "Women"
-    adults: UNTRANSLATED, // "Adults"
-    children: UNTRANSLATED, // "Children"
-    ageRange: UNTRANSLATED, // (low , high ) => `${low}–${high}`
-    ageFrom: UNTRANSLATED, // (low ) => `${low}+`
-    ageTo: UNTRANSLATED, // (high ) => `up to ${high}`
-    resistance: UNTRANSLATED, // "resistance training"
-    noResistance: UNTRANSLATED, // "no resistance training"
-    deficient: UNTRANSLATED, // (ingredient ) => `low ${ingredient}`
-    replete: UNTRANSLATED, // (ingredient ) => `enough ${ingredient}`
-    condition: UNTRANSLATED, // "with a health condition"
+    men: "Homes",
+    women: "Dones",
+    adults: "Adults",
+    children: "Infants",
+    ageRange: (low: number, high: number) => `${low}–${high}`,
+    ageFrom: (low: number) => `${low}+`,
+    ageTo: (high: number) => `fins a ${high}`,
+    resistance: "entrenament de força",
+    noResistance: "sense entrenament de força",
+    deficient: (ingredient: string) => `nivell baix ${de(ingredient)}`,
+    replete: (ingredient: string) => `nivell suficient ${de(ingredient)}`,
+    condition: "amb un problema de salut",
     conditions: {
-      adult_cardiovascular_disease: UNTRANSLATED, // "with heart or artery disease"
-      adult_hypertriglyceridaemia: UNTRANSLATED, // "with high triglycerides"
-      adult_hypertensive: UNTRANSLATED, // "with high blood pressure"
-      adult_depression: UNTRANSLATED, // "with depression"
-      adult_insomnia: UNTRANSLATED, // "with insomnia"
-      adult_leg_cramps: UNTRANSLATED, // "with leg cramps"
-      pregnancy_leg_cramps: UNTRANSLATED, // "pregnant, with leg cramps"
-      adult_migraine: UNTRANSLATED, // "with migraine"
+      adult_cardiovascular_disease: "amb malaltia cardíaca o arterial",
+      adult_hypertriglyceridaemia: "amb triglicèrids alts",
+      adult_hypertensive: "amb pressió arterial alta",
+      adult_depression: "amb depressió",
+      adult_insomnia: "amb insomni",
+      adult_leg_cramps: "amb rampes a les cames",
+      pregnancy_leg_cramps: "embarassades, amb rampes a les cames",
+      adult_migraine: "amb migranya",
     },
   },
 };

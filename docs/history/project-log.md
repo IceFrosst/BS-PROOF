@@ -10,6 +10,21 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-20 — the interface in Lithuanian and Catalan
+
+Founder: "Make the translations to lithuanian and catalan" (the plan of 2026-12-06 had the
+text come from the founder). Every key of `lib/ui/strings/en.ts` is now translated in `lt.ts`
+(polite "jūs") and `ca.ts` (informal "tu"), How it works included; none is left
+`UNTRANSLATED`. Drafted by Claude: a native speaker should review both before they are relied
+on. Kept: data names in English (Lithuanian phrases avoid a case ending on them, e.g.
+"vitamin D: trūkumas"; Catalan elides "de", "d'omega-3"); local number style inside the How it
+works example only (the cards' numbers come from code). API text (flags, outcome names) stays
+English, as before.
+
+Tests: `tests/ui-lang.test.ts` now requires both files complete and checks the two data-name
+phrasings; the browser tests find elements by their name in any of the three languages
+(`anyLang` in `tests/e2e/fakes.ts`) and check that the menu and the tab title change text.
+
 ## 2026-12-20 — cleanup: evidence method v2 retired, docs one per topic
 
 Founder: "clean the main branch ... get rid of redundant/useless code and sort out the

@@ -1,493 +1,427 @@
 /*
- * The interface in Lithuanian (docs/ui/UPDATES-07.md §3): exactly the keys of en.ts. Each value is
- * the Lithuanian text or UNTRANSLATED, which shows the English text (in the comment beside it).
- * Text comes from the founder; never machine-translated. Function strings keep their
- * parameters and may put them anywhere in the sentence.
+ * The interface in Lithuanian (docs/ui/UPDATES-07.md §3): exactly the keys of en.ts, which is the
+ * source and holds the English beside which this was written. Drafted by Claude at the founder's
+ * request (2026-12-20), polite "jūs" form; a native speaker's review is still due. A key may be set
+ * back to UNTRANSLATED, which shows the English text. Function strings keep their parameters and
+ * may put them anywhere in the sentence. Names that come as data (ingredients, forms) stay in
+ * English and are not declined, so sentences around them are built not to need a case ending.
  */
 import type { en } from "./en";
-import { UNTRANSLATED, type Translation } from "./translation";
+import type { Translation } from "./translation";
 
 export const lt: Translation<typeof en> = {
   header: {
-    openMenu: UNTRANSLATED, // "Open menu"
-    screenGroup: UNTRANSLATED, // "Screen"
-    scan: UNTRANSLATED, // "Scan"
-    list: UNTRANSLATED, // "Graded supplements list"
-    profileOut: UNTRANSLATED, // "Account menu, signed out"
-    profileIn: UNTRANSLATED, // "Account menu"
+    openMenu: "Atidaryti meniu",
+    screenGroup: "Ekranas",
+    scan: "Nuskaityti",
+    list: "Įvertintų papildų sąrašas",
+    profileOut: "Paskyros meniu, neprisijungta",
+    profileIn: "Paskyros meniu",
   },
   signIn: {
-    title: UNTRANSLATED, // "Sign in to scan"
-    body: UNTRANSLATED, // "Scanning a label photo needs a Google account. The list of graded supplements works without one."
-    close: UNTRANSLATED, // "Close"
-    toList: UNTRANSLATED, // "Choose from the list"
-    waiting: UNTRANSLATED, // "Waiting for Google…"
-    cancelled: UNTRANSLATED, // "Sign-in was cancelled. You can try again whenever you like."
-    failed: UNTRANSLATED, // "Sign-in didn't work. Please try again."
-    offline: UNTRANSLATED, // "No connection. Check your internet and try again."
-    ended: UNTRANSLATED, // "Your session ended. Sign in again to continue."
-    data: UNTRANSLATED, // "We store your Google account's email and an account id, and your scans, including photos, kept private to you."
+    title: "Prisijunkite, kad galėtumėte nuskaityti",
+    body: "Etiketės nuotraukai nuskaityti reikia „Google“ paskyros. Įvertintų papildų sąrašu galima naudotis ir be jos.",
+    close: "Uždaryti",
+    toList: "Pasirinkti iš sąrašo",
+    waiting: "Laukiama „Google“…",
+    cancelled: "Prisijungimas atšauktas. Galite bandyti dar kartą bet kada.",
+    failed: "Prisijungti nepavyko. Bandykite dar kartą.",
+    offline: "Nėra ryšio. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+    ended: "Jūsų sesija baigėsi. Prisijunkite iš naujo, kad galėtumėte tęsti.",
+    data: "Saugome jūsų „Google“ paskyros el. pašto adresą, paskyros identifikatorių ir jūsų nuskaitymus, įskaitant nuotraukas. Juos matote tik jūs.",
   },
   account: {
-    label: UNTRANSLATED, // "Account"
-    title: UNTRANSLATED, // "Account"
-    close: UNTRANSLATED, // "Close account menu"
-    signedOutBody: UNTRANSLATED, // "Sign in to scan labels with your camera. The list of graded supplements works without an account."
-    signedInAs: UNTRANSLATED, // "Signed in as"
-    history: UNTRANSLATED, // "History"
-    settings: UNTRANSLATED, // "Settings"
-    back: UNTRANSLATED, // "Back to account menu"
-    logOut: UNTRANSLATED, // "Log out"
-    signingOut: UNTRANSLATED, // "Signing out…"
+    label: "Paskyra",
+    title: "Paskyra",
+    close: "Uždaryti paskyros meniu",
+    signedOutBody: "Prisijunkite, kad galėtumėte nuskaityti etiketes kamera. Įvertintų papildų sąrašu galima naudotis ir be paskyros.",
+    signedInAs: "Prisijungta kaip",
+    history: "Istorija",
+    settings: "Nustatymai",
+    back: "Atgal į paskyros meniu",
+    logOut: "Atsijungti",
+    signingOut: "Atsijungiama…",
   },
   history: {
-    title: UNTRANSLATED, // "History"
-    photoScan: UNTRANSLATED, // "Photo scan"
-    listSearch: UNTRANSLATED, // "List search"
-    emptyTitle: UNTRANSLATED, // "No scans yet"
-    emptyBody: UNTRANSLATED, // "Scans you make while signed in appear here."
-    emptyAction: UNTRANSLATED, // "Scan a supplement"
-    failedTitle: UNTRANSLATED, // "We couldn't load your history"
-    failedBody: UNTRANSLATED, // "Check your connection and try again."
-    retry: UNTRANSLATED, // "Try again"
-    signedOutTitle: UNTRANSLATED, // "Sign in to see your history"
-    deleted: UNTRANSLATED, // "Scan deleted."
-    loading: UNTRANSLATED, // "Loading your history"
+    title: "Istorija",
+    photoScan: "Nuotraukos nuskaitymas",
+    listSearch: "Paieška sąraše",
+    emptyTitle: "Nuskaitymų dar nėra",
+    emptyBody: "Čia matysite nuskaitymus, atliktus prisijungus.",
+    emptyAction: "Nuskaityti papildą",
+    failedTitle: "Nepavyko įkelti jūsų istorijos",
+    failedBody: "Patikrinkite ryšį ir bandykite dar kartą.",
+    retry: "Bandyti dar kartą",
+    signedOutTitle: "Prisijunkite, kad matytumėte savo istoriją",
+    deleted: "Nuskaitymas ištrintas.",
+    loading: "Įkeliama jūsų istorija",
   },
   past: {
-    back: UNTRANSLATED, // "History"
-    details: UNTRANSLATED, // "Scan details"
-    title: UNTRANSLATED, // "From your history"
-    when: UNTRANSLATED, // "Date and time"
-    kind: UNTRANSLATED, // "Type"
-    ingredients: UNTRANSLATED, // "Ingredients"
-    asOf: UNTRANSLATED, // (date ) => `These grades are as they were on ${date}. They may have changed since.`
-    delete: UNTRANSLATED, // "Delete this scan"
-    notSaved: UNTRANSLATED, // "This scan isn't in your History. The result is still shown here."
+    back: "Istorija",
+    details: "Nuskaitymo informacija",
+    title: "Iš jūsų istorijos",
+    when: "Data ir laikas",
+    kind: "Tipas",
+    ingredients: "Sudedamosios dalys",
+    asOf: (date: string) => `Tokie įvertinimai buvo ${date}. Nuo tada jie galėjo pasikeisti.`,
+    delete: "Ištrinti šį nuskaitymą",
+    notSaved: "Šio nuskaitymo nėra jūsų istorijoje. Rezultatas vis tiek rodomas čia.",
   },
   deleteScan: {
-    title: UNTRANSLATED, // "Delete this scan?"
-    withPhoto: UNTRANSLATED, // "This deletes the scan and its photo for good. You can't undo it."
-    withoutPhoto: UNTRANSLATED, // "This deletes the scan for good. You can't undo it."
-    confirm: UNTRANSLATED, // "Delete scan"
-    deleting: UNTRANSLATED, // "Deleting…"
-    keep: UNTRANSLATED, // "Keep it"
-    keepLabel: UNTRANSLATED, // "Keep this scan"
-    failed: UNTRANSLATED, // "We couldn't delete this scan. Please try again."
+    title: "Ištrinti šį nuskaitymą?",
+    withPhoto: "Nuskaitymas ir jo nuotrauka bus ištrinti visam laikui. Šio veiksmo atšaukti negalima.",
+    withoutPhoto: "Nuskaitymas bus ištrintas visam laikui. Šio veiksmo atšaukti negalima.",
+    confirm: "Ištrinti nuskaitymą",
+    deleting: "Trinama…",
+    keep: "Palikti",
+    keepLabel: "Palikti šį nuskaitymą",
+    failed: "Nepavyko ištrinti šio nuskaitymo. Bandykite dar kartą.",
   },
   menu: {
-    label: UNTRANSLATED, // "Menu"
-    close: UNTRANSLATED, // "Close menu"
-    howItWorks: UNTRANSLATED, // "How it works"
-    appearance: UNTRANSLATED, // "Appearance"
-    language: UNTRANSLATED, // "Language"
-    light: UNTRANSLATED, // "Light"
-    dark: UNTRANSLATED, // "Dark"
-    poweredBy: UNTRANSLATED, // "Powered by"
+    label: "Meniu",
+    close: "Uždaryti meniu",
+    howItWorks: "Kaip tai veikia",
+    appearance: "Išvaizda",
+    language: "Kalba",
+    light: "Šviesi",
+    dark: "Tamsi",
+    poweredBy: "Remia",
   },
   intro: {
-    label: UNTRANSLATED, // "Loading BSProof"
+    label: "Įkeliama BSProof",
   },
   meta: {
-    title: UNTRANSLATED, // "BSProof · Supplement grades from the research"
-    description: UNTRANSLATED, // "BSProof reads a supplement label and grades each ingredient from published systematic reviews. An early draft: join the waiting list."
+    title: "BSProof · Papildų įvertinimai pagal mokslinius tyrimus",
+    description:
+      "BSProof perskaito papildo etiketę ir įvertina kiekvieną sudedamąją dalį pagal paskelbtas sistemines apžvalgas. Ankstyvas juodraštis: užsirašykite į laukiančiųjų sąrašą.",
   },
   waitlist: {
-    button: UNTRANSLATED, // "Waiting List"
-    close: UNTRANSLATED, // "Close"
-    title: UNTRANSLATED, // "Join the waiting list"
-    text: UNTRANSLATED, // "Leave your email address to join the waiting list for BSProof."
-    emailLabel: UNTRANSLATED, // "Email address"
-    placeholder: UNTRANSLATED, // "name@example.com"
-    join: UNTRANSLATED, // "Join the waiting list"
-    joining: UNTRANSLATED, // "Joining…"
-    smallPrint: UNTRANSLATED, // "We save only your email address and the time you joined. We don't send a confirmation email."
-    joinedTitle: UNTRANSLATED, // "You're on the list"
-    joinedText: UNTRANSLATED, // "We saved your email address. We don't send a confirmation email, so there is nothing to look for in your inbox."
-    alreadyTitle: UNTRANSLATED, // "You're already on the list"
-    alreadyText: UNTRANSLATED, // "This address is already on the list. You don't need to do anything else."
-    closedTitle: UNTRANSLATED, // "The waiting list is closed"
-    closedText: UNTRANSLATED, // "We aren't taking sign-ups right now. Please check back later."
-    failed: UNTRANSLATED, // "We couldn't save your address. Please try again in a moment."
-    offline: UNTRANSLATED, // "No connection. Check your internet and try again."
-    done: UNTRANSLATED, // "Done"
+    button: "Laukiančiųjų sąrašas",
+    close: "Uždaryti",
+    title: "Užsirašykite į laukiančiųjų sąrašą",
+    text: "Palikite savo el. pašto adresą ir būsite įtraukti į BSProof laukiančiųjų sąrašą.",
+    emailLabel: "El. pašto adresas",
+    placeholder: "vardas@example.com",
+    join: "Užsirašyti į sąrašą",
+    joining: "Užrašoma…",
+    smallPrint: "Saugome tik jūsų el. pašto adresą ir užsirašymo laiką. Patvirtinimo laiško nesiunčiame.",
+    joinedTitle: "Jūs sąraše",
+    joinedText: "Jūsų el. pašto adresą išsaugojome. Patvirtinimo laiško nesiunčiame, tad pašto dėžutėje nieko ieškoti nereikia.",
+    alreadyTitle: "Jūs jau sąraše",
+    alreadyText: "Šis adresas jau yra sąraše. Daugiau nieko daryti nereikia.",
+    closedTitle: "Laukiančiųjų sąrašas uždarytas",
+    closedText: "Šiuo metu naujų užsiregistravimų nepriimame. Užsukite vėliau.",
+    failed: "Nepavyko išsaugoti jūsų adreso. Netrukus bandykite dar kartą.",
+    offline: "Nėra ryšio. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+    done: "Gerai",
   },
   waitlistPage: {
-    nav: UNTRANSLATED, // "Main"
-    howItWorks: UNTRANSLATED, // "How it works"
-    darkTheme: UNTRANSLATED, // "Dark theme"
-    lightTheme: UNTRANSLATED, // "Light theme"
-    scan: UNTRANSLATED, // "Scan a supplement"
-    earlyAccess: UNTRANSLATED, // "Early access"
-    headline: UNTRANSLATED, // "Supplement grades, built from the research."
-    lead: UNTRANSLATED, // "BSProof reads a supplement label and grades each ingredient, for each effect and each group of people. Every grade comes from published systematic reviews and fixed rules, never from a model's opinion."
-    note: UNTRANSLATED, // "It is an early draft, supported by Lithuania BIO. Join the waiting list to hear when it opens to more people."
-    card: UNTRANSLATED, // "Waiting list"
-    about: UNTRANSLATED, // "About BSProof"
+    nav: "Pagrindinis",
+    howItWorks: "Kaip tai veikia",
+    darkTheme: "Tamsi tema",
+    lightTheme: "Šviesi tema",
+    scan: "Nuskaityti papildą",
+    earlyAccess: "Ankstyva prieiga",
+    headline: "Papildų įvertinimai, paremti moksliniais tyrimais.",
+    lead: "BSProof perskaito papildo etiketę ir įvertina kiekvieną sudedamąją dalį – kiekvienam poveikiui ir kiekvienai žmonių grupei atskirai. Kiekvienas įvertinimas gaunamas iš paskelbtų sisteminių apžvalgų ir nustatytų taisyklių, o ne iš modelio nuomonės.",
+    note: "Tai ankstyvas juodraštis, remiamas „Lithuania BIO“. Užsirašykite į laukiančiųjų sąrašą ir sužinosite, kai jis taps prieinamas daugiau žmonių.",
+    card: "Laukiančiųjų sąrašas",
+    about: "Apie BSProof",
     points: [
+      { n: "01", title: "Nuskaitykite arba pasirinkite", text: "Nufotografuokite buteliuko galinę pusę arba pasirinkite įvertintą papildą iš sąrašo." },
       {
-        n: UNTRANSLATED, // "01"
-        title: UNTRANSLATED, // "Scan or choose"
-        text: UNTRANSLATED, // "Photograph the back of a bottle, or pick a graded supplement from the list."
+        n: "02",
+        title: "Raidė kiekvienam tikslui",
+        text: "Įvertinimai nuo A iki F – kiekvienam poveikiui ir kiekvienai žmonių grupei. „?“ reiškia, kad įrodymai kol kas negali atsakyti.",
       },
       {
-        n: UNTRANSLATED, // "02"
-        title: UNTRANSLATED, // "A letter for each goal"
-        text: UNTRANSLATED, // "Grades from A to F, for each effect and each group of people. A \"?\" means the evidence cannot say yet."
-      },
-      {
-        n: UNTRANSLATED, // "03"
-        title: UNTRANSLATED, // "Honest about limits"
-        text: UNTRANSLATED, // "Grades are drafts, not medical advice, and they say nothing about whether a supplement is safe."
+        n: "03",
+        title: "Sąžiningai apie ribas",
+        text: "Įvertinimai yra juodraščiai, o ne medicininė konsultacija, ir nieko nepasako apie tai, ar papildas saugus.",
       },
     ],
   },
   scan: {
-    preview: UNTRANSLATED, // "Live camera preview"
-    hint: UNTRANSLATED, // "Fit the back label in the frame"
-    shutter: UNTRANSLATED, // "Take a picture"
-    gallery: UNTRANSLATED, // "Choose a photo from your gallery"
+    preview: "Kameros vaizdas",
+    hint: "Sutalpinkite galinę etiketę į rėmelį",
+    shutter: "Fotografuoti",
+    gallery: "Pasirinkti nuotrauką iš galerijos",
   },
   cameraDenied: {
-    title: UNTRANSLATED, // "Camera access is needed"
-    body: UNTRANSLATED, // "BSProof reads the label with your camera. Allow camera access in your browser settings and try again, or choose a photo from your gallery. You can also look up a graded supplement from the list."
-    allow: UNTRANSLATED, // "Allow camera"
-    blocked: UNTRANSLATED, // "Your browser is blocking the camera. Turn it on in the site settings (the icon next to the address), then tap Allow camera again."
-    toList: UNTRANSLATED, // "Choose from the list"
+    title: "Reikia prieigos prie kameros",
+    body: "BSProof etiketę perskaito jūsų kamera. Naršyklės nustatymuose leiskite naudotis kamera ir bandykite dar kartą arba pasirinkite nuotrauką iš galerijos. Įvertintą papildą taip pat galite rasti sąraše.",
+    allow: "Leisti kamerą",
+    blocked: "Jūsų naršyklė blokuoja kamerą. Įjunkite ją svetainės nustatymuose (piktograma šalia adreso), tada dar kartą bakstelėkite „Leisti kamerą“.",
+    toList: "Pasirinkti iš sąrašo",
   },
   list: {
-    supplement: UNTRANSLATED, // "Supplement"
-    supplementPlaceholder: UNTRANSLATED, // "Select supplement"
-    supplementOptions: UNTRANSLATED, // "Supplement options"
-    form: UNTRANSLATED, // "Form"
-    formPlaceholder: UNTRANSLATED, // "Select form"
-    formOptions: UNTRANSLATED, // "Form options"
-    search: UNTRANSLATED, // "Search grades"
-    chooseSupplement: UNTRANSLATED, // "Choose a supplement"
-    chooseForm: UNTRANSLATED, // "Now choose its form"
-    ready: UNTRANSLATED, // "Ready to search"
-    loading: UNTRANSLATED, // "Loading supplements…"
-    failedTitle: UNTRANSLATED, // "Couldn't load the list"
-    failedBody: UNTRANSLATED, // "Check your internet connection and try again."
-    failedAction: UNTRANSLATED, // "Try again"
-    emptyTitle: UNTRANSLATED, // "No graded supplements yet"
-    emptyBody: UNTRANSLATED, // "We are analysing more supplements. Check back soon, or scan a label."
-    emptyAction: UNTRANSLATED, // "Scan a label"
+    supplement: "Papildas",
+    supplementPlaceholder: "Pasirinkite papildą",
+    supplementOptions: "Papildų parinktys",
+    form: "Forma",
+    formPlaceholder: "Pasirinkite formą",
+    formOptions: "Formos parinktys",
+    search: "Ieškoti įvertinimų",
+    chooseSupplement: "Pasirinkite papildą",
+    chooseForm: "Dabar pasirinkite jo formą",
+    ready: "Galima ieškoti",
+    loading: "Įkeliami papildai…",
+    failedTitle: "Nepavyko įkelti sąrašo",
+    failedBody: "Patikrinkite interneto ryšį ir bandykite dar kartą.",
+    failedAction: "Bandyti dar kartą",
+    emptyTitle: "Įvertintų papildų dar nėra",
+    emptyBody: "Analizuojame daugiau papildų. Užsukite netrukus arba nuskaitykite etiketę.",
+    emptyAction: "Nuskaityti etiketę",
   },
   grading: {
-    status: UNTRANSLATED, // "Grading your supplement…"
+    status: "Vertinamas jūsų papildas…",
   },
   errors: {
-    tryAgain: UNTRANSLATED, // "Try again"
-    toList: UNTRANSLATED, // "Choose from the list"
-    toScan: UNTRANSLATED, // "Back to scan"
+    tryAgain: "Bandyti dar kartą",
+    toList: "Pasirinkti iš sąrašo",
+    toScan: "Atgal į nuskaitymą",
     notALabel: {
-      title: UNTRANSLATED, // "That doesn't look like a supplement label"
-      body: UNTRANSLATED, // "We couldn't find a Supplement Facts panel in your photo. Aim the camera at the back of the bottle, where the ingredients table is."
+      title: "Tai nepanašu į papildo etiketę",
+      body: "Nuotraukoje neradome papildo sudėties lentelės. Nukreipkite kamerą į buteliuko galinę pusę, kur yra sudedamųjų dalių lentelė.",
     },
     unreadable: {
-      title: UNTRANSLATED, // "We couldn't read the label"
-      body: UNTRANSLATED, // "The photo may be blurry, too dark or cut off. A few things help:"
-      tips: [
-        UNTRANSLATED, // "Good light, without glare"
-        UNTRANSLATED, // "Phone steady and facing the label"
-        UNTRANSLATED, // "The whole panel inside the frame"
-      ],
+      title: "Nepavyko perskaityti etiketės",
+      body: "Nuotrauka gali būti neryški, per tamsi arba nukirpta. Padeda keli dalykai:",
+      tips: ["Geras apšvietimas, be atspindžių", "Telefonas laikomas tvirtai ir nukreiptas į etiketę", "Visa lentelė rėmelio viduje"],
     },
     rejected: {
-      title: UNTRANSLATED, // "That photo can't be used"
-      body: UNTRANSLATED, // "Photos can be PNG, JPEG, WebP or GIF, up to 12 MB. Try another one, or take a new photo."
+      title: "Šios nuotraukos naudoti negalima",
+      body: "Nuotraukos gali būti PNG, JPEG, WebP arba GIF formato, iki 12 MB. Pabandykite kitą arba nufotografuokite iš naujo.",
     },
     paused: {
-      title: UNTRANSLATED, // "Photo scanning is paused"
-      body: UNTRANSLATED, // "We can't read labels right now. You can still look up any graded supplement from the list."
+      title: "Nuotraukų nuskaitymas laikinai sustabdytas",
+      body: "Šiuo metu negalime skaityti etikečių. Bet kurį įvertintą papildą vis tiek galite rasti sąraše.",
     },
     offline: {
-      title: UNTRANSLATED, // "No connection"
-      body: UNTRANSLATED, // "Check your internet connection and try again. Nothing was lost."
+      title: "Nėra ryšio",
+      body: "Patikrinkite interneto ryšį ir bandykite dar kartą. Niekas neprarasta.",
     },
     generic: {
-      title: UNTRANSLATED, // "Something went wrong"
-      body: UNTRANSLATED, // "We couldn't grade your supplement. It's on our side, not yours. Please try again in a moment."
+      title: "Kažkas nepavyko",
+      body: "Nepavyko įvertinti jūsų papildo. Klaida mūsų pusėje, ne jūsų. Netrukus bandykite dar kartą.",
     },
   },
   how: {
-    title: UNTRANSLATED, // "How a grade is made"
-    intro: UNTRANSLATED, // "Each letter answers one question: for this group of people, taking this form, does this ingredient change this outcome, by how much, and how sure are we?"
-    draftLead: UNTRANSLATED, // "Draft grades, not validated."
-    draftText: UNTRANSLATED, // "They are AI-assessed and no human has signed them yet."
-    stepsTitle: UNTRANSLATED, // "From label to letter"
+    title: "Kaip sudaromas įvertinimas",
+    intro:
+      "Kiekviena raidė atsako į vieną klausimą: ar šiai žmonių grupei, vartojančiai šią formą, ši sudedamoji dalis keičia šį rodiklį, kiek ir kiek esame tuo tikri?",
+    draftLead: "Įvertinimų juodraščiai, nepatvirtinti.",
+    draftText: "Juos įvertino dirbtinis intelektas, ir jų dar nepasirašė nė vienas žmogus.",
+    stepsTitle: "Nuo etiketės iki raidės",
     steps: [
       {
-        title: UNTRANSLATED, // "We read your label"
-        body: UNTRANSLATED, // "An AI model reads the Supplement Facts panel and names the ingredient and its form. We check both against our own list. Nothing it says ever becomes part of a grade."
+        title: "Perskaitome jūsų etiketę",
+        body: "Dirbtinio intelekto modelis perskaito papildo sudėties lentelę ir nurodo sudedamąją dalį bei jos formą. Abi patikriname pagal savo sąrašą. Niekas, ką jis pasako, netampa įvertinimo dalimi.",
       },
       {
-        title: UNTRANSLATED, // "We look up the grade"
-        body: UNTRANSLATED, // "Grades are made in advance from published research, not at the moment you scan. If an ingredient has no grade yet, you see that instead of a guess."
+        title: "Surandame įvertinimą",
+        body: "Įvertinimai parengiami iš anksto pagal paskelbtus tyrimus, o ne tą akimirką, kai nuskaitote. Jei sudedamoji dalis dar neįvertinta, matote būtent tai, o ne spėjimą.",
       },
       {
-        title: UNTRANSLATED, // "Two readers, one quote"
-        body: UNTRANSLATED, // "Behind each grade are published systematic reviews. Two AI models each copy a review's result together with a word-for-word quote. A number is kept only when both copied the same one and the quote confirms it."
+        title: "Du skaitytojai, viena citata",
+        body: "Už kiekvieno įvertinimo – paskelbtos sisteminės apžvalgos. Du dirbtinio intelekto modeliai kiekvienas nukopijuoja apžvalgos rezultatą kartu su pažodine citata. Skaičius paliekamas tik tada, kai abu nukopijavo tą patį ir citata jį patvirtina.",
       },
       {
-        title: UNTRANSLATED, // "Fixed rules choose the letter"
-        body: UNTRANSLATED, // "Code, not a model, combines how big the effect is with how sure we are. That combination is the letter."
+        title: "Raidę parenka nustatytos taisyklės",
+        body: "Kodas, o ne modelis, sujungia poveikio dydį su tuo, kiek esame tikri. Šis derinys ir yra raidė.",
       },
     ],
-    detailsTitle: UNTRANSLATED, // "The details"
+    detailsTitle: "Išsamiau",
     panels: {
-      matrix: UNTRANSLATED, // "How the letter is made"
-      letters: UNTRANSLATED, // "What the letters mean"
-      cards: UNTRANSLATED, // "What you will see on a card"
-      example: UNTRANSLATED, // "A worked example"
-      limits: UNTRANSLATED, // "What grades can't tell you yet"
-      honest: UNTRANSLATED, // "What keeps it honest"
+      matrix: "Kaip sudaroma raidė",
+      letters: "Ką reiškia raidės",
+      cards: "Ką matysite kortelėje",
+      example: "Pavyzdys",
+      limits: "Ko įvertinimai kol kas negali pasakyti",
+      honest: "Kas užtikrina sąžiningumą",
     },
     matrix: {
-      introBefore: UNTRANSLATED, // "Two things decide a letter: "
-      howBig: UNTRANSLATED, // "how big"
-      introMiddle: UNTRANSLATED, // " the effect is, and "
-      howSure: UNTRANSLATED, // "how sure"
-      introAfter: UNTRANSLATED, // " we are. Each combination gives one letter."
-      gridLabel: UNTRANSLATED, // "Grid of letters. Rows: certainty from High to Very low. Columns: size of the effect from Large to Unclear."
-      sizeHeading: UNTRANSLATED, // "Size of the effect"
-      certaintyHeading: UNTRANSLATED, // "Certainty"
-      certainty: {
-        high: UNTRANSLATED, // "High"
-        moderate: UNTRANSLATED, // "Moderate"
-        low: UNTRANSLATED, // "Low"
-        very_low: UNTRANSLATED, // "Very low"
-      },
-      size: {
-        large: UNTRANSLATED, // "Large"
-        small: UNTRANSLATED, // "Small"
-        trivial: UNTRANSLATED, // "Trivial"
-        null: UNTRANSLATED, // "None"
-        uncertain: UNTRANSLATED, // "Unclear"
-      },
-      bigLead: UNTRANSLATED, // "How big:"
-      bigText: UNTRANSLATED, // "the result is compared with the smallest change that would matter for that outcome (for example 1 kg of lean body mass)."
-      sureLead: UNTRANSLATED, // "How sure:"
-      sureText: UNTRANSLATED, // "the GRADE certainty. It starts high for randomised trials and goes down for risk of bias, inconsistent results, wide uncertainty, a different form or population than yours, and publication bias."
+      introBefore: "Raidę lemia du dalykai: ",
+      howBig: "koks didelis",
+      introMiddle: " yra poveikis ir ",
+      howSure: "kiek tikri",
+      introAfter: " esame. Kiekvienas derinys duoda vieną raidę.",
+      gridLabel: "Raidžių lentelė. Eilutės: patikimumas nuo aukšto iki labai žemo. Stulpeliai: poveikio dydis nuo didelio iki neaiškaus.",
+      sizeHeading: "Poveikio dydis",
+      certaintyHeading: "Patikimumas",
+      certainty: { high: "Aukštas", moderate: "Vidutinis", low: "Žemas", very_low: "Labai žemas" },
+      size: { large: "Didelis", small: "Mažas", trivial: "Nereikšmingas", null: "Jokio", uncertain: "Neaiškus" },
+      bigLead: "Koks didelis:",
+      bigText: "rezultatas lyginamas su mažiausiu pokyčiu, kuris tam rodikliui būtų svarbus (pavyzdžiui, 1 kg liesosios kūno masės).",
+      sureLead: "Kiek tikri:",
+      sureText:
+        "GRADE patikimumas. Atsitiktinių imčių tyrimams jis pradedamas nuo aukšto ir mažinamas dėl šališkumo rizikos, nenuoseklių rezultatų, didelio neapibrėžtumo, kitokios nei jūsų formos ar populiacijos ir publikavimo šališkumo.",
     },
-    letterHidden: UNTRANSLATED, // "Grade "
+    letterHidden: "Įvertinimas ",
     letters: [
-      {
-        letter: UNTRANSLATED, // "A"
-        text: UNTRANSLATED, // "A large benefit, and we are fairly sure of it."
-      },
-      {
-        letter: UNTRANSLATED, // "B"
-        text: UNTRANSLATED, // "A smaller benefit, but we are fairly sure of it."
-      },
-      {
-        letter: UNTRANSLATED, // "C"
-        text: UNTRANSLATED, // "A smaller benefit we are moderately sure of, or a large one we are less sure of."
-      },
-      {
-        letter: UNTRANSLATED, // "D"
-        text: UNTRANSLATED, // "A small or trivial benefit, or a result with weak support."
-      },
-      {
-        letter: UNTRANSLATED, // "F"
-        text: UNTRANSLATED, // "We are fairly sure there is no meaningful benefit. An F is a finding, not a gap."
-      },
-      {
-        letter: UNTRANSLATED, // "?"
-        text: UNTRANSLATED, // "No letter: the evidence is too uncertain, or part of the rating could not be assessed."
-      },
+      { letter: "A", text: "Didelė nauda, ir esame dėl jos gana tikri." },
+      { letter: "B", text: "Mažesnė nauda, bet esame dėl jos gana tikri." },
+      { letter: "C", text: "Mažesnė nauda, dėl kurios esame vidutiniškai tikri, arba didelė, dėl kurios esame mažiau tikri." },
+      { letter: "D", text: "Maža ar nereikšminga nauda arba silpnai pagrįstas rezultatas." },
+      { letter: "F", text: "Esame gana tikri, kad reikšmingos naudos nėra. F yra išvada, o ne spraga." },
+      { letter: "?", text: "Raidės nėra: įrodymai per daug neapibrėžti arba dalies vertinimo nepavyko atlikti." },
     ],
-    lettersNote: UNTRANSLATED, // "Every group of people gets its own letter, so one ingredient can be an A for one group and a D for another."
+    lettersNote: "Kiekviena žmonių grupė gauna savo raidę, todėl ta pati sudedamoji dalis vienai grupei gali būti A, o kitai – D.",
     states: [
       {
-        title: UNTRANSLATED, // "A letter, A to F"
-        body: UNTRANSLATED, // "A complete grade. It always comes with its numbers: the effect, its 95% confidence interval, the trials and people behind it, and the certainty."
+        title: "Raidė nuo A iki F",
+        body: "Išsamus įvertinimas. Jis visada pateikiamas su skaičiais: poveikiu, jo 95 % pasikliautinuoju intervalu, tyrimais ir žmonėmis, kuriais jis grindžiamas, ir patikimumu.",
       },
       {
-        title: UNTRANSLATED, // "? with a cautious letter"
-        body: UNTRANSLATED, // "Part of the rating could not be assessed, for example risk of bias. The cautious letter is what the grade would become if every missing part counted against it. It is a pessimistic reading, not an upper limit."
+        title: "? su atsargia raide",
+        body: "Dalies vertinimo nepavyko atlikti, pavyzdžiui, šališkumo rizikos. Atsargi raidė – tai įvertinimas, koks būtų, jei kiekviena trūkstama dalis būtų vertinama nepalankiai. Tai pesimistinis vertinimas, o ne viršutinė riba.",
       },
+      { title: "? be raidės", body: "Skaičius turime, bet įrodymai per daug neapibrėžti, kad šiai grupei galėtume skirti raidę." },
+      { title: "Nėra tinkamos apžvalgos", body: "Šiai grupei neradome apžvalgos, kurią galėtume naudoti. Tai nereiškia, kad papildas neveikia." },
       {
-        title: UNTRANSLATED, // "? with no letter"
-        body: UNTRANSLATED, // "We have the numbers, but the evidence is too uncertain to give a letter for this group."
-      },
-      {
-        title: UNTRANSLATED, // "No usable review"
-        body: UNTRANSLATED, // "We found no review we could use for this group. That does not mean it does not work."
-      },
-      {
-        title: UNTRANSLATED, // "Not graded"
-        body: UNTRANSLATED, // "This product is not graded, and the card says why. For example, creatine HCl is a different molecule from the one most trials tested, so it can only be judged on its own trials."
+        title: "Neįvertinta",
+        body: "Šis produktas neįvertintas, o kortelėje nurodyta kodėl. Pavyzdžiui, kreatino HCl yra kita molekulė nei ta, kurią tyrė dauguma tyrimų, todėl jį galima vertinti tik pagal jam skirtus tyrimus.",
       },
     ],
     example: {
-      title: UNTRANSLATED, // "Vitamin D3, any fracture, older adults who are not deficient."
+      title: "Vitaminas D3, bet kokie lūžiai, vyresni žmonės, kuriems vitamino D netrūksta.",
       rows: [
+        { k: "Apžvalga", v: "7 tyrimai, 71 899 žmonės. Rizikos santykis 1,03, 95 % PI nuo 0,93 iki 1,14." },
         {
-          k: UNTRANSLATED, // "The review"
-          v: UNTRANSLATED, // "7 trials, 71,899 people. Risk ratio 1.03, 95% CI 0.93 to 1.14."
+          k: "Koks didelis",
+          v: "Net geriausiu atveju, maždaug 7 % mažiau lūžių, tai mažiau nei pusė 25 % pokyčio, kurį laikome reikšmingu. Taigi: naudos nėra.",
         },
-        {
-          k: UNTRANSLATED, // "How big"
-          v: UNTRANSLATED, // "Even the best case, about 7% fewer fractures, is less than half of the 25% change we count as meaningful. So: no benefit."
-        },
-        {
-          k: UNTRANSLATED, // "How sure"
-          v: UNTRANSLATED, // "High. The trials are large and mostly low risk of bias."
-        },
+        { k: "Kiek tikri", v: "Aukštas. Tyrimai dideli, o jų šališkumo rizika daugiausia žema." },
       ],
-      certaintyChip: UNTRANSLATED, // "High certainty"
-      sizeChip: UNTRANSLATED, // "No benefit"
-      letter: UNTRANSLATED, // "F"
-      gradeLabel: UNTRANSLATED, // "Grade F"
-      conclusion: UNTRANSLATED, // "We are fairly sure vitamin D does not prevent fractures in people who are not deficient. Example from the current draft data."
+      certaintyChip: "Aukštas patikimumas",
+      sizeChip: "Naudos nėra",
+      letter: "F",
+      gradeLabel: "Įvertinimas F",
+      conclusion: "Esame gana tikri, kad vitaminas D neapsaugo nuo lūžių žmonių, kuriems jo netrūksta. Pavyzdys iš dabartinių juodraštinių duomenų.",
     },
-    limitsLead: UNTRANSLATED, // "Draft grades."
-    limitsText: UNTRANSLATED, // "Please read these limits before relying on a letter."
+    limitsLead: "Įvertinimų juodraščiai.",
+    limitsText: "Prieš pasikliaudami raide, perskaitykite šiuos apribojimus.",
     limits: [
       {
-        title: UNTRANSLATED, // "Not validated"
-        body: UNTRANSLATED, // "The rules were tuned on creatine and vitamin D and have not yet been tested on ingredients they have not seen. All grades are AI-assessed and unsigned."
+        title: "Nepatvirtinta",
+        body: "Taisyklės buvo derintos pagal kreatiną ir vitaminą D ir dar nebuvo išbandytos su sudedamosiomis dalimis, kurių jos nematė. Visus įvertinimus atliko dirbtinis intelektas, ir jie nepasirašyti.",
       },
       {
-        title: UNTRANSLATED, // "Many grades are incomplete"
-        body: UNTRANSLATED, // "Reviews often show risk of bias only in figures we cannot read reliably. That is why \"?\" is common."
+        title: "Daug įvertinimų neišsamūs",
+        body: "Apžvalgos šališkumo riziką dažnai pateikia tik paveiksluose, kurių negalime patikimai perskaityti. Todėl „?“ pasitaiko dažnai.",
+      },
+      { title: "Į jūsų dozę neatsižvelgiama", body: "Etiketė su 1 g kreatino gauna tą pačią raidę kaip ir etiketė su 5 g." },
+      {
+        title: "Ne apie saugumą",
+        body: "Raidė nieko nepasako apie tai, ar produktas saugus ir kaip jis sąveikauja su kitomis jūsų vartojamomis medžiagomis.",
       },
       {
-        title: UNTRANSLATED, // "Your dose is ignored"
-        body: UNTRANSLATED, // "A label with 1 g of creatine gets the same letter as one with 5 g."
+        title: "Lemia viena apžvalga",
+        body: "Įvertinimą nustato tinkamiausia apžvalga. Nesutinkančios apžvalgos pažymimos, bet niekada neįtraukiamos į vidurkį.",
       },
       {
-        title: UNTRANSLATED, // "Not about safety"
-        body: UNTRANSLATED, // "A letter says nothing about whether a product is safe, or how it interacts with other things you take."
-      },
-      {
-        title: UNTRANSLATED, // "One review decides"
-        body: UNTRANSLATED, // "The most suitable review sets the grade. Reviews that disagree are flagged, never averaged in."
-      },
-      {
-        title: UNTRANSLATED, // "Few ingredients so far"
-        body: UNTRANSLATED, // "Only creatine, vitamin D, vitamin C and omega-3 are graded today. More are being processed."
+        title: "Kol kas nedaug sudedamųjų dalių",
+        body: "Šiandien įvertinti tik kreatinas, vitaminas D, vitaminas C ir omega-3. Daugiau jų dar apdorojama.",
       },
     ],
     honest: [
+      { title: "Modeliai skaito, sprendžia kodas", body: "Joks modelis niekada neparašo raidės, dydžio ar patikimumo lygio." },
       {
-        title: UNTRANSLATED, // "Models read, code decides"
-        body: UNTRANSLATED, // "No model ever writes a letter, a size or a certainty level."
+        title: "Du skaitytojai ir citata",
+        body: "Jei jie nesutaria, reikšmė tampa nežinoma. Ji niekada neapskaičiuojama kaip vidurkis ir nepakeičiama didesniąja.",
       },
+      { title: "Nežinoma lieka nežinoma", body: "Trūkstama dalis daro įvertinimą neišsamų – jos niekas nespėja." },
+      { title: "Apžvalgos niekada nemaišomos", body: "Kiekvienas įvertinimas gaunamas iš vienos apžvalgos. Apžvalgos tarpusavyje nejungiamos." },
       {
-        title: UNTRANSLATED, // "Two readers and a quote"
-        body: UNTRANSLATED, // "If they disagree, the value becomes unknown. It is never averaged or replaced by the higher one."
+        title: "Taisyklės pirmiausia pasirašomos",
+        body: "Kiekviena taisyklė patvirtinama prieš ją naudojant, o kodas atmeta pakeistą taisyklę.",
       },
-      {
-        title: UNTRANSLATED, // "Unknown stays unknown"
-        body: UNTRANSLATED, // "A missing piece makes a grade incomplete instead of being guessed."
-      },
-      {
-        title: UNTRANSLATED, // "Reviews are never mixed"
-        body: UNTRANSLATED, // "Each grade comes from one review. Reviews are not pooled with each other."
-      },
-      {
-        title: UNTRANSLATED, // "Rules are signed first"
-        body: UNTRANSLATED, // "Every rule is signed off before it is used, and the code refuses one that was changed."
-      },
-      {
-        title: UNTRANSLATED, // "Reproducible"
-        body: UNTRANSLATED, // "Each grade stores its inputs, so it can be regenerated exactly."
-      },
+      { title: "Atkuriama", body: "Kiekvienas įvertinimas saugo savo įvesties duomenis, todėl jį galima tiksliai atkurti." },
     ],
-    done: UNTRANSLATED, // "Scan a supplement"
+    done: "Nuskaityti papildą",
   },
   grades: {
-    label: UNTRANSLATED, // "Your grades"
-    aboutPhoto: UNTRANSLATED, // "About your photo"
-    aboutSelection: UNTRANSLATED, // "About your selection"
-    photoAlt: UNTRANSLATED, // "Your photo of the label"
-    fromLabel: UNTRANSLATED, // "Read from your label"
-    yourInput: UNTRANSLATED, // "Your input"
-    brand: UNTRANSLATED, // "Brand"
-    actives: UNTRANSLATED, // "Active ingredients"
-    amount: UNTRANSLATED, // "Amount per serving"
-    servingSize: UNTRANSLATED, // "Serving size"
-    servingsPerContainer: UNTRANSLATED, // "Servings per container"
-    seals: UNTRANSLATED, // "Seals"
-    claims: UNTRANSLATED, // "Claims"
-    readConfidence: UNTRANSLATED, // "Read confidence"
-    supplement: UNTRANSLATED, // "Supplement"
-    form: UNTRANSLATED, // "Form"
-    notPrinted: UNTRANSLATED, // "Not printed"
-    nonePrinted: UNTRANSLATED, // "None printed"
-    confidence: {
-      high: UNTRANSLATED, // "High"
-      medium: UNTRANSLATED, // "Medium"
-      low: UNTRANSLATED, // "Low"
-    },
-    checkBottle: UNTRANSLATED, // "Check these against your bottle."
-    notVerified: UNTRANSLATED, // "Chosen from the list, not read from a label, so your product was not verified."
-    productTitle: UNTRANSLATED, // "Your Product Grade"
-    productText: UNTRANSLATED, // "This feature is still in development. In here you would find the grade assigned to your product based on current literature and an analysis of your label."
-    ingredients: UNTRANSLATED, // "Ingredients"
-    notGradedTitle: UNTRANSLATED, // "Not graded yet"
-    notGradedText: UNTRANSLATED, // "This ingredient or form hasn't been graded yet. We are analysing more supplements, so it may appear here in the future. Not being graded does not mean it doesn't work."
-    again: UNTRANSLATED, // "Scan another supplement"
-    previous: UNTRANSLATED, // "Previous card"
-    next: UNTRANSLATED, // "Next card"
-    counter: UNTRANSLATED, // (n , total ) => `${n} of ${total}`
-    pile: UNTRANSLATED, // (title ) => `${title} grades`
+    label: "Jūsų įvertinimai",
+    aboutPhoto: "Apie jūsų nuotrauką",
+    aboutSelection: "Apie jūsų pasirinkimą",
+    photoAlt: "Jūsų etiketės nuotrauka",
+    fromLabel: "Perskaityta iš jūsų etiketės",
+    yourInput: "Jūsų įvestis",
+    brand: "Prekės ženklas",
+    actives: "Veikliosios sudedamosios dalys",
+    amount: "Kiekis porcijoje",
+    servingSize: "Porcijos dydis",
+    servingsPerContainer: "Porcijų pakuotėje",
+    seals: "Ženklai",
+    claims: "Teiginiai",
+    readConfidence: "Nuskaitymo patikimumas",
+    supplement: "Papildas",
+    form: "Forma",
+    notPrinted: "Nenurodyta",
+    nonePrinted: "Nieko nenurodyta",
+    confidence: { high: "Aukštas", medium: "Vidutinis", low: "Žemas" },
+    checkBottle: "Palyginkite tai su savo buteliuku.",
+    notVerified: "Pasirinkta iš sąrašo, o ne perskaityta iš etiketės, todėl jūsų produktas nepatikrintas.",
+    productTitle: "Jūsų produkto įvertinimas",
+    productText:
+      "Ši funkcija dar kuriama. Čia rasite jūsų produktui skirtą įvertinimą, pagrįstą dabartine moksline literatūra ir jūsų etiketės analize.",
+    ingredients: "Sudedamosios dalys",
+    notGradedTitle: "Dar neįvertinta",
+    notGradedText:
+      "Ši sudedamoji dalis ar forma dar neįvertinta. Analizuojame daugiau papildų, tad ateityje ji gali atsirasti čia. Tai, kad ji neįvertinta, nereiškia, kad ji neveikia.",
+    again: "Nuskaityti kitą papildą",
+    previous: "Ankstesnė kortelė",
+    next: "Kita kortelė",
+    counter: (n: number, total: number) => `${n} iš ${total}`,
+    pile: (title: string) => `${title}: įvertinimai`,
   },
   card: {
-    grade: UNTRANSLATED, // (letter ) => `Grade ${letter}`
-    gradeSub: UNTRANSLATED, // "Draft grade for this effect and group"
-    atMost: UNTRANSLATED, // (letter ) => `At most ${letter}`
-    tooUncertain: UNTRANSLATED, // "May be too uncertain"
-    couldNotAssess: UNTRANSLATED, // (parts ) => `Incomplete: could not assess ${parts}.`
-    noLetter: UNTRANSLATED, // "No letter for this group"
-    noLetterSub: UNTRANSLATED, // "The evidence does not support a letter for this group. This does not mean it does not work."
-    noReview: UNTRANSLATED, // "No usable review"
-    noReviewSub: UNTRANSLATED, // "Not graded for this group. This does not mean it does not work."
-    notGraded: UNTRANSLATED, // "Not graded"
-    notGradedSub: UNTRANSLATED, // "Not graded for this group."
-    review: UNTRANSLATED, // "Waiting for review"
-    reviewSub: UNTRANSLATED, // "A newer large trial disagrees with the review. Not graded until a person checks it."
-    effect: UNTRANSLATED, // (what ) => `Effect (${what})`
-    ci: UNTRANSLATED, // "95% CI"
-    ciRange: UNTRANSLATED, // (low , high ) => `${low} to ${high}`
-    trialsPeople: UNTRANSLATED, // "Trials · people"
-    notReported: UNTRANSLATED, // "not reported"
-    certainty: UNTRANSLATED, // "Certainty"
-    certaintyLevel: {
-      high: UNTRANSLATED, // "High"
-      moderate: UNTRANSLATED, // "Moderate"
-      low: UNTRANSLATED, // "Low"
-      very_low: UNTRANSLATED, // "Very low"
-    },
-    notAssessed: UNTRANSLATED, // "Not assessed"
-    draft: UNTRANSLATED, // "Draft grade."
-    basis: UNTRANSLATED, // "Basis: evidence run"
+    grade: (letter: string) => `Įvertinimas ${letter}`,
+    gradeSub: "Šio poveikio ir grupės įvertinimo juodraštis",
+    atMost: (letter: string) => `Ne daugiau kaip ${letter}`,
+    tooUncertain: "Gali būti per daug neapibrėžta",
+    couldNotAssess: (parts: string) => `Neišsamu: nepavyko įvertinti – ${parts}.`,
+    noLetter: "Šiai grupei raidės nėra",
+    noLetterSub: "Įrodymai nepagrindžia raidės šiai grupei. Tai nereiškia, kad papildas neveikia.",
+    noReview: "Nėra tinkamos apžvalgos",
+    noReviewSub: "Šiai grupei neįvertinta. Tai nereiškia, kad papildas neveikia.",
+    notGraded: "Neįvertinta",
+    notGradedSub: "Šiai grupei neįvertinta.",
+    review: "Laukia peržiūros",
+    reviewSub: "Naujesnis didelis tyrimas prieštarauja apžvalgai. Neįvertinta, kol to nepatikrins žmogus.",
+    effect: (what: string) => `Poveikis (${what})`,
+    ci: "95 % PI",
+    ciRange: (low: string, high: string) => `nuo ${low} iki ${high}`,
+    trialsPeople: "Tyrimai · žmonės",
+    notReported: "nenurodyta",
+    certainty: "Patikimumas",
+    certaintyLevel: { high: "Aukštas", moderate: "Vidutinis", low: "Žemas", very_low: "Labai žemas" },
+    notAssessed: "Neįvertinta",
+    draft: "Įvertinimo juodraštis.",
+    basis: "Pagrindas: įrodymų analizė",
   },
   group: {
-    men: UNTRANSLATED, // "Men"
-    women: UNTRANSLATED, // "Women"
-    adults: UNTRANSLATED, // "Adults"
-    children: UNTRANSLATED, // "Children"
-    ageRange: UNTRANSLATED, // (low , high ) => `${low}–${high}`
-    ageFrom: UNTRANSLATED, // (low ) => `${low}+`
-    ageTo: UNTRANSLATED, // (high ) => `up to ${high}`
-    resistance: UNTRANSLATED, // "resistance training"
-    noResistance: UNTRANSLATED, // "no resistance training"
-    deficient: UNTRANSLATED, // (ingredient ) => `low ${ingredient}`
-    replete: UNTRANSLATED, // (ingredient ) => `enough ${ingredient}`
-    condition: UNTRANSLATED, // "with a health condition"
+    men: "Vyrai",
+    women: "Moterys",
+    adults: "Suaugusieji",
+    children: "Vaikai",
+    ageRange: (low: number, high: number) => `${low}–${high}`,
+    ageFrom: (low: number) => `${low}+`,
+    ageTo: (high: number) => `iki ${high}`,
+    resistance: "jėgos treniruotės",
+    noResistance: "be jėgos treniruočių",
+    deficient: (ingredient: string) => `${ingredient}: trūkumas`,
+    replete: (ingredient: string) => `${ingredient}: pakankamai`,
+    condition: "turintys sveikatos sutrikimų",
     conditions: {
-      adult_cardiovascular_disease: UNTRANSLATED, // "with heart or artery disease"
-      adult_hypertriglyceridaemia: UNTRANSLATED, // "with high triglycerides"
-      adult_hypertensive: UNTRANSLATED, // "with high blood pressure"
-      adult_depression: UNTRANSLATED, // "with depression"
-      adult_insomnia: UNTRANSLATED, // "with insomnia"
-      adult_leg_cramps: UNTRANSLATED, // "with leg cramps"
-      pregnancy_leg_cramps: UNTRANSLATED, // "pregnant, with leg cramps"
-      adult_migraine: UNTRANSLATED, // "with migraine"
+      adult_cardiovascular_disease: "sergantys širdies ar kraujagyslių ligomis",
+      adult_hypertriglyceridaemia: "su padidėjusiu trigliceridų kiekiu",
+      adult_hypertensive: "su padidėjusiu kraujospūdžiu",
+      adult_depression: "sergantys depresija",
+      adult_insomnia: "kenčiantys nuo nemigos",
+      adult_leg_cramps: "su kojų mėšlungiu",
+      pregnancy_leg_cramps: "nėščiosios, su kojų mėšlungiu",
+      adult_migraine: "sergantys migrena",
     },
   },
 };

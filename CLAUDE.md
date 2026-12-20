@@ -273,7 +273,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   only in figures (most "?" grades are incomplete risk of bias).
 - **App:** UI checkpoints 1-7 built (Scan, List, Grading, Grades, error screens, opening
   screen, How it works, waiting list, Google sign-in, account menu, History, the EN / LT / CA
-  switch; Lithuanian and Catalan text not yet provided, so they show English). The label
+  switch; Lithuanian and Catalan text drafted by Claude 2026-12-20, awaiting a native
+  speaker's review). The label
   read is the only model call (DeepSeek, thinking disabled, prompt `label-v1.4`); the
   model-written background sections were removed 2026-12-20. Backend: working, needs
   redesign.
@@ -290,8 +291,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
    wording; get risk of bias in (the biggest cause of "?"); trial doses; M5, held-out
    validation; M6 lanes (safety, EU claims, retractions, sign-off); published MIDs; more
    ingredients, each with its outcomes signed first.
-1. **Frontend** (founder 2026-11-30): the Lithuanian and Catalan text is due from the
-   founder; next, the founder's other "ideas for later"
+1. **Frontend** (founder 2026-11-30): a native speaker's review of the Lithuanian and
+   Catalan text (`lib/ui/strings/lt.ts`, `ca.ts`); next, the founder's other "ideas for later"
    (`docs/history/main-features.md`), the waiting list's removal line, `human_review`
    wording and the open points in UPDATES-04 §4, only when asked (APP §1).
 2. **Backend redesign** (later): repo structure.

@@ -14,7 +14,8 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
   app-opening screen and How it works; checkpoint 5 (2026-12-06): the waiting list, and a
   PC layout for its page; checkpoint 6 (2026-12-06): Google sign-in, the account menu,
   History, past scans and deleting one; checkpoint 7 (2026-12-06): the language switch
-  (EN / LT / CA; Lithuanian and Catalan text still to come).
+  (EN / LT / CA; the Lithuanian and Catalan text drafted by Claude on 2026-12-20, not yet
+  reviewed by native speakers).
 
 Rules are in `CLAUDE.md`; how a grade is made is `docs/GRADING.md` (method design: `docs/V3.md`).
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
@@ -261,7 +262,11 @@ menu, History, a past scan and deleting it. Server side: §6, §7.
   Every item of the founder's list, focus traps, axe in both themes, the PC column.
 
 **Checkpoint 7** (founder 2026-12-06, `docs/ui/UPDATES-07.md`, approved plan): the language
-switch. The Lithuanian and Catalan text comes from the founder; none is machine-translated.
+switch. The Lithuanian and Catalan text was drafted by Claude at the founder's request
+(2026-12-20; the plan had it come from the founder) and is due a native speaker's review:
+Lithuanian in the polite "jūs" form, Catalan in the informal "tu" form. Data names (ingredients,
+forms) stay English: Lithuanian sentences around one avoid a case ending ("vitamin D:
+trūkumas"), Catalan elides "de" before a vowel ("d'omega-3").
 
 - **The switch** (`LanguageSwitch.tsx`): EN, LT, CA (capitals, as the brief writes them; the
   design files print "En"). In the menu above Light/Dark, and on PC in the waiting list header
@@ -270,8 +275,9 @@ switch. The Lithuanian and Catalan text comes from the founder; none is machine-
   codes and names are fixed in `lib/ui/lang.ts`; BSProof and the partner logo in
   `lib/ui/brand.ts`: never translated.
 - **The text** (`lib/ui/strings/`): `en.ts` is complete and the source of truth; `lt.ts` and
-  `ca.ts` have exactly its keys, each value the translation or `UNTRANSLATED` (the English
-  beside it as a comment). `stringsFor(lang)` shows English for any `UNTRANSLATED` key, so
+  `ca.ts` have exactly its keys, each value the translation or `UNTRANSLATED` (today none:
+  every key is translated; a key a reviewer wants back in English can be set to it).
+  `stringsFor(lang)` shows English for any `UNTRANSLATED` key, so
   nothing is ever blank or a raw key. Components read it with `useStrings()`
   (`components/useLang.ts`, a `useSyncExternalStore` store), so a choice re-renders in place:
   no reload, the screen, a typed email, the List's choices, a Grades answer and the open menu
@@ -303,8 +309,7 @@ switch. The Lithuanian and Catalan text comes from the founder; none is machine-
 - **To see the three languages locally:** `npm run dev`, then the switch in the menu (or the
   PC header at 1024 px and wider); or open `http://localhost:3000/?lang=lt` (or `ca`) in a
   fresh profile; or set the browser's language to Lithuanian or Catalan and delete
-  `bsproof.lang` in devtools (Application → Local Storage). Until the text arrives, lt and ca
-  show English: the switch, `<html lang>` and History's dates show the change.
+  `bsproof.lang` in devtools (Application → Local Storage).
 - **Tests:** `tests/ui-lang.test.ts` (lt and ca have exactly en's keys, matching function
   arguments, the fallback, the first-visit table, `?lang=`, storage, dates, and a TypeScript
   scan that no component has hard-coded text or reads `en.ts` directly) and

@@ -65,9 +65,15 @@ describe("the language files (UPDATES-07 §3)", () => {
     expect(shown.g("x")).toBe("x set");
   });
 
-  it("English is en.ts itself; lt and ca start as English (no text written by us)", () => {
+  it("English is en.ts itself; lt and ca are fully translated (founder 2026-12-20)", () => {
     expect(stringsFor("en")).toBe(en);
-    expect(leaves(stringsFor("lt")).filter(([, v]) => typeof v === "string")).toEqual(leaves(en).filter(([, v]) => typeof v === "string"));
+    for (const file of [lt, ca]) expect(leaves(file).filter(([, v]) => v === UNTRANSLATED)).toEqual([]);
+  });
+
+  it("Catalan elides \"de\" before a vowel; Lithuanian needs no case ending on a data name", () => {
+    expect(stringsFor("ca").group.deficient("omega-3")).toBe("nivell baix d'omega-3");
+    expect(stringsFor("ca").group.replete("vitamin D")).toBe("nivell suficient de vitamin D");
+    expect(stringsFor("lt").group.deficient("vitamin D")).toBe("vitamin D: trūkumas");
   });
 
   it("the switch's codes and names are fixed, in their own language", () => {
