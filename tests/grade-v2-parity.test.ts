@@ -111,9 +111,7 @@ describe("the scan does not carry a grade yet", () => {
         { ingredient: "creatine", form: "creatine_monohydrate", dose: { value: 5, unit: "g" }, servings_per_day: 1 },
         {
           readLabel: async () => { throw new Error("manual path"); },
-          chatJson: null,
-          fetch: (async () => new Response(JSON.stringify({ hitCount: 7 }), { status: 200 })) as typeof fetch,
-          budgetMs: 55_000,
+          providerConfigured: false,
           now: () => (t += 10),
         },
       );

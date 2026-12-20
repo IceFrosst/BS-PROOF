@@ -48,9 +48,7 @@ function offlineDeps(overrides: Partial<ScanDeps> = {}): ScanDeps {
     readLabel: async () => {
       throw new Error("the manual path must never read a label");
     },
-    chatJson: null,
-    fetch: (async () => new Response(JSON.stringify({ hitCount: 7 }), { status: 200 })) as typeof fetch,
-    budgetMs: 55_000,
+    providerConfigured: false,
     now: () => (t += 10),
     ...overrides,
   };
@@ -226,7 +224,6 @@ describe("validateManualInput", () => {
       expect(ok.entry.dose_per_serving).toEqual({ value: 25, unit: "mcg", mg: 0.025 });
       expect(ok.facts.compound_dose_mg).toBe(0.025);
       // Nothing typed, nothing claimed.
-      expect(ok.facts.brand).toBeNull();
       expect(ok.facts.actives).toEqual([]);
       expect(ok.facts.is_multi_ingredient).toBe(false);
     }
@@ -261,10 +258,6 @@ describe("analyzeManual (offline, zero model calls)", () => {
     // The standing honesty caveat, and the typed wording of the dose caveats.
     expect(typed.caveats?.map((c) => c.code)).toContain("typed_not_verified");
     expect(typed.basis_legend.user_input.rank).toBeGreaterThan(typed.basis_legend.label.rank);
-    expect(typed.basis_legend.user_input.rank).toBeLessThan(typed.basis_legend.model_prior.rank);
-    // No brand was typed, so there is no company to look up and no model call to make.
-    expect(typed.company?.status).toBe("no_brand_on_label");
-    expect(typed.compatibility?.status).toBe("single_active");
   });
 
   it("the photo path says photo and carries no typed entry", async () => {
@@ -290,7 +283,7 @@ describe("analyzeManual (offline, zero model calls)", () => {
     expect(out.caveats?.find((c) => c.code === "servings_not_stated")?.text).toMatch(/You did not enter how many servings/);
   });
 
-  it("without a model provider the model sections degrade and the census still returns", async () => {
+  it("without a model provider a typed scan still answers in full", async () => {
     const out = await analyzeManual(
       { ingredient: "magnesium", form: "magnesium_glycinate", dose: { value: 2000, unit: "mg" }, servings_per_day: 1 },
       offlineDeps(),
@@ -299,9 +292,7 @@ describe("analyzeManual (offline, zero model calls)", () => {
     expect(out.source).toBe("manual");
     // 2000 mg bisglycinate -> ~282 mg elemental, converted exactly as on the photo path.
     expect(out.product?.elemental_dose_mg.low).toBeCloseTo(282.1, 0);
-    expect(out.evidence_prior?.status).toBe("unavailable");
-    expect(out.evidence_prior?.basis).toBe("model_prior");
-    expect((out.census as { available?: boolean }).available).toBe(true);
+    expect(out.meta.provider_configured).toBe(false);
   });
 
   it("refuses bad input with a status the route maps to 400", async () => {
@@ -314,9 +305,7 @@ describe("analyzeManual (offline, zero model calls)", () => {
 
 describe("POST /api/scan with a JSON body", () => {
   const saved = { ...process.env };
-  // The route's default deps use the global fetch (Europe PMC census, openFDA). Measured
-  // 2026-11-30: with the real network these tests timed out at 5 s in most full runs, so
-  // they are offline like every other scan test.
+  // Offline like every other scan test: a scan makes no network call besides the label read.
   beforeEach(() => {
     vi.stubGlobal("fetch", (async () => new Response(JSON.stringify({ hitCount: 7 }), { status: 200 })) as typeof fetch);
   });

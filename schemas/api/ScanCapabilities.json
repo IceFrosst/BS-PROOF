@@ -22,22 +22,29 @@
      "type": "boolean",
      "description": "Whether a photo scan needs a Google sign-in on this deployment (SCAN_REQUIRE_SIGN_IN; false where sign-in is not set up at all). Typed scans never do."
     },
-    "sections": {
-     "type": "array",
-     "items": {
-      "type": "string",
-      "enum": [
-       "label",
-       "evidence_prior",
-       "compatibility",
-       "company",
-       "literature_warnings"
-      ]
-     }
-    },
     "basis_legend": {
      "type": "object",
      "properties": {
+      "evidence_run": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "means": {
+         "type": "string"
+        },
+        "rank": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "label",
+        "means",
+        "rank"
+       ],
+       "additionalProperties": false
+      },
       "label": {
        "type": "object",
        "properties": {
@@ -77,95 +84,12 @@
         "rank"
        ],
        "additionalProperties": false
-      },
-      "evidence_run": {
-       "type": "object",
-       "properties": {
-        "label": {
-         "type": "string"
-        },
-        "means": {
-         "type": "string"
-        },
-        "rank": {
-         "type": "number"
-        }
-       },
-       "required": [
-        "label",
-        "means",
-        "rank"
-       ],
-       "additionalProperties": false
-      },
-      "registry": {
-       "type": "object",
-       "properties": {
-        "label": {
-         "type": "string"
-        },
-        "means": {
-         "type": "string"
-        },
-        "rank": {
-         "type": "number"
-        }
-       },
-       "required": [
-        "label",
-        "means",
-        "rank"
-       ],
-       "additionalProperties": false
-      },
-      "curated_table": {
-       "type": "object",
-       "properties": {
-        "label": {
-         "type": "string"
-        },
-        "means": {
-         "type": "string"
-        },
-        "rank": {
-         "type": "number"
-        }
-       },
-       "required": [
-        "label",
-        "means",
-        "rank"
-       ],
-       "additionalProperties": false
-      },
-      "model_prior": {
-       "type": "object",
-       "properties": {
-        "label": {
-         "type": "string"
-        },
-        "means": {
-         "type": "string"
-        },
-        "rank": {
-         "type": "number"
-        }
-       },
-       "required": [
-        "label",
-        "means",
-        "rank"
-       ],
-       "additionalProperties": false
       }
      },
      "required": [
-      "label",
-      "user_input",
       "evidence_run",
-      "registry",
-      "curated_table",
-      "model_prior"
+      "label",
+      "user_input"
      ],
      "additionalProperties": false
     },
@@ -244,7 +168,6 @@
     "grading_active",
     "grading_status",
     "photo_sign_in_required",
-    "sections",
     "basis_legend",
     "catalog",
     "manual_input"

@@ -2,16 +2,17 @@
  * THE SCAN ORCHESTRATOR: one label image -> one ScanAnalysisV1.
  *                        or, since 2026-09-15, one TYPED product -> the same.
  *
- * Stages, in dependency order (docs/APP.md §3 has the diagram):
+ * Stages, in dependency order (docs/APP.md §3):
  *
  *   0  label read            vision model     -> what is PRINTED          [MODEL]
  *      -- or --
  *   0' manual entry          deterministic    -> what the user TYPED (no model)
  *   1  identity + dose       deterministic    -> ingredient, form, elemental mg
  *   2  evidence grade        v3 DRAFT lookup  -> status `graded_draft` (see below)
- *   2b evidence ORIENTATION  model            -> what the literature says    [MODEL]
- *   4  form & compatibility  curated + model  -> cited interactions + fill-in   [MODEL]
- *   5  company background    label + registry + model                         [MODEL]
+ *
+ * The label read is the only model call. The model-written sections (evidence prior,
+ * compatibility, company profile, literature warnings) and the literature census were
+ * removed 2026-12-20 (founder): no screen showed them (history: tag pre-cleanup-2026-12-20).
  *
  * EVIDENCE GRADES ARE A v3 DRAFT (founder 2026-11-23, docs/APP.md §4). Stage 2
  * looks the product's form up in the evidence method v3 export
@@ -19,77 +20,36 @@
  * an ingredient with an export ends in status `graded_draft` and carries
  * `evidence_v3`, every record with its readiness flags and the method flags
  * (draft, not validated, AI-read, safety not assessed). Any other ingredient
- * ends in `not_graded`. Evidence method v2 (grade-v2.ts) stays built and NOT
- * called until v3 passes its validation (docs/V3.md §6).
- *
- * Stage 0 (or 0') gates everything. Stages 2b, 4 and 5 run IN PARALLEL after
- * stage 1 and each degrades to `unavailable` on its own.
+ * ends in `not_graded`.
  *
  * ONE POST-LABEL PATH. `analyzeFromLabel` is everything after the product
  * facts are known; `analyzeScan` (photo) and `analyzeManual` (typed) both call
- * it. Two copies of stages 1-5 is how a photo and a typed entry of the same
- * product would drift apart, so there is one.
+ * it, so a photo and a typed entry of the same product cannot drift apart.
  *
  * SOURCE AND BASIS ARE PART OF THE ANSWER. Every analysis carries
  * `source: "photo" | "manual"`. A photo's facts are basis `label` (as printed,
  * with the vision read's confidence and quoted spans). A typed entry's facts
  * are basis `user_input`: no read confidence, no spans, no vision model, and a
  * standing caveat that nothing verified the product contains what was typed.
- * The UI keys off `source` so typed data can never be typeset as a label read.
- *
- * EVERY SUPPLEMENT GETS AN ANSWER (founder 2026-09-08). Stage 2b asks the
- * model what the literature says, rendered as a clearly-marked ESTIMATE with no
- * score. It runs for ingredients outside the vocabulary too, so a shilajit tub
- * still gets an orientation, a compatibility read and a company background.
- *
- * TIME BUDGET. The route allows 60 s. The vision read takes 10-20 s on DeepSeek
- * (measured 2026-08-24). Whatever remains, minus a safety margin, is the
- * ceiling for the two text calls; below MIN_MODEL_BUDGET_MS they are skipped
- * with `reason: time budget` rather than started and killed.
- *
- * EVERY SECTION CARRIES ITS BASIS. `label` (as printed), `user_input` (typed),
- * `registry` (openFDA), `curated_table` (cited), `model_prior` (the model's
- * own knowledge, unverified). The UI renders the badge next to each block, and
- * the legend explains the ranking. A model-prior sentence never becomes a number.
  *
  * Dependencies are injectable so the whole orchestration is unit-tested with a
- * fake label read, a fake model and a fake fetch -- zero model calls in tests.
+ * fake label read -- zero model calls in tests.
  */
 import { catalogForm, catalogIngredient } from "./catalog";
-import { census, enqueue } from "./census";
-import { companySection, type CompanySection } from "./company";
-import {
-  compatibilitySection,
-  type Basis,
-  type CompatibilitySection,
-  type EvidenceFormFit,
-} from "./compatibility";
-import { evidencePriorSection, type EvidencePriorSection } from "./evidence-prior";
 import { countsAsGraded } from "./graded";
 import { gradeProductV3, type EvidenceV3Section } from "./grade-v3";
-import { literatureWarningsSection, type LiteratureWarningsSection } from "./literature-warnings";
-import { chatJson, providerConfigured, type ChatJsonFn } from "./llm";
+import { providerConfigured } from "./llm";
 import type { AppVersionInfo, HistoryNote, ScanHistoryOutcome } from "@/lib/scan-history/store";
 import { checkManualDose, checkServingsPerDay, type ManualDoseUnit } from "./manual-dose";
 import { readLabel, type LabelActive, type LabelMediaType, type LabelRead } from "./vision";
 import { elementalDoseRangeMg, ingredientIds, resolveIngredientForm, type ElementalRange } from "./vocab";
 
-type Json = Record<string, unknown>;
-
 export const SCAN_SCHEMA_VERSION = "ScanAnalysisV1";
-
-/** Below this much remaining budget, a text model call is skipped, not started. */
-const MIN_MODEL_BUDGET_MS = 6_000;
-const SAFETY_MARGIN_MS = 4_000;
-const MAX_TEXT_CALL_MS = 25_000;
-const REGISTRY_TIMEOUT_MS = 8_000;
 
 export interface ScanDeps {
   readLabel: (imageBase64: string, mediaType: LabelMediaType) => Promise<LabelRead>;
-  chatJson: ChatJsonFn | null;
-  fetch: typeof fetch;
-  /** Total wall clock the caller can spend, in ms. */
-  budgetMs: number;
+  /** Whether the photo path's model is configured (reported in `meta`). */
+  providerConfigured: boolean;
   now: () => number;
   /** Stage 2: the v3 draft grades for (ingredient, form), or null. Absent = not graded. */
   gradeV3?: (ingredient: string, formId: string | null) => EvidenceV3Section | null;
@@ -98,9 +58,7 @@ export interface ScanDeps {
 export function defaultDeps(): ScanDeps {
   return {
     readLabel,
-    chatJson: providerConfigured() ? chatJson : null,
-    fetch,
-    budgetMs: 55_000,
+    providerConfigured: providerConfigured(),
     now: Date.now,
     gradeV3: (ingredient, formId) => gradeProductV3(ingredient, formId),
   };
@@ -118,43 +76,31 @@ export function scoredDose(perServing: number | null, servingsPerDay: number | n
   return { dose: perServing, basis: "per_serving" };
 }
 
+/** Where a fact came from; the API's legend explains each (docs/API.md). */
+export type Basis = "evidence_run" | "label" | "user_input";
+
 export const BASIS_LEGEND: Record<Basis, { label: string; means: string; rank: number }> = {
   evidence_run: {
     label: "Evidence run",
     means: "Graded by code from published systematic reviews read by AI, with quoted provenance. A draft: not yet validated.",
     rank: 1,
   },
-  registry: {
-    label: "Public registry",
-    means: "A dated public record (FDA enforcement reports via openFDA).",
-    rank: 2,
-  },
-  curated_table: {
-    label: "Curated & cited",
-    means: "A maintained table where every entry cites a regulator fact sheet or a position stand.",
-    rank: 3,
-  },
   label: {
     label: "As printed",
     means: "Read off the label. A claim the product makes about itself, not a verification.",
-    rank: 4,
+    rank: 2,
   },
   user_input: {
     label: "Typed by you",
     means: "Entered by hand, not read from a label. Nothing here checked that the product contains what was typed.",
-    rank: 5,
-  },
-  model_prior: {
-    label: "Model knowledge",
-    means: "What the model recalls from training data. Unverified; shown for orientation only and never scored.",
-    rank: 6,
+    rank: 3,
   },
 };
 
 export type ScanSource = "photo" | "manual";
 
 /**
- * What stages 1-5 need to know about the product. A `LabelRead` satisfies this
+ * What stages 1-2 need to know about the product. A `LabelRead` satisfies this
  * structurally (it is a superset); a manual entry is built into it with every
  * photo-only field empty rather than guessed.
  */
@@ -167,11 +113,6 @@ export interface ProductFacts {
   is_multi_ingredient: boolean;
   other_actives: string[];
   actives: LabelActive[];
-  certifications: string[];
-  manufacturer: string | null;
-  country_of_origin: string | null;
-  brand: string | null;
-  product_name: string | null;
 }
 
 /** What the user typed, echoed back under its own basis. */
@@ -257,20 +198,6 @@ export interface ScanAnalysis {
   evidence_v3?: EvidenceV3Section;
   /** Every active on the label (or the one typed), each with its own status and grades. See IngredientResult. */
   ingredients?: IngredientResult[];
-  /** Stage 2b: the model's orientation on the literature, unverified. */
-  evidence_prior?: EvidencePriorSection;
-  compatibility?: CompatibilitySection;
-  company?: CompanySection;
-  /**
-   * Model-decided disclosures about the LITERATURE behind this ingredient --
-   * funding independence and publication bias (founder 2026-09-16, "decided
-   * by the system prompt", same as the MLM disclosure). Runs for every scan
-   * (scored, not-scored and ingredient-not-supported), degrades on its own,
-   * and never enters a grade. See lib/analyze/literature-warnings.ts.
-   */
-  literature_warnings?: LiteratureWarningsSection;
-  census?: Json;
-  queue?: Json;
   caveats?: Array<{ code: string; text: string }>;
   ingredient_label_text?: string | null;
   supported_ingredients?: string[];
@@ -292,7 +219,7 @@ export interface ScanAnalysis {
     timing_s: number;
     stages: Record<string, number | null>;
     provider_configured: boolean;
-    models: { vision: string | null; text: string | null };
+    models: { vision: string | null };
     prompt_versions: Record<string, string>;
   };
 }
@@ -317,13 +244,7 @@ export interface ScanRun {
 
 export function startRun(source: ScanSource, deps: ScanDeps): ScanRun {
   const t0 = deps.now();
-  const stages: Record<string, number | null> = {
-    label: null,
-    evidence_prior: null,
-    compatibility: null,
-    company: null,
-    literature_warnings: null,
-  };
+  const stages: Record<string, number | null> = { label: null };
   const out: ScanAnalysis = {
     schema_version: SCAN_SCHEMA_VERSION,
     analyzed_at: stamp(),
@@ -333,8 +254,8 @@ export function startRun(source: ScanSource, deps: ScanDeps): ScanRun {
     meta: {
       timing_s: 0,
       stages,
-      provider_configured: Boolean(deps.chatJson),
-      models: { vision: null, text: null },
+      provider_configured: deps.providerConfigured,
+      models: { vision: null },
       prompt_versions: {},
     },
   };
@@ -444,11 +365,6 @@ export function validateManualInput(input: unknown): ManualValidation {
     is_multi_ingredient: false,
     other_actives: [],
     actives: [],
-    certifications: [],
-    manufacturer: null,
-    country_of_origin: null,
-    brand: null,
-    product_name: null,
   };
   return { ok: true, entry, facts };
 }
@@ -567,11 +483,11 @@ export function ingredientResults(
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Stages 1-5: shared by both paths                                           */
+/*  Stages 1-2: shared by both paths                                           */
 /* -------------------------------------------------------------------------- */
 
 export async function analyzeFromLabel(label: ProductFacts, run: ScanRun): Promise<ScanAnalysis> {
-  const { deps, t0, stages, out, source } = run;
+  const { deps, out, source } = run;
   const typed = source === "manual";
 
   // ---- stage 1: identity + dose ------------------------------------------
@@ -583,79 +499,11 @@ export async function analyzeFromLabel(label: ProductFacts, run: ScanRun): Promi
   // ---- stage 2 (per ingredient): one answer per active, before any early return --
   out.ingredients = ingredientResults(label, ingredient, formId, typed, deps);
 
-  // Company and compatibility do not need a supported ingredient, so they run
-  // even for an unsupported one -- the buyer still learns about the brand.
-  const remaining = () => deps.budgetMs - (deps.now() - t0) - SAFETY_MARGIN_MS;
-  const modelBudget = Math.min(MAX_TEXT_CALL_MS, remaining());
-  const allowModel = modelBudget >= MIN_MODEL_BUDGET_MS;
-
-  const companyPromise = (async () => {
-    const t = deps.now();
-    const section = await companySection(
-      {
-        brand: label.brand,
-        manufacturer: label.manufacturer,
-        product_name: label.product_name,
-        certifications: label.certifications ?? [],
-        country_of_origin: label.country_of_origin,
-      },
-      { chatJson: deps.chatJson, fetch: deps.fetch, timeoutMs: Math.max(1000, Math.min(modelBudget, REGISTRY_TIMEOUT_MS * 3)), allowModel },
-    );
-    stages.company = seconds(deps.now() - t);
-    return section;
-  })();
-
-  // An ingredient outside the vocabulary has no elemental conversion, no
-  // scorer and no curated form ladder -- but it still has a literature, a
-  // combination and a manufacturer, so it gets stages 2b, 4 and 5 rather than
-  // a dead end (founder 2026-09-08). The manual path cannot reach here: its
-  // ingredient is validated against the catalog first.
+  // The main active is outside the vocabulary (the manual path cannot reach here: its
+  // ingredient is validated against the catalog first).
   if (!ingredient) {
-    const printedName = label.ingredient_label_text ?? label.ingredient_vocab_id ?? "this ingredient";
-    const asPrinted = scoredDose(label.compound_dose_mg, label.servings_per_day);
-    const tPrior = deps.now();
-    const tLiteratureWarnings = deps.now();
-    const [prior, compat, company, literatureWarnings] = await Promise.all([
-      evidencePriorSection(
-        {
-          ingredientText: printedName,
-          formText: label.form_vocab_id ?? null,
-          scoredDoseMg: asPrinted.dose,
-          doseIsElemental: false,
-        },
-        { chatJson: deps.chatJson, timeoutMs: Math.max(1000, modelBudget), allowModel },
-      ),
-      compatibilitySection(
-        {
-          ingredient: printedName,
-          formId: null,
-          actives: label.actives ?? [],
-          otherActives: label.other_actives ?? [],
-          evidenceFormFit: { status: "ingredient_not_scored", scored_forms: [], form_strength: null, form_basis: null },
-        },
-        { chatJson: deps.chatJson, timeoutMs: Math.max(1000, modelBudget), allowModel },
-      ),
-      companyPromise,
-      literatureWarningsSection(
-        { ingredientText: printedName, formText: label.form_vocab_id ?? null, brand: label.brand, manufacturer: label.manufacturer },
-        { chatJson: deps.chatJson, timeoutMs: Math.max(1000, modelBudget), allowModel },
-      ),
-    ]);
-    stages.evidence_prior = seconds(deps.now() - tPrior);
-    stages.literature_warnings = seconds(deps.now() - tLiteratureWarnings);
-    out.status = "ingredient_not_supported";
     out.ingredient_label_text = label.ingredient_label_text;
     out.supported_ingredients = ingredientIds().sort();
-    out.evidence_prior = prior;
-    out.compatibility = compat;
-    out.company = company;
-    out.literature_warnings = literatureWarnings;
-    out.queue = await enqueue(null, null, label.ingredient_label_text);
-    out.meta.models.text = prior.model ?? compat.model.model ?? company.profile.model ?? literatureWarnings.model ?? null;
-    out.meta.prompt_versions.evidence_prior = prior.prompt_version;
-    out.meta.prompt_versions.compatibility = compat.model.prompt_version;
-    out.meta.prompt_versions.company = company.profile.prompt_version;
-    out.meta.prompt_versions.literature_warnings = literatureWarnings.prompt_version;
     return run.finish("ingredient_not_supported");
   }
 
@@ -675,87 +523,6 @@ export async function analyzeFromLabel(label: ProductFacts, run: ScanRun): Promi
   // ---- stage 2: evidence grade -- v3 draft lookup (see the header) --------
   const v3 = deps.gradeV3 ? deps.gradeV3(ingredient, formId) : null;
   if (v3) out.evidence_v3 = v3;
-  const formFit: EvidenceFormFit = v3
-    ? {
-        status: v3.product_rule === "unknown" ? "form_not_scored" : "exact_form_scored",
-        scored_forms: [],
-        form_strength: null,
-        form_basis: `evidence method v3 form rule: ${v3.product_rule}`,
-      }
-    : { status: "ingredient_not_scored", scored_forms: [], form_strength: null, form_basis: null };
-
-  // ---- stage 4: compatibility (curated + model), in parallel with company --
-  const compatPromise = (async () => {
-    const t = deps.now();
-    const section = await compatibilitySection(
-      {
-        ingredient,
-        formId,
-        actives: label.actives ?? [],
-        otherActives: label.other_actives ?? [],
-        evidenceFormFit: formFit,
-      },
-      { chatJson: deps.chatJson, timeoutMs: Math.max(1000, modelBudget), allowModel },
-    );
-    stages.compatibility = seconds(deps.now() - t);
-    return section;
-  })();
-
-  // Model-decided literature disclosures (funding independence, publication
-  // bias) -- founder 2026-09-16, run for EVERY scan (scored or not), in
-  // parallel with 4, 5 and 2b, and degrading on its own like the rest.
-  const literatureWarningsPromise = (async () => {
-    const t = deps.now();
-    const section = await literatureWarningsSection(
-      {
-        ingredientText: label.ingredient_label_text ?? ingredient.replace(/_/g, " "),
-        formText: formId ? formId.replace(/_/g, " ") : null,
-        brand: label.brand,
-        manufacturer: label.manufacturer,
-      },
-      { chatJson: deps.chatJson, timeoutMs: Math.max(1000, modelBudget), allowModel },
-    );
-    stages.literature_warnings = seconds(deps.now() - t);
-    return section;
-  })();
-
-  // Stage 2b: ask the model what the literature says. In parallel with 4 and 5.
-  const priorPromise = (async (): Promise<EvidencePriorSection> => {
-    const t = deps.now();
-    const section = await evidencePriorSection(
-      {
-        ingredientText: label.ingredient_label_text ?? ingredient.replace(/_/g, " "),
-        formText: formId ? formId.replace(/_/g, " ") : null,
-        // Prefer the elemental daily dose; fall back to the printed mass when
-        // the conversion refused, flagged so the prompt does not read a
-        // compound mass as an elemental one.
-        scoredDoseMg: scored.dose ?? scoredDose(label.compound_dose_mg, label.servings_per_day).dose,
-        doseIsElemental: scored.dose !== null,
-      },
-      { chatJson: deps.chatJson, timeoutMs: Math.max(1000, modelBudget), allowModel },
-    );
-    stages.evidence_prior = seconds(deps.now() - t);
-    return section;
-  })();
-
-  const [compat, company, prior, literatureWarnings] = await Promise.all([
-    compatPromise,
-    companyPromise,
-    priorPromise,
-    literatureWarningsPromise,
-  ]);
-  out.compatibility = compat;
-  out.company = company;
-  out.literature_warnings = literatureWarnings;
-  out.evidence_prior = prior;
-  out.meta.prompt_versions.evidence_prior = prior.prompt_version;
-  out.meta.prompt_versions.compatibility = compat.model.prompt_version;
-  out.meta.prompt_versions.company = company.profile.prompt_version;
-  out.meta.prompt_versions.literature_warnings = literatureWarnings.prompt_version;
-  out.meta.models.text = compat.model.model ?? company.profile.model ?? prior.model ?? literatureWarnings.model ?? null;
-
-  out.census = await census(ingredient, deps.fetch);
-  out.queue = await enqueue(ingredient, formId, label.ingredient_label_text);
 
   const caveats: Array<{ code: string; text: string }> = [];
   if (typed) {
@@ -793,12 +560,6 @@ export async function analyzeFromLabel(label: ProductFacts, run: ScanRun): Promi
       text: typed
         ? "You did not enter how many servings you take a day, so the dose in one serving was used. Your daily dose may be higher."
         : "The label does not say how many servings are taken a day, so the dose in one serving was used. Your daily dose may be higher.",
-    });
-  }
-  if (!allowModel) {
-    caveats.push({
-      code: "model_sections_skipped",
-      text: "Reading the label used up most of the time this scan is allowed. The literature orientation, the company profile, the ingredient compatibility check and the literature disclosures were skipped.",
     });
   }
   if (caveats.length) out.caveats = caveats;

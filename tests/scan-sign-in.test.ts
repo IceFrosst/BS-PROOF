@@ -8,17 +8,16 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ChatJsonFn } from "@/lib/analyze/llm";
 import type { LabelRead } from "@/lib/analyze/vision";
 
-import { compatFixture, companyFixture, fakeChatJson, fakeFetch, label, literatureWarningsFixture, priorFixture } from "./fixtures/scan-fakes";
+import { fakeFetch, label } from "./fixtures/scan-fakes";
 import { SB_KEY, SB_URL, USER, fakeSupabase, type FakeSupabase } from "./fixtures/supabase-fake";
 
-const edge = vi.hoisted(() => ({ labelReads: 0, label: null as LabelRead | null, chat: null as ChatJsonFn | null }));
+const edge = vi.hoisted(() => ({ labelReads: 0, label: null as LabelRead | null }));
 
 vi.mock("@/lib/analyze/llm", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/analyze/llm")>();
-  return { ...real, providerConfigured: () => true, chatJson: ((r: Parameters<ChatJsonFn>[0]) => edge.chat!(r)) as ChatJsonFn };
+  return { ...real, providerConfigured: () => true };
 });
 
 vi.mock("@/lib/analyze/vision", async (importOriginal) => {
@@ -49,13 +48,7 @@ beforeEach(() => {
   process.env.SUPABASE_SERVICE_ROLE_KEY = SB_KEY;
   edge.labelReads = 0;
   edge.label = label();
-  edge.chat = fakeChatJson({
-    "company profile": companyFixture,
-    compatibility: compatFixture,
-    "evidence prior": { ...structuredClone(priorFixture), ingredient: "Creatine" },
-    "literature warnings": literatureWarningsFixture,
-  });
-  sb = fakeSupabase([], fakeFetch({}));
+  sb = fakeSupabase([], fakeFetch());
   vi.stubGlobal("fetch", sb.fetch);
 });
 

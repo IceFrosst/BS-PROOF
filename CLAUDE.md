@@ -36,8 +36,8 @@ doesn't match the specific product as weaker (GRADE indirectness). Two parts:
 2. **App** (Next.js 16 on Vercel) = **backend API + a frontend rebuilt from
    Claude Design** (founder 2026-11-30, `docs/APP.md`). The API (`POST /api/scan`) reads a
    supplement label (photo or typed) and answers with v3 draft grades
-   (`graded_draft`: creatine, vitamin D, vitamin C, omega-3) or `not_graded`, plus label facts
-   and model-written background (basis `model_prior`). The old UI was deleted;
+   (`graded_draft`: creatine, vitamin D, vitamin C, omega-3) or `not_graded`, plus the label
+   facts. The old UI was deleted;
    the frontend is rebuilt feature by feature from Claude Design handoffs
    (`docs/ui/`) only when the founder asks, keeping the display rules (APP §11).
    Checkpoints 1-5: Scan (camera or gallery) and List, then Grading and Grades (one
@@ -61,15 +61,14 @@ parity-pinned but **deliberately not called** until v2 is validated
 | File | Role |
 |---|---|
 | `bsproof/claude_adapter.py` | Claude production extraction (subscription + `--safe-mode`) |
-| `lib/analyze/llm.ts` | **The app's one model transport.** Label vision read (`vision.ts`), compatibility, company profile, literature warnings, evidence prior. DeepSeek by default (`DEEPSEEK_API_KEY`); `MODEL_API_URL` / `LABEL_MODEL` / `TEXT_MODEL` swap provider without code changes |
+| `lib/analyze/llm.ts` | **The app's one model transport**, used only by the label vision read (`vision.ts`). DeepSeek by default (`DEEPSEEK_API_KEY`); `MODEL_API_URL` / `LABEL_MODEL` swap provider without code changes |
 
 `python3 -m pipeline.invariants` enforces this (AST for Python, a text scan for
 TS). Everything in `pipeline/`, `sources/` and the rest of `lib/analyze/` is
 deterministic. If you find yourself importing the adapter into `pipeline/`, stop.
 
-**Model text in the app never enters a grade.** Model-written sections render
-under a "model knowledge — unverified" badge; only an evidence run produces a
-grade (none is shown until grading is switched on).
+**A model answer in the app never enters a grade.** The label read only feeds the
+ingredient lookup and the dose conversion; only an evidence run produces a grade.
 
 ### 2. Subagents are pure functions
 
@@ -84,7 +83,6 @@ limits.
 | one agent's `prompts/s*.md` or `schemas/s*.json` (S3–S8, S5N, S5R, S6B) | that agent's entry in `AGENT_PROMPT_VERSION` (`bsproof/claude_adapter.py`) |
 | `prompts/_shared.md`, or anything every agent sees | `PROMPT_VERSION` (all agents) |
 | `prompts/label.md` | `LABEL_PROMPT_VERSION` in `lib/analyze/vision.ts` |
-| compatibility / company / literature_warnings / evidence_prior | their own `*_PROMPT_VERSION` in `lib/analyze/` |
 
 Separate cache domains on purpose: the cache key is the agent's version + model
 + effort + payload, not the prompt text, so an edit without a bump silently
@@ -249,7 +247,7 @@ app/        api/ (scan, graded, history, waitlist: the backend) + the frontend s
 components/ the frontend screens (opening, Scan, List, Grading, Grades, errors, How it works, waiting list, header, menu); lib/ui/strings/ their text (en, lt, ca; lib/ui/lang.ts the language), lib/ui/grades.ts the Grades view logic, lib/ui/scan-answer.ts answer -> screen, lib/ui/photo.ts photo checks, lib/ui/how.ts + intro.ts How it works and the first-visit flag, lib/ui/waitlist.ts the PC breakpoint and waiting list answers
 docs/ui/    the Claude Design handoffs: UPDATES-NN.md briefs + design files (reference only, never run)
 lib/analyze/        the scan: llm.ts (model transport), vision.ts, scan.ts, vocab.ts,
-                    grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected), model-written sections
+                    grade-v3.ts (v3 lookup), grade-v2.ts (built, not connected)
 lib/scan-history/ lib/auth/server-auth.ts lib/waitlist/   optional Supabase stores and sign-in check (server only)
 lib/api/contract.ts the API contract types -> schemas/api/ (generated) + docs/api/examples/ (real answers)
 

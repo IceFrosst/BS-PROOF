@@ -26,25 +26,14 @@ import path from "node:path";
 import Ajv from "ajv";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import type { ChatJsonFn } from "@/lib/analyze/llm";
 import type { LabelRead } from "@/lib/analyze/vision";
 
-import {
-  active,
-  compatFixture,
-  companyFixture,
-  fakeChatJson,
-  fakeFetch,
-  label,
-  literatureWarningsFixture,
-  priorFixture,
-} from "./fixtures/scan-fakes";
+import { active, fakeFetch, label } from "./fixtures/scan-fakes";
 import { SB_KEY, SB_URL, USER, fakeSupabase, savedRun } from "./fixtures/supabase-fake";
 
 const edge = vi.hoisted(() => ({
   provider: true,
   analyzer: true,
-  chat: null as ChatJsonFn | null,
   label: null as LabelRead | null,
 }));
 
@@ -53,7 +42,6 @@ vi.mock("@/lib/analyze/llm", async (importOriginal) => {
   return {
     ...real,
     providerConfigured: () => edge.provider,
-    chatJson: ((request: Parameters<ChatJsonFn>[0]) => edge.chat!(request)) as ChatJsonFn,
   };
 });
 
@@ -81,19 +69,6 @@ const ENV_KEYS = [
   "VERCEL_GIT_COMMIT_SHA", "VERCEL_GIT_COMMIT_REF", "VERCEL_DEPLOYMENT_ID", "VERCEL_ENV", "VERCEL_URL",
 ];
 const saved: Record<string, string | undefined> = {};
-
-function prior(ingredient: string) {
-  return { ...structuredClone(priorFixture), ingredient, summary: `Illustrative model text for ${ingredient} (a test fixture, not a real model answer).` };
-}
-
-function modelAnswers(ingredient: string): ChatJsonFn {
-  return fakeChatJson({
-    "company profile": companyFixture,
-    compatibility: compatFixture,
-    "evidence prior": prior(ingredient),
-    "literature warnings": literatureWarningsFixture,
-  });
-}
 
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -160,7 +135,7 @@ const SAVED_ID = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 function withSupabase() {
   process.env.SUPABASE_URL = SB_URL;
   process.env.SUPABASE_SERVICE_ROLE_KEY = SB_KEY;
-  const sb = fakeSupabase([savedRun(SAVED_ID, USER.id, "2026-12-06T10:00:00.000Z")], fakeFetch({}));
+  const sb = fakeSupabase([savedRun(SAVED_ID, USER.id, "2026-12-06T10:00:00.000Z")], fakeFetch());
   vi.stubGlobal("fetch", sb.fetch);
   return sb;
 }
@@ -175,28 +150,24 @@ const CASES: Case[] = [
   {
     name: "manual-creatine-monohydrate", schema: "ScanResponse", http: 200,
     run: async () => {
-      edge.chat = modelAnswers("Creatine");
       return (await scanRoute()).POST(json({ source: "manual", ingredient: "creatine", form: "creatine_monohydrate", dose: { value: 5, unit: "g" }, servings_per_day: 1 }));
     },
   },
   {
     name: "manual-vitamin-d3", schema: "ScanResponse", http: 200,
     run: async () => {
-      edge.chat = modelAnswers("Vitamin D");
       return (await scanRoute()).POST(json({ source: "manual", ingredient: "vitamin_d", form: "vitamin_d3_cholecalciferol", dose: { value: 50, unit: "mcg" }, servings_per_day: 1 }));
     },
   },
   {
     name: "manual-creatine-hcl", schema: "ScanResponse", http: 200,
     run: async () => {
-      edge.chat = modelAnswers("Creatine");
       return (await scanRoute()).POST(json({ source: "manual", ingredient: "creatine", form: "creatine_hcl", dose: null, servings_per_day: null }));
     },
   },
   {
     name: "manual-magnesium-not-graded", schema: "ScanResponse", http: 200,
     run: async () => {
-      edge.chat = modelAnswers("Magnesium");
       return (await scanRoute()).POST(json({ source: "manual", ingredient: "magnesium", form: "magnesium_citrate", dose: { value: 200, unit: "mg" }, servings_per_day: 1 }));
     },
   },
@@ -210,7 +181,6 @@ const CASES: Case[] = [
   {
     name: "photo-creatine-label", schema: "ScanResponse", http: 200,
     run: async () => {
-      edge.chat = modelAnswers("Creatine");
       edge.label = label();
       return (await scanRoute()).POST(photo());
     },
@@ -219,7 +189,6 @@ const CASES: Case[] = [
     // One graded and one ungraded ingredient on the same label: ingredients[] answers each.
     name: "photo-two-ingredients", schema: "ScanResponse", http: 200,
     run: async () => {
-      edge.chat = modelAnswers("Creatine");
       edge.label = label({
         is_multi_ingredient: true,
         other_actives: ["Magnesium (as magnesium citrate)"],
@@ -235,7 +204,6 @@ const CASES: Case[] = [
   {
     name: "photo-ingredient-not-supported", schema: "ScanResponse", http: 200,
     run: async () => {
-      edge.chat = modelAnswers("Shilajit");
       edge.label = label({ ingredient_vocab_id: null, ingredient_label_text: "Shilajit", form_vocab_id: null, compound_dose_mg: 500, dose_unit_as_printed: "500 mg", actives: [], evidence_spans: ["Shilajit 500 mg"] });
       return (await scanRoute()).POST(photo());
     },
@@ -360,9 +328,8 @@ function resetEdges() {
   for (const k of ENV_KEYS) delete process.env[k];
   edge.provider = true;
   edge.analyzer = true;
-  edge.chat = modelAnswers("Creatine");
   edge.label = label();
-  vi.stubGlobal("fetch", fakeFetch({}));
+  vi.stubGlobal("fetch", fakeFetch());
   // Photo examples run without sign-in; the two sign-in cases switch it back on.
   process.env.SCAN_REQUIRE_SIGN_IN = "0";
 }

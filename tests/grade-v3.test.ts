@@ -18,9 +18,7 @@ function offlineDeps(overrides: Partial<ScanDeps> = {}): ScanDeps {
     readLabel: async () => {
       throw new Error("the manual path must never read a label");
     },
-    chatJson: null,
-    fetch: (async () => new Response(JSON.stringify({ hitCount: 7 }), { status: 200 })) as typeof fetch,
-    budgetMs: 55_000,
+    providerConfigured: false,
     now: () => (t += 10),
     ...overrides,
   };
@@ -58,7 +56,6 @@ describe("scan stage 2", () => {
     const out = await analyzeManual(CREATINE, offlineDeps({ gradeV3: (i, f) => gradeProductV3(i, f, FIXTURES) }));
     expect(out.status).toBe("graded_draft");
     expect(out.evidence_v3?.form).toBe("creatine_monohydrate");
-    expect(out.compatibility?.evidence_form_fit.status).toBe("exact_form_scored");
   });
 
   it("without one: not_graded and no evidence_v3", async () => {

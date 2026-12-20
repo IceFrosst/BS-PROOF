@@ -2,15 +2,9 @@
  * THE TYPESCRIPT MODEL BOUNDARY. This is the one file under lib/, app/ and
  * components/ that may talk to a model API (CLAUDE.md invariant 1; enforced by
  * pipeline.invariants' text scan, TS_MODEL_BOUNDARY). Every model-backed answer
- * the deployed app produces -- the label read, the compatibility fill-in, the
- * company profile -- goes through `chat` / `chatJson` here and nowhere else.
- *
- * WHY ONE FILE. Founder 2026-09-07: the scan should analyze "all parts of a
- * background of the supplement" through the DeepSeek API. That is three model
- * calls per scan instead of one, and three copies of "fetch + bearer + parse the
- * choices array + tolerate a markdown fence" is how three providers' quirks end
- * up handled three different ways. One transport, one JSON extractor, one
- * schema validator; the callers own only their prompt and their schema.
+ * the deployed app produces -- since 2026-12-20 only the label read (vision.ts) --
+ * goes through `chat` here and nowhere else: one transport, one JSON extractor, one
+ * schema validator; the caller owns only its prompt and its schema.
  *
  * PROVIDER IS CONFIG, NOT CODE. Any OpenAI-compatible chat-completions endpoint
  * works (DeepSeek, Gemini's compat endpoint, Groq, OpenRouter):
@@ -21,7 +15,6 @@
  *                      default: https://api.deepseek.com/chat/completions
  *   LABEL_MODEL        vision model id   default deepseek-flash (was the now-retired
  *                                        deepseek-v4-flash-vision-exp alias)
- *   TEXT_MODEL         text model id     default deepseek-chat
  *
  * The defaults moved to DeepSeek on 2026-09-07 (founder: "they get a result
  * through deepseek api"). Verify a model id against the provider before setting
@@ -32,12 +25,9 @@
  * stateless request, temperature 0, no tools, fixed prompt version supplied by
  * the caller, JSON out. A call that "needs a second turn" is a prompt bug.
  *
- * WHAT A MODEL ANSWER MAY BECOME. The label read feeds deterministic code (dose
- * conversion). The compatibility and company calls produce
- * MODEL-PRIOR text that is shown with a "model knowledge, unverified" badge and
- * never enters a score, a dose band or an evidence arc. That boundary is the
- * whole reason the pipeline exists (see docs/APP.md), so keep it: no
- * function here returns a number that scoring code consumes.
+ * WHAT A MODEL ANSWER MAY BECOME. The label read feeds deterministic code (the
+ * ingredient and form lookup, the dose conversion); a model answer never becomes a
+ * grade. No function here returns a number that grading code consumes.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -54,7 +44,6 @@ const DEFAULT_URL = "https://api.deepseek.com/chat/completions";
  * current name. LABEL_MODEL still overrides it.
  */
 const DEFAULT_VISION_MODEL = "deepseek-flash";
-const DEFAULT_TEXT_MODEL = "deepseek-chat";
 
 export type ModelErrorKind =
   | "no_key"
@@ -106,10 +95,6 @@ export function visionModel(): string {
   return envValue("LABEL_MODEL") ?? DEFAULT_VISION_MODEL;
 }
 
-export function textModel(): string {
-  return envValue("TEXT_MODEL") ?? DEFAULT_TEXT_MODEL;
-}
-
 /** Does this endpoint document DeepSeek's `thinking` switch? */
 export function supportsThinkingToggle(url: string = endpoint()): boolean {
   try {
@@ -140,7 +125,7 @@ export interface ChatRequest {
   /** Names the caller in error messages and metadata: "label", "company", ... */
   purpose: string;
   messages: ChatMessage[];
-  model?: string;
+  model: string;
   maxTokens?: number;
   timeoutMs?: number;
   /** Ask for a JSON object; dropped automatically if the provider rejects it. */
@@ -227,7 +212,7 @@ export async function chat(request: ChatRequest): Promise<ChatResult> {
     );
   }
   const url = endpoint();
-  const model = request.model ?? textModel();
+  const model = request.model;
   const timeoutMs = request.timeoutMs ?? 30_000;
   const started = Date.now();
 
@@ -365,28 +350,4 @@ export function validateAgainstSchema(
     );
   }
   return clean;
-}
-
-export interface ChatJsonRequest extends ChatRequest {
-  schemaFile: string;
-  /** Optional fields to fill when the model answers null/omits them. Never a required field. */
-  defaults?: Record<string, unknown>;
-}
-
-export interface ChatJsonResult<T> {
-  value: T;
-  meta: ChatResult;
-}
-
-export type ChatJsonFn = <T>(request: ChatJsonRequest) => Promise<ChatJsonResult<T>>;
-
-/** chat -> JSON object -> defaults -> schema. The shape every pure-function call uses. */
-export async function chatJson<T>(request: ChatJsonRequest): Promise<ChatJsonResult<T>> {
-  const meta = await chat({ ...request, jsonMode: request.jsonMode ?? true });
-  const obj = extractJson(meta.text);
-  for (const [key, value] of Object.entries(request.defaults ?? {})) {
-    if (obj[key] === null || obj[key] === undefined) obj[key] = value;
-  }
-  const value = validateAgainstSchema(obj, request.schemaFile) as unknown as T;
-  return { value, meta };
 }

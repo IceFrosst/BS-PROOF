@@ -73,7 +73,7 @@ Scan or List → Grading → Grades → "Scan another supplement" → Scan (`App
   and exposes only its top card.
 - **Founder decisions (2026-12-02, UPDATES-02 §7):** Back on Grading or Grades does what
   "Scan another supplement" does (a history entry is pushed when grading starts); a
-  refresh starts on Scan; no link to a Grades screen; the `queue` block is not shown.
+  refresh starts on Scan; no link to a Grades screen.
   `human_review` cards use provisional wording (none exist today).
 - **Tests:** `tests/e2e/checkpoint2.spec.ts`: typed scans against the real backend
   (creatine, vitamin D3), photo scans with the committed example answers, the 2 s minimum,
@@ -328,30 +328,17 @@ basis `user_input`, no label block, no read confidence, no quoted spans, and a s
 `typed_not_verified` caveat. Typed and photographed entries of the same tub produce
 identical `product` blocks.
 
-### 1b. MLM / direct-selling disclosure (API)
+### 1b, 1c. (removed 2026-12-20)
 
-The company profile (`prompts/company.md`, `COMPANY_PROMPT_VERSION`) carries
-`business_model`: `confirmed_mlm` | `suspected_mlm` | `no_evidence` | `unknown`, with a
-basis and a confidence; `unknown` whenever the model is not sure. Only confirmed and
-suspected become a disclosure; the decision and its wording are
-`lib/analyze/business-model.ts` (`businessModelDisclosure`). It is never a legal judgement
-and never a claim about the product.
-
-### 1c. Literature disclosures (API)
-
-`lib/analyze/literature-warnings.ts` (`prompts/literature_warnings.md`) asks, per ingredient
-and form, about **funding & independence** and **publication bias**:
-`concern` | `no_concern` | `unknown`. A concern needs a specific, named reason. Only
-`concern` becomes a disclosure (`lib/analyze/literature-disclosures.ts`,
-`literatureDisclosures`), and it never claims a result is wrong. It runs for every scan.
+The MLM disclosure and the literature disclosures came from model-written scan sections that
+no screen showed; they were removed with them (§3). Their code is at tag
+`pre-cleanup-2026-12-20`.
 
 ## 2. The one rule
 
-**A model's recollection never becomes a measurement.** The app's model (DeepSeek by
-default) reads the label, recalls the literature, fills interactions the curated table does
-not cover, profiles the company and writes the two disclosures. The label read feeds
-deterministic code. Everything else is returned under basis `model_prior` and must be shown
-as "Model knowledge — unverified" (§11). Only an evidence run produces a grade (§4).
+**A model's answer never becomes a measurement.** The app's one model call (DeepSeek by
+default) reads the label. Its answer feeds deterministic code (the ingredient and form
+lookup, the dose conversion); only an evidence run produces a grade (§4).
 
 ## 3. The scan pipeline
 
@@ -365,22 +352,16 @@ POST /api/scan  (multipart: one image ≤ 12 MB)  or  (JSON: {source:"manual", i
   │                          daily dose = per serving × servings/day when stated, else per serving + caveat
   ├─ 2  evidence grade       lib/analyze/grade-v3.ts lookup → "graded_draft" | "not_graded" (§4)
   │                          + per ingredient: ingredients[], one answer per active on the label (§4)
-  ├─ 2b literature           lib/analyze/evidence-prior.ts                  [MODEL text]
-  ├─ 4  form & mix           lib/analyze/compatibility.ts: vocab/compatibility.json (cited) + model fill-in   [MODEL text]
-  ├─ 5  company              lib/analyze/company.ts: label + openFDA enforcement + model profile            [MODEL text]
-  └─ 5b disclosures          lib/analyze/literature-warnings.ts                                            [MODEL text]
-     + census                lib/analyze/census.ts: a Europe PMC count (never a score) and a demand-queue entry
 ```
 
-Stages 2b, 4, 5 and 5b run in parallel after stage 1, and each degrades to `unavailable`
-on its own error. **Time budget:** the route allows 60 s; the vision read takes 10–20 s;
-the text calls get the rest minus a 4 s margin (max 25 s each), and are skipped with a
-caveat below 6 s.
+The model-written sections (literature orientation, form and mix, company profile,
+disclosures) and the Europe PMC census were removed 2026-12-20 (founder): no screen showed
+them, and each photo scan paid for four extra model calls. Tag `pre-cleanup-2026-12-20`.
 
 **Statuses:**
 - `graded_draft`: a v3 draft export exists (§4).
 - `not_graded`: a supported ingredient without one.
-- `ingredient_not_supported`: outside the vocabulary; still gets 2b, 4, 5 and 5b.
+- `ingredient_not_supported`: outside the vocabulary.
 - `not_a_supplement_label`, `label_unreadable`, `manual_input_invalid`.
 - `analyzer_unavailable`: the photo path without a model key, or the kill switch (503).
 - The route can also answer `payload_too_large` (413) and `bad_request` (400) before any
@@ -389,7 +370,7 @@ caveat below 6 s.
 | Body | Needs a model key? | Refused when |
 |---|---|---|
 | multipart `image` | yes — 503 `analyzer_unavailable` without one | kill switch (`LABEL_ANALYZER_ENABLED=0`), no key, bad file |
-| JSON `source:"manual"` | no — the model sections degrade to `unavailable` | kill switch, invalid input (400) |
+| JSON `source:"manual"` | no (it calls no model) | kill switch, invalid input (400) |
 
 `GET /api/scan` reports availability, `grading_active: true` with
 `grading_status: "v3_draft"`, the basis legend (§8), the slim catalog and the manual body
@@ -428,17 +409,15 @@ parity-pinned and **not called**; it is deleted only after v3 passes M5.
 
 `lib/analyze/llm.ts` is the **only** TypeScript file that calls a model API (enforced by
 `python3 -m pipeline.invariants`): one stateless OpenAI-compatible request, temperature 0,
-no tools. The JSON is extracted and validated against `schemas/*.json` (unknown top-level
-keys dropped, wrong types fatal).
+no tools. Its one caller is the label read (`vision.ts`); the JSON is extracted and
+validated against `schemas/label.json` (unknown top-level keys dropped, wrong types fatal).
 
 The provider is config: `DEEPSEEK_API_KEY`, `MODEL_API_URL` (default DeepSeek),
-`LABEL_MODEL` (default `deepseek-flash`), `TEXT_MODEL` (default `deepseek-chat`). The label
+`LABEL_MODEL` (default `deepseek-flash`). The label
 read sends `thinking: {type: "disabled"}` to DeepSeek only, because its reasoning counts
 against `max_tokens`. Verify a model id with the provider before setting it.
 
-Each prompt has its own version constant and cache domain (CLAUDE.md invariant 3):
-`LABEL_PROMPT_VERSION` (`vision.ts`), `COMPAT_PROMPT_VERSION`, `COMPANY_PROMPT_VERSION`,
-`EVIDENCE_PRIOR_PROMPT_VERSION`, `LITERATURE_WARNINGS_PROMPT_VERSION`.
+The prompt's version constant is `LABEL_PROMPT_VERSION` (`vision.ts`; CLAUDE.md invariant 3).
 
 ## 6. Scan-run history (optional)
 
@@ -525,21 +504,12 @@ Every server store uses plain `fetch`; `@supabase/supabase-js` runs only in the 
 
 1. **Evidence run**: graded by code from published systematic reviews read by two AI
    models, with quoted provenance (a v3 draft, §4).
-2. **Public registry**: a dated public record (openFDA).
-3. **Curated & cited**: `vocab/compatibility.json`, every entry citing an NIH ODS fact
-   sheet or a position stand.
-4. **As printed**: what the label says about itself.
-5. **Typed by you**: entered by hand; nothing verified it.
-6. **Model knowledge**: unverified, orientation only.
-
-The company profile's recalls are cross-checked. A recall the model asserts is marked
-`registry_corroborated: false` when openFDA holds nothing for that firm, and a recall the
-model omits still appears from the registry.
+2. **As printed**: what the label says about itself.
+3. **Typed by you**: entered by hand; nothing verified it.
 
 ## 9. Deliberately not done
 
-- A scan never starts a pipeline run; an ingredient with no run gets a literature count
-  and a demand-queue entry.
+- A scan never starts a pipeline run; an ingredient with no run is `not_graded`.
 - No FDA warning-letter lookup (no API), no drug interactions, no per-user goals, no
   branded-product catalogue, no IU or CFU mass.
 - No history beyond the signed-in person's own (no shared or public scans), and no photo
@@ -561,16 +531,12 @@ lib/analyze/graded.ts          what GET /api/graded lists
 lib/analyze/scan.ts            the orchestrator, ScanAnalysisV1
 lib/analyze/llm.ts             the one model boundary
 lib/analyze/vision.ts          label prompt + contract
-lib/analyze/evidence-prior.ts  literature orientation (stage 2b)
-lib/analyze/compatibility.ts   curated table + model fill-in
-lib/analyze/company.ts         label + openFDA + model profile
-lib/analyze/literature-warnings.ts, literature-disclosures.ts, business-model.ts   disclosures
-lib/analyze/catalog.ts, manual-dose.ts, vocab.ts, census.ts   catalog, units, dose conversion, census
+lib/analyze/catalog.ts, manual-dose.ts, vocab.ts   catalog, units, dose conversion
 lib/analyze/grade-v3.ts        v3 draft grades: a lookup into data/v3/grades/ (§4)
 lib/analyze/grade-v2.ts        v2 product grade — built, not connected (§4)
 lib/scan-history/store.ts (write), reader.ts + analysis-keys.ts + http.ts (History), lib/auth/server-auth.ts (who is calling), lib/waitlist/
-prompts/{label,company,compatibility,evidence_prior,literature_warnings}.md + schemas/
-vocab/compatibility.json, docs/scan-history.sql, docs/waitlist.sql
+prompts/label.md + schemas/label.json
+docs/scan-history.sql, docs/waitlist.sql
 ```
 
 ## 11. Display rules every future screen must keep
@@ -578,7 +544,7 @@ vocab/compatibility.json, docs/scan-history.sql, docs/waitlist.sql
 They live in `docs/API.md` ("The display rules every screen must keep"), next to the data
 they govern: a letter with its parts, no data is not a bad grade, incomplete as "?" with
 "at most X", draft method flags above v3 grades, the basis on every block, typed is not
-read, the disclosures' wording.
+read.
 
 ## 12. Installable PWA
 

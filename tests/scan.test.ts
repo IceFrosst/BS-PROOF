@@ -1,168 +1,31 @@
 /*
  * THE SCAN ORCHESTRATION, with zero model calls.
  *
- * lib/analyze/scan.ts takes its label read, its model and its fetch as
- * injectable dependencies, so the whole flow -- label -> identity -> evidence
- * -> dose -> compatibility -> company -> one ScanAnalysisV1 -- runs here
+ * lib/analyze/scan.ts takes its label read as an injectable dependency, so the whole
+ * flow -- label -> identity -> dose -> v3 lookup -> one ScanAnalysisV1 -- runs here
  * against fakes. What is pinned:
  *
- *   - every section carries a basis, and model output is basis model_prior
- *   - a failing model call degrades ONE section, never the others
- *   - the curated table is cited and only references real form ids
- *   - openFDA parsing, including its 404-means-no-matches convention
  *   - the daily-dose rule (per serving x servings/day) for the scored dose
- *   - the JSON extractor and the schema validator refuse what they must
+ *   - the JSON extractor and the label schema refuse what they must
+ *   - the answer carries the label read, its basis legend and no removed section
  */
-import fs from "node:fs";
-import path from "node:path";
-
 import { describe, expect, it } from "vitest";
 
-import { companySection, registryRecalls } from "@/lib/analyze/company";
-import {
-  curatedFormNotes,
-  curatedInteractions,
-  loadCompatVocab,
-  normaliseActive,
-  resolveActives,
-  uncoveredPairs,
-} from "@/lib/analyze/compatibility";
-import { readPriorDose, type PriorOutcome } from "@/lib/analyze/evidence-prior";
 import { ModelCallError, extractJson, validateAgainstSchema } from "@/lib/analyze/llm";
 import { analyzeScan, scoredDose, type ScanDeps } from "@/lib/analyze/scan";
 import { validateLabel } from "@/lib/analyze/vision";
 
-import {
-  compatFixture,
-  companyFixture,
-  fakeChatJson,
-  fakeFetch,
-  label,
-  literatureWarningsFixture,
-  openFdaRecord,
-  priorFixture,
-} from "./fixtures/scan-fakes";
-
-
-const ROOT = process.cwd();
-
+import { label } from "./fixtures/scan-fakes";
 
 function deps(overrides: Partial<ScanDeps> = {}): ScanDeps {
   let t = 0;
   return {
     readLabel: async () => label(),
-    chatJson: fakeChatJson({
-      "company profile": companyFixture,
-      compatibility: compatFixture,
-      "evidence prior": priorFixture,
-      "literature warnings": literatureWarningsFixture,
-    }),
-    fetch: fakeFetch({}),
-    budgetMs: 55_000,
+    providerConfigured: true,
     now: () => (t += 10),
     ...overrides,
   };
 }
-
-describe("curated compatibility table", () => {
-  it("only references form ids that exist in vocab/form.json and cites every entry", () => {
-    const forms = JSON.parse(fs.readFileSync(path.join(ROOT, "vocab", "form.json"), "utf8")) as {
-      ingredients: Record<string, { forms: Array<{ id: string }> }>;
-    };
-    const ids = new Set(Object.values(forms.ingredients).flatMap((b) => b.forms.map((f) => f.id)));
-    const vocab = loadCompatVocab();
-    for (const note of vocab.form_notes) {
-      expect(forms.ingredients[note.ingredient], `ingredient ${note.ingredient}`).toBeTruthy();
-      if (note.form_id !== null) expect(ids.has(note.form_id), `form ${note.form_id}`).toBe(true);
-      expect(note.source.url).toMatch(/^https:\/\//);
-    }
-    for (const row of vocab.interactions) {
-      expect(vocab.aliases[row.a], `alias ${row.a}`).toBeTruthy();
-      expect(vocab.aliases[row.b], `alias ${row.b}`).toBeTruthy();
-      expect(row.source.url).toMatch(/^https:\/\//);
-      expect(["info", "moderate", "high"]).toContain(row.severity);
-    }
-  });
-
-  it("normalises printed names by whole-word alias, longest match first", () => {
-    expect(normaliseActive("Calcium (as calcium carbonate) 500 mg")).toBe("calcium");
-    expect(normaliseActive("Vitamin D3 (cholecalciferol) 2000 IU")).toBe("vitamin_d");
-    expect(normaliseActive("Ferrous bisglycinate")).toBe("iron");
-    expect(normaliseActive("Bioperine")).toBe("piperine");
-    expect(normaliseActive("Silica")).toBeNull();
-  });
-
-  it("finds the cited calcium-iron competition and the creatine monohydrate reference note", () => {
-    const actives = resolveActives(
-      "iron",
-      [
-        { name: "Iron (as ferrous sulfate)", compound_dose_mg: 65, dose_unit_as_printed: "65 mg", form_text: "ferrous sulfate" },
-        { name: "Calcium carbonate", compound_dose_mg: 500, dose_unit_as_printed: "500 mg", form_text: null },
-        { name: "Silica", compound_dose_mg: null, dose_unit_as_printed: null, form_text: null },
-      ],
-      [],
-    );
-    const rows = curatedInteractions(actives);
-    expect(rows.map((r) => r.kind)).toContain("absorption_competition");
-    expect(rows.every((r) => r.basis === "curated_table" && r.source !== null)).toBe(true);
-    // Silica matched no alias, so its pairs are left for the model fill-in.
-    const pairs = uncoveredPairs(actives, rows);
-    expect(pairs.some(([a, b]) => [a.printed, b.printed].includes("Silica"))).toBe(true);
-    expect(pairs.some(([a, b]) => new Set([a.canonical, b.canonical]).has("calcium") && new Set([a.canonical, b.canonical]).has("iron"))).toBe(false);
-
-    const notes = curatedFormNotes("creatine", "creatine_monohydrate");
-    expect(notes).toHaveLength(1);
-    expect(notes[0].source?.url).toContain("doi.org");
-    expect(curatedFormNotes("creatine", "creatine_hcl")).toHaveLength(0);
-  });
-});
-
-describe("company background", () => {
-  it("parses openFDA enforcement rows and treats 404 as no matches", async () => {
-    const hit = await registryRecalls(
-      { brand: "Testbrand", manufacturer: null, product_name: null, certifications: [], country_of_origin: null },
-      {
-        chatJson: null,
-        allowModel: false,
-        timeoutMs: 1000,
-        fetch: fakeFetch({ openfda: () => new Response(JSON.stringify({ results: [openFdaRecord] }), { status: 200 }) }),
-      },
-    );
-    expect(hit.status).toBe("ok");
-    expect(hit.recalls).toHaveLength(1); // the same record from two queries is deduplicated
-    expect(hit.recalls[0].initiated).toBe("2019-03-15");
-    expect(hit.recalls[0].basis).toBe("registry");
-
-    const miss = await registryRecalls(
-      { brand: "Nobody", manufacturer: null, product_name: null, certifications: [], country_of_origin: null },
-      { chatJson: null, allowModel: false, timeoutMs: 1000, fetch: fakeFetch({}) },
-    );
-    expect(miss.status).toBe("no_matches");
-  });
-
-  it("marks the model profile as model_prior and flags an uncorroborated recall", async () => {
-    const section = await companySection(
-      { brand: "Testbrand", manufacturer: "Testbrand Labs Ltd", product_name: "Testbrand Creatine", certifications: ["Informed Sport"], country_of_origin: null },
-      { chatJson: fakeChatJson({ "company profile": companyFixture }), allowModel: true, timeoutMs: 1000, fetch: fakeFetch({}) },
-    );
-    expect(section.status).toBe("ok");
-    expect(section.profile.basis).toBe("model_prior");
-    expect(section.profile.data?.regulatory_history[0].registry_corroborated).toBe(false);
-    expect(section.certifications_printed[0].basis).toBe("label");
-    expect(section.basis_used).toEqual(expect.arrayContaining(["label", "model_prior"]));
-    expect(section.basis_used).not.toContain("registry");
-  });
-
-  it("degrades the profile, not the section, when the model fails", async () => {
-    const section = await companySection(
-      { brand: "Testbrand", manufacturer: null, product_name: null, certifications: [], country_of_origin: null },
-      { chatJson: fakeChatJson({ "company profile": new ModelCallError("timeout", "slow") }), allowModel: true, timeoutMs: 1000, fetch: fakeFetch({}) },
-    );
-    expect(section.profile.status).toBe("unavailable");
-    expect(section.profile.reason).toBe("slow");
-    expect(section.registry.status).toBe("no_matches");
-  });
-});
 
 describe("scored dose", () => {
   it("uses the daily dose when servings per day are printed, per serving otherwise", () => {
@@ -180,10 +43,11 @@ describe("model boundary helpers", () => {
   });
 
   it("validates against a schema, dropping unknown keys but refusing wrong types", () => {
-    const ok = validateAgainstSchema({ ...companyFixture, note: "extra" }, "company.json");
+    const { _meta, ...read } = label();
+    void _meta;
+    const ok = validateAgainstSchema({ ...read, note: "extra" }, "label.json");
     expect("note" in ok).toBe(false);
-    expect(() => validateAgainstSchema({ ...companyFixture, founded_year: "2010" }, "company.json")).toThrow(/founded_year/);
-    expect(() => validateAgainstSchema({ pairs: [{ a: "x", b: "y", interaction: "magic", severity: "info", confidence: "high" }], overall: "" }, "compatibility.json")).toThrow(ModelCallError);
+    expect(() => validateAgainstSchema({ ...read, compound_dose_mg: "5000" }, "label.json")).toThrow(ModelCallError);
   });
 
   it("a label read with the v1.1 whole-panel fields validates, and legacy nulls default", () => {
@@ -205,146 +69,40 @@ describe("model boundary helpers", () => {
 });
 
 describe("analyzeScan end to end (fakes only)", () => {
-  it("returns every section with its basis, and a model failure costs only its own section", async () => {
+  it("returns the label read, the product and its basis legend, and nothing model-written besides the read", async () => {
     const ok = await analyzeScan("aW1n", "image/png", deps());
     expect(ok.schema_version).toBe("ScanAnalysisV1");
     expect(ok.label?.brand).toBe("Testbrand");
     expect(ok.status).toBe("not_graded");
     expect(ok.product?.scored_dose_basis).toBe("daily");
-    expect(ok.compatibility?.status).toBe("single_active");
-    expect(ok.company?.profile.status).toBe("ok");
-    expect(ok.company?.profile.basis).toBe("model_prior");
-    expect(Object.keys(ok.basis_legend)).toEqual(expect.arrayContaining(["evidence_run", "model_prior", "registry", "curated_table", "label"]));
-    expect(ok.meta.prompt_versions.label).toBe("label-v1.4");
-    expect(ok.literature_warnings?.status).toBe("ok");
-    expect(ok.literature_warnings?.basis).toBe("model_prior");
-    expect(ok.meta.prompt_versions.literature_warnings).toBe("literature-warnings-v1.1");
-
-    const broken = await analyzeScan(
-      "aW1n",
-      "image/png",
-      deps({
-        chatJson: fakeChatJson({
-          "company profile": new ModelCallError("http", "boom"),
-          compatibility: new ModelCallError("http", "boom"),
-          "literature warnings": new ModelCallError("http", "boom"),
-        }),
-      }),
-    );
-    expect(broken.status).toBe(ok.status);
-    expect(broken.company?.profile.status).toBe("unavailable");
-    expect(broken.literature_warnings?.status).toBe("unavailable");
-    // A broken literature-warnings call costs only that section -- the
-    // deterministic blocks are untouched.
-    expect(broken.product).toEqual(ok.product);
+    expect(Object.keys(ok.basis_legend)).toEqual(["evidence_run", "label", "user_input"]);
+    expect(ok.meta.prompt_versions).toEqual({ label: "label-v1.4" });
+    expect(Object.keys(ok.meta.stages)).toEqual(["label"]);
+    for (const key of ["evidence_prior", "compatibility", "company", "literature_warnings", "census", "queue"]) {
+      expect(key in ok, key).toBe(false);
+    }
   });
 
-  it("skips the text model calls when the label read consumed the time budget", async () => {
-    let t = 0;
-    const slow = await analyzeScan(
-      "aW1n",
-      "image/png",
-      deps({
-        budgetMs: 20_000,
-        now: () => (t += 1),
-        readLabel: async () => {
-          t += 19_000;
-          return label();
-        },
-      }),
-    );
-    expect(slow.company?.profile.status).toBe("unavailable");
-    expect(slow.company?.profile.reason).toMatch(/time budget/);
-    expect(slow.literature_warnings?.status).toBe("unavailable");
-    expect(slow.literature_warnings?.reason).toMatch(/time budget/);
-    expect(slow.caveats?.some((c) => c.code === "model_sections_skipped")).toBe(true);
-  });
-
-  it("an unsupported ingredient still gets an orientation, compatibility, company and a queue entry", async () => {
+  it("an unsupported ingredient ends in ingredient_not_supported with the supported list", async () => {
     const out = await analyzeScan(
       "aW1n",
       "image/png",
       deps({ readLabel: async () => label({ ingredient_vocab_id: null, ingredient_label_text: "Shilajit", form_vocab_id: null }) }),
     );
     expect(out.status).toBe("ingredient_not_supported");
-    expect(out.company?.status).toBe("ok");
-    expect(out.compatibility?.status).toBeTruthy();
-    // The whole point of stage 2b: no run, but still an answer.
-    expect(out.evidence_prior?.status).toBe("ok");
-    expect(out.evidence_prior?.basis).toBe("model_prior");
+    expect(out.ingredient_label_text).toBe("Shilajit");
     expect(out.supported_ingredients).toContain("creatine");
-    // The literature disclosures run even for an ingredient outside the
-    // vocabulary -- it still has a literature (founder 2026-09-08's rule).
-    expect(out.literature_warnings?.status).toBe("ok");
-    expect(out.literature_warnings?.basis).toBe("model_prior");
   });
 
-  it("a supported ingredient gets the orientation, with dose placed against the recalled range", async () => {
-    const out = await analyzeScan(
-      "aW1n",
-      "image/png",
-      deps({
-        readLabel: async () =>
-          label({
-            ingredient_vocab_id: "magnesium",
-            ingredient_label_text: "Magnesium Bisglycinate",
-            form_vocab_id: "magnesium_glycinate",
-            compound_dose_mg: 2000,
-            servings_per_day: 1,
-            actives: [{ name: "Magnesium (as magnesium bisglycinate)", compound_dose_mg: 2000, dose_unit_as_printed: "2000 mg", form_text: "bisglycinate" }],
-          }),
-      }),
-    );
-    expect(out.status).toBe("not_graded");
-    expect(out.evidence_prior?.status).toBe("ok");
-    const sleep = out.evidence_prior?.data?.outcomes[0];
-    // The dose the model is asked about, and placed against, is ELEMENTAL:
-    // 2000 mg of bisglycinate is 282 mg of magnesium, inside the recalled
-    // 200-400 mg range. Comparing the printed 2000 mg would have read as
-    // wildly above it -- the salt-mass error the conversion exists to stop.
-    expect(out.evidence_prior?.scored_dose_mg).toBeCloseTo(282.1, 0);
-    expect(sleep?.dose_in_range).toBe(true);
-    expect(sleep?.dose_reading).toMatch(/inside the range/);
-    // An outcome with no recalled range gets no comparison rather than a guess.
-    expect(out.evidence_prior?.data?.outcomes[1].dose_in_range).toBeNull();
-    expect(out.meta.prompt_versions.evidence_prior).toBe("evidence-prior-v1.1");
-    expect(out.literature_warnings?.status).toBe("ok");
-  });
-
-  it("grading is not active: a supported product carries no score, rows or grade", async () => {
+  it("grading is not active without an export: a supported product carries no score, rows or grade", async () => {
     const out = await analyzeScan("aW1n", "image/png", deps());
     expect(out.status).toBe("not_graded");
-    for (const key of ["evidence", "evidence_v2", "ledger_audit", "dose_effectiveness"]) expect(key in out, key).toBe(false);
-    // Every product now gets the model orientation and the literature disclosures.
-    expect(out.evidence_prior?.status).toBe("ok");
-    expect(out.literature_warnings?.status).toBe("ok");
-  });
-
-  it("places a dose against a recalled range in words, never as a number", () => {
-    const row = (low: number | null, high: number | null): PriorOutcome => ({
-      outcome: "x",
-      direction: "benefit",
-      evidence_strength: "moderate",
-      effective_daily_dose_low_mg: low,
-      effective_daily_dose_high_mg: high,
-      pooled_effect_recalled: null,
-      population: null,
-      note: null,
-      confidence: "medium",
-    });
-    expect(readPriorDose(row(200, 400), 300).inRange).toBe(true);
-    expect(readPriorDose(row(200, 400), 300).reading).toMatch(/inside the range/);
-    expect(readPriorDose(row(200, 400), 50).inRange).toBe(false);
-    expect(readPriorDose(row(200, 400), 900).reading).toMatch(/above the range/);
-    // A one-sided recall is compared, not refused.
-    expect(readPriorDose(row(200, null), 300).inRange).not.toBeNull();
-    expect(readPriorDose(row(null, null), 300).inRange).toBeNull();
-    expect(readPriorDose(row(200, 400), null).inRange).toBeNull();
+    for (const key of ["evidence", "evidence_v2", "ledger_audit", "dose_effectiveness", "evidence_v3"]) expect(key in out, key).toBe(false);
   });
 
   it("a non-label image stops after the read", async () => {
     const out = await analyzeScan("aW1n", "image/png", deps({ readLabel: async () => label({ is_supplement_label: false }) }));
     expect(out.status).toBe("not_a_supplement_label");
-    expect(out.company).toBeUndefined();
+    expect(out.product).toBeUndefined();
   });
 });

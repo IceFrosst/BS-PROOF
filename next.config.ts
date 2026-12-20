@@ -20,20 +20,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/scan": [
       "./vocab/form.json",
-      "./vocab/compatibility.json",
       "./vocab/grades_live.json",
       "./data/v3/grades/*.json",
       "./vocab/v3/outcomes.json",
       "./prompts/label.md",
-      "./prompts/company.md",
-      "./prompts/compatibility.md",
-      "./prompts/evidence_prior.md",
-      "./prompts/literature_warnings.md",
       "./schemas/label.json",
-      "./schemas/company.json",
-      "./schemas/compatibility.json",
-      "./schemas/evidence_prior.json",
-      "./schemas/literature_warnings.json",
     ],
     // /api/graded lists what the export grades and labels it from the catalog.
     "/api/graded": ["./vocab/form.json", "./data/v3/grades/*.json"],

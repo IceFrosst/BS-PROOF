@@ -2,11 +2,9 @@
  * POST /api/scan — one label image in, one ScanAnalysisV1 out.
  *                  or one typed product (JSON) in, the same ScanAnalysisV1 out.
  *
- * The product's analysis: what the label says, an unverified orientation on
- * the literature, form and ingredient compatibility, and the company's
- * background — each section stamped with WHERE it came from. Evidence grades
- * are an evidence method v3 DRAFT for the ingredients with an export (founder
- * 2026-11-23, docs/APP.md §4). The
+ * The product's analysis: what the label says (or what was typed), stamped with
+ * WHERE it came from, and the evidence method v3 DRAFT grades for the ingredients
+ * with an export (founder 2026-11-23, docs/APP.md §4). The
  * orchestration and every stage live in lib/analyze/scan.ts; this file only
  * validates the request and maps the outcome to HTTP.
  *
@@ -14,13 +12,12 @@
  * upload with an `image` field is the photo path (stage 0 = vision read). An
  * `application/json` body `{ source: "manual", ingredient, form, dose?,
  * servings_per_day? }` is the manual search path (stage 0' = validation, no
- * model). Both run the same stages 1-5 via `analyzeFromLabel`, and the answer
+ * model). Both run the same stages 1-2 via `analyzeFromLabel`, and the answer
  * says which it was (`source`) so the client never renders typed figures as a
  * label read. A second route would have been a second orchestration to drift.
  *
- * The photo path needs a model key; the manual path does not — its evidence
- * score is deterministic and its model sections degrade to `unavailable` on
- * their own — so only the photo path is refused when no provider is
+ * The photo path needs a model key; the manual path does not (it calls no
+ * model), so only the photo path is refused when no provider is
  * configured. The LABEL_ANALYZER_ENABLED=0 kill switch stops both.
  *
  * It replaced /api/analyze-label, the earlier evidence-only endpoint behind the
@@ -261,7 +258,7 @@ async function manualPost(request: Request): Promise<NextResponse> {
       status: "analyzer_failed",
       error: err instanceof Error ? err.message : "The analysis failed.",
       basis_legend: BASIS_LEGEND,
-      meta: { timing_s: 0, stages: {}, provider_configured: false, models: { vision: null, text: null }, prompt_versions: {} },
+      meta: { timing_s: 0, stages: {}, provider_configured: false, models: { vision: null }, prompt_versions: {} },
     };
     return await finishAndRecord({ runId, source: "manual", analysis, request: body as Record<string, unknown>, responseInit: { status: 500 }, auth });
   }
@@ -350,7 +347,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       status: "analyzer_failed",
       error: err instanceof Error ? err.message : "The scan failed.",
       basis_legend: BASIS_LEGEND,
-      meta: { timing_s: 0, stages: {}, provider_configured: false, models: { vision: null, text: null }, prompt_versions: {} },
+      meta: { timing_s: 0, stages: {}, provider_configured: false, models: { vision: null }, prompt_versions: {} },
     };
     return await finishAndRecord({
       runId,
@@ -379,7 +376,6 @@ export async function GET(): Promise<NextResponse> {
       grading_active: true,
       grading_status: "v3_draft",
       photo_sign_in_required: photoSignInRequired(),
-      sections: ["label", "evidence_prior", "compatibility", "company", "literature_warnings"],
       basis_legend: BASIS_LEGEND,
       catalog: ingredientCatalog(),
       manual_input: {

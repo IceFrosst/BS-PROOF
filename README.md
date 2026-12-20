@@ -50,10 +50,8 @@ cp .env.example .env.local   # set DEEPSEEK_API_KEY for photo reads
 npm run dev                  # http://localhost:3000/scan
 ```
 
-Photograph a Supplement Facts label, or type ingredient + form + dose. Today the
-result shows what the label says plus background clearly badged "unverified"
-(literature orientation, form and mix, company and MLM disclosure, funding and
-publication-bias disclosures), and a notice that grades are not active yet.
+Photograph a Supplement Facts label, or type ingredient + form + dose. The result shows
+what the label says and, for creatine, vitamin D, vitamin C and omega-3, the draft grades.
 Without a model key the photo path returns 503; the typed path still works.
 Details: `docs/APP.md`. On a phone with the live camera: Android
 `adb reverse tcp:3000 tcp:3000`, then open `localhost:3000/scan`.

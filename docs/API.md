@@ -12,10 +12,8 @@ Claude Design against this). Written for three readers: the founder and Claude D
 | JSON Schemas | `schemas/api/<Type>.json`, **generated** from the types (`npm run api:schemas`) | `npm run api:check` fails when a schema is stale |
 | Real example answers | `docs/api/examples/<case>.json`, produced by the real route handlers | `tests/api-contract.test.ts`: every case validates against its schema (unknown fields are errors) and must equal its example |
 
-The examples are real backend output with only the edges faked: the model, the label
-photo and the network. **The grades in them are the real committed v3 export.** The
-model-written text ("What the literature says", the company profile, the disclosures) is
-canned test text, marked "illustrative". Volatile values are fixed placeholders: run ids
+The examples are real backend output with only the edges faked: the label read and the
+network. **The grades in them are the real committed v3 export.** Volatile values are fixed placeholders: run ids
 (`00000000-…`), timestamps (`2026-01-01T00:00:00Z`), timings (0) and the package version.
 
 **Changing the contract.** Change the types, then run `npm run api:schemas` and
@@ -134,8 +132,11 @@ function limit) or 429 from the platform comes without a JSON body.
 ## What a scan answer contains (`ScanResponse`)
 
 Every block says where it came from (`basis`); `basis_legend` gives each basis a label and a
-meaning, ranked from most to least trustworthy: `evidence_run`, `registry`,
-`curated_table`, `label`, `user_input`, `model_prior`.
+meaning, ranked from most to least trustworthy: `evidence_run`, `label`, `user_input`.
+The label read is the scan's only model call; the model-written blocks (`evidence_prior`,
+`compatibility`, `company`, `literature_warnings`) and `census` / `queue` were removed
+2026-12-20 (founder: no screen showed them). History scans saved before then are returned
+without them.
 
 | Block | What it is | Present | Basis |
 |---|---|---|---|
@@ -145,22 +146,11 @@ meaning, ranked from most to least trustworthy: `evidence_run`, `registry`,
 | `product` | the resolved product: ingredient id, form id, compound dose, active-ingredient (elemental) dose range, servings, the daily dose compared | a supported ingredient | — |
 | `evidence_v3` | **the draft grades** of the main active (next section) | `graded_draft` only | `evidence_run` |
 | `ingredients` | **one answer per ingredient on the label** (below): each active's status and its own `evidence_v3` | every supplement label, every typed scan | `label` / `user_input`; grades `evidence_run` |
-| `evidence_prior` | "What the literature says": per outcome, a direction, a strength and the dose range the model recalls, plus the product's dose in words | every supplement label, also an unsupported ingredient | `model_prior` |
-| `compatibility` | form notes and interactions between actives: cited table entries, then the model's fill-in; `evidence_form_fit` says whether the form is graded | every supplement label, also an unsupported ingredient | `curated_table`, `model_prior` |
-| `company` | who makes it: printed seals, FDA recalls on record (openFDA), the model's company profile with a conservative MLM read | every supplement label, also an unsupported ingredient | `label`, `registry`, `model_prior` |
-| `literature_warnings` | funding-independence and publication-bias disclosures | every supplement label, also an unsupported ingredient | `model_prior` |
-| `caveats` | plain-language warnings about this answer (`typed_not_verified`, `multi_ingredient_product`, `dose_not_convertible`, `servings_not_stated`, `model_sections_skipped`) | when any applies | — |
-| `census` | how many trials and reviews Europe PMC indexes (never a score) | a supported ingredient | — |
-| `queue` | whether the request was queued for a future evidence run | every supplement label | — |
+| `caveats` | plain-language warnings about this answer (`typed_not_verified`, `multi_ingredient_product`, `dose_not_convertible`, `servings_not_stated`) | when any applies | — |
 | `supported_ingredients`, `ingredient_label_text` | for `ingredient_not_supported` | then | — |
 | `run_id`, `app_version`, `persistence` | the run's id, the release that answered, whether the run was recorded (`stored` / `unavailable` / `failed`); its `image.status` is `stored`, `unavailable`, `failed`, `not_applicable` (typed) or `not_kept` (a signed-in person's error scan: the photo is deliberately not stored) | accepted runs | — |
 | `history` | whether this answer is in the person's History: `{saved: true}`, or `{saved: false, reason}` with `signed_out` (nobody signed in), `session_ended` (a token Supabase rejected: sign in again), `not_a_result` (no Grades to keep), `unavailable` (History not set up or sign-in not answering), `failed` (the save failed) | accepted runs | — |
 | `meta` | timings, models and prompt versions | always | — |
-
-**Model-written blocks degrade on their own.** `evidence_prior`, `literature_warnings` and
-`company.profile` are `ok`, `skipped` or `unavailable`, and `compatibility.model` can also
-be `skipped_no_uncovered_pairs`. One failing never fails the scan. `company` is
-`no_brand_on_label` when nothing names a brand.
 
 ### One answer per ingredient (`ingredients[]`)
 
@@ -245,13 +235,10 @@ them, with a test:
    assessed.
 4. **Draft:** v3 grades always sit under the method flags, and each grade's own flags are
    shown with it.
-5. **Basis:** every block shows where it came from. `model_prior` text always carries
-   "Model knowledge — unverified" and never looks like a measurement.
+5. **Basis:** every block shows where it came from (`label` as printed, `user_input` typed,
+   `evidence_run` graded).
 6. **Typed is not read:** a `source: "manual"` answer never shows a read confidence, quoted
    spans or a vision model, and keeps the `typed_not_verified` caveat.
-7. **Disclosures** use their helpers' wording (`lib/analyze/business-model.ts`,
-   `lib/analyze/literature-disclosures.ts`): never "fraud", never a claim that a result is
-   wrong.
 
 ## Language
 

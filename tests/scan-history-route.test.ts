@@ -72,8 +72,7 @@ describe("run_id and app_version are attached after analysis, regardless of pers
   it("a manual run with no Supabase project configured still answers, honestly unavailable", async () => {
     noProvider();
     noSupabase();
-    // Offline: the route's census and registry calls would otherwise reach the real network
-    // (measured 2026-11-30: 5 s timeouts in full runs).
+    // Offline: nothing in a scan should reach the network; any call answers here.
     vi.stubGlobal("fetch", (async () => new Response(JSON.stringify({ hitCount: 7 }), { status: 200 })) as typeof fetch);
     const res = await POST(manualRequest());
     expect(res.status).toBe(200);

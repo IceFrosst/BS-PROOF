@@ -12,45 +12,25 @@
     "means": "Graded by code from published systematic reviews read by AI, with quoted provenance. A draft: not yet validated.",
     "rank": 1
    },
-   "registry": {
-    "label": "Public registry",
-    "means": "A dated public record (FDA enforcement reports via openFDA).",
-    "rank": 2
-   },
-   "curated_table": {
-    "label": "Curated & cited",
-    "means": "A maintained table where every entry cites a regulator fact sheet or a position stand.",
-    "rank": 3
-   },
    "label": {
     "label": "As printed",
     "means": "Read off the label. A claim the product makes about itself, not a verification.",
-    "rank": 4
+    "rank": 2
    },
    "user_input": {
     "label": "Typed by you",
     "means": "Entered by hand, not read from a label. Nothing here checked that the product contains what was typed.",
-    "rank": 5
-   },
-   "model_prior": {
-    "label": "Model knowledge",
-    "means": "What the model recalls from training data. Unverified; shown for orientation only and never scored.",
-    "rank": 6
+    "rank": 3
    }
   },
   "meta": {
    "timing_s": 0,
    "stages": {
-    "label": 0,
-    "evidence_prior": null,
-    "compatibility": null,
-    "company": null,
-    "literature_warnings": null
+    "label": 0
    },
    "provider_configured": true,
    "models": {
-    "vision": "fake-vision",
-    "text": null
+    "vision": "fake-vision"
    },
    "prompt_versions": {
     "label": "label-v1.4"

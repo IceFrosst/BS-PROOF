@@ -17,7 +17,7 @@ import { gradeProductV3 } from "@/lib/analyze/grade-v3";
 import { analyzeManual, analyzeScan, type ScanDeps } from "@/lib/analyze/scan";
 import type { LabelRead } from "@/lib/analyze/vision";
 
-import { active, fakeFetch, label } from "./fixtures/scan-fakes";
+import { active, label } from "./fixtures/scan-fakes";
 
 function deps(read: LabelRead | null = null): ScanDeps {
   let t = 0;
@@ -26,9 +26,7 @@ function deps(read: LabelRead | null = null): ScanDeps {
       if (!read) throw new Error("no label in this test");
       return structuredClone(read);
     },
-    chatJson: null,
-    fetch: fakeFetch({}),
-    budgetMs: 55_000,
+    providerConfigured: false,
     now: () => (t += 10),
     gradeV3: (ingredient, form) => gradeProductV3(ingredient, form),
   };
