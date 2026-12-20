@@ -10,6 +10,19 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-20 — Live photo scans fail: the Supabase History migration was never run
+
+- Founder's photo scan on the live site: Google sign-in **worked** (first real test), the
+  label read and analysis completed, then `POST /api/scan` answered 500
+  `scan_history_required_failed`: "Could not find the 'history_contract' column of
+  'scan_runs' in the schema cache" (PGRST204). The live Supabase project is the old site's
+  and never got the 2026-12-06 block of `docs/scan-history.sql`; production's
+  `SCAN_HISTORY_REQUIRED=1` (from the old site) turns the failed save into an error answer.
+- The photo was stored before the row failed: an orphan object
+  `scan-images/c3d9100a-c586-4a3b-8c32-a806a3dd474d/` (may be deleted).
+- **Handoff (partners, who hold the Supabase access):** run that block in the SQL editor,
+  then `notify pgrst, 'reload schema';`. Steps and stopgap: `docs/APP.md` §6. No code change.
+
 ## 2026-12-15 — Vitamin C and omega-3 in the app
 
 - Founder asked for the newly graded ingredients on the List. Pinned vitamin C

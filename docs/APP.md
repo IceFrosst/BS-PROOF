@@ -442,6 +442,19 @@ Each prompt has its own version constant and cache domain (CLAUDE.md invariant 3
 
 ## 6. Scan-run history (optional)
 
+> **To do on the live Supabase project before photo scans work (found 2026-12-20).** The
+> live database was set up for the old site and lacks the 2026-12-06 block of
+> `docs/scan-history.sql` (the `history_contract` column, the `not_kept` image status, the
+> History index). Production also has `SCAN_HISTORY_REQUIRED=1` (left by the old site), so
+> every signed-in photo scan answers 500 `scan_history_required_failed` ("Could not find the
+> 'history_contract' column of 'scan_runs' in the schema cache") instead of its grades.
+> Someone with Supabase access (the partners) runs, in SQL Editor → New query, that block
+> (or the whole file: it is safe to re-run) followed by `notify pgrst, 'reload schema';`.
+> No code change or redeploy is needed. Stopgap if that must wait: remove
+> `SCAN_HISTORY_REQUIRED` on Vercel (scans then answer even when saving fails; History
+> stays broken until the SQL is run). Delete this note once a signed-in photo scan shows
+> Grades and appears in History.
+
 Every accepted `POST /api/scan` is recorded when Supabase is configured
 (`lib/scan-history/store.ts`, `docs/scan-history.sql`). A record holds the complete
 response, the request facts (never image bytes in the row), the status, and the exact app

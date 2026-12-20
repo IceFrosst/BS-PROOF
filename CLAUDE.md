@@ -362,6 +362,10 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   (built and tested against fakes; never run against a real Supabase or Google project).
   Merged to `main` 2026-12-15 before the accounts exist: with no sign-in value set on Vercel,
   photos need no sign-in and none is shown; setting the values turns it on (`docs/APP.md` §7).
+  **Live photo scans are broken until someone with Supabase access runs the 2026-12-06 block
+  of `docs/scan-history.sql`** on the live project (found 2026-12-20: Google sign-in works
+  there, but saving fails on the missing `history_contract` column and
+  `SCAN_HISTORY_REQUIRED=1` turns that into a 500; steps in `docs/APP.md` §6).
 
 ## Next
 
