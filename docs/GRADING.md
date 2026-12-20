@@ -204,7 +204,7 @@ Roughly in order of how much they matter for trusting a letter:
 8. **One review decides.** The index review's result is the grade; disagreeing reviews only
    raise a `concordance_conflict` flag. Creatine strength rests on a network meta-analysis
    (direct and indirect comparisons mixed), which v3 does not yet assess.
-9. **Two ingredients, a fixed outcome list,** one Claude model family screening and reading
+9. **Four ingredients, a fixed outcome list,** one Claude model family screening and reading
    (the plan wants a second vendor), and discovery by review title only.
 10. **No living updates.** No retraction check, no sign-off queue for a letter that moves,
     no "evidence pending" state from trial registries.
@@ -239,8 +239,9 @@ Each lands the same way: a new run, the founder pins it, `python -m v3.export`.
   signature; code refuses an unsigned or moved value (`v3.vocab.require_signed`).
 - **Reproducible.** Each record stores its inputs and ruleset hash; `v3/product.py regrade`
   reproduces it exactly, and `python -m v3.export --check` fails on a stale export.
-- **v2 is not used.** `lib/analyze/grade-v2.ts` (evidence method v2, `docs/METHOD.md`) is
-  built but not called; it goes once v3 passes M5.
+- **v2 is retired** (2026-12-20). v3 keeps only its pooling maths
+  (`pipeline/meta_effects.py`) and trial identity (`pipeline/dedup.py`), reached through
+  `v3/primitives.py`; the rest is archived (`docs/history/v2-method.md`).
 
 ## 12. Where things live
 

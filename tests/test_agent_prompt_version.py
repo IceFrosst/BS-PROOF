@@ -16,11 +16,11 @@ class AgentPromptVersion(unittest.TestCase):
         before = {a: ca._key(a, "m", "{}", "high") for a in ca.AGENTS}
         saved = dict(ca.AGENT_PROMPT_VERSION)
         try:
-            ca.AGENT_PROMPT_VERSION["S8"] = "v-test"
+            ca.AGENT_PROMPT_VERSION["V3A"] = "v-test"
             after = {a: ca._key(a, "m", "{}", "high") for a in ca.AGENTS}
         finally:
             ca.AGENT_PROMPT_VERSION.clear(); ca.AGENT_PROMPT_VERSION.update(saved)
-        self.assertEqual({a for a in ca.AGENTS if before[a] != after[a]}, {"S8"})
+        self.assertEqual({a for a in ca.AGENTS if before[a] != after[a]}, {"V3A"})
 
 
 if __name__ == "__main__":

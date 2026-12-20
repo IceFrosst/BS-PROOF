@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/scan": [
       "./vocab/form.json",
-      "./vocab/grades_live.json",
       "./data/v3/grades/*.json",
       "./vocab/v3/outcomes.json",
       "./prompts/label.md",

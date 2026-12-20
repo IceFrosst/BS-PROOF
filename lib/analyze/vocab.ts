@@ -1,8 +1,8 @@
 /*
  * Read vocab/form.json and do the compound -> elemental (active-moiety) dose
- * conversion. TypeScript port of pipeline/vocab.py elemental_dose_mg /
- * elemental_dose_range_mg, pinned to the Python originals by
- * tests/vocab-parity.test.ts (golden values computed by Python).
+ * conversion. Ported from pipeline/vocab.py elemental_dose_mg / elemental_dose_range_mg
+ * (retired with v2 on 2026-12-20, so this is now the only implementation), pinned by
+ * tests/vocab-parity.test.ts to golden values the Python computed.
  *
  * The conversion REFUSES rather than guesses: an unknown form, a missing molar
  * mass, or a hydrate whose stoichiometry is routinely unstated returns

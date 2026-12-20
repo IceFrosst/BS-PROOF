@@ -1,9 +1,9 @@
 name: dashboard
 
 # The Next.js app's gates. Only paths the app builds from or its tests read:
-# the Python pipeline has its own workflow (selftest.yml). prompts/, schemas/
-# and vocab/ are here because lib/analyze/* loads them; tests/golden_*.json
-# because the TS ports are pinned to them.
+# the Python side has its own workflow (python.yml). prompts/, schemas/, vocab/ and
+# data/v3/ are here because lib/analyze/* loads them; tests/golden_*.json because the
+# TS dose conversion is pinned to it.
 # A skipped run on a main push also skips the collaborator deploy hook below;
 # that is fine because nothing outside these paths changes the deployed site.
 on:
@@ -16,7 +16,7 @@ on:
       - "prompts/**"
       - "schemas/**"
       - "vocab/**"
-      - "reports/runs/**"
+      - "data/v3/**"
       - "tests/**/*.ts"
       - "tests/**/*.tsx"
       - "tests/golden_*.json"

@@ -4,7 +4,7 @@ lives only in .venv. Exit 2 blocks the call and names the right interpreter.
 
 Deliberately narrow, in three ways, each one learned by getting it wrong:
 
-1. `python3 -m pipeline.selftest` and `-m pipeline.invariants` are CORRECT on the
+1. `python3 -m pipeline.invariants` and `-m v3.vocab` are CORRECT on the
    bare interpreter as of 2026-08-10 -- the module-level httpx import that broke
    them was moved into get_json, and pipeline.invariants.dependency_problems keeps
    it that way. Blocking bare python3 generally would enforce a workaround for a
@@ -13,7 +13,7 @@ Deliberately narrow, in three ways, each one learned by getting it wrong:
 2. The script name must appear as the ARGUMENT OF A PYTHON INVOCATION, not merely
    somewhere in the command string. The first version glob-matched the whole
    string and blocked `git commit` because the commit MESSAGE mentioned
-   run_pipeline.py. A guard that fires on prose is worse than no guard: it trains
+   run_pipeline.py (v2's entry point, retired 2026-12-20; now v3_extract.run). A guard that fires on prose is worse than no guard: it trains
    you to ignore it.
 
 3. This is a .py file invoked as `python3 venv_required.py`, not a shell script
@@ -27,7 +27,7 @@ import json
 import re
 import sys
 
-NETWORK = r"(?:run_pipeline)\.py"
+NETWORK = r"(?:v3_extract(?:\.run|/run\.py)|v3_replay\.py)"
 
 INVOCATION = re.compile(
     r"(?:^|[;&|]\s*|\$\(\s*|`\s*)"      # start, or after ; && || | $( `
@@ -53,7 +53,7 @@ def main() -> int:
     sys.stderr.write(
         "That entry point reaches the network, so it needs httpx: use\n"
         f"  ./.venv/bin/python {rest}\n"
-        "(bare python3 is correct for pipeline.selftest and pipeline.invariants,\n"
+        "(bare python3 is correct for pipeline.invariants and v3.vocab,\n"
         " which are offline by design -- just not for retrieval or extraction.)\n")
     return 2
 

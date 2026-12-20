@@ -16,7 +16,7 @@ The Next.js app on Vercel. Since 2026-11-30 (founder) it has two clearly separat
   History, past scans and deleting one; checkpoint 7 (2026-12-06): the language switch
   (EN / LT / CA; Lithuanian and Catalan text still to come).
 
-Rules are in `CLAUDE.md`; the evidence method is `docs/METHOD.md` (v2) and `docs/V3.md`.
+Rules are in `CLAUDE.md`; how a grade is made is `docs/GRADING.md` (method design: `docs/V3.md`).
 Code cites this file by section number (`APP §4`). Do not renumber; add new sections at the
 end. The old UI is recoverable from git (`git show e24b31a:<path>`), and its design history
 is `docs/history/2026-09-16-scan-design-log.md`.
@@ -380,8 +380,7 @@ shape. It never returns molar masses or formulae.
 
 Founder 2026-11-23: the app returns evidence method v3 grades before v3 is validated. They
 are a draft, and every grade carries its warnings (`docs/V3.md` §13). The v14 score was
-removed 2026-10-15. Evidence method v2 (`lib/analyze/grade-v2.ts`) stays built,
-parity-pinned and **not called**; it is deleted only after v3 passes M5.
+removed 2026-10-15; evidence method v2, never shown, was retired 2026-12-20.
 
 - **Where grades come from.** `python -m v3.export` writes `data/v3/grades/<ingredient>.json`
   from ONE run pinned in `vocab/v3/display.json` (`live.<ingredient>`). It is committed and
@@ -402,8 +401,7 @@ parity-pinned and **not called**; it is deleted only after v3 passes M5.
   (`ingredientResults` in `lib/analyze/scan.ts`; `docs/API.md`).
 - **What a screen must show:** §11.
 - **Not yet:** no safety lane (M6), no claim field, no dose comparison (v3 extracts no
-  trial doses yet), no user profile (every node is returned). `vocab/grades_live.json`
-  (v2) stays empty.
+  trial doses yet), no user profile (every node is returned).
 
 ## 5. The model boundary
 
@@ -533,7 +531,6 @@ lib/analyze/llm.ts             the one model boundary
 lib/analyze/vision.ts          label prompt + contract
 lib/analyze/catalog.ts, manual-dose.ts, vocab.ts   catalog, units, dose conversion
 lib/analyze/grade-v3.ts        v3 draft grades: a lookup into data/v3/grades/ (§4)
-lib/analyze/grade-v2.ts        v2 product grade — built, not connected (§4)
 lib/scan-history/store.ts (write), reader.ts + analysis-keys.ts + http.ts (History), lib/auth/server-auth.ts (who is calling), lib/waitlist/
 prompts/label.md + schemas/label.json
 docs/scan-history.sql, docs/waitlist.sql

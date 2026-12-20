@@ -10,6 +10,44 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-20 — cleanup: evidence method v2 retired, docs one per topic
+
+Founder: "clean the main branch ... get rid of redundant/useless code and sort out the
+documentation"; options chosen: retire v2, remove the scan's model-written sections, one doc
+per topic. Branch `cleanup`; everything before is tag `pre-cleanup-2026-12-20`.
+
+- **Scan** (commit `f00f1de`): the evidence prior, compatibility, company profile, literature
+  warnings and the Europe PMC census / queue are gone from `POST /api/scan` (no screen showed
+  them; four model calls per photo scan). The label read is the app's only model call.
+- **v2 retired:** `run_pipeline.py`, `bsproof/run/`, `workers.py`, `worker_payload.py`,
+  `pipeline/` except `meta_effects.py`, `dedup.py`, `invariants.py` (selftest included),
+  `sources/{clinicaltrials,oa,crossref}.py`, the S3-S8 prompts and schemas, the v2
+  vocabularies, `reports/runs/`, `lib/analyze/grade-v2.ts`, the v2 scripts and 26 Python
+  tests. Unused functions found by vulture removed from `sources/europepmc.py`,
+  `sources/fulltext.py`, `bsproof/worker_quota.py` and the adapter. The v2 agents left
+  `AGENTS` / `AGENT_PROMPT_VERSION`; the v3 agents' versions, so their cache keys, are
+  unchanged. v3's dependency closure outside `v3/` was checked by an import walk first.
+- **Moved, not deleted:** `docs/METHOD.md` → `docs/history/v2-method.md`; v2's open items,
+  work list and decisions up to 2026-11-04 → `docs/history/v2-decisions.md`; the v2
+  prompt-version history and its measurements (adapter comments) →
+  `docs/history/v2-prompt-versions.md`.
+- **New:** `scripts/v3_replay.py`, a cache-only v3 re-run that stops at the first call not in
+  the cache (tested: creatine `--demo` replays until its first miss).
+- **Docs:** CLAUDE.md rewritten for v3 (docs table, invariants 4, 6, 7, 9 restated as v3
+  enforces them, grading screen, extraction, layout, commands, snapshot); `docs/PIPELINE.md`
+  rewritten for v3; README, AGENTS, `vocab/README.md`, `reports/README.md`, the history index,
+  `docs/V3.md` status, `docs/GRADING.md`, `docs/APP.md` and `docs/DECISIONS.md` (now v3 and
+  the app only; new O8) updated. Signed `vocab/v3/` texts that cite "METHOD §N" are left as
+  signed.
+- **Tooling:** CI `selftest.yml` → `python.yml` (invariants, `v3.vocab`, `v3.export --check`,
+  pytest, vulture as information); the constants hook and its watch list removed (every rule
+  is now signed in `vocab/v3/`); the gates and prompt-version hooks watch `v3/`,
+  `v3_extract/` and the v3 prompts; the venv hook guards `v3_extract.run` and `v3_replay.py`;
+  helper agents `run-triage` and `paper-verifier` (v2 runs and eligibility) deleted.
+- **Found:** the Python CI has failed since 2026-12-15: the omega-3 and vitamin C runs pinned
+  in `vocab/v3/display.json` were never committed, so `v3.export --check` cannot rebuild the
+  export in CI (DECISIONS O8).
+
 ## 2026-12-20 — Live photo scans fail: the Supabase History migration was never run
 
 - Founder's photo scan on the live site: Google sign-in **worked** (first real test), the

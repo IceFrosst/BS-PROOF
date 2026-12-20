@@ -1,59 +1,26 @@
 # Vocabularies
 
-Three controlled vocabularies. S3, S6 and S7 extract *into* these; every
-operation *over* them is deterministic code in `pipeline/vocab.py`.
-
-| File | What | Consumed by |
+| Path | What | Read by |
 |---|---|---|
-| `outcome.json` | 30 consumer-facing outcome terms | S6 (payload + target), scoring |
-| `form.json` | per-ingredient forms, salt families, molar masses | S7 (payload + target), transfer factor |
-| `population.json` | 4 axes + adjacency graph + the 4 precomputed variants | transfer factor, ECU rows |
+| `form.json` | the ingredients and forms the app accepts: labels, aliases, salt families, molar masses, the `*_unspecified` form per ingredient | the app's catalog, typed entry and dose conversion (`lib/analyze/catalog.ts`, `vocab.ts`), `GET /api/graded`, and `v3/export.py` (every app form id gets its grades) |
+| `v3/*.json` | the signed evidence-method rules: `rules.json` (size, certainty, the letter matrix, gates), `mids.json`, `outcomes.json`, `forms.json` (form equivalence for grading), `nodes.json` (population groups), `display.json` (live pins, display policy) | `v3/` through `v3.vocab.require_signed`; `python3 -m v3.vocab` validates them and lists open items |
+
+The v2 vocabularies (`outcome.json`, `population.json`, `benchmarks.json`,
+`cointervention.json`, `grades_live.json`, the predatory-venue list) were retired with v2 on
+2026-12-20 (tag `pre-cleanup-2026-12-20`).
 
 ## Rules
 
-**These are data, not code.** Adding an ingredient means adding a block to
-`form.json`. If you find yourself editing `pipeline/vocab.py` to support a new
-ingredient, the vocabulary shape is wrong.
+**These are data, not code.** Adding an ingredient to the app means adding a block to
+`form.json`; grading it means signing its outcomes, forms and groups in `v3/` first.
 
-**Force-map or discard.** An extraction that does not map to exactly one id is
-DISCARDED. It is never approximated to the nearest id. A wrong outcome mapping
-is silent and unrecoverable; a discard costs one study out of dozens.
+**Never guess a specific form.** Every ingredient has exactly one `*_unspecified` form. A
+label that does not state the form gets that one, whose grades say the form is not assessed.
 
-**Never guess a specific form.** Every ingredient has exactly one `*_unspecified`
-form carrying the 0.30 transfer penalty. A wrongly-guessed specific form carries
-1.00 and is wrong — strictly worse than admitting ignorance.
+**The model never does the dose arithmetic.** The label read reports the compound dose and
+the form id; `lib/analyze/vocab.ts` converts with the molar masses recorded here. When
+`conversion_safe` is false it returns no number rather than one it cannot justify.
 
-**The model never does the dose arithmetic.** S7 reports the compound dose and
-the form id. `vocab.elemental_dose_mg()` converts from the molar masses recorded
-here. When `conversion_safe` is false the pipeline returns `None` rather than a
-number it cannot justify.
-
-**Growing the outcome vocabulary is driven by S6's null rationales.** S6 is
-instructed to say specifically what was missing when it returns null. Those
-rationales are the backlog. Do not add terms speculatively — an unused term is
-one more chance for an ambiguous two-way mapping, which forces a null anyway.
-
-## Versioning
-
-Every file has a `version`. It lands in each ECU's `provenance.vocab_versions`,
-so any published score can be traced to the vocabulary that produced it. Bump it
-when you change meanings, not when you fix a typo in a definition.
-
-Changing an outcome `definition`, `includes` or `excludes` changes what S6 does
-without changing `PROMPT_VERSION` — the vocabulary is passed in the payload, so
-it is part of the cache key by content. That is correct behaviour, but it means
-a vocabulary edit invalidates cached S6 extractions. Expected, not a bug.
-
-## Known-provisional
-
-Marked `status: PROVISIONAL` in each file; changes are founder decisions (`docs/DECISIONS.md`):
-
-- the population **adjacency graph** and the worst-axis composition rule
-- which salts are `conversion_safe`
-- the outcome list itself — 31 terms is a starting point, not an ontology
-
-## Not here yet
-
-**Dose bands.** Bands are derived from the doses trials actually used, and no
-doses have been extracted. ECUs ship with `dose_band: null` / `band_version: 0`
-until the first extraction pass produces real dose data to cluster.
+**`v3/` items are signed.** Each carries `status`, `signed_by`, `signed_on` and
+`signed_value` (equal to `value`); code refuses an unsigned or moved one, and the ruleset
+hash stamps every grade. Changes are founder decisions (`docs/DECISIONS.md`).

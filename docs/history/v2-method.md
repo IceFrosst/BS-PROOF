@@ -1,7 +1,13 @@
-# Evidence method (v2)
+# Evidence method v2 (retired 2026-12-20; was docs/METHOD.md)
 
-How BS-PROOF turns published research into a grade, per outcome, for one
-supplement product. This is the current method. Rules that govern changes are in
+> **Archived.** Evidence method v2 was retired on 2026-12-20 (founder): the app grades with
+> evidence method v3 only (`docs/GRADING.md`, `docs/V3.md`), and the v2 code is at tag
+> `pre-cleanup-2026-12-20`. v3 still inherits two pieces described here: the pooling maths
+> (§11, `pipeline/meta_effects.py`) and trial identity (§4, `pipeline/dedup.py`). Kept
+> unchanged below as the record of how v2 worked and what it measured.
+
+How BS-PROOF turned published research into a grade, per outcome, for one
+supplement product. Rules that govern changes are in
 `CLAUDE.md`; how to run it is `docs/PIPELINE.md`; open founder decisions and the
 known problems are `docs/DECISIONS.md`. The retired v14 scoring model is
 `docs/history/v14-scoring-model.md` (code at tag `v14-final`).

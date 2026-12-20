@@ -16,7 +16,7 @@ try: print((json.load(sys.stdin).get("tool_input") or {}).get("file_path",""))
 except Exception: print("")' 2>/dev/null)
 
 case "$FILE" in
-  *prompts/*.md|*schemas/s*.json) ;;
+  *prompts/*.md|*schemas/v3_*.json) ;;
   *) exit 0 ;;
 esac
 
@@ -44,7 +44,7 @@ esac
 
 # Either the release-wide PROMPT_VERSION or the agent's own entry in
 # AGENT_PROMPT_VERSION (founder 2026-10-25) counts as a bump.
-if git diff HEAD -- bsproof/claude_adapter.py 2>/dev/null | grep -qE "^[+-].*(PROMPT_VERSION|\"S[0-9][A-Z0-9]*\": \"v)"; then
+if git diff HEAD -- bsproof/claude_adapter.py 2>/dev/null | grep -qE "^[+-].*(PROMPT_VERSION|\"V3[A-Z0-9]*\": \"v)"; then
   exit 0   # already bumped in this working tree
 fi
 

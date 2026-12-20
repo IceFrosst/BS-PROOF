@@ -1,4 +1,4 @@
-"""The figure pilot's image path through the one model boundary
+"""The figure readers' image path through the one model boundary
 (bsproof/claude_adapter.call, images=): still one shot with no tools, the image
 is sent as a stream-json content block, and its hash is in the cache key."""
 import json
@@ -30,8 +30,8 @@ class ImageCall(unittest.TestCase):
         payload = {"caption": "c", "panel": "p", "arms": ["A"], "timepoints": ["t"], "read": "means"}
         with patch.object(claude_adapter.subprocess, "run", return_value=proc) as run, \
                 patch.object(claude_adapter, "_save_failure", return_value=None):
-            claude_adapter.call("S5F", payload, retries=0, images=[("image/jpeg", b"\xff\xd8\xffpixels")])
-            claude_adapter.call("S5F", payload, retries=0, images=[("image/jpeg", b"\xff\xd8\xffother")])
+            claude_adapter.call("V3PF", payload, retries=0, images=[("image/jpeg", b"\xff\xd8\xffpixels")])
+            claude_adapter.call("V3PF", payload, retries=0, images=[("image/jpeg", b"\xff\xd8\xffother")])
         self.assertEqual(run.call_count, 2)                     # a different image is a different key
         cmd, kwargs = run.call_args_list[0].args[0], run.call_args_list[0].kwargs
         self.assertIn("--input-format", cmd)

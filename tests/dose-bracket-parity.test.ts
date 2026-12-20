@@ -1,5 +1,6 @@
 /*
- * The unspecified-form bracket, pinned to the values pipeline/vocab.py produces.
+ * The unspecified-form bracket, pinned to the values pipeline/vocab.py produced (retired
+ * 2026-12-20; the TypeScript is now the only implementation).
  *
  * Two copies of a formula is how they disagree later. These goldens were
  * computed by the Python original on 2026-08-24:

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PostToolUse: after an edit to the deterministic layer, run the deterministic
-# gates. Zero tokens, zero network, ~0.5s. Exit 2 feeds the failing check names
+# gates (invariants, the signed v3 vocab). Zero tokens, zero network. Exit 2 feeds the failing check names
 # back to the model so it self-corrects before moving on.
 #
 # Why a hook and not a subagent: a subagent costs ~31.5k tokens to read output
@@ -15,7 +15,7 @@ except Exception: print("")' 2>/dev/null)
 
 # Only the layers the gates actually cover.
 case "$FILE" in
-  *pipeline/*.py|*sources/*.py|*vocab/*.json|*bsproof/*.py) ;;
+  *pipeline/*.py|*sources/*.py|*vocab/*.json|*bsproof/*.py|*v3/*.py|*v3_extract/*.py) ;;
   *) exit 0 ;;
 esac
 
@@ -26,10 +26,10 @@ if [ $INV -ne 0 ]; then
   exit 2
 fi
 
-OUT=$(python3 -m pipeline.selftest 2>&1); ST=$?
+OUT=$(python3 -m v3.vocab 2>&1); ST=$?
 if [ $ST -ne 0 ]; then
-  echo "pipeline.selftest FAILED after editing $FILE" >&2
-  echo "$OUT" | grep -E "^  FAIL|^FAILURES" >&2
+  echo "v3.vocab FAILED after editing $FILE" >&2
+  echo "$OUT" | tail -5 >&2
   exit 2
 fi
 exit 0

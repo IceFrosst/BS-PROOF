@@ -25,11 +25,9 @@ export type ManualDoseUnit = (typeof MANUAL_DOSE_UNITS)[number];
  * These bound what a typed field may carry so a huge or absurd number cannot
  * overflow the conversion (1e308 g → Infinity mg) or travel into the dose conversion
  * as a "dose". They say nothing about what dose is effective, safe or plausible
- * for any ingredient — the dose axis derives its bands from trials
- * (`pipeline/dose.py`) and this ceiling is far above anything a label prints.
+ * for any ingredient, and this ceiling is far above anything a label prints.
  * 100 g per serving is more than a serving of anything sold as a supplement;
- * 24 servings a day is one an hour. Neither is a method constant (docs/METHOD.md) and
- * neither belongs there.
+ * 24 servings a day is one an hour. Neither is a method constant.
  */
 export const MAX_MANUAL_DOSE_MG = 100_000;
 export const MAX_SERVINGS_PER_DAY = 24;

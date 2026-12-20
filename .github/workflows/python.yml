@@ -1,0 +1,57 @@
+name: python
+
+# The Python side: the v3 grader (v3/), its extraction (v3_extract/), the sources it
+# reads, the model adapter and the signed rules. Replaced selftest.yml on 2026-12-20,
+# when the v2 pipeline and its pipeline.selftest were retired.
+on:
+  push:
+    paths: &python_paths
+      - "pipeline/**"
+      - "sources/**"
+      - "bsproof/**"
+      - "v3/**"
+      - "v3_extract/**"
+      - "vocab/**"
+      - "prompts/**"
+      - "schemas/**"
+      - "data/v3/**"
+      - "scripts/**/*.py"
+      - "tests/**/*.py"
+      - "tests/v3_goldens/**"
+      - "requirements.txt"
+      - ".github/workflows/python.yml"
+  pull_request:
+    paths: *python_paths
+  workflow_dispatch:
+
+concurrency:
+  group: python-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deterministic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt pytest vulture
+      - name: Validate schemas parse
+        run: python -c "import json,glob; fs=glob.glob('schemas/*.json'); [json.load(open(f)) for f in fs]; print(len(fs), 'schemas ok')"
+      # pipeline/invariants.py reads the AST, so aliasing, line wrapping and nesting
+      # cannot hide an import, and its allowlist requires a reason and fails when stale.
+      - name: Structural invariants (model boundary, agent wiring, v3 clean room)
+        run: python -m pipeline.invariants
+      - name: Signed v3 rules
+        run: python -m v3.vocab
+      - name: App export is fresh
+        run: python -m v3.export --check
+      - name: Python tests
+        run: python -m pytest -q tests/
+      # Non-blocking dead-code report. At confidence 80 only certain findings print;
+      # the 60% tier is mostly dataclass fields kept on purpose.
+      - name: Dead-code report (vulture)
+        continue-on-error: true
+        run: vulture pipeline sources bsproof v3 v3_extract scripts --min-confidence 80

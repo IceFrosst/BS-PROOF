@@ -124,7 +124,7 @@ def grade(inp: GradeInput, vocab_dir=None) -> GradeRecord:
 
 
 def publishable(rec: GradeRecord, vocab_dir=None) -> bool:
-    """The publication gate (M7 grade card, grades_live): incomplete grades never go live."""
+    """The publication gate (M7 grade card): incomplete grades never go live."""
     if rec.status == "complete":
         return True
     if rec.status == rules.rule("override.status", vocab_dir):

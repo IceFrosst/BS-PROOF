@@ -24,10 +24,9 @@ So commits are classified two ways only:
 that would assert an attribution this tool has not earned. AGENTS.md now asks
 helpers to add their own trailer, which is what would make this precise.
 
-The highest-value part is not the commit list -- it is the CONSTANT DIFF. A
-changed rule in pipeline/grade.py regrades every outcome in the system and looks
-like nothing in a diff stat. Invariant 4 says constants are founder decisions;
-this is the check that notices when one moved.
+The grading constants no longer need a diff here: since v2 was retired
+(2026-12-20) every v3 rule lives in vocab/v3/ and is signed per item, and
+`python3 -m v3.vocab` (one of the gates below) refuses an unsigned or altered one.
 """
 from __future__ import annotations
 
@@ -40,30 +39,13 @@ LAST_VERIFIED = ROOT / "docs" / "last_verified"
 
 # Paths where an unreviewed change is expensive, and why. Ordered most to least.
 CRITICAL = {
-    "pipeline/grade.py": "GRADE certainty and the letter table; every rule is a constant",
-    "pipeline/pool.py": "per-outcome pooling, study selection, population policy",
-    "pipeline/effect_size.py": "numbers -> signed effect and variance",
-    "pipeline/span_check.py": "every extracted number checked against its quote",
-    "pipeline/review.py": "the second reviewer's disagreement rule",
-    "pipeline/eligibility.py": "the invariant-7 scope refusals",
-    "pipeline/dose.py": "the tested arm's dose",
-    "pipeline/meta_effects.py": "Hedges' g, REML, Hartung-Knapp",
-    "pipeline/benchmark.py": "the pass rule against published meta-analyses",
-    "bsproof/claude_adapter.py": "model boundary, tiers, PROMPT_VERSION",
-    "prompts/": "extraction contract -- needs a PROMPT_VERSION bump",
-    "schemas/": "extraction contract -- needs a PROMPT_VERSION bump",
-    "vocab/": "outcome/form vocabulary, polarity and MCIDs",
-}
-
-# Constants whose value must never move without a founder decision (invariant 4),
-# by file. (The v14 ones lived in pipeline/scoring.py until 2026-10-15.)
-WATCHED_CONSTANTS = {
-    "pipeline/grade.py": ("RULES", "LEVELS", "OFF_DOSE", "TABLE", "VARIANTS"),
-    "pipeline/review.py": ("RULES",),
-    "pipeline/pool.py": ("ROUTE_RANK", "CONFIDENCE", "TIMEPOINT_RANK"),
-    "pipeline/benchmark.py": ("RULES",),
-    "pipeline/effect_size.py": ("RULES",),
-    "pipeline/figure.py": ("RULES",),
+    "vocab/v3/": "the signed v3 rules: thresholds, MIDs, nodes, the letter table",
+    "v3/": "the deterministic v3 grader: certainty, magnitude, selection, export",
+    "pipeline/meta_effects.py": "Hedges' g, REML, Hartung-Knapp (v3 pools with it)",
+    "bsproof/claude_adapter.py": "model boundary, tiers, AGENT_PROMPT_VERSION",
+    "prompts/": "extraction contract -- needs the agent's version bump",
+    "schemas/": "extraction contract -- needs the agent's version bump",
+    "data/v3/grades/": "what the app shows; written by python -m v3.export only",
 }
 
 
@@ -114,42 +96,11 @@ def critical_touches(files: list[str]) -> list[tuple[str, str]]:
     return hits
 
 
-def constant_drift(sha: str | None) -> list[str]:
-    """
-    Watched constants whose VALUE differs from `sha`.
-
-    Reuses pipeline.invariants.literal_module_assign, so it reads the AST of each
-    revision rather than diffing text -- a reformat, a moved comment or a
-    reordered dict is not a change, and a moved threshold is, even if the line
-    moved 40 lines down.
-    """
-    if not sha:
-        return []
-    sys.path.insert(0, str(ROOT))
-    from pipeline.invariants import literal_module_assign
-
-    out = []
-    for path, names in WATCHED_CONSTANTS.items():
-        old_src = _git("show", f"{sha}:{path}")
-        if not old_src:
-            continue
-        new_src = (ROOT / path).read_text(encoding="utf-8")
-        for name in names:
-            try:
-                was = literal_module_assign(old_src, name, path)
-                now = literal_module_assign(new_src, name, path)
-            except (SyntaxError, ValueError):
-                continue
-            if was != now:
-                out.append(f"{path} {name}: {was!r} -> {now!r}")
-    return out
-
-
 def gates() -> list[tuple[str, bool, str]]:
     """The deterministic gates. Zero tokens, no network, no model."""
     results = []
     for label, cmd in (("structural invariants", ("python3", "-m", "pipeline.invariants")),
-                       ("selftest", ("python3", "-m", "pipeline.selftest"))):
+                       ("v3 vocab (signed rules)", ("python3", "-m", "v3.vocab"))):
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
         tail = [ln for ln in p.stdout.splitlines() if "FAIL" in ln or "PROBLEM" in ln]
         results.append((label, p.returncode == 0, "; ".join(tail[:4])))
@@ -170,7 +121,7 @@ def main(argv: list[str]) -> int:
         LAST_VERIFIED.parent.mkdir(parents=True, exist_ok=True)
         LAST_VERIFIED.write_text(
             f"# Last commit verified by Claude Code (scripts/verify_helpers.py --accept).\n"
-            f"# Written only when pipeline.invariants and pipeline.selftest both pass.\n"
+            f"# Written only when pipeline.invariants and v3.vocab both pass.\n"
             f"{head}\n")
         print(f"recorded {head[:9]} as verified")
         return 0
@@ -194,17 +145,6 @@ def main(argv: list[str]) -> int:
         print(f"           {len(c['files'])} file(s)")
         for f, why in crit[:6]:
             print(f"           ! {f} -- {why}")
-
-    drift = constant_drift(sha)
-    print("\nconstant drift in " + ", ".join(WATCHED_CONSTANTS) + ":")
-    if drift:
-        for d in drift:
-            print(f"  CHANGED  {d}")
-        print("\n  A constant moved since the last verified commit. Invariant 4:")
-        print("  these are founder decisions and need docs/DECISIONS.md.")
-        print("  If this was not a founder call, it must be reverted.")
-    else:
-        print("  none -- every watched constant holds its verified value")
 
     print("\ndeterministic gates:")
     failed = False

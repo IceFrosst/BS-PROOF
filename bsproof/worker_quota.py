@@ -36,8 +36,3 @@ def _quota_signal(value) -> bool:
     return any(marker in text for marker in _QUOTA_STRINGS) or bool(_QUOTA_RE.search(text))
 
 
-def _hit_quota(extraction: dict) -> bool:
-    """True when this study's failures include a subscription-limit hit."""
-    if extraction.get("_quota_exhausted"):
-        return True
-    return any(_quota_signal(f.get("error")) for f in extraction.get("_failed") or [])

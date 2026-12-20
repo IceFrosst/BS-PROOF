@@ -31,7 +31,8 @@ Two properties the grep did not have:
     existing.
 
 ast.walk, not `tree.body`: every real import of a model module in this repo is
-inside a function (pipeline/selftest.py:1262, run_pipeline.py:275). A
+inside a function (as of 2026-10: pipeline/selftest.py:1262, run_pipeline.py:275,
+both retired with v2 on 2026-12-20). A
 module-level-only scan would be weaker than the grep it replaces.
 
 Note the irony, deliberately: this file must name the adapter modules as string
@@ -70,10 +71,9 @@ def _model_module(dotted: str) -> str | None:
         return parts[1]
     return None
 
-# The deterministic layer. NOT scripts/, run_pipeline.py or bsproof/ -- those
-# are the injection layer by design (`call=` is passed down from there; workers
-# now lives at bsproof/workers.py), so
-# checking them would be all allowlist and no signal.
+# The deterministic layer. NOT scripts/, v3_extract/ or bsproof/ -- those are the
+# model side by design (v3_extract/ has its own door check below), so checking them
+# here would be all allowlist and no signal.
 CHECKED_DIRS = ("pipeline", "sources", "v3")
 
 # (posix relpath, module) -> why this one is legitimate.
@@ -81,11 +81,7 @@ CHECKED_DIRS = ("pipeline", "sources", "v3")
 # An entry with an empty reason fails. An entry whose import no longer exists
 # fails. Both rules exist because the failure mode of an allowlist is not that
 # it blocks too much, it is that it silently stops guarding anything.
-IMPORT_EXCEPTIONS: dict[tuple[str, str], str] = {
-    ("pipeline/selftest/extraction.py", "claude_adapter"):
-        "test-only: reads _key() and TIER_EFFORT to assert effort is in the cache "
-        "key. Never calls the adapter, so no model can enter a test run.",
-}
+IMPORT_EXCEPTIONS: dict[tuple[str, str], str] = {}
 
 # Where AGENTS lives. Read as TEXT, never imported: importing it from inside
 # pipeline/ is the exact thing invariant 1 forbids, and this module would then
@@ -235,8 +231,9 @@ def module_level_third_party(src: str, path: str = "<string>") -> list[tuple[str
 
 def dependency_problems(root: Path | None = None) -> list[str]:
     """
-    `pipeline.selftest` advertises itself as zero-model and zero-network, so it
-    must import on an interpreter with nothing installed.
+    The offline gates (`pipeline.invariants`, `v3.vocab`; until 2026-12-20 also
+    v2's `pipeline.selftest`) advertise themselves as zero-model and zero-network,
+    so they must import on an interpreter with nothing installed.
 
     It did not, until 2026-08-10. sources/http.py imported httpx at module level
     while only calling it inside get_json, so `python3 -m pipeline.selftest` --

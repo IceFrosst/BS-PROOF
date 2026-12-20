@@ -74,24 +74,6 @@ class PdfServedAsHtml(unittest.TestCase):
             self.assertTrue(fulltext.fetch_html_text("https://repo.example/handle/4").startswith("Methods text."))
 
 
-class FullTextOnly(unittest.TestCase):
-    """Under --full-text-only an abstract is never extracted (founder
-    2026-10-17); measured 2026-10-28: the tier was being discarded."""
-    def test_an_abstract_gets_no_text_under_full_text_only(self):
-        from bsproof.run.corpus import _best_text
-        with patch.object(fulltext, "best_text", return_value=("an abstract " * 50, "abstract_only")):
-            self.assertEqual(_best_text({"title": "t"}, full_text_only=True), "")
-            self.assertTrue(_best_text({"title": "t"}).startswith("an abstract"))
-        with patch.object(fulltext, "best_text", return_value=(PAPER, "full_text")):
-            self.assertEqual(_best_text({"title": "t"}, full_text_only=True), PAPER)
-        with patch.object(fulltext, "best_text", side_effect=RuntimeError("fetch failed")):
-            self.assertEqual(_best_text({"title": "t", "abstract": "x"}, full_text_only=True), "")
-
-
-if __name__ == "__main__":
-    unittest.main()
-
-
 class BrokenSignFont(unittest.TestCase):
     """MEASURED 2026-11-03 (vitamin C run): Cambridge PDFs whose symbol font maps
     minus to "2" and plus to "thorn" -- "(-0.12, 95 % CI -0.32, 0.09)" read as
@@ -139,26 +121,5 @@ class BrokenSignFont(unittest.TestCase):
             self.assertEqual(fulltext._pdf_bytes_text(b"%PDF"), PAPER.strip())
 
 
-class KeyedSourcesWidenTheFilter(unittest.TestCase):
-    """MEASURED 2026-11-03: 29 readable creatine RCTs had no listed free copy and
-    were dropped by --full-text-only before Semantic Scholar or CORE was tried."""
-    def test_a_doi_is_enough_only_when_a_keyed_source_is_configured(self):
-        from bsproof.run import corpus
-        recs = [{"oa": "abstract_only", "year": 2020, "doi": "10.1/a"},
-                {"oa": "abstract_only", "year": 2020}]
-        with patch("sources.http.secret", lambda name: ""):
-            self.assertEqual(corpus._prioritize_primaries(recs, full_text_only=True), [])
-        with patch("sources.http.secret", lambda name: "k" if name == "S2_API_KEY" else ""):
-            kept = corpus._prioritize_primaries(recs, full_text_only=True)
-        self.assertEqual([r.get("doi") for r in kept], ["10.1/a"])
-
-
-class InterventionQuery(unittest.TestCase):
-    """MEASURED 2026-11-03: requiring "oral"/"supplementation" hid 66 of 119
-    glucosamine RCTs. The intervention scope keeps only the drug-context exclusions."""
-    def test_no_supplement_wording_required(self):
-        from sources import europepmc as ep
-        q = ep._query("glucosamine", scope="intervention")
-        self.assertNotIn(ep.SUPPLEMENT_CONTEXT, q)
-        self.assertIn('TITLE:"glucosamine"', q)
-        self.assertIn("NOT (eclampsia", q)
+if __name__ == "__main__":
+    unittest.main()

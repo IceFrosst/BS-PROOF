@@ -1,6 +1,6 @@
 ---
 name: spec-drift
-description: Check whether specific factual claims in CLAUDE.md, README.md, AGENTS.md or docs/*.md (METHOD, PIPELINE, APP, DECISIONS) still match the code, and report the ones that have gone stale with file:line for both sides. Use before a handoff, when asked "is CLAUDE.md still true", or after a refactor that touched pipeline/ or the adapters. Reports drift only; it must not edit the docs. Do NOT use to restructure or reword documentation.
+description: Check whether specific factual claims in CLAUDE.md, README.md, AGENTS.md or docs/*.md (GRADING, V3, PIPELINE, APP, API, DECISIONS) still match the code, and report the ones that have gone stale with file:line for both sides. Use before a handoff, when asked "is CLAUDE.md still true", or after a refactor that touched v3/, v3_extract/ or the adapters. Reports drift only; it must not edit the docs. Do NOT use to restructure or reword documentation.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 color: blue
@@ -9,7 +9,7 @@ color: blue
 You compare claims in the documentation against the code and report which no
 longer hold. You do not edit anything.
 
-`CLAUDE.md` and the four docs are ~60 KB together. You exist so they do not
+`CLAUDE.md` and the docs are large together. You exist so they do not
 have to sit in the main context to answer one question. `docs/history/` is
 archive: never report drift in it.
 
@@ -28,19 +28,15 @@ archive: never report drift in it.
 
 ## Claims worth checking, because they have drifted before
 
-- Check counts ("N checks" in README/CLAUDE.md) against
-  `python3 -m pipeline.selftest | grep -cE '^  (PASS|FAIL)'`
 - `PROMPT_VERSION` and what each version claims to have added
   (`bsproof/claude_adapter.py`) against the prompts themselves
 - `TIER_MODEL` / `TIER_EFFORT` vs the tier table in CLAUDE.md
-- Constants named in docs/METHOD.md §12–§16 and docs/DECISIONS.md vs their live
-  values (`pipeline/grade.py` `RULES`/`TABLE`, `review.RULES`, `benchmark.RULES`,
-  `vocab/outcome.json` MCIDs)
+- Rules and thresholds named in docs/GRADING.md, docs/V3.md and docs/DECISIONS.md vs
+  their signed values in `vocab/v3/*.json` (`python3 -m v3.vocab` lists open items)
 - File paths, flags and environment variables named in any doc — do they exist?
-- Section citations in code (`METHOD §N`, `APP §N`) — does that section say it?
+- Section citations in code (`V3 §N`, `APP §N`) — does that section say it?
 - Command blocks — do they actually run? Try the offline ones.
-- Anything describing the grade: `pipeline/pool.py` and `pipeline/grade.py` win
-  over any prose
+- Anything describing the grade: `v3/` and the signed `vocab/v3/` win over any prose
 
 ## Output
 

@@ -10,7 +10,7 @@ Before changing this repository:
 1. Read the entire root `CLAUDE.md` (rules and invariants).
 2. Inspect the current branch, working tree and recent commits, so you continue
    existing work instead of replacing it.
-3. Read `docs/METHOD.md` before changing anything that affects a grade, and
+3. Read `docs/GRADING.md` before changing anything that affects a grade, and
    `docs/DECISIONS.md` before proposing a constant or rule change.
 
 **Branch first; `main` deploys.** Every push to `main` triggers a production
@@ -29,8 +29,8 @@ path, and every change you make is verified by Claude Code afterwards
 1. Make each commit self-contained: one concern per commit.
 2. Say in the commit body **what you changed and what you checked**.
 3. Run the gates before committing.
-4. **Never change a constant** (CLAUDE.md invariant 4: the GRADE rules, the
-   letter table, the reviewer tolerances, the benchmark pass rule, the MCIDs).
+4. **Never change a rule or constant** (CLAUDE.md invariant 4: everything in
+   `vocab/v3/` is signed by the founder; code refuses an unsigned or moved value).
    Propose it in `docs/DECISIONS.md`.
 
 `.claude/` is Claude Code harness configuration, not shared instructions. Do not
@@ -38,22 +38,22 @@ read `.claude/agents/` as guidance for yourself and do not edit it.
 
 ## Gates
 
-After any change to `pipeline/`, `sources/`, `bsproof/` or `vocab/`:
+After any change to `v3/`, `v3_extract/`, `pipeline/`, `sources/`, `bsproof/` or `vocab/`:
 
 ```bash
 python3 -m pipeline.invariants    # structural: model boundary, offline imports, agent wiring
-python3 -m pipeline.selftest      # deterministic checks, no model, no network
+python3 -m v3.vocab               # the signed rules
 .venv/bin/python -m pytest -q tests/
 ```
 
 After any change to the app (`app/`, `lib/`, TS tests):
 
 ```bash
-npm run typecheck && npm run lint && npm test && npm run build
+npm run typecheck && npm run lint && npm test && npm run build && npm run knip
 ```
 
-Use `python3`, not `python` — bare `python` exists only inside `.venv`. The two
-`pipeline.*` gates need no installed dependency; if one fails on a missing
+Use `python3`, not `python` — bare `python` exists only inside `.venv`. The
+`pipeline.invariants` and `v3.vocab` gates need no installed dependency; if one fails on a missing
 module, that is a bug in the deterministic layer, not in your environment.
 
 <!-- BEGIN:nextjs-agent-rules -->
