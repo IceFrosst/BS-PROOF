@@ -1,0 +1,22 @@
+{
+ "id": "doi:10.1097/md.0000000000029623",
+ "ingredient": "vitamin_d",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "blood_pressure_systolic",
+   "overall": "some_concerns",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "low",
+    "4": "some_concerns",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_A.json item 7 (2026-12-21); result assessed: Systolic BP at 6 months: 110.9±15.8 vitamin D (n=39) vs 112.1±13.8 mmHg placebo (n=34); between-group P=0.30 for change"
+  }
+ ]
+}

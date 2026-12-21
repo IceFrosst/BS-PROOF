@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.1002/brb3.2342",
+ "ingredient": "omega_3",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "depressive_symptoms",
+   "overall": "low",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "low",
+    "4": "low",
+    "5": "low"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_B.json item 1 (2026-12-21); result assessed: DASS-21 depression subscale, omega-3 alone vs placebo, end of the 8-week intervention",
+   "assessor_note": "The text gives no explicit omega-3 vs placebo p value for DASS-21 depression (it names only combined supplementation vs placebo as significant); within-group means are in Table 2 and adjusted changes in Table 3 (placebo 0.21, omega-3 -1.99). The paper is internally inconsistent (160 completers vs ITT on 168, no imputation described), so a stricter assessor could rate domain 3 as some concerns. Default kept."
+  }
+ ]
+}

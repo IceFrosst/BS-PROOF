@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.1093/ajcn/nqab419",
+ "ingredient": "vitamin_d",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "mortality_all_cause",
+   "overall": "high",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "high",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_A.json item 2 (2026-12-21); result assessed: Death from any cause (as first incident event), both vitamin D arms combined vs placebo, ~5 years: 12/1665 vs 7/830, HR 0.81 (0.32–2.06)",
+   "assessor_note": "No override. Domain 4 is high because the reported 'death from any cause' is death as first incident event only (19 deaths), excluding at least 35 cancer deaths that followed an earlier event. An assessor who judges this truncation non-differential under blinding could rate domain 4 some concerns (overall some concerns). Ask the authors for total deaths."
+  }
+ ]
+}

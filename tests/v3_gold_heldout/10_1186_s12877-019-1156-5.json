@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.1186/s12877-019-1156-5",
+ "ingredient": "vitamin_d",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "muscle_strength",
+   "overall": "some_concerns",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_A.json item 5 (2026-12-21); result assessed: Biodex leg-extension peak torque after 6 months, calcifediol 10 µg/d (n=10) vs placebo (n=12): 157.2±56.1 vs 133.6±64.1 Nm",
+   "assessor_note": "Expert override: domain 3 high (overall high). Strength is reported for a non-random 42% subset selected by biopsy yield, with a visible baseline imbalance and no between-group estimate. Prefer the full-trial result in Vaes 2018 (calcifediol +5.9 vs placebo +1.8 Nm, P-interaction 0.74)."
+  }
+ ]
+}

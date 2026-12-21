@@ -1,0 +1,1080 @@
+[
+  {
+    "item": 1,
+    "doi": "10.1002/brb3.2342",
+    "outcome": "depressive_symptoms",
+    "result_assessed": "DASS-21 depression subscale, omega-3 alone vs placebo, end of the 8-week intervention",
+    "full_text_read": true,
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613419/ (paper)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6937977 (protocol, Trials 2019)",
+      "https://en.irct.ir/trial/35689 (IRCT20100130003226N17)"
+    ],
+    "answers": {
+      "1.1": {
+        "answer": "PY",
+        "quote": "The participants were assigned to four groups by stratified random block sampling as follows:",
+        "source": "paper (PMC8613419), Methods 2.2",
+        "reasoning": "Block randomisation with random block arrangements; the exact random-number method is not named."
+      },
+      "1.2": {
+        "answer": "PY",
+        "quote": "Randomization was carried out by an expert outside the research team.",
+        "source": "paper (PMC8613419), Methods 2.2",
+        "reasoning": "Allocation done by someone outside the team and supplements packaged identically as A-D (protocol); concealment mechanism not spelled out."
+      },
+      "1.3": {
+        "answer": "N",
+        "quote": "There were no significant differences between the four groups at the start of the intervention",
+        "source": "paper (PMC8613419), Results 3.1",
+        "reasoning": null
+      },
+      "2.1": {
+        "answer": "PN",
+        "quote": "the researcher, participants, and the statistician had no knowledge of the group allocations (triple‐blind).",
+        "source": "paper (PMC8613419), Methods 2.2",
+        "reasoning": "Identical-looking supplements and placebos."
+      },
+      "2.2": {
+        "answer": "PN",
+        "quote": "the researcher, participants, and the statistician had no knowledge of the group allocations (triple‐blind).",
+        "source": "paper (PMC8613419), Methods 2.2",
+        "reasoning": "Researchers blinded."
+      },
+      "2.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.6": {
+        "answer": "PY",
+        "quote": "The present report is based on the intention‐to‐treat analysis.",
+        "source": "paper (PMC8613419), Results 3.1",
+        "reasoning": "Stated ITT; but the paper also says the study 'ended with 160 participants' while ITT was on 168, with no imputation described (see note)."
+      },
+      "2.7": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.1": {
+        "answer": "PY",
+        "quote": "Three participants were excluded from the study due to getting pregnant and five for personal reasons.",
+        "source": "paper (PMC8613419), Results 3.1",
+        "reasoning": "8/168 (about 5%) lost, so data nearly complete; per-arm numbers are only in Figure 1 (image, not seen)."
+      },
+      "3.2": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "4.1": {
+        "answer": "N",
+        "quote": "the final score is the sum of the scores of the items in each subscale multiplied by two",
+        "source": "paper (PMC8613419), Methods 2.3.1",
+        "reasoning": "DASS-21 is a standard validated self-report scale."
+      },
+      "4.2": {
+        "answer": "PN",
+        "quote": "were completed by the participants at the start and end of the intervention",
+        "source": "paper (PMC8613419), Methods 2.1",
+        "reasoning": "Same instrument and schedule in all arms."
+      },
+      "4.3": {
+        "answer": "PN",
+        "quote": "the researcher, participants, and the statistician had no knowledge of the group allocations (triple‐blind).",
+        "source": "paper (PMC8613419), Methods 2.2",
+        "reasoning": "Self-report, so the assessor is the participant, who was blinded."
+      },
+      "4.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "4.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "5.1": {
+        "answer": "PY",
+        "quote": "Repeated measures analysis of variance (RM ANOVA) with Bonferroni procedure to adjust for the five comparisons",
+        "source": "protocol (PMC6937977), Statistical analysis",
+        "reasoning": "Protocol and registry (registered 9 Feb 2019) specify the analysis; the exact date the plan was finalised relative to unblinding is not documented."
+      },
+      "5.2": {
+        "answer": "PN",
+        "quote": "scores of Depression Anxiety Stress Scale (DASS 21)",
+        "source": "registry https://en.irct.ir/trial/35689, Primary outcomes",
+        "reasoning": "One scale and two time points (baseline and 8 weeks), matching the registry."
+      },
+      "5.3": {
+        "answer": "PN",
+        "quote": "The two‐way ANOVA with repeated measures plus Bonferroni's correction were used",
+        "source": "paper (PMC8613419), Methods 2.5",
+        "reasoning": "Matches the protocol; ITT and per-protocol were both prespecified and ITT is reported."
+      }
+    },
+    "domains": {
+      "1": "low",
+      "2": "low",
+      "3": "low",
+      "4": "low",
+      "5": "low"
+    },
+    "overall": "low",
+    "override_note": "The text gives no explicit omega-3 vs placebo p value for DASS-21 depression (it names only combined supplementation vs placebo as significant); within-group means are in Table 2 and adjusted changes in Table 3 (placebo 0.21, omega-3 -1.99). The paper is internally inconsistent (160 completers vs ITT on 168, no imputation described), so a stricter assessor could rate domain 3 as some concerns. Default kept."
+  },
+  {
+    "item": 2,
+    "doi": "10.1002/cam4.6598",
+    "outcome": "depressive_symptoms",
+    "result_assessed": "HADS depression subscale, MAG-EPA vs high-oleic sunflower oil placebo, 12 months after prostatectomy (end of the intervention)",
+    "full_text_read": true,
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587967/ (paper)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5763552 (parent protocol, BMC Cancer 2018)"
+    ],
+    "answers": {
+      "1.1": {
+        "answer": "Y",
+        "quote": "A computer‐generated random list was prepared by the clinical research oncology pharmacy",
+        "source": "paper (PMC10587967), Methods 2.2.4",
+        "reasoning": null
+      },
+      "1.2": {
+        "answer": "PY",
+        "quote": "All patients and members of the research team were blinded to the allocation sequence and block sizes.",
+        "source": "paper (PMC10587967), Methods 2.2.4",
+        "reasoning": "The list was kept locked at the pharmacy, which also dispensed the capsules."
+      },
+      "1.3": {
+        "answer": "PN",
+        "quote": "Patients assigned to placebo had significantly greater biopsy Gleason scores (p = 0.03)",
+        "source": "paper (PMC10587967), Results 3.1",
+        "reasoning": "Few differences among many variables, with proper sequence and concealment, so consistent with chance; baseline HADS-D was similar."
+      },
+      "2.1": {
+        "answer": "PN",
+        "quote": "were odorless, and were identical in appearance.",
+        "source": "paper (PMC10587967), Methods 2.3.2",
+        "reasoning": null
+      },
+      "2.2": {
+        "answer": "PN",
+        "quote": "All patients and members of the research team were blinded to the allocation sequence and block sizes.",
+        "source": "paper (PMC10587967), Methods 2.2.4",
+        "reasoning": null
+      },
+      "2.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.6": {
+        "answer": "PY",
+        "quote": "All analyses were conducted using an intent‐to‐treat approach.",
+        "source": "paper (PMC10587967), Methods 2.4",
+        "reasoning": "Mixed models use all available data from those randomised."
+      },
+      "2.7": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.1": {
+        "answer": "PN",
+        "quote": "A total of 130 patients were randomized (allocation ratio 1:1) to MAG‐EPA supplementation (n = 65) or HOSO (n = 65)",
+        "source": "paper (PMC10587967), Methods 2.1",
+        "reasoning": "Analysed numbers per visit as extracted were about 101-108 of 130 (about 82% at 12 months); Figure 1 not seen."
+      },
+      "3.2": {
+        "answer": "PN",
+        "quote": "group, time, and group‐by‐time interactions were tested using linear mixed models with repeated measures",
+        "source": "paper (PMC10587967), Methods 2.4",
+        "reasoning": "Mixed models assume missing at random; no missing-data sensitivity analysis found (sensitivity analyses addressed adjuvant treatment and progression)."
+      },
+      "3.3": {
+        "answer": "PY",
+        "quote": "7 MAG‐EPA patients (12.5%) experienced disease progression.",
+        "source": "paper (PMC10587967), Results 3.5",
+        "reasoning": "Progression, adjuvant treatment and attrition after surgery could plausibly relate to mood."
+      },
+      "3.4": {
+        "answer": "PN",
+        "quote": "7 MAG‐EPA patients (12.5%) experienced disease progression.",
+        "source": "paper (PMC10587967), Results 3.5",
+        "reasoning": "HADS-D scores were low (about 2-3) throughout and the reasons for missing data are not reported per arm; no evidence of value-dependent loss."
+      },
+      "4.1": {
+        "answer": "N",
+        "quote": "This 14‐item scale is divided into two subscales: depression (HADS‐D; 7 items)",
+        "source": "paper (PMC10587967), Methods 2.3.3",
+        "reasoning": null
+      },
+      "4.2": {
+        "answer": "PN",
+        "quote": "Patients had to come back to the clinic for a nurse appointment 3, 6, 9, and 12 months following RP",
+        "source": "paper (PMC10587967), Methods 2.3.1",
+        "reasoning": "Same schedule in both arms."
+      },
+      "4.3": {
+        "answer": "PN",
+        "quote": "All patients and members of the research team were blinded to the allocation sequence and block sizes.",
+        "source": "paper (PMC10587967), Methods 2.2.4",
+        "reasoning": "Self-report by blinded participants; the protocol also lists outcome assessors as blinded."
+      },
+      "4.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "4.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "5.1": {
+        "answer": "PY",
+        "quote": "This analysis was planned a priori at the time of the grant proposal submission, hence before the start of the trial.",
+        "source": "paper (PMC10587967), Introduction",
+        "reasoning": "The protocol lists HADS depression at 3, 6, 9 and 12 months as a secondary outcome with mixed models."
+      },
+      "5.2": {
+        "answer": "PN",
+        "quote": "Patients had to come back to the clinic for a nurse appointment 3, 6, 9, and 12 months following RP",
+        "source": "paper (PMC10587967), Methods 2.3.1",
+        "reasoning": "All prespecified visits reported; no sign of a chosen time point."
+      },
+      "5.3": {
+        "answer": "PN",
+        "quote": "group, time, and group‐by‐time interactions were tested using linear mixed models with repeated measures",
+        "source": "paper (PMC10587967), Methods 2.4",
+        "reasoning": "Prespecified model; ITT and per-protocol results both shown."
+      }
+    },
+    "domains": {
+      "1": "low",
+      "2": "low",
+      "3": "some concerns",
+      "4": "low",
+      "5": "low"
+    },
+    "overall": "some concerns",
+    "override_note": "Secondary analysis of a trial whose primary outcome was Ki-67. The text reports group, time and group-by-time effects (group F=0.03, interaction F=0.84), not a single 12-month between-arm estimate; I used the 12-month visit (V5) means as extracted (2.5 vs 2.3). The ClinicalTrials.gov record NCT02333435 could not be read (page is a JavaScript shell), so the protocol stood in for the registry. The protocol text reached me as a paraphrase, not verbatim."
+  },
+  {
+    "item": 3,
+    "doi": "10.1186/s12944-022-01630-0",
+    "outcome": "triglycerides",
+    "result_assessed": "Fasting serum triglycerides, marine-derived (fish oil) vs plant-derived (perilla oil) omega-3 arm, end of the intervention (6 months as extracted); the paper has no control arm",
+    "full_text_read": true,
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8832668/ (paper)",
+      "ChiCTR-IOR-16008435 (registry entry not read)"
+    ],
+    "answers": {
+      "1.1": {
+        "answer": "PY",
+        "quote": "patients were randomly distributed in three groups (at a 1:1:1 ratio).",
+        "source": "paper (PMC8832668), Methods: Intervention",
+        "reasoning": "Extracted text describes stratification by sex and age and a computer-generated random number list."
+      },
+      "1.2": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "No allocation concealment method found in the paper (searched Methods: intervention and randomisation); registry entry not read."
+      },
+      "1.3": {
+        "answer": "N",
+        "quote": "did not exhibit significant differences among the three groups.",
+        "source": "paper (PMC8832668), Results: Baseline characteristics",
+        "reasoning": "Partial quote as extracted."
+      },
+      "2.1": {
+        "answer": "PN",
+        "quote": "Except for the analyzer, participants, nurses and outcomes assessor were blinded during the intervention.",
+        "source": "paper (PMC8832668), Methods: Oil capsules",
+        "reasoning": null
+      },
+      "2.2": {
+        "answer": "PN",
+        "quote": "Except for the analyzer, participants, nurses and outcomes assessor were blinded during the intervention.",
+        "source": "paper (PMC8832668), Methods: Oil capsules",
+        "reasoning": null
+      },
+      "2.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.6": {
+        "answer": "PN",
+        "quote": "The present report was based on the pre-protocol analysis.",
+        "source": "paper (PMC8832668), Results: Baseline characteristics",
+        "reasoning": "Analysis of completers only (150 of 180)."
+      },
+      "2.7": {
+        "answer": "PY",
+        "quote": "rates of loss to follow-up were 16.7% for 3 months.",
+        "source": "paper (PMC8832668), Discussion: Strengths and limitations",
+        "reasoning": "About 17% of randomised participants excluded, reasons and per-arm numbers not given, so a substantial impact cannot be ruled out."
+      },
+      "3.1": {
+        "answer": "PN",
+        "quote": "According to the 20% lost to follow-up, 180 participants were selected for final inclusion.",
+        "source": "paper (PMC8832668), Methods",
+        "reasoning": "150 of 180 completed (52 FO, 50 PO, 48 LFO), about 83%."
+      },
+      "3.2": {
+        "answer": "PN",
+        "quote": "The present report was based on the pre-protocol analysis.",
+        "source": "paper (PMC8832668), Statistical analysis",
+        "reasoning": "No sensitivity analysis or imputation found."
+      },
+      "3.3": {
+        "answer": "PY",
+        "quote": "rates of loss to follow-up were 16.7% for 3 months.",
+        "source": "paper (PMC8832668), Discussion",
+        "reasoning": "Reasons for loss are not reported, so value-dependent loss is possible."
+      },
+      "3.4": {
+        "answer": "PN",
+        "quote": "rates of loss to follow-up were 16.7% for 3 months.",
+        "source": "paper (PMC8832668), Discussion",
+        "reasoning": "No indication that triglyceride level drove dropout."
+      },
+      "4.1": {
+        "answer": "N",
+        "quote": "determined by an automatic blood biochemical analyzer (Mindray BS-800, Shenzhen, China)",
+        "source": "paper (PMC8832668), Methods: Biochemical analysis",
+        "reasoning": null
+      },
+      "4.2": {
+        "answer": "PN",
+        "quote": "Overnight fasting venous blood samples were obtained between 7:00 am to 9:00 am.",
+        "source": "paper (PMC8832668), Methods: Biochemical analysis",
+        "reasoning": "Same procedure for all arms."
+      },
+      "4.3": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "The paper says assessors were blinded but also that assessors and analysts 'were not fully blinded' (Discussion); unclear for the laboratory."
+      },
+      "4.4": {
+        "answer": "PN",
+        "quote": "determined by an automatic blood biochemical analyzer (Mindray BS-800, Shenzhen, China)",
+        "source": "paper (PMC8832668), Methods: Biochemical analysis",
+        "reasoning": "Automated assay, so knowledge of allocation is unlikely to change the value."
+      },
+      "4.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "5.1": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "Registered as ChiCTR-IOR-16008435 on 28 May 2016 but the entry could not be read; the paper states no prespecified analysis plan."
+      },
+      "5.2": {
+        "answer": "PN",
+        "quote": "Overnight fasting venous blood samples were obtained between 7:00 am to 9:00 am.",
+        "source": "paper (PMC8832668), Methods: Biochemical analysis",
+        "reasoning": "One triglyceride measure at baseline and at the end."
+      },
+      "5.3": {
+        "answer": "PN",
+        "quote": "Statistical calculations were conducted by the SPSS software system (version 22.0).",
+        "source": "paper (PMC8832668), Statistical analysis",
+        "reasoning": "Single repeated-measures ANOVA with baseline covariates."
+      }
+    },
+    "domains": {
+      "1": "some concerns",
+      "2": "high",
+      "3": "some concerns",
+      "4": "low",
+      "5": "some concerns"
+    },
+    "overall": "high",
+    "override_note": "There is no placebo or no-treatment control arm: the three arms are fish oil (FO), perilla oil (PO) and a mixed linseed plus fish oil (LFO) arm, and the paper says common edible oils were not used as placebo. 'Omega-3 vs control' is therefore not reported; I assessed the FO vs PO contrast as the closest between-arm comparison, and the paper does not report it as a separate test (it states that FO significantly decreased TG). The analysis is of completers and its description (loss 'for 3 months', table at 6 months) is unclear."
+  },
+  {
+    "item": 4,
+    "doi": "10.3390/nu17132088",
+    "outcome": "triglycerides",
+    "result_assessed": "Triglycerides, omega-3 plus resistance training vs resistance training only, end of the intervention",
+    "full_text_read": true,
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12251297/ (paper)"
+    ],
+    "answers": {
+      "1.1": {
+        "answer": "PY",
+        "quote": "randomly assigned to two equal groups",
+        "source": "paper (PMC12251297), Methods 2.3",
+        "reasoning": "The paper says 'randomly assigned' but gives no sequence method; the two groups also trained on different weekdays."
+      },
+      "1.2": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "No description of allocation concealment found in the paper; no registry or protocol exists."
+      },
+      "1.3": {
+        "answer": "PN",
+        "quote": "controlling for baseline differences",
+        "source": "paper (PMC12251297), Methods 2.7",
+        "reasoning": "Baseline triglycerides were similar (178.39 vs 180.31 mg/dL) but no formal baseline comparison is reported."
+      },
+      "2.1": {
+        "answer": "Y",
+        "quote": "may have limited the level of blinding.",
+        "source": "paper (PMC12251297), Limitations",
+        "reasoning": "No placebo was used, so participants knew whether they took the supplement."
+      },
+      "2.2": {
+        "answer": "Y",
+        "quote": "may have limited the level of blinding.",
+        "source": "paper (PMC12251297), Limitations",
+        "reasoning": "Training supervisors were not blinded (as extracted)."
+      },
+      "2.3": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "No co-interventions or deviations reported; supervisors and participants were unblinded and I could not exclude different encouragement or diet changes between arms."
+      },
+      "2.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.6": {
+        "answer": "PY",
+        "quote": "Linear Mixed Model (LMM) analyses were employed.",
+        "source": "paper (PMC12251297), Methods 2.7",
+        "reasoning": "All 30 randomised appear to be analysed (15 per arm); no exclusions are described."
+      },
+      "2.7": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.1": {
+        "answer": "PY",
+        "quote": "to account for potential attrition",
+        "source": "paper (PMC12251297), Methods 2.1",
+        "reasoning": "No dropouts are mentioned and results are shown for both groups, but no flow chart is given."
+      },
+      "3.2": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "4.1": {
+        "answer": "N",
+        "quote": "triglyceride levels were measured using glycerol phosphate oxidase (Roche Diagnostics, Mannheim, Germany).",
+        "source": "paper (PMC12251297), Methods 2.5",
+        "reasoning": null
+      },
+      "4.2": {
+        "answer": "PN",
+        "quote": "triglyceride levels were measured using glycerol phosphate oxidase (Roche Diagnostics, Mannheim, Germany).",
+        "source": "paper (PMC12251297), Methods 2.5",
+        "reasoning": "Same assay and schedule in both groups."
+      },
+      "4.3": {
+        "answer": "PN",
+        "quote": "The study employed a parallel-group, double-blind, controlled design to minimize allocation bias.",
+        "source": "paper (PMC12251297), Methods 2.3",
+        "reasoning": "Paper says outcome assessors were unaware of allocation (as extracted); assay is automated."
+      },
+      "4.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "4.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "5.1": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "Paper reports no trial registration, protocol or prespecified analysis plan."
+      },
+      "5.2": {
+        "answer": "PN",
+        "quote": "Linear Mixed Model (LMM) analyses were employed.",
+        "source": "paper (PMC12251297), Methods 2.7",
+        "reasoning": "Triglycerides measured pre and post only."
+      },
+      "5.3": {
+        "answer": "PN",
+        "quote": "Linear Mixed Model (LMM) analyses were employed.",
+        "source": "paper (PMC12251297), Methods 2.7",
+        "reasoning": "Group x time p>0.072 (not significant) while the text stresses the within-group fall; I judged this emphasis, not a choice among analyses."
+      }
+    },
+    "domains": {
+      "1": "some concerns",
+      "2": "some concerns",
+      "3": "low",
+      "4": "low",
+      "5": "some concerns"
+    },
+    "overall": "high",
+    "override_note": "Overall high by the 'several domains with some concerns' rule: domains 1, 2 and 5 all raise some concerns (no concealment information, no placebo and unblinded supervisors, no registration or protocol) in a 30-person trial, which together substantially lower confidence. The comparison is the arms with the same training (omega-3 + RT vs RT only); there is no placebo. Quotes were relayed through a fetch tool, and sections after the reference list could not be checked."
+  },
+  {
+    "item": 5,
+    "doi": "10.3389/fnut.2021.767535",
+    "outcome": "triglycerides",
+    "result_assessed": "Plasma triglycerides, omega-3 (fish oil) vs omega-6 (sunflower oil) control, 8 weeks",
+    "full_text_read": true,
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8905646/ (paper)",
+      "RBR-2vfhfv (registry entry not read)"
+    ],
+    "answers": {
+      "1.1": {
+        "answer": "PY",
+        "quote": "All participants were randomly allocated into either the omega-6 group (ω-6) or the omega-3 group (ω-3).",
+        "source": "paper (PMC8905646), Methods: Study design",
+        "reasoning": "Sequence method not described."
+      },
+      "1.2": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "No concealment method found in the paper (closest text: capsules blinded in colour, shape, size, packing and smell); registry entry not read."
+      },
+      "1.3": {
+        "answer": "N",
+        "quote": "There were no significant differences between the two intervention groups by age, sex, ethnicity, smoking",
+        "source": "paper (PMC8905646), Results",
+        "reasoning": null
+      },
+      "2.1": {
+        "answer": "PN",
+        "quote": "This study was an 8-week randomized, controlled, parallel, double-blinded clinical trial.",
+        "source": "paper (PMC8905646), Methods: Study design",
+        "reasoning": "Capsules matched in colour, shape, size, packing and smell."
+      },
+      "2.2": {
+        "answer": "PN",
+        "quote": "This study was an 8-week randomized, controlled, parallel, double-blinded clinical trial.",
+        "source": "paper (PMC8905646), Methods: Study design",
+        "reasoning": null
+      },
+      "2.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.6": {
+        "answer": "PY",
+        "quote": "where 13 and 8 participants dropped out during follow-up time, respectively",
+        "source": "paper (PMC8905646), Results",
+        "reasoning": "Only dropouts (no outcome data) appear to be excluded; this is handled in domain 3."
+      },
+      "2.7": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.1": {
+        "answer": "PN",
+        "quote": "A total of 188 individuals responded to advertisements to participate in the study, and 168 were assigned to treatments.",
+        "source": "paper (PMC8905646), Results",
+        "reasoning": "Analysed n=70 (omega-6) and 77 (omega-3), 147 of 168 (about 88%); the abstract says 147 were randomised, which conflicts."
+      },
+      "3.2": {
+        "answer": "PN",
+        "quote": "where 13 and 8 participants dropped out during follow-up time, respectively",
+        "source": "paper (PMC8905646), Results",
+        "reasoning": "No sensitivity analysis or imputation; reasons not given."
+      },
+      "3.3": {
+        "answer": "PY",
+        "quote": "where 13 and 8 participants dropped out during follow-up time, respectively",
+        "source": "paper (PMC8905646), Results",
+        "reasoning": "Reasons for dropout not reported and unequal between arms."
+      },
+      "3.4": {
+        "answer": "PN",
+        "quote": "where 13 and 8 participants dropped out during follow-up time, respectively",
+        "source": "paper (PMC8905646), Results",
+        "reasoning": "No indication that triglyceride level drove dropout."
+      },
+      "4.1": {
+        "answer": "N",
+        "quote": "Plasma triacylglycerol (TAG), total cholesterol (TC), and HDL-C levels were measured using standard commercial kits",
+        "source": "paper (PMC8905646), Methods: Plasma analysis",
+        "reasoning": null
+      },
+      "4.2": {
+        "answer": "PN",
+        "quote": "Plasma triacylglycerol (TAG), total cholesterol (TC), and HDL-C levels were measured using standard commercial kits",
+        "source": "paper (PMC8905646), Methods: Plasma analysis",
+        "reasoning": "Same assay for all."
+      },
+      "4.3": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "The paper does not say whether laboratory staff were blinded."
+      },
+      "4.4": {
+        "answer": "PN",
+        "quote": "Plasma triacylglycerol (TAG), total cholesterol (TC), and HDL-C levels were measured using standard commercial kits",
+        "source": "paper (PMC8905646), Methods: Plasma analysis",
+        "reasoning": "Commercial enzymatic kit, so assessor knowledge is unlikely to change the value."
+      },
+      "4.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "5.1": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "Registered as RBR-2vfhfv but the entry could not be read; the paper calls lipids 'secondary outcomes' and cites no protocol or analysis plan."
+      },
+      "5.2": {
+        "answer": "PN",
+        "quote": "The secondary outcomes of interest in this study were the impact of ω-3 on classical glycemic and lipid metabolism.",
+        "source": "paper (PMC8905646), Introduction",
+        "reasoning": "Triglycerides at baseline and T8 only."
+      },
+      "5.3": {
+        "answer": "PN",
+        "quote": "Time effect was performed for each group using paired Student's t or Wilcoxon tests.",
+        "source": "paper (PMC8905646), Statistical analysis",
+        "reasoning": "Between-group result also reported (p=0.325); no sign of choice among analyses."
+      }
+    },
+    "domains": {
+      "1": "some concerns",
+      "2": "low",
+      "3": "some concerns",
+      "4": "low",
+      "5": "some concerns"
+    },
+    "overall": "some concerns",
+    "override_note": "The 'control' is sunflower oil (omega-6, 760 mg linoleic acid per capsule), which may not be inert. Participant numbers conflict (168 assigned in text, 147 in the abstract)."
+  },
+  {
+    "item": 6,
+    "doi": "10.3389/fnut.2022.876152",
+    "outcome": "depressive_symptoms",
+    "result_assessed": "HAMD (24-item), n-3 PUFA vs placebo (both plus venlafaxine), week 12 (end of the intervention)",
+    "full_text_read": true,
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315396/ (paper)",
+      "NCT03295708 (registry entry not read)"
+    ],
+    "answers": {
+      "1.1": {
+        "answer": "Y",
+        "quote": "according to the random number table generated randomization list",
+        "source": "paper (PMC9315396), Methods: Study design",
+        "reasoning": null
+      },
+      "1.2": {
+        "answer": "PY",
+        "quote": "The information on the A and B drugs were sealed in an envelope which was made and kept by another independent pharmacist.",
+        "source": "paper (PMC9315396), Methods: Study design",
+        "reasoning": "An independent pharmacist dispensed the capsules."
+      },
+      "1.3": {
+        "answer": "N",
+        "quote": "The baseline characteristics of both groups were no statistical differences (p ≥ 0.05).",
+        "source": "paper (PMC9315396), Results: Study sample",
+        "reasoning": null
+      },
+      "2.1": {
+        "answer": "PN",
+        "quote": "All participants, psychiatrists, and the researchers who met with the participants were blinded to group allocation.",
+        "source": "paper (PMC9315396), Methods: Study design",
+        "reasoning": "Matching soybean-oil placebo capsules."
+      },
+      "2.2": {
+        "answer": "PN",
+        "quote": "All participants, psychiatrists, and the researchers who met with the participants were blinded to group allocation.",
+        "source": "paper (PMC9315396), Methods: Study design",
+        "reasoning": null
+      },
+      "2.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.6": {
+        "answer": "PY",
+        "quote": "The Generalized Estimating Equation analysis was used for rating scales that repeatedly evaluated at each visit.",
+        "source": "paper (PMC9315396), Methods: Statistical analysis",
+        "reasoning": "Uses data from all randomised patients with any visit; no ITT statement and no exclusion of randomised patients described."
+      },
+      "2.7": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.1": {
+        "answer": "N",
+        "quote": "Finally, 49 individuals completed the trial at week 12",
+        "source": "paper (PMC9315396), Results: Study sample",
+        "reasoning": "49 of 72 (about 68%) at week 12 (the paper reports 21 and 27 completers per arm, which sum to 48)."
+      },
+      "3.2": {
+        "answer": "PN",
+        "quote": "The Generalized Estimating Equation analysis was used for rating scales that repeatedly evaluated at each visit.",
+        "source": "paper (PMC9315396), Methods: Statistical analysis",
+        "reasoning": "No sensitivity analysis or imputation; GEE assumes missingness unrelated to outcome."
+      },
+      "3.3": {
+        "answer": "PY",
+        "quote": "There were five participants withdrew from the trial because of turning from depression to mania.",
+        "source": "paper (PMC9315396), Results: Adverse events",
+        "reasoning": "Withdrawal, non-compliance and mood switch plausibly relate to depression course."
+      },
+      "3.4": {
+        "answer": "PY",
+        "quote": "Due to withdrawal and non-compliance, and the influence of COVID-19, the follow-up rate was relatively low.",
+        "source": "paper (PMC9315396), Limitations",
+        "reasoning": "A third lost, with mania switches and non-compliance, in a trial of depression severity; loss likely related to clinical course."
+      },
+      "4.1": {
+        "answer": "N",
+        "quote": "The primary outcome was the change in 24 item Hamilton Depression Rating Scale (HAMD)",
+        "source": "paper (PMC9315396), Methods: Clinical assessment",
+        "reasoning": null
+      },
+      "4.2": {
+        "answer": "PN",
+        "quote": "The Generalized Estimating Equation analysis was used for rating scales that repeatedly evaluated at each visit.",
+        "source": "paper (PMC9315396), Methods: Statistical analysis",
+        "reasoning": "Same visit schedule and scale in both arms."
+      },
+      "4.3": {
+        "answer": "PN",
+        "quote": "All participants, psychiatrists, and the researchers who met with the participants were blinded to group allocation.",
+        "source": "paper (PMC9315396), Methods: Study design",
+        "reasoning": "The paper does not say who rated HAMD; raters are most likely the blinded psychiatrists or researchers."
+      },
+      "4.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "4.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "5.1": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "Registered as NCT03295708 but the entry could not be read; the paper does not cite a protocol or statistical analysis plan."
+      },
+      "5.2": {
+        "answer": "PN",
+        "quote": "The primary outcome was the change in 24 item Hamilton Depression Rating Scale (HAMD)",
+        "source": "paper (PMC9315396), Methods: Clinical assessment",
+        "reasoning": "HAMD named as primary; weeks 4 and 12 both reported."
+      },
+      "5.3": {
+        "answer": "PN",
+        "quote": "The Generalized Estimating Equation analysis was used for rating scales that repeatedly evaluated at each visit.",
+        "source": "paper (PMC9315396), Methods: Statistical analysis",
+        "reasoning": "One analysis; no sign of choice among analyses."
+      }
+    },
+    "domains": {
+      "1": "low",
+      "2": "low",
+      "3": "high",
+      "4": "low",
+      "5": "some concerns"
+    },
+    "overall": "high",
+    "override_note": "All participants also took venlafaxine, so the contrast is add-on n-3 PUFA vs placebo. The sample size was calculated with a non-inferiority test but results are framed as superiority. Figure 1 was not seen."
+  },
+  {
+    "item": 7,
+    "doi": "10.2147/vhrm.s325217",
+    "outcome": "triglycerides",
+    "result_assessed": "Fasting serum triglycerides, % change from baseline, OM3EE vs placebo in the severe hypertriglyceridaemia (sHTG) cohort, end of treatment (week 12)",
+    "full_text_read": true,
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8450163/ (paper; supplement not available)",
+      "CTR20160569 and NCT04756180 (registry entries not read)"
+    ],
+    "answers": {
+      "1.1": {
+        "answer": "PY",
+        "quote": "Randomization of patients to treatment group was performed using a centralized electronic system (WebEz).",
+        "source": "paper (PMC8450163), Methods: Study design",
+        "reasoning": "Central electronic randomisation implies a computer sequence; the method is not described."
+      },
+      "1.2": {
+        "answer": "PY",
+        "quote": "Randomization of patients to treatment group was performed using a centralized electronic system (WebEz).",
+        "source": "paper (PMC8450163), Methods: Study design",
+        "reasoning": "Central system and packaged blinded medication dispensed to sites."
+      },
+      "1.3": {
+        "answer": "PN",
+        "quote": "The model included treatment group and center as fixed effects and TG at baseline as covariate.",
+        "source": "paper (PMC8450163), Methods: Endpoints",
+        "reasoning": "Baseline TG was similar (628.8 vs 636.8 mg/dL, Table 1) and no sentence in the text compares groups."
+      },
+      "2.1": {
+        "answer": "PN",
+        "quote": "multicenter, randomized, double-blind, parallel-group study",
+        "source": "paper (PMC8450163), Methods: Study design",
+        "reasoning": "Matching olive-oil placebo."
+      },
+      "2.2": {
+        "answer": "PN",
+        "quote": "Blinded and packaged medication was provided to each investigational site and dispensed to the patients.",
+        "source": "paper (PMC8450163), Methods: Study design",
+        "reasoning": null
+      },
+      "2.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "2.6": {
+        "answer": "PY",
+        "quote": "All 76 patients in the sHTG cohort contributed to the efficacy analysis.",
+        "source": "paper (PMC8450163), Results",
+        "reasoning": null
+      },
+      "2.7": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.1": {
+        "answer": "PY",
+        "quote": "All 76 patients in the sHTG cohort contributed to the efficacy analysis.",
+        "source": "paper (PMC8450163), Results",
+        "reasoning": "No missing outcome reported for the sHTG cohort."
+      },
+      "3.2": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.3": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "3.4": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "4.1": {
+        "answer": "N",
+        "quote": "The primary efficacy endpoint was the percentage change in fasting serum TG between baseline and the end of treatment",
+        "source": "paper (PMC8450163), Methods: Endpoints",
+        "reasoning": "Standard laboratory measure."
+      },
+      "4.2": {
+        "answer": "PN",
+        "quote": "The primary efficacy endpoint was the percentage change in fasting serum TG between baseline and the end of treatment",
+        "source": "paper (PMC8450163), Methods: Endpoints",
+        "reasoning": "Same measure and schedule in both arms."
+      },
+      "4.3": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "The paper gives no detail on blinding of laboratory or outcome assessors."
+      },
+      "4.4": {
+        "answer": "PN",
+        "quote": "multicenter, randomized, double-blind, parallel-group study",
+        "source": "paper (PMC8450163), Methods: Study design",
+        "reasoning": "Objective laboratory triglyceride value; assessor knowledge is unlikely to change it."
+      },
+      "4.5": {
+        "answer": "NA",
+        "quote": null,
+        "source": null,
+        "reasoning": null
+      },
+      "5.1": {
+        "answer": "NI",
+        "quote": null,
+        "source": null,
+        "reasoning": "Registered prospectively (CTR20160569) and later at ClinicalTrials.gov (NCT04756180) but neither entry could be read; the paper does not state when the analysis plan was finalised, and an unblinded interim analysis was done."
+      },
+      "5.2": {
+        "answer": "PN",
+        "quote": "The primary efficacy endpoint was the percentage change in fasting serum TG between baseline and the end of treatment",
+        "source": "paper (PMC8450163), Methods: Endpoints",
+        "reasoning": "One prespecified endpoint at the end of treatment."
+      },
+      "5.3": {
+        "answer": "PN",
+        "quote": "the absolute change in log-transformed TG values (ANCOVA) was used for the primary efficacy analysis",
+        "source": "paper (PMC8450163), Results",
+        "reasoning": "The endpoint is % change but the primary analysis is on log-transformed values; both are reported, so I saw no sign of selection."
+      }
+    },
+    "domains": {
+      "1": "low",
+      "2": "low",
+      "3": "low",
+      "4": "low",
+      "5": "some concerns"
+    },
+    "overall": "some concerns",
+    "override_note": "The trial has three cohorts (severe HTG, moderate HTG, OM3EE with statin); I assessed the sHTG cohort (39 vs 37), whose -29.46% vs +0.26% is the headline result. Enrolment was stopped after an interim analysis when 248 of 324 planned patients were enrolled, which can inflate effects; this is not a signalling question and I kept the domain default. The supplement and registry entries could not be read."
+  }
+]

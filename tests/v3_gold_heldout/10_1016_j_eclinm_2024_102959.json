@@ -1,0 +1,22 @@
+{
+ "id": "doi:10.1016/j.eclinm.2024.102959",
+ "ingredient": "vitamin_d",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "fracture_any",
+   "overall": "some_concerns",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "low",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_A.json item 3 (2026-12-21); result assessed: Participants with bone fracture adverse events during study treatment: 3/137 vitamin D vs 0/72 placebo"
+  }
+ ]
+}

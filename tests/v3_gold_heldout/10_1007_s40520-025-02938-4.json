@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.1007/s40520-025-02938-4",
+ "ingredient": "vitamin_d",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "falls",
+   "overall": "some_concerns",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_A.json item 4 (2026-12-21); result assessed: Participants with ≥1 fall during 12 months, randomised group A (vitamin D) vs group B (placebo): 1/19 vs 2/20",
+   "assessor_note": "The paper reports no A-vs-B effect estimate, only counts by original group (A 1/19, B 2/20) and a three-group Fisher P value that includes non-randomised group C. Use the A and B counts only."
+  }
+ ]
+}

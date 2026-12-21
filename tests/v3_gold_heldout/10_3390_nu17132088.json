@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.3390/nu17132088",
+ "ingredient": "omega_3",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "triglycerides",
+   "overall": "some_concerns",
+   "domains": {
+    "1": "some_concerns",
+    "2": "some_concerns",
+    "3": "low",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_B.json item 4 (2026-12-21); result assessed: Triglycerides, omega-3 plus resistance training vs resistance training only, end of the intervention",
+   "assessor_note": "Overall high by the 'several domains with some concerns' rule: domains 1, 2 and 5 all raise some concerns (no concealment information, no placebo and unblinded supervisors, no registration or protocol) in a 30-person trial, which together substantially lower confidence. The comparison is the arms with the same training (omega-3 + RT vs RT only); there is no placebo. Quotes were relayed through a fetch tool, and sections after the reference list could not be checked."
+  }
+ ]
+}

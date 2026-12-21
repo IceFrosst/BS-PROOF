@@ -1,0 +1,22 @@
+{
+ "id": "doi:10.3389/fphys.2026.1867500",
+ "ingredient": "vitamin_d",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "muscle_power",
+   "overall": "some_concerns",
+   "domains": {
+    "1": "low",
+    "2": "some_concerns",
+    "3": "low",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_A.json item 8 (2026-12-21); result assessed: Relative mean power in the first Wingate test after 21 days: 7.77±0.35 vitamin D (n=14) vs 7.58±0.79 W/kg placebo (n=13)"
+  }
+ ]
+}

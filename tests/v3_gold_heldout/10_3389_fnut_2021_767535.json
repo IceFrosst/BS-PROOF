@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.3389/fnut.2021.767535",
+ "ingredient": "omega_3",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "triglycerides",
+   "overall": "some_concerns",
+   "domains": {
+    "1": "some_concerns",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_B.json item 5 (2026-12-21); result assessed: Plasma triglycerides, omega-3 (fish oil) vs omega-6 (sunflower oil) control, 8 weeks",
+   "assessor_note": "The 'control' is sunflower oil (omega-6, 760 mg linoleic acid per capsule), which may not be inert. Participant numbers conflict (168 assigned in text, 147 in the abstract)."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.1002/cam4.6598",
+ "ingredient": "omega_3",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "depressive_symptoms",
+   "overall": "some_concerns",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "low"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_B.json item 2 (2026-12-21); result assessed: HADS depression subscale, MAG-EPA vs high-oleic sunflower oil placebo, 12 months after prostatectomy (end of the intervention)",
+   "assessor_note": "Secondary analysis of a trial whose primary outcome was Ki-67. The text reports group, time and group-by-time effects (group F=0.03, interaction F=0.84), not a single 12-month between-arm estimate; I used the 12-month visit (V5) means as extracted (2.5 vs 2.3). The ClinicalTrials.gov record NCT02333435 could not be read (page is a JavaScript shell), so the protocol stood in for the registry. The protocol text reached me as a paraphrase, not verbatim."
+  }
+ ]
+}

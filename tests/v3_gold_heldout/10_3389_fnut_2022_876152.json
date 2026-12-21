@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.3389/fnut.2022.876152",
+ "ingredient": "omega_3",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "depressive_symptoms",
+   "overall": "high",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "high",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_B.json item 6 (2026-12-21); result assessed: HAMD (24-item), n-3 PUFA vs placebo (both plus venlafaxine), week 12 (end of the intervention)",
+   "assessor_note": "All participants also took venlafaxine, so the contrast is add-on n-3 PUFA vs placebo. The sample size was calculated with a non-inferiority test but results are framed as superiority. Figure 1 was not seen."
+  }
+ ]
+}

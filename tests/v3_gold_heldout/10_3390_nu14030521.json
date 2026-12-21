@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.3390/nu14030521",
+ "ingredient": "vitamin_d",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "muscle_power",
+   "overall": "high",
+   "domains": {
+    "1": "some_concerns",
+    "2": "high",
+    "3": "high",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_A.json item 6 (2026-12-21); result assessed: Countermovement jump at T3 (May 2020, first post-supplementation test): GS 44.2±3.66 vs GP 44.9±4.26 cm",
+   "assessor_note": "Supplementation ended in mid-March, but the COVID-19 lockdown moved T3 from mid-March to mid-May 2020, so testing did not happen immediately after supplementation (paper §2.5). No between-group estimate at T3 is reported (group × time not significant for CMJ)."
+  }
+ ]
+}

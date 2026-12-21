@@ -23,6 +23,10 @@ Disagreements are listed for adjudication against the paper, never scored
 automatically as the readers' fault (V3 §5 caveat): the gold can be wrong too.
 Each of the five domains is scored the same way where the gold prints domains. A gold
 judgement marked `contested` (credible assessors disagree) is reported apart, not scored.
+A two-step error (low where the gold is high, or the reverse) is counted apart (O9). A gold
+file with "rob_only": true (the held-out set, tests/v3_gold_heldout/) scores RoB only.
+
+    .venv/bin/python scripts/v3_gold_score.py --gold tests/v3_gold_heldout [--read-rob]
 """
 from __future__ import annotations
 
@@ -128,6 +132,7 @@ def main(argv=None) -> int:
     num = {"V3TF": [0, 0], "V3TFR": [0, 0], "reconciled": [0, 0]}
     rob = {"V3RB": [0, 0], "V3RBR": [0, 0], "reconciled": [0, 0]}
     dom = {k: {d: [0, 0] for d in "12345"} for k in rob}
+    two_step = {k: [] for k in rob}
     rob_total, rows, issues, contested = 0, [], [], []
     for f in sorted(glob.glob(f"{args.gold}/*.json")):
         g = json.loads(Path(f).read_text())
@@ -158,8 +163,9 @@ def main(argv=None) -> int:
         recs, _ = TR.trial_records(rec, f1, f2, text, tier, r1, r2, ids)
         gold_results = g["results"] if g["eligible"] else []
         line = {"trial": g["id"], "eligible": g["eligible"], "numbers": {}, "rob": {}}
-        for name, results in (("V3TF", f1.get("results") or []), ("V3TFR", f2.get("results") or []),
-                              ("reconciled", recs)):
+        for name, results in (() if g.get("rob_only") else
+                              (("V3TF", f1.get("results") or []), ("V3TFR", f2.get("results") or []),
+                               ("reconciled", recs))):
             eq = cmp = 0
             for res in results:
                 if res.get("outcome_id") not in ids:
@@ -190,6 +196,8 @@ def main(argv=None) -> int:
                 if v is not None:
                     rob[k][1] += 1
                     rob[k][0] += v == gr["overall"]
+                    if {v, gr["overall"]} == {"low", "high"}:
+                        two_step[k].append(f"{g['id']} {gr['outcome_id']}: {v} vs gold {gr['overall']}")
             for k, v in full.items():
                 for d, want in (gr.get("domains") or {}).items():
                     have = ((v or {}).get("domains") or {}).get(int(d), ((v or {}).get("domains") or {}).get(d))
@@ -209,6 +217,8 @@ def main(argv=None) -> int:
     print(f"RoB 2 overall (threshold {thr_r:.0%}), among the {rob_total} gold judgements:")
     for k, (e, c) in rob.items():
         print(f"  {k:10s} agree {e}/{c} assessed" + (f" = {e / c:.0%}" if c else "") + f"; coverage {c}/{rob_total}")
+    for k, xs in two_step.items():
+        print(f"  {k:10s} two-step errors (low vs high): {len(xs)}" + "".join(f"\n      {x}" for x in xs))
     print("RoB 2 per domain (agree/compared, where the gold prints domains):")
     for k, ds in dom.items():
         print(f"  {k:10s} " + "  ".join(f"D{d} {e}/{c}" for d, (e, c) in ds.items()))
@@ -218,8 +228,9 @@ def main(argv=None) -> int:
         print("\nfor adjudication (reader vs gold; the gold may be wrong):")
         for i in issues:
             print("  -", i)
-    out = ROOT / "reports" / "v3" / "gold_score.json"
-    out.write_text(json.dumps({"numbers": num, "rob": rob, "rob_domains": dom, "rob_total": rob_total,
+    out = ROOT / "reports" / "v3" / ("gold_score.json" if Path(args.gold).name == "v3_gold"
+                                      else f"gold_score_{Path(args.gold).name}.json")
+    out.write_text(json.dumps({"numbers": num, "rob": rob, "rob_domains": dom, "rob_total": rob_total, "two_step": two_step,
                                "contested": contested, "trials": rows,
                                "issues": issues}, indent=1, default=str))
     print(f"\nwrote {out.relative_to(ROOT)}")

@@ -1,0 +1,23 @@
+{
+ "id": "doi:10.1186/s12944-022-01630-0",
+ "ingredient": "omega_3",
+ "eligible": true,
+ "rob_only": true,
+ "checked": "RoB 2 only: an independent quoted assessment by Claude deep research, run through v3.rob2's default trees; quotes checked against our text (Claude, 2026-12-21). Held out: never used to tune a prompt.",
+ "results": [],
+ "rob": [
+  {
+   "outcome_id": "triglycerides",
+   "overall": "high",
+   "domains": {
+    "1": "some_concerns",
+    "2": "high",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "tests/v3_gold_rob/answer_3_heldout_B.json item 3 (2026-12-21); result assessed: Fasting serum triglycerides, marine-derived (fish oil) vs plant-derived (perilla oil) omega-3 arm, end of the intervention (6 months as extracted); the paper has no control arm",
+   "assessor_note": "There is no placebo or no-treatment control arm: the three arms are fish oil (FO), perilla oil (PO) and a mixed linseed plus fish oil (LFO) arm, and the paper says common edible oils were not used as placebo. 'Omega-3 vs control' is therefore not reported; I assessed the FO vs PO contrast as the closest between-arm comparison, and the paper does not report it as a separate test (it states that FO significantly decreased TG). The analysis is of completers and its description (loss 'for 3 months', table at 6 months) is unclear."
+  }
+ ]
+}
