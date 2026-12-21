@@ -10,6 +10,13 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-21 — RoB 2 v3.3 reverted to v3.2
+
+Founder re-read with v3.3 (two sittings; the first stopped at the usage limit, 7 calls
+missing). On the same 24 gold judgements v3.3 scored V3RB 59 %, V3RBR 40 %, reconciled 5/8;
+v3.2 72 %, 60 %, 7/11. Prompt and version back to v3.2 (cache serves). Tuning on this set
+stopped: differences this size on ~20 items are near noise; next is a held-out check.
+
 ## 2026-12-21 — RoB 2 readers v3.2 scored; v3.3
 
 Founder re-read the 19 gold trials (`v3_gold_score.py --read-rob`). v3.2: V3RB 13/20 = 65 %,

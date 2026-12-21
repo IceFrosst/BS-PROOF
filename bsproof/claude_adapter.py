@@ -148,10 +148,10 @@ AGENT_PROMPT_VERSION: dict[str, str] = {
                                         # v3.2 (2026-12-21, RoB 2 gold from quoted research assessments:
                                         # overall 3/8 reconciled; errors at 3.2-3.4, 5.1-5.3, 1.2):
                                         # missing-data, analysis-plan and selection guidance
-                                        # v3.3 (2026-12-21, after v3.2 scored reconciled 7/13, V3RB 13/20,
-                                        # V3RBR 12/22): 3.4 no longer reads any illness or non-adherence
-                                        # as outcome-related; 2.6 judges a "per protocol" label by what it did
-                                        "V3RB": "v3.3", "V3RBR": "v3.3"}
+                                        # v3.3 (2026-12-21) narrowed 3.4 and 2.6 and scored WORSE on the same 24
+                                        # gold judgements (V3RB 59 %, V3RBR 40 %, reconciled 5/8) than v3.2
+                                        # (72 %, 60 %, 7/11): reverted to v3.2's exact text, so its cache serves
+                                        "V3RB": "v3.2", "V3RBR": "v3.2"}
 
 
 def prompt_version(agent: str) -> str:
