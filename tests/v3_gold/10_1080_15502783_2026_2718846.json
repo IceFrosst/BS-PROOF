@@ -66,12 +66,34 @@
   {
    "outcome_id": "lean_body_mass",
    "overall": "some_concerns",
-   "why": "computerised random list, blinded capsules; 6 of 20 did not complete (D3); registered NCT06482619"
+   "domains": {
+    "1": "low",
+    "2": "some_concerns",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_2.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "computerised random list, blinded capsules; 6 of 20 did not complete (D3); registered NCT06482619"
+   }
   },
   {
    "outcome_id": "muscle_strength",
-   "overall": "some_concerns",
-   "why": "as lean_body_mass"
+   "overall": "high",
+   "domains": {
+    "1": "low",
+    "2": "some_concerns",
+    "3": "high",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_2.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "as lean_body_mass"
+   }
   }
  ],
  "notes": "Patellar tendinopathy (a condition population). Values printed as mean (95% CI), no SD; n as printed at randomisation (CR 9, PLA 11; 6 did not complete). Adjudicated 2026-11-21: the 5-RM POST values are in the results text, not only in a figure (first gold entry was wrong).",

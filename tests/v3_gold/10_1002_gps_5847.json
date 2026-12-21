@@ -46,8 +46,20 @@
  "rob": [
   {
    "outcome_id": "depressive_symptoms",
-   "overall": "low",
-   "why": "D-Health: computer permuted blocks, identical capsules, double-blind, registered ACTRN12613000743763; about 89% with PHQ-9 at year 5"
+   "overall": "some_concerns",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_1.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "low",
+    "why": "D-Health: computer permuted blocks, identical capsules, double-blind, registered ACTRN12613000743763; about 89% with PHQ-9 at year 5"
+   },
+   "assessor_note": "Domain 5 would be low for the continuous PHQ-9 alone. Domain 3 could arguably be low given the very large blinded trial with balanced attrition; default retained."
   }
  ],
  "notes": "",

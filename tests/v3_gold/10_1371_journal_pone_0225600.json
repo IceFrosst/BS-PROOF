@@ -84,8 +84,19 @@
  "rob": [
   {
    "outcome_id": "muscle_strength",
-   "overall": "low",
-   "why": "block randomisation by a randomisation unit, concealed; identical placebo, all blinded; about 98% analysed; registered (just after the first inclusion)"
+   "overall": "some_concerns",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "low",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_3.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "low",
+    "why": "block randomisation by a randomisation unit, concealed; identical placebo, all blinded; about 98% analysed; registered (just after the first inclusion)"
+   }
   }
  ],
  "notes": "Final values not printed, only change."

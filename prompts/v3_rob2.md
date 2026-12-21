@@ -25,7 +25,9 @@ quote for PY and PN when a passage supports it; null for NI.
     alternation, date, order of body mass or other rule: N.
 1.2 Was the sequence concealed until participants were enrolled and assigned
     (central or third-party allocation, pharmacy-controlled, numbered identical
-    containers, sealed opaque sequentially numbered envelopes)? Envelopes
+    containers, sealed opaque sequentially numbered envelopes)? A person
+    independent of recruitment (an independent trials manager, statistician or
+    randomisation unit) who generated and held the allocation: PY. Envelopes
     without those safeguards, or nothing said: NI. Allocation by the recruiting
     investigator from a visible list: N.
 1.3 Do baseline differences between groups suggest a problem with the
@@ -52,11 +54,22 @@ quote for PY and PN when a passage supports it; null for NI.
 3.1 Were outcome data available for all or nearly all randomised participants
     (typically at least 95%, or a few missing in a large trial)?
 3.2 If N/PN/NI to 3.1: is there evidence the result is not biased by missing
-    data (a sensitivity analysis or a correction method)? Answer Y, PY, PN or N
-    (NI is not an option here).
-3.3 If N/PN to 3.2: could missingness depend on the outcome's true value?
-3.4 If Y/PY/NI to 3.3: is it likely that it did (reasons for dropout related to
-    the outcome, differing between groups)?
+    data? Y or PY only for an analysis that shows the result holds under other
+    assumptions about the missing data (a sensitivity analysis), or a correction
+    method the text justifies. Analysing only the people with data (complete case,
+    per-protocol, ANOVA or t-test on completers), last observation carried forward,
+    or multiple imputation or a mixed model that assumes data are missing at random
+    is NOT such evidence: N or PN. Answer Y, PY, PN or N (NI is not an option here).
+3.3 If N/PN to 3.2: could missingness depend on the outcome's true value? When
+    data are missing this can rarely be ruled out: PY. N or PN only when the
+    reasons for every missing value are reported and none could be related to the
+    outcome (a lost sample, a scheduling clash, moving away).
+3.4 If Y/PY/NI to 3.3: is it likely that it did? Y or PY when reported reasons
+    are related to the outcome or to health (injury, illness, adverse effects,
+    lack of benefit, death, not adhering to the training or treatment), or the
+    proportion or reasons missing differ between groups. PN when reasons are
+    reported, similar in both groups and unrelated to the outcome. NI when no
+    reasons are reported.
 4.1 Was the method of measuring the outcome inappropriate? A standard or
     validated measure used as intended (DXA, dynamometer, 1RM, a validated
     questionnaire, confirmed events, deaths): N.
@@ -78,10 +91,24 @@ quote for PY and PN when a passage supports it; null for NI.
     PN.
 5.1 Was the result analysed according to a pre-specified plan finalised before
     unblinded outcome data were available (a registered or published protocol
-    or statistical analysis plan)?
+    or statistical analysis plan)? Y or PY only when the text says the analysis
+    followed a protocol or statistical analysis plan registered or published
+    before unblinded data were available. A registration number alone, or a
+    registration made after the trial started, is not an analysis plan: NI. PN or
+    N when the text shows the analysis departed from the plan, or calls it not
+    pre-specified (exploratory, post hoc).
 5.2 Was the reported result likely selected, on the basis of the results, from
-    several eligible outcome measurements (scales, definitions, time points)?
-5.3 Was it likely selected from several eligible analyses of the data?
+    several eligible outcome measurements (scales, definitions, time points)? PN
+    when the outcome is reported with the measures and time points the methods
+    describe, and nothing described is left unreported. PY when measures or time
+    points the methods (or the registration the text quotes) describe are not
+    reported, or one of several is emphasised without a stated reason. NI only
+    when the methods do not describe how the outcome was measured.
+5.3 Was it likely selected from several eligible analyses of the data? PN when
+    the methods describe one analysis for the outcome and the results report it.
+    PY when several analyses are described or reported (adjusted and unadjusted,
+    different models or populations) and one is chosen without a stated reason.
+    NI only when the methods do not describe the analysis.
 
 Give every question of each list exactly once (null when it does not arise).
 Return JSON only, matching the schema.

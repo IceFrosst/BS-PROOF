@@ -141,13 +141,36 @@
  "rob": [
   {
    "outcome_id": "muscle_strength",
-   "overall": "some_concerns",
-   "why": "computer sequence by the statistician, double-blind, registered NCT06420726; 3 of 14 placebo participants missing at post (D3 some concerns); protocol changes reported"
+   "overall": "high",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "high",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_3.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "computer sequence by the statistician, double-blind, registered NCT06420726; 3 of 14 placebo participants missing at post (D3 some concerns); protocol changes reported"
+   },
+   "assessor_note": "Domain 1 is low by default; an expert might choose some concerns given the large baseline imbalances at n=27, but these are compatible with chance and adjusted for by ANCOVA."
   },
   {
    "outcome_id": "lean_body_mass",
-   "overall": "some_concerns",
-   "why": "as muscle_strength"
+   "overall": "high",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "high",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_3.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "as muscle_strength"
+   }
   }
  ],
  "notes": "Colorectal cancer survivors (a condition population).",

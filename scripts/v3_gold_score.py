@@ -5,6 +5,9 @@ that is not cached stops the script (it never calls a model).
 
     .venv/bin/python scripts/v3_gold_score.py                 # summary
     .venv/bin/python scripts/v3_gold_score.py --detail        # every disagreement
+    .venv/bin/python scripts/v3_gold_score.py --read-rob      # founder: CALLS Claude for any
+        RoB 2 reading (V3RB, V3RBR) not cached at the current prompt version, gold trials
+        only (about 2 calls per trial), then scores; everything else stays cache only
 
 Numbers: each result a reader (V3TF, V3TFR) or the reconciled pipeline output kept is
 matched to the gold measure of the same outcome and value type that it agrees with
@@ -18,6 +21,8 @@ each reader's own default-tree overall; agreement among those assessed, against
 validation.gold_rob_agreement, with coverage (how many were assessed at all).
 Disagreements are listed for adjudication against the paper, never scored
 automatically as the readers' fault (V3 §5 caveat): the gold can be wrong too.
+Each of the five domains is scored the same way where the gold prints domains. A gold
+judgement marked `contested` (credible assessors disagree) is reported apart, not scored.
 """
 from __future__ import annotations
 
@@ -41,6 +46,17 @@ FIELDS = ("mean", "sd", "n", "events")
 
 class NotCached(RuntimeError):
     pass
+
+
+def read_rob(agent, payload):
+    """--read-rob: the cached RoB 2 reading, or a new call (founder-run; V3RB/V3RBR only)."""
+    try:
+        return cache_only(agent, payload)
+    except NotCached:
+        res, meta = A.call(agent, payload)
+        if res is None:
+            raise NotCached(f"{agent} (call failed: {str((meta or {}).get('error'))[:120]})")
+        return res, meta
 
 
 def cache_only(agent, payload, images=None):
@@ -96,19 +112,23 @@ def score_result(res: dict, gold_results: list, reconciled: bool = False) -> tup
     return best
 
 
-def reader_overall(reading, outcome_id, text):
+def reader_rob(reading, outcome_id, text):
+    """One reader's default-tree RoB 2 for one outcome: {"overall", "domains"}, or None."""
     a, _ = TR._answers(reading, outcome_id, text)
-    return rob2.assess(a)["overall"] if a else None
+    return rob2.assess(a) if a else None
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--detail", action="store_true")
+    ap.add_argument("--read-rob", action="store_true",
+                    help="call Claude for RoB 2 readings not cached (founder; gold trials only)")
     ap.add_argument("--gold", default=str(ROOT / "tests" / "v3_gold"))
     args = ap.parse_args(argv)
     num = {"V3TF": [0, 0], "V3TFR": [0, 0], "reconciled": [0, 0]}
     rob = {"V3RB": [0, 0], "V3RBR": [0, 0], "reconciled": [0, 0]}
-    rob_total, rows, issues = 0, [], []
+    dom = {k: {d: [0, 0] for d in "12345"} for k in rob}
+    rob_total, rows, issues, contested = 0, [], [], []
     for f in sorted(glob.glob(f"{args.gold}/*.json")):
         g = json.loads(Path(f).read_text())
         doi = g["id"].removeprefix("doi:")
@@ -131,7 +151,8 @@ def main(argv=None) -> int:
             try:
                 payload = {"text": agents._text_payload(text, "full_text")[0],
                            "outcome_ids": sorted(r["outcome_id"] for r in pre)}
-                r1, r2 = cache_only("V3RB", payload)[0], cache_only("V3RBR", payload)[0]
+                get = read_rob if args.read_rob else cache_only
+                r1, r2 = get("V3RB", payload)[0], get("V3RBR", payload)[0]
             except NotCached as e:
                 issues.append(f"{g['id']}: {e} not cached")
         recs, _ = TR.trial_records(rec, f1, f2, text, tier, r1, r2, ids)
@@ -153,18 +174,31 @@ def main(argv=None) -> int:
             num[name][1] += cmp
             line["numbers"][name] = (eq, cmp)
         for gr in g["rob"]:
+            rec_v3 = next((x for x in recs if x["outcome_id"] == gr["outcome_id"]), None)
+            full = {"reconciled": ({"overall": rec_v3["rob_v3"], "domains": rec_v3.get("rob_domains") or {}}
+                                   if rec_v3 else None),
+                    "V3RB": reader_rob(r1, gr["outcome_id"], text) if r1 else None,
+                    "V3RBR": reader_rob(r2, gr["outcome_id"], text) if r2 else None}
+            got = {k: (v or {}).get("overall") for k, v in full.items()}
+            line["rob"][gr["outcome_id"]] = {"gold": gr["overall"], **got}
+            if gr.get("contested"):
+                contested.append(f"{g['id']} {gr['outcome_id']}: gold {gr['overall']}, readers {got}; "
+                                 f"{gr['contested']}")
+                continue
             rob_total += 1
-            got = {"reconciled": next((x["rob_v3"] for x in recs if x["outcome_id"] == gr["outcome_id"]), None),
-                   "V3RB": reader_overall(r1, gr["outcome_id"], text) if r1 else None,
-                   "V3RBR": reader_overall(r2, gr["outcome_id"], text) if r2 else None}
             for k, v in got.items():
                 if v is not None:
                     rob[k][1] += 1
                     rob[k][0] += v == gr["overall"]
-            line["rob"][gr["outcome_id"]] = {"gold": gr["overall"], **got}
+            for k, v in full.items():
+                for d, want in (gr.get("domains") or {}).items():
+                    have = ((v or {}).get("domains") or {}).get(int(d), ((v or {}).get("domains") or {}).get(d))
+                    if want is not None and have is not None:
+                        dom[k][d][1] += 1
+                        dom[k][d][0] += have == want
             if got["reconciled"] is not None and got["reconciled"] != gr["overall"]:
                 issues.append(f"{g['id']} RoB {gr['outcome_id']}: v3 {got['reconciled']} vs gold "
-                              f"{gr['overall']} ({gr['why']})")
+                              f"{gr['overall']} ({gr.get('why') or gr.get('source', '')[:60]})")
         rows.append(line)
     thr_n = rules.rule("validation.gold_number_agreement")
     thr_r = rules.rule("validation.gold_rob_agreement")
@@ -175,12 +209,18 @@ def main(argv=None) -> int:
     print(f"RoB 2 overall (threshold {thr_r:.0%}), among the {rob_total} gold judgements:")
     for k, (e, c) in rob.items():
         print(f"  {k:10s} agree {e}/{c} assessed" + (f" = {e / c:.0%}" if c else "") + f"; coverage {c}/{rob_total}")
+    print("RoB 2 per domain (agree/compared, where the gold prints domains):")
+    for k, ds in dom.items():
+        print(f"  {k:10s} " + "  ".join(f"D{d} {e}/{c}" for d, (e, c) in ds.items()))
+    for c in contested:
+        print("  contested, not scored:", c)
     if args.detail or issues:
         print("\nfor adjudication (reader vs gold; the gold may be wrong):")
         for i in issues:
             print("  -", i)
     out = ROOT / "reports" / "v3" / "gold_score.json"
-    out.write_text(json.dumps({"numbers": num, "rob": rob, "rob_total": rob_total, "trials": rows,
+    out.write_text(json.dumps({"numbers": num, "rob": rob, "rob_domains": dom, "rob_total": rob_total,
+                               "contested": contested, "trials": rows,
                                "issues": issues}, indent=1, default=str))
     print(f"\nwrote {out.relative_to(ROOT)}")
     return 0

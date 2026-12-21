@@ -267,7 +267,8 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
   MIDs. What v3 lacks, in order: `docs/GRADING.md` §9.
 - **Branches:** `main` is the live line (since 2026-12-06; the old production `main` is
   tag `main-final-2026-10-06`, its features and their fate in
-  `docs/history/main-features.md`). Working branch `ideas-for-later`. Pushing to `main`
+  `docs/history/main-features.md`). Working branches: `ideas-for-later` (app), `v3-upgrades`
+  (the v3 upgrades, from 2026-12-21). Pushing to `main`
   deploys and needs the founder.
 - **Binding limit:** readable open-access full text, then reviews that print risk of bias
   only in figures (most "?" grades are incomplete risk of bias).

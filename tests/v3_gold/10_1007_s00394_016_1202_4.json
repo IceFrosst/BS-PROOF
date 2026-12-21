@@ -123,12 +123,36 @@
   {
    "outcome_id": "muscle_strength",
    "overall": "some_concerns",
-   "why": "D1 sequence and concealment not described (NI); D2 blinding not stated; D5 no protocol or registration in the text; no domain high"
+   "domains": {
+    "1": "some_concerns",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_1.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "D1 sequence and concealment not described (NI); D2 blinding not stated; D5 no protocol or registration in the text; no domain high"
+   },
+   "assessor_note": "Three some-concerns domains; overall high would be defensible. Default retained."
   },
   {
    "outcome_id": "muscle_power",
    "overall": "some_concerns",
-   "why": "as muscle_strength"
+   "domains": {
+    "1": "some_concerns",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_1.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "as muscle_strength"
+   },
+   "assessor_note": "Three some-concerns domains; overall high would be defensible. Default retained."
   }
  ],
  "notes": "Open text is abstract-length methods; n per arm from the table headers (ITT; 7 lost to follow-up)."

@@ -6,6 +6,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from v3 import rob2
+
 ROOT = Path(__file__).resolve().parent.parent
 GOLD = sorted(glob.glob(str(ROOT / "tests" / "v3_gold" / "*.json")))
 
@@ -28,7 +30,12 @@ class GoldFiles(unittest.TestCase):
                         self.assertTrue(set(r[side]) <= {"mean", "sd", "se", "n", "events"})
                 for x in g["rob"]:
                     self.assertIn(x["overall"], ("low", "some_concerns", "high"))
-                    self.assertTrue(x["why"])
+                    # A first hand entry gives its reason; a quoted assessment (2026-12-21) its
+                    # source, its five domains and the entry it replaced.
+                    self.assertTrue(x.get("why") or x.get("source"))
+                    if "domains" in x and "domains_from" not in x:
+                        self.assertEqual(sorted(x["domains"]), ["1", "2", "3", "4", "5"])
+                        self.assertEqual(rob2.overall({int(k): v for k, v in x["domains"].items()}), x["overall"])
 
 
 class Scoring(unittest.TestCase):

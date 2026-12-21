@@ -51,7 +51,18 @@
   {
    "outcome_id": "muscle_strength",
    "overall": "some_concerns",
-   "why": "envelope method, enrolled and randomised by the principal investigator (concealment doubtful); assessors blinded; registered NCT01252381"
+   "domains": {
+    "1": "some_concerns",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_2.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "envelope method, enrolled and randomised by the principal investigator (concealment doubtful); assessors blinded; registered NCT01252381"
+   }
   }
  ],
  "notes": "Post-training strength is shown only in figures; the text prints baseline strength only. Vitamin D + calcium vs calcium. Adjudicated 2026-11-21: % changes are printed in the results text (± SEM); first gold entry missed them.",

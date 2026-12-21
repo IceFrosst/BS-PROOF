@@ -236,13 +236,35 @@
  "rob": [
   {
    "outcome_id": "muscle_strength",
-   "overall": "some_concerns",
-   "why": "numbered identical opaque tubs prepared by an independent researcher, double-blind, blinded assessors; about 20% not analysed, reasons not outcome related; no protocol or registration (D5)"
+   "overall": "high",
+   "domains": {
+    "1": "some_concerns",
+    "2": "low",
+    "3": "high",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_2.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "numbered identical opaque tubs prepared by an independent researcher, double-blind, blinded assessors; about 20% not analysed, reasons not outcome related; no protocol or registration (D5)"
+   }
   },
   {
    "outcome_id": "muscle_power",
-   "overall": "some_concerns",
-   "why": "as muscle_strength"
+   "overall": "high",
+   "domains": {
+    "1": "some_concerns",
+    "2": "low",
+    "3": "high",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_2.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "as muscle_strength"
+   }
   }
  ],
  "notes": "Results by sex; arm n per sex not printed (37 vs 17 overall).",

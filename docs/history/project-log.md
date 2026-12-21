@@ -10,6 +10,20 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-21 — RoB 2 gold set rebuilt from quoted research; V3RB/V3RBR v3.2
+
+Branch `v3-upgrades` (from `main`, for the v3 upgrades). Founder ran Claude deep research
+with prompts in `tests/v3_gold_rob/`: published expert judgements (one usable: D-Health falls,
+RoB 2 Low, Octary 2023, checked) and an independent quoted RoB 2 assessment of all 27 results
+(25 with full text). New gold = `v3.rob2` default trees on the quoted answers; 13 of 26
+overall judgements changed (the first entries were too lenient on allocation, missing data and
+analysis plans). Readers v3.1 against it: overall 36 % / 36 %, reconciled 3/8; domain 4 near
+perfect, domains 2, 3 and 5 weak. Per question the errors are at 3.2-3.4, 5.1-5.3 and 1.2:
+prompt `v3_rob2.md` v3.2 adds that guidance (both agents bumped). `scripts/v3_gold_score.py`
+scores per domain, keeps `contested` apart, and `--read-rob` (founder) re-reads the gold trials
+only. Also seen: V3TF numbers 316/379 = 83 % in today's cache (90 % on 2026-11-21), not yet
+looked into. Checked: invariants, v3.vocab, pytest 314; no model call made by Claude.
+
 ## 2026-12-20 — the interface in Lithuanian and Catalan
 
 Founder: "Make the translations to lithuanian and catalan" (the plan of 2026-12-06 had the

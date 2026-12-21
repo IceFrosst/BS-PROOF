@@ -47,12 +47,34 @@
   {
    "outcome_id": "muscle_strength",
    "overall": "low",
-   "why": "stratified randomisation, concealed allocation, matched placebo, registered (NCT02880982); 86% at 3 years, losses unrelated to strength"
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "low",
+    "4": "low",
+    "5": "low"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_2.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "low",
+    "why": "stratified randomisation, concealed allocation, matched placebo, registered (NCT02880982); 86% at 3 years, losses unrelated to strength"
+   }
   },
   {
    "outcome_id": "muscle_power",
    "overall": "low",
-   "why": "as muscle_strength"
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "low",
+    "4": "low",
+    "5": "low"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_2.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "low",
+    "why": "as muscle_strength"
+   }
   }
  ],
  "notes": ""

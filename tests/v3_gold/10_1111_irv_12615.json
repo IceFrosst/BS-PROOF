@@ -65,8 +65,19 @@
  "rob": [
   {
    "outcome_id": "respiratory_infection",
-   "overall": "some_concerns",
-   "why": "external computer permuted blocks, identical placebo, blinded assessors, all 1300 analysed (low D1-D4); no registration in the open text (D5 5.1 NI)"
+   "overall": "low",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "low",
+    "4": "low",
+    "5": "low"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_2.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "some_concerns",
+    "why": "external computer permuted blocks, identical placebo, blinded assessors, all 1300 analysed (low D1-D4); no registration in the open text (D5 5.1 NI)"
+   }
   }
  ],
  "notes": "Children and adolescents 3-17 years."

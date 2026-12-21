@@ -142,7 +142,18 @@
   {
    "outcome_id": "muscle_strength",
    "overall": "high",
-   "why": "quasi-randomised: participants arranged by body mass and alternated (1.1 N, 1.2 N): D1 high"
+   "domains": {
+    "1": "high",
+    "2": "low",
+    "3": "low",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_3.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "high",
+    "why": "quasi-randomised: participants arranged by body mass and alternated (1.1 N, 1.2 N): D1 high"
+   }
   }
  ],
  "notes": "Design is quasi-randomised (non-randomised in RoB 2 terms).",

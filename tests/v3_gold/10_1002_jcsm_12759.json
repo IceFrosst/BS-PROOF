@@ -28,7 +28,21 @@
   {
    "outcome_id": "falls",
    "overall": "low",
-   "why": "D-Health (as above); falls diary in a random subsample"
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "some_concerns",
+    "4": "low",
+    "5": "low"
+   },
+   "source": "Published RoB 2: Octary T et al. 2023, Ann Geriatr Med Res (doi:10.4235/agmr.23.0047), table of included RCTs, 'Waterhouse et al. | 2021 | ... | Low' (checked in the Europe PMC text, 2026-12-21); a trial-level judgement",
+   "first_entry": {
+    "overall": "low",
+    "why": "D-Health (as above); falls diary in a random subsample"
+   },
+   "contested": "The research RoB 2 assessment gives some concerns (domain 3: the 3-month diary, the result graded here, was analysed for 2,093-2,200 of 2,400 sampled; no sensitivity analysis). Experts may disagree; scored separately.",
+   "domains_from": "research assessment (the published table prints only the overall)",
+   "assessor_note": "Diary kept at about 2.9 years, not at the end of the 5-year intervention."
   }
  ],
  "notes": "The annual-survey counts (2174/36 294) are survey responses, not people."

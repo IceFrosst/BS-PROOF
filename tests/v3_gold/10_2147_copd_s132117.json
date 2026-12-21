@@ -65,8 +65,20 @@
  "rob": [
   {
    "outcome_id": "muscle_strength",
-   "overall": "low",
-   "why": "computer block randomisation, allocation by independent pharmacists, matching placebo; 43 of 50 analysed (withdrawals); registered NTR2827"
+   "overall": "high",
+   "domains": {
+    "1": "low",
+    "2": "low",
+    "3": "high",
+    "4": "low",
+    "5": "some_concerns"
+   },
+   "source": "Independent RoB 2 assessment by Claude deep research (tests/v3_gold_rob/answer_2_batch_3.json, 2026-12-21), every answer quoted from the paper, protocol or registry; domains and overall from v3.rob2 default trees on its answers; disagreements with the first entry checked against the quotes (Claude, 2026-12-21)",
+   "first_entry": {
+    "overall": "low",
+    "why": "computer block randomisation, allocation by independent pharmacists, matching placebo; 43 of 50 analysed (withdrawals); registered NTR2827"
+   },
+   "assessor_note": "Domain 3 is high because 3.4 is PY on the basis of differential, unexplained withdrawal; an assessor answering PN would rate domain 3 and overall as some concerns."
   }
  ],
  "notes": "COPD patients (a condition population)."
