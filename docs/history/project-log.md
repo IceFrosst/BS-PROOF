@@ -10,6 +10,13 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-21 — O10 doses drafted
+
+`docs/DECISIONS.md` O10: where trial doses come from (two readers, the index review's
+included-studies table), the trials' range (min/max, known when 80 % of participants' trials
+have a dose), one unit per ingredient, the product's daily dose (serving × servings per day),
+and the above-range flag. The below/above-range penalties were already signed (2026-11-09).
+
 ## 2026-12-21 — RoB 2 readers on the held-out set: 62 %, not passing
 
 Founder ran deep research on 15 results from 14 trials outside the gold set (prompts

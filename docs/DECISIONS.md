@@ -11,7 +11,7 @@ is proposed here first, with its evidence, and becomes code only after the found
 its date; delete anything that no longer applies. Dated history goes to
 `docs/history/project-log.md`, not here.
 
-Last swept: 2026-12-20.
+Last swept: 2026-12-21.
 
 ---
 
@@ -36,6 +36,63 @@ poorly on RoB 2 (to be checked and cited before signing). Claude's recommendatio
 - and no **two-step** error (a reader low where the gold is high, or the reverse): a
   some-concerns slip moves a grade by at most one step, a low/high swap does not;
 - passing allows setting `rob2.v3_reads_in_grades` true, itself a separate founder signature.
+
+### O10. Doses: the trials' range and the product's dose (proposed 2026-12-21)
+
+**Already signed** (`rules.json`, 2026-11-09), applied by `v3/certainty.py` once a dose is known:
+product below the trials' minimum −1 (`dose_below_min`); below half the minimum → Very low
+(`dose_below_half_min`); above the maximum, no extra credit and the safety limit governs
+(`dose_above_max`); dose ignored only when a review states no dose-response, quoted
+(`dose_flat_curve`). Today nothing supplies trial doses, so every grade is generic
+(`dose_generic` flag). Below: the rules that would supply them. Claude's recommendation first
+in each.
+
+**O10.1 Where the trials' doses come from.** Two readers (a new agent pair, two models) copy
+each included trial's daily dose with a quote from the index review's characteristics-of-
+included-studies table; a newer trial's from its own text (the facts readers already read it).
+Kept only when both copy the same value from a verified quote (invariant 9); otherwise that
+trial's dose is unknown. *Alternative:* the review's own dose subgroups; recommended only as
+concordance shown beside the grade, never as the range, since a subgroup band is not a trial's dose.
+
+**O10.2 What "the trials' range" is.** Minimum and maximum daily dose over the trials in the
+graded estimate (the index review's trials that entered it, plus re-pooled newer trials).
+Known only when the dose is known for trials carrying at least 80 % of the estimate's
+participants (by trial count when participants per trial are not printed); otherwise the range is
+unknown and the grade stays generic with `dose_generic`, never guessed. *Alternative:* the range of
+the trials carrying most of the weight (stricter against one small low-dose trial, but needs the
+per-trial weights most reviews print only in figures). The minimum is read from the trials, so a
+single small low-dose trial widens it; the shown range lets the reader see that.
+
+**O10.3 One unit per ingredient** (arithmetic in code, `vocab/form.json`; a dose that cannot be
+converted is unknown, invariant 5):
+
+| Ingredient | Unit | Conversions | Unknown |
+|---|---|---|---|
+| creatine | g/day creatine | loading phase: the maintenance dose is the trial's dose | a dose per kg body mass, unless the trial prints its mean body mass (then dose × that mass) |
+| vitamin D | µg/day D3 or D2 | IU ÷ 40; an intermittent dose (weekly, monthly, a bolus) as its daily average, and the trial marked intermittent | a dose "to reach" a blood level with no dose printed |
+| vitamin C | mg/day ascorbic acid | salt forms by their stated ascorbic acid content | — |
+| omega-3 | mg/day EPA + DHA | EPA + DHA as printed | total oil or fish oil grams with no EPA + DHA content |
+| magnesium | mg/day elemental | the existing salt conversion (`vocab/form.json`, hydrate bounds) | a salt with unstated hydration where the bounds straddle a threshold |
+
+Ask: whether an intermittent vitamin D dose may set the range at all. Recommended yes, as its
+daily average, with the trial marked, because the signed rules compare amounts; bolus-versus-daily
+effects are a form-like question for a later rule.
+
+**O10.4 The product's daily dose.** Per serving × servings per day, both as printed on the label
+and read by the label read (two values the person can see and correct on the List screen);
+converted to the same unit by the same table. Servings per day not printed → the per-serving dose
+is not assumed daily: dose unknown, grade generic with `dose_generic` (the signed note in
+`certainty.not_assessed_policy`: no product dose is a structural gap, not an unknown; so not "?").
+
+**O10.5 Above the trials' maximum.** The signed rule gives no extra credit; the safety lane
+(upper limits) is not built (`safety_not_built`), so the grade shows a flag "Your dose is above
+the highest dose the trials used; safety is not assessed here." No penalty.
+
+**How it would be built, once O10 is signed:** a new reader pair (prompt and schema, version
+entries); a dose gold check first (the gold trials' doses entered by hand, as for the numbers,
+`scripts/v3_gold_score.py`), with the number bar (`validation.gold_number_agreement`, 90 %);
+`v3/product.py` fills `Evidence.dose`; the app shows "Your dose · trials' range" beside each
+letter (invariant 8). Founder re-runs per ingredient (the dose readers are new calls).
 
 Open method work, in the recommended order, is `docs/GRADING.md` §10.
 
