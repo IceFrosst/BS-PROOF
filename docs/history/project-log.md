@@ -10,6 +10,15 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-21 — Umbrella reviews refused; three dose cases signed
+
+Founder: "yes, accept them and make the umbrella fix". `v3.reviews.is_umbrella` refuses a review of
+reviews by its title (invariant 6). Omega-3's cache-only replay misses at screening (828 reviews
+found today vs 337); re-grading the run's stored reviews moves only systolic blood pressure, D → C
+incomplete from an abstract-only omega-3-plus-exercise review. Live pin unchanged until a founder
+re-run. `dose.loading_only`, `dose.arms`, `dose.basis_unstated` signed; ruleset → `3889efc062e42e69`,
+export re-stamped only.
+
 ## 2026-12-21 — Dose gold set; an umbrella review in a live grade
 
 `tests/v3_gold_dose/`: 230 trial doses from 9 of the 17 live index reviews, verbatim cells (268

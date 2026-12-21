@@ -6,7 +6,7 @@ define. The rules themselves live in `vocab/v3/rules.json` (signed), the design 
 history in `docs/V3.md`, and the API fields in `docs/API.md`. When this file and those
 disagree, they win and this file is out of date.
 
-Snapshot: 2026-12-03, ruleset `5eb3872fb57fe7fe` (2026-12-12/15: the disputed-population rule, magnesium, vitamin C and omega-3 setups, the age edge rule and the triglyceride MID changed; 2026-12-21: the dose rules signed, not yet applied; no live letter moved), runs pinned in `vocab/v3/display.json`
+Snapshot: 2026-12-03, ruleset `3889efc062e42e69` (2026-12-12/15: the disputed-population rule, magnesium, vitamin C and omega-3 setups, the age edge rule and the triglyceride MID changed; 2026-12-21: the dose rules signed, not yet applied; no live letter moved), runs pinned in `vocab/v3/display.json`
 (creatine `20261123_035741`, vitamin D `20261123_053157`; from 2026-12-15 vitamin C
 `20261212_203420` and omega-3 `20261214_234426`).
 
@@ -59,7 +59,7 @@ step's numbers below are from the pinned creatine run.
 | 3. Read | full text when open (methods, results, tables), else the abstract. Cochrane is never sent to a model, only cited. A retracted paper or retraction notice (Europe PMC types) is never read, only counted | code | 26 full, 10 abstract |
 | 4. Copy results | two models each copy every pooled result: estimate, CI, k, N, I², population, forms, with a **verbatim quote**; a third question set scores review quality (AMSTAR 2) | models copy, code checks | 300 kept, 40 refused |
 | 5. Check | each number must be in its quote (sign included); a result is kept only when **both** readers copied the same numbers; a count they disagree on becomes unknown | code | |
-| 6. Pick the index review | per outcome and population group: passes the quality gate (≤ 1 AMSTAR critical flaw) → matches the group → most recent search → largest k. Other reviews are shown as concordance, **never pooled together** | code | |
+| 6. Pick the index review | per outcome and population group: passes the quality gate (≤ 1 AMSTAR critical flaw) → matches the group → most recent search → largest k. Other reviews are shown as concordance, **never pooled together**. A review of reviews (an umbrella review, by its title) is refused, never index nor concordance | code | |
 | 7. Per-trial table | when the index review prints its trials (in text or as a forest plot image), both readers copy them; used only if they re-pool to the review's own estimate. Gives the risk-of-bias share and fills a missing k, N or I² | models copy, code checks | 5 read, 2 used |
 | 8. Newer trials | RCTs published after the index review's search date are found, screened and read; re-pooled with the review's table when there is one, otherwise reported as "k newer trials not incorporated" | models copy, code pools | 30 found, 4 usable |
 | 9. Grade | certainty × size → letter (§4, §5) | code only | |

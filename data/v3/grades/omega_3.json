@@ -118,7 +118,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -239,7 +239,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -502,7 +502,7 @@
        "incomplete: 2 domain(s) not assessed; not publishable",
        "review search date not stated"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -683,7 +683,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -831,7 +831,7 @@
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
        "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.5,
        "half": 0.2,
@@ -1082,7 +1082,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -1245,7 +1245,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -1438,7 +1438,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -1559,7 +1559,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -1822,7 +1822,7 @@
        "incomplete: 2 domain(s) not assessed; not publishable",
        "review search date not stated"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -2003,7 +2003,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -2151,7 +2151,7 @@
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
        "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.5,
        "half": 0.2,
@@ -2402,7 +2402,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -2565,7 +2565,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -2758,7 +2758,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -2879,7 +2879,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -3142,7 +3142,7 @@
        "incomplete: 2 domain(s) not assessed; not publishable",
        "review search date not stated"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -3323,7 +3323,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -3471,7 +3471,7 @@
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
        "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.5,
        "half": 0.2,
@@ -3722,7 +3722,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -3885,7 +3885,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -4078,7 +4078,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -4199,7 +4199,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -4462,7 +4462,7 @@
        "incomplete: 2 domain(s) not assessed; not publishable",
        "review search date not stated"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -4643,7 +4643,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -4791,7 +4791,7 @@
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
        "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.5,
        "half": 0.2,
@@ -5042,7 +5042,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -5205,7 +5205,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -5398,7 +5398,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -5519,7 +5519,7 @@
       "record_flags": [
        "incomplete: 3 domain(s) not assessed; not publishable"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 5.0,
        "half": 2.5,
@@ -5782,7 +5782,7 @@
        "incomplete: 2 domain(s) not assessed; not publishable",
        "review search date not stated"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -5963,7 +5963,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -6111,7 +6111,7 @@
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)",
        "3 newer trial(s) not incorporated (the review prints no usable per-trial table), direction +"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.5,
        "half": 0.2,
@@ -6362,7 +6362,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state health, age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,
@@ -6525,7 +6525,7 @@
        "review searched 5.5 years ago (older than 5)",
        "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "5eb3872fb57fe7fe",
+      "ruleset": "3889efc062e42e69",
       "scale": {
        "full": 0.2876820724517809,
        "half": 0.14384103622589045,

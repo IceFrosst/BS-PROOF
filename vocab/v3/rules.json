@@ -314,6 +314,33 @@
       "signed_on": "2026-12-21",
       "signed_value": "flag_no_penalty"
     },
+    "dose.loading_only": {
+      "value": "printed_dose_marked",
+      "status": "signed",
+      "source": "Founder 2026-12-21 ('yes, accept them'), Claude's recommendation from the dose gold set (tests/v3_gold_dose/README.md)",
+      "note": "A trial whose only phase is a high dose for at most 10 days (creatine loading, 23 gold rows) counts at the dose printed and is marked 'loading only'; it can only raise the range's maximum, which never penalises a product.",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": "printed_dose_marked"
+    },
+    "dose.arms": {
+      "value": "each_arm_counts",
+      "status": "signed",
+      "source": "Founder 2026-12-21 ('yes, accept them'), Claude's recommendation from the dose gold set (tests/v3_gold_dose/README.md)",
+      "note": "A trial with several dose arms (3 gold rows): each arm's dose counts toward the range's minimum and maximum.",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": "each_arm_counts"
+    },
+    "dose.basis_unstated": {
+      "value": "unknown",
+      "status": "signed",
+      "source": "Founder 2026-12-21 ('yes, accept them'), Claude's recommendation from the dose gold set (tests/v3_gold_dose/README.md)",
+      "note": "A dose whose basis is not stated (a 'Dose, g/day' column that does not say EPA + DHA or the whole product; 39 gold rows) is unknown, the strict reading of dose.units: one such column gives STRENGTH's whole-product 4.0 g where another review prints EPA + DHA 3.0 g.",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": "unknown"
+    },
     "certainty.indirectness.population_mismatch": {
       "value": -1,
       "status": "signed",

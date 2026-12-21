@@ -522,9 +522,28 @@ def _measure_rank(r: dict, order: list[str]) -> int:
     return next((i for i, x in enumerate(order) if x == m), len(order))
 
 
+# A review of reviews pools other reviews' results (and counts their shared trials more than
+# once): never an index review nor concordance (CLAUDE.md invariant 6). Found 2026-12-21: omega-3
+# run 20261214_234426 graded systolic blood pressure from doi:10.3389/fnut.2022.985451, "an umbrella
+# meta-analysis" of 10 meta-analyses (k = 4 and 3 counted meta-analyses). Matched on the title: 10
+# of the 419 review titles in the local runs, all umbrella reviews or reviews of reviews.
+UMBRELLA_TITLE = re.compile(
+    r"\bumbrella\b|\boverview of (?:systematic )?reviews\b|\breview of (?:systematic )?reviews\b|"
+    r"\bsystematic review of (?:systematic reviews|meta-analys[ie]s)\b|"
+    r"\bmeta-analys[ie]s of (?:systematic reviews and )?meta-analys[ie]s\b", re.I)
+
+
+def is_umbrella(title: Optional[str]) -> bool:
+    return bool(UMBRELLA_TITLE.search(title or ""))
+
+
 def _offer(review: ReviewFacts, outcome: str, node: dict) -> tuple[Optional[dict], Optional[str], str]:
     """The result this review offers the node: (result, node match, why not)."""
     best, best_rank, why = None, None, "no result for this outcome"
+    if is_umbrella(review.title):
+        if any(r.get("outcome_id") == outcome for r in review.results):
+            return None, None, "umbrella review: pools other reviews' results (CLAUDE.md invariant 6)"
+        return None, None, why
     rank = {"same": 0, "contains": 1, "unknown": 2, "disjoint": 3}
     order = _measure_order(outcome)
     for r in review.results:
