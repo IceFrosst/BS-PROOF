@@ -24,6 +24,19 @@ Last swept: 2026-12-20.
 - `mids.json common_cold_duration` (vitamin C): no sourced value; recommended, a
   common-cold sufficiently-important-difference study, read and quoted first (2026-12-12).
 
+### O9. The RoB 2 readers' bar (`rules.json validation.gold_rob_agreement`, signed 0.8)
+
+Founder proposal (2026-12-21): lower it to 0.7. Evidence: the readers' best prompt (v3.2)
+agrees with the quoted gold on 72 % (V3RB), 60 % (V3RBR) and 64 % reconciled (7/11) of 24
+judgements (`docs/V3.md` §12); published work suggests expert assessors themselves agree
+poorly on RoB 2 (to be checked and cited before signing). Claude's recommendation, set
+**before** the held-out result is seen so the bar is not chosen to fit it:
+- 0.7, measured on the **held-out** set (`tests/v3_gold_rob/PROMPT_3_heldout_*.md`, 14 trials
+  outside the gold set), on the reconciled overall;
+- and no **two-step** error (a reader low where the gold is high, or the reverse): a
+  some-concerns slip moves a grade by at most one step, a low/high swap does not;
+- passing allows setting `rob2.v3_reads_in_grades` true, itself a separate founder signature.
+
 Open method work, in the recommended order, is `docs/GRADING.md` §10.
 
 ## Decided
