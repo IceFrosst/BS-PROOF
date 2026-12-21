@@ -58,7 +58,8 @@
    "first_entry": {
     "overall": "low",
     "why": "stratified randomisation, concealed allocation, matched placebo, registered (NCT02880982); 86% at 3 years, losses unrelated to strength"
-   }
+   },
+   "contested": "Domain 3: 59 of 450 (13 %) missing with no reasons quoted; the research answers 3.3 PN by inference (school moves), RoB 2's guidance gives PY then 3.4 NI = high. Both readers (v3.2) say high. Scored apart (Claude, 2026-12-21)."
   },
   {
    "outcome_id": "muscle_power",
@@ -74,7 +75,8 @@
    "first_entry": {
     "overall": "low",
     "why": "as muscle_strength"
-   }
+   },
+   "contested": "Domain 3: 59 of 450 (13 %) missing with no reasons quoted; the research answers 3.3 PN by inference (school moves), RoB 2's guidance gives PY then 3.4 NI = high. Both readers (v3.2) say high. Scored apart (Claude, 2026-12-21)."
   }
  ],
  "notes": ""

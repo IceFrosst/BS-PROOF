@@ -10,6 +10,14 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-21 — RoB 2 readers v3.2 scored; v3.3
+
+Founder re-read the 19 gold trials (`v3_gold_score.py --read-rob`). v3.2: V3RB 13/20 = 65 %,
+V3RBR 12/22 = 55 %, reconciled 7/13 = 54 % (coverage 8 -> 13 of 26); was 36 / 36 / 38 %.
+Remaining errors all too strict (high vs some concerns/low): v3.3 narrows 3.4 and 2.6;
+BMJ SEM 2024's gold 3.3 rests on inference, marked contested. Tuned twice on the same set:
+a pass must be confirmed on held-out trials.
+
 ## 2026-12-21 — RoB 2 gold set rebuilt from quoted research; V3RB/V3RBR v3.2
 
 Branch `v3-upgrades` (from `main`, for the v3 upgrades). Founder ran Claude deep research

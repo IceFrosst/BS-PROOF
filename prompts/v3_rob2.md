@@ -46,7 +46,9 @@ quote for PY and PN when a passage supports it; null for NI.
     in the group they were randomised to (leaving out only people whose outcome
     is missing is appropriate here; missing data are judged in domain 3).
     N: people with outcome data were excluded for non-adherence or protocol
-    deviations (per-protocol, as-treated).
+    deviations (per-protocol, as-treated). Judge what was done, not the name: an
+    analysis the paper calls "per protocol" that leaves out only the people who
+    dropped out and have no outcome data is PY.
 2.7 If N/PN/NI to 2.6: could failing to analyse participants in their
     randomised group have had a substantial impact on the result?
 
@@ -65,11 +67,13 @@ quote for PY and PN when a passage supports it; null for NI.
     reasons for every missing value are reported and none could be related to the
     outcome (a lost sample, a scheduling clash, moving away).
 3.4 If Y/PY/NI to 3.3: is it likely that it did? Y or PY when reported reasons
-    are related to the outcome or to health (injury, illness, adverse effects,
-    lack of benefit, death, not adhering to the training or treatment), or the
-    proportion or reasons missing differ between groups. PN when reasons are
-    reported, similar in both groups and unrelated to the outcome. NI when no
-    reasons are reported.
+    could depend on the outcome itself or on the treatment's effects (an injury
+    for a strength outcome, an infection for an infection outcome, adverse
+    effects, lack of benefit, death), or when such reasons are more common in one
+    group. PN when the reasons are reported and do not depend on the outcome
+    (holidays, time, scheduling, moving away, motivation, an illness the text
+    calls unrelated), even when the numbers differ somewhat between small
+    groups. NI when no reasons are reported.
 4.1 Was the method of measuring the outcome inappropriate? A standard or
     validated measure used as intended (DXA, dynamometer, 1RM, a validated
     questionnaire, confirmed events, deaths): N.
