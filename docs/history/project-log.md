@@ -10,6 +10,13 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-21 — RoB 2 readers on the held-out set: 62 %, not passing
+
+Founder ran deep research on 15 results from 14 trials outside the gold set (prompts
+`tests/v3_gold_rob/PROMPT_3_heldout_*.md`) and the v3.2 readers on them. Reconciled 5/8 = 62 %
+(coverage 8/15), V3RB 58 %, V3RBR 53 %; no low-vs-high error. Below the proposed 70 % (O9).
+Domains 1, 2, 4, 5 at 83-100 % reconciled; domain 3 (missing data) 64 %. RoB stays out of grades.
+
 ## 2026-12-21 — RoB 2 v3.3 reverted to v3.2
 
 Founder re-read with v3.3 (two sittings; the first stopped at the usage limit, 7 calls
