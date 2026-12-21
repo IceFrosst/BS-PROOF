@@ -10,6 +10,15 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-21 — Dose gold set; an umbrella review in a live grade
+
+`tests/v3_gold_dose/`: 230 trial doses from 9 of the 17 live index reviews, verbatim cells (268
+found in our text), converted by `dose.units`. 8 reviews give no usable per-trial doses in our text
+(abstract only, summary tables, no table, network or umbrella). Open under the signed rules:
+loading-only trials (23), two dose arms (3), a dose column of unstated basis (39); per kg (16) is
+unknown as signed. Found: omega-3's two live systolic blood pressure grades come from an umbrella
+meta-analysis (doi:10.3389/fnut.2022.985451), against invariant 6; not yet fixed.
+
 ## 2026-12-21 — O10 doses signed
 
 Founder signed O10 as written: six `dose.*` items in `vocab/v3/rules.json`; ruleset

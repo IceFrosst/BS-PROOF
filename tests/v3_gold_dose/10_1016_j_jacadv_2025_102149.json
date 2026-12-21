@@ -1,0 +1,110 @@
+{
+ "review": "doi:10.1016/j.jacadv.2025.102149",
+ "ingredient": "omega_3",
+ "unit": "mg/day EPA + DHA (dose.units)",
+ "table": "Table 1 Randomized Clinical Trials of Mixed EPA/DHA or Purified EPA Versus Standard Preventive Therapy (column Treatment)",
+ "trials": [
+  {
+   "study": "JELIS3",
+   "printed": "EPA 1,800 mg, statin",
+   "dose_mg_day": 1800,
+   "basis_stated": true,
+   "note": "EPA only"
+  },
+  {
+   "study": "Nosaka et al15",
+   "printed": "EPA 1,800 mg, pitavastatin 2 mg",
+   "dose_mg_day": 1800,
+   "basis_stated": true,
+   "note": "EPA only"
+  },
+  {
+   "study": "REDUCE-IT4",
+   "printed": "EPA 4,000 mg, statin ± ezetimibe",
+   "dose_mg_day": 4000,
+   "basis_stated": true,
+   "note": "EPA only"
+  },
+  {
+   "study": "RESPECT-EPA10",
+   "printed": "EPA 1,800 mg, statin",
+   "dose_mg_day": 1800,
+   "basis_stated": true,
+   "note": "EPA only"
+  },
+  {
+   "study": "IEIS-416",
+   "printed": "EPA 1,080 mg, DHA 720 mg",
+   "dose_mg_day": 1800,
+   "basis_stated": true
+  },
+  {
+   "study": "GISSI-P17",
+   "printed": "EPA 290 mg, DHA 580 mg",
+   "dose_mg_day": 870,
+   "basis_stated": true
+  },
+  {
+   "study": "Nilsen et al18",
+   "printed": "EPA 290 mg, DHA 580 mg",
+   "dose_mg_day": 870,
+   "basis_stated": true
+  },
+  {
+   "study": "Raitt et al19",
+   "printed": "EPA 760 mg, DHA 540 mg",
+   "dose_mg_day": 1300,
+   "basis_stated": true
+  },
+  {
+   "study": "DO IT20",
+   "printed": "EPA 1,180 mg, DHA 840 mg ± dietary counseling",
+   "dose_mg_day": 2020,
+   "basis_stated": true
+  },
+  {
+   "study": "GISSI-HF21",
+   "printed": "EPA 290 mg, DHA 580 mg, rosuvastatin 10 mg",
+   "dose_mg_day": 870,
+   "basis_stated": true
+  },
+  {
+   "study": "Alpha Omega22",
+   "printed": "Margarine containing EPA 226 mg, DHA 150 mg ± ALA",
+   "dose_mg_day": 376,
+   "basis_stated": true,
+   "note": "in margarine (a food vehicle)"
+  },
+  {
+   "study": "ORIGIN23",
+   "printed": "EPA 465 mg, DHA 375 mg",
+   "dose_mg_day": 840,
+   "basis_stated": true
+  },
+  {
+   "study": "Risk and Prevention24",
+   "printed": "EPA 500 mg, DHA 420 mg",
+   "dose_mg_day": 920,
+   "basis_stated": true
+  },
+  {
+   "study": "ASCEND12",
+   "printed": "EPA 460 mg, DHA 380 mg",
+   "dose_mg_day": 840,
+   "basis_stated": true
+  },
+  {
+   "study": "VITAL25",
+   "printed": "EPA 460 mg, DHA 380 mg",
+   "dose_mg_day": 840,
+   "basis_stated": true
+  },
+  {
+   "study": "STRENGTH26",
+   "printed": "EPA 2200 mg, DHA 800 mg, statin",
+   "dose_mg_day": 3000,
+   "basis_stated": true
+  }
+ ],
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21), every row by eye; 'printed' is the table cell verbatim"
+}

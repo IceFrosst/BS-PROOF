@@ -1,0 +1,243 @@
+{
+ "review": "doi:10.1016/j.eclinm.2021.100997",
+ "ingredient": "omega_3",
+ "unit": "mg/day EPA + DHA (dose.units)",
+ "table": "Table 1 Baseline characteristics of trials and participants. (columns Treatment, Dose, g/day)",
+ "basis_note": "the column does not say whether the dose is EPA + DHA or the whole product; it matches EPA + DHA where another source prints both, except STRENGTH (product)",
+ "trials": [
+  {
+   "study": "Alpha Omega, 2010[35]",
+   "printed": "EPA + DHA | Dose, g/day 0.4",
+   "dose_mg_day": 400,
+   "basis_stated": false
+  },
+  {
+   "study": "AFFORD, 2013[36]",
+   "printed": "EPA + DHA | Dose, g/day 2.40",
+   "dose_mg_day": 2400,
+   "basis_stated": false
+  },
+  {
+   "study": "AREDS2, 2014[37]",
+   "printed": "EPA + DHA | Dose, g/day 1.0",
+   "dose_mg_day": 1000,
+   "basis_stated": false
+  },
+  {
+   "study": "ASCEND, 2018[3]",
+   "printed": "EPA + DHA | Dose, g/day 0.84",
+   "dose_mg_day": 840,
+   "basis_stated": false
+  },
+  {
+   "study": "Brox et al., 2001[38]",
+   "printed": "EPA + DHA | Dose, g/day 3.0",
+   "dose_mg_day": 3000,
+   "basis_stated": false
+  },
+  {
+   "study": "Baldassarre et al., 2006[39]",
+   "printed": "EPA + DHA | Dose, g/day 1.8",
+   "dose_mg_day": 1800,
+   "basis_stated": false
+  },
+  {
+   "study": "DO IT, 2010[40]",
+   "printed": "EPA + DHA | Dose, g/day 1.32",
+   "dose_mg_day": 1320,
+   "basis_stated": false
+  },
+  {
+   "study": "Derosa et al., 2016[41]",
+   "printed": "EPA + DHA | Dose, g/day 2.55",
+   "dose_mg_day": 2550,
+   "basis_stated": false
+  },
+  {
+   "study": "EPIC-1, 2008[42]",
+   "printed": "EPA + DHA | Dose, g/day 3.0",
+   "dose_mg_day": 3000,
+   "basis_stated": false
+  },
+  {
+   "study": "EPE-A, 2014[43]",
+   "printed": "EPA | Dose, g/day 2.7",
+   "dose_mg_day": 2700,
+   "basis_stated": false,
+   "note": "EPA only"
+  },
+  {
+   "study": "ENRGISE, 2018[44]",
+   "printed": "EPA + DHA | Dose, g/day 1.8",
+   "dose_mg_day": 1800,
+   "basis_stated": false
+  },
+  {
+   "study": "FAAT, 2005[45]",
+   "printed": "EPA + DHA | Dose, g/day 2.6",
+   "dose_mg_day": 2600,
+   "basis_stated": false
+  },
+  {
+   "study": "FORWARD, 2013[46]",
+   "printed": "EPA + DHA | Dose, g/day 0.85",
+   "dose_mg_day": 850,
+   "basis_stated": false
+  },
+  {
+   "study": "FOSTAR, 2016[47]",
+   "printed": "EPA + DHA | Dose, g/day 4.5",
+   "dose_mg_day": 4500,
+   "basis_stated": false
+  },
+  {
+   "study": "GISSI-P, 1999[48]",
+   "printed": "EPA + DHA | Dose, g/day 0.87",
+   "dose_mg_day": 870,
+   "basis_stated": false
+  },
+  {
+   "study": "GISSI-HF, 2008[19]",
+   "printed": "EPA + DHA | Dose, g/day 0.87",
+   "dose_mg_day": 870,
+   "basis_stated": false
+  },
+  {
+   "study": "HARP, 1995[49]",
+   "printed": "EPA + DHA | Dose, g/day 0.4",
+   "dose_mg_day": 400,
+   "basis_stated": false
+  },
+  {
+   "study": "HEARTS, 2017[50]",
+   "printed": "EPA + DHA | Dose, g/day 3.36",
+   "dose_mg_day": 3360,
+   "basis_stated": false
+  },
+  {
+   "study": "JELIS, 2007[2]",
+   "printed": "EPA | Dose, g/day 1.8",
+   "dose_mg_day": 1800,
+   "basis_stated": false,
+   "note": "EPA only"
+  },
+  {
+   "study": "Kumar et al., 2012[51]",
+   "printed": "EPA + DHA | Dose, g/day 1.7",
+   "dose_mg_day": 1700,
+   "basis_stated": false
+  },
+  {
+   "study": "MAPT, 2017[52]",
+   "printed": "EPA + DHA | Dose, g/day 1.03",
+   "dose_mg_day": 1030,
+   "basis_stated": false
+  },
+  {
+   "study": "Nye, 1990[53]",
+   "printed": "EPA + DHA | Dose, g/day 3.6",
+   "dose_mg_day": 3600,
+   "basis_stated": false
+  },
+  {
+   "study": "Nosaka et al., 2017[54]",
+   "printed": "EPA | Dose, g/day 1.8",
+   "dose_mg_day": 1800,
+   "basis_stated": false,
+   "note": "EPA only"
+  },
+  {
+   "study": "OFAMI, 2001[55]",
+   "printed": "EPA + DHA | Dose, g/day 3.36",
+   "dose_mg_day": 3360,
+   "basis_stated": false
+  },
+  {
+   "study": "ORIGIN, 2012[56]",
+   "printed": "EPA + DHA | Dose, g/day 0.84",
+   "dose_mg_day": 840,
+   "basis_stated": false
+  },
+  {
+   "study": "OMEGA, 2009[57]",
+   "printed": "EPA + DHA | Dose, g/day 0.85",
+   "dose_mg_day": 850,
+   "basis_stated": false
+  },
+  {
+   "study": "OMEMI, 2020[7]",
+   "printed": "EPA + DHA | Dose, g/day 1.59",
+   "dose_mg_day": 1590,
+   "basis_stated": false
+  },
+  {
+   "study": "Proudman et al., 2015[58]",
+   "printed": "EPA + DHA | Dose, g/day 5.5",
+   "dose_mg_day": 5500,
+   "basis_stated": false
+  },
+  {
+   "study": "Raitt et al., 2005[59]",
+   "printed": "EPA + DHA | Dose, g/day 1.3",
+   "dose_mg_day": 1300,
+   "basis_stated": false
+  },
+  {
+   "study": "Risk & Prevention, 2013[60]",
+   "printed": "EPA + DHA | Dose, g/day 0.87",
+   "dose_mg_day": 870,
+   "basis_stated": false
+  },
+  {
+   "study": "REDUCE-IT, 2018[4]",
+   "printed": "EPA | Dose, g/day 4.0",
+   "dose_mg_day": 4000,
+   "basis_stated": false,
+   "note": "EPA only"
+  },
+  {
+   "study": "SHOT, 1996[61]",
+   "printed": "EPA + DHA | Dose, g/day 3.3",
+   "dose_mg_day": 3300,
+   "basis_stated": false
+  },
+  {
+   "study": "SCIMO, 1999[62]",
+   "printed": "EPA + DHA | Dose, g/day 2.0",
+   "dose_mg_day": 2000,
+   "basis_stated": false
+  },
+  {
+   "study": "SOFA, 2006[63]",
+   "printed": "EPA + DHA | Dose, g/day 0.8",
+   "dose_mg_day": 800,
+   "basis_stated": false
+  },
+  {
+   "study": "SU.FOL.OM3, 2010[64]",
+   "printed": "EPA + DHA | Dose, g/day 0.6",
+   "dose_mg_day": 600,
+   "basis_stated": false
+  },
+  {
+   "study": "Shinto et al., 2014[65]",
+   "printed": "EPA + DHA | Dose, g/day 1.65",
+   "dose_mg_day": 1650,
+   "basis_stated": false
+  },
+  {
+   "study": "STRENGTH, 2020[6]",
+   "printed": "EPA + DHA | Dose, g/day 4.0",
+   "dose_mg_day": 4000,
+   "basis_stated": false,
+   "note": "the product dose: doi:10.1016/j.jacadv.2025.102149 prints EPA 2200 mg + DHA 800 mg = 3000 mg"
+  },
+  {
+   "study": "VITAL, 2018[5]",
+   "printed": "EPA + DHA | Dose, g/day 0.84",
+   "dose_mg_day": 840,
+   "basis_stated": false
+  }
+ ],
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21), every row by eye; 'printed' is the table cell verbatim"
+}

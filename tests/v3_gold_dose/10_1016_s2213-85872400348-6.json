@@ -1,0 +1,132 @@
+{
+ "review": "doi:10.1016/s2213-8587(24)00348-6",
+ "ingredient": "vitamin_d",
+ "unit": "µg/day D3 (dose.units, dose.intermittent; a month = 365.25/12 days)",
+ "table": "Table 1: Characteristics of the trials and their participants (column Oral dose of vitamin D3, intervention group)",
+ "table_partial": "our text holds 19 of the review's 43 trials (the table continues beyond what we fetch)",
+ "trials": [
+  {
+   "study": "Li-Ng 2009",
+   "printed": "50 μg daily",
+   "dose_ug_day": 50,
+   "intermittent": false
+  },
+  {
+   "study": "Urashima 2010",
+   "printed": "30 μg daily",
+   "dose_ug_day": 30,
+   "intermittent": false
+  },
+  {
+   "study": "Laaksi 2010",
+   "printed": "10 μg daily",
+   "dose_ug_day": 10,
+   "intermittent": false
+  },
+  {
+   "study": "Manaseki-Holland 2012",
+   "printed": "2·5 mg bolus 3-monthly",
+   "dose_ug_day": 27.38,
+   "intermittent": true
+  },
+  {
+   "study": "Murdoch 2012",
+   "printed": "2 × 5 mg bolus monthly then 2·5 mg bolus monthly",
+   "dose_ug_day": 82.14,
+   "intermittent": true,
+   "note": "maintenance after the loading bolus"
+  },
+  {
+   "study": "Marchisio 2013",
+   "printed": "25 μg daily",
+   "dose_ug_day": 25,
+   "intermittent": false
+  },
+  {
+   "study": "Goodall 2014",
+   "printed": "0·25 mg weekly (2 × 2 factorial with gargling)",
+   "dose_ug_day": 35.71,
+   "intermittent": true
+  },
+  {
+   "study": "Urashima 2014",
+   "printed": "50 μg daily",
+   "dose_ug_day": 50,
+   "intermittent": false
+  },
+  {
+   "study": "Simpson 2015",
+   "printed": "0·5 mg weekly",
+   "dose_ug_day": 71.43,
+   "intermittent": true
+  },
+  {
+   "study": "Dubnov-Raz 2015",
+   "printed": "50 μg daily",
+   "dose_ug_day": 50,
+   "intermittent": false
+  },
+  {
+   "study": "Ginde, 2016",
+   "printed": "2·5 mg bolus monthly + ≤25 μg per day equivalent",
+   "dose_ug_day": null,
+   "intermittent": true,
+   "unknown": "'+ ≤25 μg per day equivalent': an upper bound, not a dose"
+  },
+  {
+   "study": "Aglipay 2017",
+   "printed": "50 μg daily",
+   "dose_ug_day": 50,
+   "intermittent": false
+  },
+  {
+   "study": "Arihiro 2019",
+   "printed": "12·5 μg daily",
+   "dose_ug_day": 12.5,
+   "intermittent": false
+  },
+  {
+   "study": "Lee 2018",
+   "printed": "2·5 mg bolus monthly",
+   "dose_ug_day": 82.14,
+   "intermittent": true
+  },
+  {
+   "study": "Loeb 2018",
+   "printed": "0·35 mg weekly",
+   "dose_ug_day": 50.0,
+   "intermittent": true
+  },
+  {
+   "study": "Shimizu 2018",
+   "printed": "10 μg daily (25[OH] D)‡",
+   "dose_ug_day": 10,
+   "intermittent": false,
+   "note": "25-hydroxyvitamin D (calcifediol), another form"
+  },
+  {
+   "study": "Ducharme 2022",
+   "printed": "2·5 mg bolus loading dose; then 0·25 mg weekly",
+   "dose_ug_day": 35.71,
+   "intermittent": true,
+   "note": "maintenance after the loading bolus"
+  },
+  {
+   "study": "Huang 2022",
+   "printed": "50 μg daily",
+   "dose_ug_day": 50,
+   "intermittent": false
+  },
+  {
+   "study": "Reyes 2024",
+   "printed": "0·14 mg/0·28 mg weekly",
+   "dose_ug_day": null,
+   "intermittent": true,
+   "arms_ug_day": [
+    20.0,
+    40.0
+   ]
+  }
+ ],
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21), every row by eye; 'printed' is the table cell verbatim"
+}

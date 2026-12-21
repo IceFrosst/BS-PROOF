@@ -1,0 +1,47 @@
+{
+ "review": "doi:10.3389/fpsyt.2024.1368007",
+ "ingredient": "omega_3",
+ "unit": "mg/day EPA + DHA (dose.units)",
+ "table": "Table 1 Basic characteristics of the literature. (column Intervention, EG)",
+ "trials": [
+  {
+   "study": "Mazereeuw 2016",
+   "printed": "omega-3 PUFAs,1.9g/d(EPA 1200 mg/dDHA 600 mg/d)",
+   "dose_mg_day": 1800,
+   "basis_stated": true
+  },
+  {
+   "study": "Carney, R. M. 2010",
+   "printed": "50 mg/d of sertraline +omega-3 PUFAs,2 g/day",
+   "dose_mg_day": 2000,
+   "basis_stated": false,
+   "note": "'omega-3 PUFAs 2 g': omega-3 content, EPA/DHA split not printed"
+  },
+  {
+   "study": "Carney, R. M. 2019",
+   "printed": "50 mg/d of sertraline +EPA,2 g/day",
+   "dose_mg_day": 2000,
+   "basis_stated": true,
+   "note": "EPA only"
+  },
+  {
+   "study": "Carney, R. M. 2009",
+   "printed": "50 mg/d of sertraline+omega-3 PUFAs,2g/d(EPA 930 mg/dDHA 750 mg/d)",
+   "dose_mg_day": 1680,
+   "basis_stated": true
+  },
+  {
+   "study": "Jane Pei-Chen Chang 2020",
+   "printed": "omega-3 PUFAs,3g/d(2g EPA+1g DHA)",
+   "dose_mg_day": 3000,
+   "basis_stated": true
+  },
+  {
+   "study": "Zimmer R. 2013",
+   "printed": "omega-3 PUFAs,1g/d(EPA 460 mg/d, DHA 380 mg/d)",
+   "dose_mg_day": 840,
+   "basis_stated": true
+  }
+ ],
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21), every row by eye; 'printed' is the table cell verbatim"
+}

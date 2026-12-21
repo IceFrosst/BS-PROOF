@@ -1,0 +1,114 @@
+{
+ "review": "doi:10.3389/fnut.2024.1424972",
+ "ingredient": "creatine",
+ "unit": "g/day creatine (vocab/v3/rules.json dose.units)",
+ "table": "Table 2 Intervention characteristics.",
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21): a draft parse, every row read by eye and corrected; 'printed' is the table cell verbatim",
+ "trials": [
+  {
+   "study": "Alves, Merege Filho et al.",
+   "printed": "5 g/day",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "Alves, Santiago, et al.",
+   "printed": "5 g/day",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "Borchio et al.",
+   "printed": "20 g/day",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "Gordji-Nejad et al.",
+   "printed": "0.3 g/kg/day",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Levental et al.",
+   "printed": ">3 g/day",
+   "dose_g_day": null,
+   "unknown": "'>3 g/day': not an exact dose"
+  },
+  {
+   "study": "Li et al.",
+   "printed": "10 g/day",
+   "dose_g_day": 10.0,
+   "phase": "single"
+  },
+  {
+   "study": "McMorris, Jonathan P Swain, et al.",
+   "printed": "20 g/day",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "McMorris, R.C. Harris, et al.",
+   "printed": "20 g/day",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "McMorriset, Gregorsz Mielcarz, et al.",
+   "printed": "20 g/day",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "Moriarty et al.",
+   "printed": "10 g/day or 20 g/day",
+   "dose_g_day": null,
+   "arms_g_day": [
+    10.0,
+    20.0
+   ]
+  },
+  {
+   "study": "Pires et al.",
+   "printed": "3 g/day",
+   "dose_g_day": 3.0,
+   "phase": "single"
+  },
+  {
+   "study": "Rawson et al.",
+   "printed": "0.3 g/kg/day",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Samadi et al.",
+   "printed": "0.3 g/kg/day",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Sandkühler et al.",
+   "printed": "5 g/day",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "Turner et al.",
+   "printed": "20 g/day",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "Roelands, B. et al.",
+   "printed": "20 g/day",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 7
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "review": "doi:10.3389/fnut.2026.1800546",
+ "ingredient": "creatine",
+ "unit": "g/day creatine (vocab/v3/rules.json dose.units)",
+ "table": "Table 1 Characteristics of included studies.",
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21): a draft parse, every row read by eye and corrected; 'printed' is the table cell verbatim",
+ "trials": [
+  {
+   "study": "Ahmun et al. (31)",
+   "printed": "20 g/d (4 × 5 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 5
+  },
+  {
+   "study": "Arciero et al. (32)",
+   "printed": "20 g/d (5 days) + 10 g/d (23 days)",
+   "dose_g_day": 10.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "Becque et al. (33)",
+   "printed": "Loading: 20 g/d (5 g × 4) for 5 days; maintenance: 2 g/d",
+   "dose_g_day": 2.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Bemben et al. (34)",
+   "printed": "20 g/d (5 days) + 5 g/d (Maintenance)",
+   "dose_g_day": 5.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Bonilla et al. (35)",
+   "printed": "0.1 g/kg/d (post-workout)",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Camic et al. (36)",
+   "printed": "1.25 or 2.50 g/d PEG-creatine (1 dose/d)",
+   "dose_g_day": null,
+   "arms_g_day": [
+    1.25,
+    2.5
+   ],
+   "note": "PEG-creatine, not monohydrate (another form)"
+  },
+  {
+   "study": "Cribb et al. (37)",
+   "printed": "1.5 g/kg/d Supplement (~0.3 g/kg load + 0.1 g/kg Maint)",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Del Favero et al. (38)",
+   "printed": "20 g/d (2 × 10 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 10
+  },
+  {
+   "study": "Earnest et al. (39)",
+   "printed": "20 g/d (5 g × 4) during the supplementation period",
+   "dose_g_day": 20.0,
+   "phase": "single"
+  },
+  {
+   "study": "Griffen et al. (40)",
+   "printed": "20 g/d (4 × 5 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "Havenetidis et al. (41)",
+   "printed": "10–35 g/d (divided doses)",
+   "dose_g_day": null,
+   "unknown": "a range (10-35 g/d), not one dose"
+  },
+  {
+   "study": "Herda et al. (42)",
+   "printed": "5 g/d (1 dose/d)",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "Hoffman et al. (43)",
+   "printed": "10.5 g/d (2 doses/d)",
+   "dose_g_day": 10.5,
+   "phase": "single"
+  },
+  {
+   "study": "Izquierdo et al. (44)",
+   "printed": "20 g/d (4 × 5 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 5
+  },
+  {
+   "study": "Javierre et al. (45)",
+   "printed": "20 g/d (4 × 5 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 5
+  },
+  {
+   "study": "Kaviani et al. (46)",
+   "printed": "0.07 g/kg/d (2 doses/d)",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Kelly et al. (47)",
+   "printed": "20 g/d (Load) + 5 g/d (Maint)",
+   "dose_g_day": 5.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Kilduff et al. (48)",
+   "printed": "20 g/d (10 g × 2) mixed with 180 g dextrose for 5 days",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 5
+  },
+  {
+   "study": "Law et al. (49)",
+   "printed": "20 g/d (4 × 5 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 5
+  },
+  {
+   "study": "Mujika et al. (50)",
+   "printed": "20 g/d (4 × 5 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 6
+  },
+  {
+   "study": "Noonan et al. (51)",
+   "printed": "Loading: 20 g/d (5 g × 4) for 5 days; Maintenance: 100 or 300 mg/kg FFM",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Nunes et al. (14)",
+   "printed": "0.3 g/kg/d (Load) + 0.03 g/kg/d (Maint)",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Peeters et al. (52)",
+   "printed": "20 g/d (Load) + 10 g/d (Maint)",
+   "dose_g_day": 10.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Saremi et al. (53)",
+   "printed": "0.3 g/kg/d (Load) + 0.05 g/kg/d (Maint)",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Stone et al. (54)",
+   "printed": "0.22 g/kg/d (3 doses/d)",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Stout et al. (55)",
+   "printed": "21 g/d (Load) + 10.5 g/d (Maint)",
+   "dose_g_day": 10.5,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Syrotuik et al. (56)",
+   "printed": "0.3 g/kg/d (Load) + 0.03 g/kg/d (Maint)",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Taylor et al. (57)",
+   "printed": "5 g/d (1 dose/d)",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "Trexler et al. (58)",
+   "printed": "5 g/d (1 dose/d)",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "van Loon et al. (59)",
+   "printed": "Loading: 20 g/d for 5 days; Maintenance: 2 g/d for 37 days",
+   "dose_g_day": 2.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Volek et al. (60)",
+   "printed": "25 g/d (Load) + 5 g/d (Maint)",
+   "dose_g_day": 5.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Volek et al. (61)",
+   "printed": "0.3 g/kg/d (Load) + 0.03 g/kg/d (Maint)",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Wang et al. (63)",
+   "printed": "20 g/d (Load) + 2 g/d (Maint)",
+   "dose_g_day": 2.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Wang et al. (62)",
+   "printed": "20 g/d (4 × 5 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 6
+  },
+  {
+   "study": "Wilder et al. (64)",
+   "printed": "20 g/d (Load) + 5 g/d (Maint)",
+   "dose_g_day": 5.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Willoughby & Rosene (65)",
+   "printed": "6 g/d (1 dose/d)",
+   "dose_g_day": 6.0,
+   "phase": "single"
+  },
+  {
+   "study": "Zuniga et al. (66)",
+   "printed": "20 g/d (4 × 5 g)",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 7
+  }
+ ]
+}

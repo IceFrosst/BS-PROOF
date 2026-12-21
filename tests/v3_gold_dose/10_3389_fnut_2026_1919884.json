@@ -1,0 +1,81 @@
+{
+ "review": "doi:10.3389/fnut.2026.1919884",
+ "ingredient": "creatine",
+ "unit": "g/day creatine (vocab/v3/rules.json dose.units)",
+ "table": "Table 1 Characteristics of the included studies.",
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21): a draft parse, every row read by eye and corrected; 'printed' is the table cell verbatim",
+ "trials": [
+  {
+   "study": "Bermon et al., 1998 (12)",
+   "printed": "Creatine monohydrate was co-administered with glucose and dissolved in a warm or hot beverage: 20 g/day creatine plus 8 g/day glucose for 5 days (4 doses/day), then 3 g/day creatine plus 2 g/day glucose for 47 days.",
+   "dose_g_day": 3.0,
+   "phase": "maintenance"
+  },
+  {
+   "study": "Chrusch et al. (14)",
+   "printed": "Creatine monohydrate (0.3 g/kg/day for 5 days, then 0.07 g/kg/day) was mixed with a sucrose-flour vehicle. Supplements were divided into 3 portions and consumed during or after meals.",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Brose et al. (15)",
+   "printed": "Creatine monohydrate 5 g/day plus dextrose 2 g/day for 14 weeks; the supplement was dissolved in juice. Flavor and appearance were indistinguishable from placebo.",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "Chilibeck et al. (45)",
+   "printed": "Creatine monohydrate 0.3 g/kg/day for 5 days, followed by 0.07 g/kg/day for 79 days, combined with a sucrose-flour vehicle.",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Candow et al. (46)",
+   "printed": "Creatine monohydrate 0.1 g/kg on training days only for 10 weeks, provided in 3 equal doses. Each dose was mixed with chocolate- and cherry-flavored sucrose powder and dissolved in water immediately before training, immediately after training, and before bed.",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Aguiar et al. (47)",
+   "printed": "Creatine monohydrate 5.0 g/day in capsules for 12 weeks. Both creatine and placebo capsules were consumed immediately after training with a carbohydrate drink.",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "Alves et al. (48)",
+   "printed": "Creatine monohydrate 20 g/day for 5 days (4 × 5 g/day), then 5 g/day for the remaining 23 weeks. Participants were advised to consume supplements with meals.",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "Gualano et al. (16)",
+   "printed": "Creatine monohydrate 20 g/day for 5 days (4 doses/day), then 5 g/day for 23 weeks. Supplements were preferably dissolved in juice; loading doses were taken with meals and at bedtime, and maintenance doses at lunch.",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "Pinto et al. (17)",
+   "printed": "Creatine monohydrate 5 g/day for 12 weeks. On training days, it was consumed immediately after RT in a beverage containing 100 g lemon-flavored maltodextrin; on non-training days, it was consumed immediately after lunch.",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "Amiri & Sheikholeslami-Vatani (49)",
+   "printed": "Creatine monohydrate 0.1 g/kg/day as a single dose, dissolved in a glass of water immediately after training; on non-training days, it was taken at 6:00 p.m.",
+   "dose_g_day": null,
+   "unknown": "per kg body mass; the review prints no mean body mass"
+  },
+  {
+   "study": "Fernandez-Garrido et al., 2026a",
+   "printed": "Creatine monohydrate 3 g/day plus maltodextrin 3 g/day for 16 weeks. The supplement was dissolved in water and taken each morning.",
+   "dose_g_day": 3.0,
+   "phase": "single"
+  },
+  {
+   "study": "Fernandez-Garrido et al. (50)",
+   "printed": "Creatine monohydrate 3 g/day plus maltodextrin 3 g/day for 16 weeks. The supplement was dissolved in water and taken each morning.",
+   "dose_g_day": 3.0,
+   "phase": "single"
+  }
+ ]
+}

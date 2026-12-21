@@ -1,0 +1,100 @@
+{
+ "review": "doi:10.3389/fnut.2023.1163313",
+ "ingredient": "vitamin_d",
+ "unit": "µg/day D3 or D2 (IU ÷ 40; dose.units, dose.intermittent)",
+ "table": "TABLE 2 Baseline measurements of the included RCTs. (column Dose (IU/Week); '.' is a thousands separator)",
+ "trials": [
+  {
+   "study": "(32)",
+   "printed": "50.000 IU/Week",
+   "dose_ug_day": 178.57,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(33)",
+   "printed": "16.700 IU/Week",
+   "dose_ug_day": 59.64,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(24)",
+   "printed": "20.000 IU/Week",
+   "dose_ug_day": 71.43,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(34)",
+   "printed": "40.000 IU/Week",
+   "dose_ug_day": 142.86,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(34)",
+   "printed": "35.000 IU/Week",
+   "dose_ug_day": 125.0,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(35)",
+   "printed": "25.000 IU/Week",
+   "dose_ug_day": 89.29,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(36)",
+   "printed": "35.000 IU/Week",
+   "dose_ug_day": 125.0,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(42)",
+   "printed": "35.000 IU/Week",
+   "dose_ug_day": 125.0,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(37)",
+   "printed": "26.600 IU/Week",
+   "dose_ug_day": 95.0,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table; vitamin D2"
+  },
+  {
+   "study": "(39)",
+   "printed": "35.000 IU/Week",
+   "dose_ug_day": 125.0,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(50)",
+   "printed": "4.200 IU/Week",
+   "dose_ug_day": 15.0,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table; vitamin D2"
+  },
+  {
+   "study": "(40)",
+   "printed": "21.000 IU/Week",
+   "dose_ug_day": 75.0,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  },
+  {
+   "study": "(41)",
+   "printed": "7.500 IU/Week",
+   "dose_ug_day": 26.79,
+   "intermittent": null,
+   "note": "the review prints a weekly total; whether it was taken weekly or daily is not in this table"
+  }
+ ],
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21), every row by eye; 'printed' is the table cell verbatim"
+}

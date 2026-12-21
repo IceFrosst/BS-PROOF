@@ -1,0 +1,454 @@
+{
+ "review": "doi:10.1080/15502783.2025.2586523",
+ "ingredient": "creatine",
+ "unit": "g/day creatine (vocab/v3/rules.json dose.units)",
+ "table": "Table 1. Characteristics of included studies in meta-analysis.",
+ "checked": "entered by Claude from the review's table in our pinned text (2026-12-21): a draft parse, every row read by eye and corrected; 'printed' is the table cell verbatim",
+ "trials": [
+  {
+   "study": "[102]",
+   "printed": "20 g/d × 4 d + 5 g/d × 71 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[111]",
+   "printed": "20 g/d × 5 d + 3 g/d × 47 d",
+   "dose_g_day": 3.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[87]",
+   "printed": "15.75 g/d × 28 d",
+   "dose_g_day": 15.75,
+   "phase": "single"
+  },
+  {
+   "study": "[112]",
+   "printed": "10 g/d × 5 d",
+   "dose_g_day": 10.0,
+   "phase": "loading only",
+   "days": 5
+  },
+  {
+   "study": "[85]",
+   "printed": "20 g/d × 5 d + 5 g/d × 21 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[105]",
+   "printed": "20 g/d × 5 d + 10 g/d × 16 d",
+   "dose_g_day": 10.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[105]",
+   "printed": "20 g/d × 5 d + 10 g/d × 16 d",
+   "dose_g_day": 10.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[76]",
+   "printed": "21 g/d × 5 d + 3 g/d × 37 d",
+   "dose_g_day": 3.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[94]",
+   "printed": "20 g/d × 3 d + 10 g/d × 39 d",
+   "dose_g_day": 10.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[94]",
+   "printed": "20 g/d × 3 d + 10 g/d × 39 d",
+   "dose_g_day": 10.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[93]",
+   "printed": "5 g/d × 70 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[89]",
+   "printed": "15 g/d × 7 d + 5 g/d × 84 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[78]",
+   "printed": "25 g/d × 7 d",
+   "dose_g_day": 25.0,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "[103]",
+   "printed": "25 g/d × 7 d + 5 g/d × 77 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[61]",
+   "printed": "20 g/d × 5 d + 2 g/d × 37 d",
+   "dose_g_day": 2.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[91]",
+   "printed": "20 g/d × 5 d",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 5
+  },
+  {
+   "study": "[96]",
+   "printed": "20 g/d × 4 d",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 4
+  },
+  {
+   "study": "[66]",
+   "printed": "26.4 g/d × 5 d + 6.2 g/d × 79 d",
+   "dose_g_day": 6.2,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[109]",
+   "printed": "6 g/d × 84 d",
+   "dose_g_day": 6.0,
+   "phase": "single"
+  },
+  {
+   "study": "[80]",
+   "printed": "20 g/d × 14 d + 15 g/d × 21 d + 5 g/d × 35 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[58]",
+   "printed": "20 g/d × 5 d + 10 g/d × 23 d",
+   "dose_g_day": 10.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[84]",
+   "printed": "20 g/d × 5 d + 10 g/d × 14 d",
+   "dose_g_day": 10.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[84]",
+   "printed": "20 g/d × 5 d + 10 g/d × 14 d",
+   "dose_g_day": 10.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[108]",
+   "printed": "3 g/d × 70 d",
+   "dose_g_day": 3.0,
+   "phase": "single"
+  },
+  {
+   "study": "[108]",
+   "printed": "20 g/d × 7 d + 5 g/d × 63 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[86]",
+   "printed": "20 g/d × 5 d",
+   "dose_g_day": 20.0,
+   "phase": "loading only",
+   "days": 5
+  },
+  {
+   "study": "[82]",
+   "printed": "20 g/d × 4 d + 2 g/d × 17 d",
+   "dose_g_day": 2.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[88]",
+   "printed": "30 g/d × 14 d + 15 g/d × 14 d",
+   "dose_g_day": 15.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[106]",
+   "printed": "21 g/d × 7 d",
+   "dose_g_day": 21.0,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "[62]",
+   "printed": "5 g/d × 98 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[62]",
+   "printed": "5 g/d × 98 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[104]",
+   "printed": "26 g/d × 7 d + 4.33 g/d × 21 d",
+   "dose_g_day": 4.33,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[60]",
+   "printed": "20 g/d × 4 d + 2 g/d × 17 d",
+   "dose_g_day": 2.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[75]",
+   "printed": "19.71 g/d × 7 d + 1.97 g/d × 63 d",
+   "dose_g_day": 1.97,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[97]",
+   "printed": "3 g/d × 84 d",
+   "dose_g_day": 3.0,
+   "phase": "single"
+  },
+  {
+   "study": "[81]",
+   "printed": "10.5 g/d × 70 d",
+   "dose_g_day": 10.5,
+   "phase": "single"
+  },
+  {
+   "study": "[79]",
+   "printed": "20 g/d × 5 d + 5 g/d × 79 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[69]",
+   "printed": "8.9 g/d × 70 d",
+   "dose_g_day": 8.9,
+   "phase": "single"
+  },
+  {
+   "study": "[70]",
+   "printed": "25 g/d × 7 d + 8.4 g/d × 70 d",
+   "dose_g_day": 8.4,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[70]",
+   "printed": "25 g/d × 7 d + 8.4 g/d × 70 d",
+   "dose_g_day": 8.4,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[71]",
+   "printed": "30 g/d × 7 d + 5 g/d × 35 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[74]",
+   "printed": "2.14 g/d × 98 d",
+   "dose_g_day": 2.14,
+   "phase": "single"
+  },
+  {
+   "study": "[74]",
+   "printed": "2.14 g/d × 98 d",
+   "dose_g_day": 2.14,
+   "phase": "single"
+  },
+  {
+   "study": "[98]",
+   "printed": "20 g/d × 5 d + 4.8 g/d × 93 d",
+   "dose_g_day": 4.8,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[100]",
+   "printed": "20 g/d × 5 d + 5 g/d × 42 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[100]",
+   "printed": "20 g/d × 5 d + 5 g/d × 42 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[99]",
+   "printed": "23.3 g/d × 7 d + 3.88 g/d × 49 d",
+   "dose_g_day": 3.88,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[90]",
+   "printed": "20 g/d × 5 d + 5 g/d × 79 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[101]",
+   "printed": "5 g/d × 56 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[54]",
+   "printed": "5 g/d × 84 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[77]",
+   "printed": "20 g/d × 5 d + 5 g/d × 161 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[68]",
+   "printed": "20 g/d × 7 d + 8.8 g/d × 77 d",
+   "dose_g_day": 8.8,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[65]",
+   "printed": "6.9 g/d × 364 d",
+   "dose_g_day": 6.9,
+   "phase": "single"
+  },
+  {
+   "study": "[11]",
+   "printed": "7.7 g/d × 224 d",
+   "dose_g_day": 7.7,
+   "phase": "single"
+  },
+  {
+   "study": "[11]",
+   "printed": "8.7 g/d × 224 d",
+   "dose_g_day": 8.7,
+   "phase": "single"
+  },
+  {
+   "study": "[95]",
+   "printed": "5 g/d × 84 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[67]",
+   "printed": "5 g/d × 98 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[83]",
+   "printed": "7.83 g/d × 84 d",
+   "dose_g_day": 7.83,
+   "phase": "single"
+  },
+  {
+   "study": "[107]",
+   "printed": "5 g/d × 56 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[57]",
+   "printed": "20 g/d × 5 d + 5 g/d × 37 d",
+   "dose_g_day": 5.0,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[55]",
+   "printed": "24.2 g/d × 7 d",
+   "dose_g_day": 24.2,
+   "phase": "loading only",
+   "days": 7
+  },
+  {
+   "study": "[64]",
+   "printed": "9.3 g/d × 364 d",
+   "dose_g_day": 9.3,
+   "phase": "single"
+  },
+  {
+   "study": "[13]",
+   "printed": "7.6 g/d × 56 d",
+   "dose_g_day": 7.6,
+   "phase": "single"
+  },
+  {
+   "study": "[92]",
+   "printed": "7.6 g/d × 42 d",
+   "dose_g_day": 7.6,
+   "phase": "single"
+  },
+  {
+   "study": "[92]",
+   "printed": "7.4 g/d × 42 d",
+   "dose_g_day": 7.4,
+   "phase": "single"
+  },
+  {
+   "study": "[56]",
+   "printed": "21.9 g/d × 7 d + 2.1 g/d × 21 d",
+   "dose_g_day": 2.1,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[59]",
+   "printed": "5 g/d × 14 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[63]",
+   "printed": "25.1 g/d × 7 d + 8.5 g/d × 63 d",
+   "dose_g_day": 8.5,
+   "phase": "maintenance (second phase)"
+  },
+  {
+   "study": "[72]",
+   "printed": "5 g/d × 42 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[72]",
+   "printed": "5 g/d × 42 d",
+   "dose_g_day": 5.0,
+   "phase": "single"
+  },
+  {
+   "study": "[73]",
+   "printed": "2.1 g/d × 42 d",
+   "dose_g_day": 2.1,
+   "phase": "single"
+  },
+  {
+   "study": "[73]",
+   "printed": "2.1 g/d × 42 d",
+   "dose_g_day": 2.1,
+   "phase": "single"
+  },
+  {
+   "study": "[110]",
+   "printed": "25 g/d × 7 d + 10 g on training days",
+   "dose_g_day": null,
+   "unknown": "maintenance '10 g on training days': not a daily dose"
+  }
+ ]
+}
