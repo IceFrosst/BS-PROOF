@@ -192,6 +192,128 @@
       "signed_on": "2026-11-09",
       "signed_value": "dose ignored only when a published review states no dose-response (quoted); never inferred by v3"
     },
+    "dose.trial_source": {
+      "value": {
+        "readers": "two readers on two models copy each included trial's daily dose with a verified quote from the index review's characteristics-of-included-studies table; a newer trial's from its own text",
+        "kept": "only when both readers copy the same value from a verified quote; otherwise that trial's dose is unknown",
+        "review_dose_subgroups": "concordance shown beside the grade, never the range"
+      },
+      "status": "signed",
+      "source": "docs/DECISIONS.md O10 (founder 2026-12-21: 'Yes', signed as written), O10.1",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": {
+        "readers": "two readers on two models copy each included trial's daily dose with a verified quote from the index review's characteristics-of-included-studies table; a newer trial's from its own text",
+        "kept": "only when both readers copy the same value from a verified quote; otherwise that trial's dose is unknown",
+        "review_dose_subgroups": "concordance shown beside the grade, never the range"
+      }
+    },
+    "dose.trial_range": {
+      "value": {
+        "range": "minimum and maximum daily dose over the trials in the graded estimate (index review trials that entered it, plus re-pooled newer trials)",
+        "known_when_participant_share_at_least": 0.8,
+        "share_basis": "participants; trial count when participants per trial are not printed",
+        "otherwise": "range unknown: generic grade with dose_generic, never guessed"
+      },
+      "status": "signed",
+      "source": "docs/DECISIONS.md O10 (founder 2026-12-21: 'Yes', signed as written), O10.2",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": {
+        "range": "minimum and maximum daily dose over the trials in the graded estimate (index review trials that entered it, plus re-pooled newer trials)",
+        "known_when_participant_share_at_least": 0.8,
+        "share_basis": "participants; trial count when participants per trial are not printed",
+        "otherwise": "range unknown: generic grade with dose_generic, never guessed"
+      }
+    },
+    "dose.units": {
+      "value": {
+        "creatine": {
+          "unit": "g/day creatine",
+          "loading_phase": "the maintenance dose is the trial's dose",
+          "per_kg": "unknown unless the trial prints its mean body mass (then dose x that mass)"
+        },
+        "vitamin_d": {
+          "unit": "ug/day D3 or D2",
+          "iu_per_ug": 40,
+          "unknown": "a dose 'to reach' a blood level with no dose printed"
+        },
+        "vitamin_c": {
+          "unit": "mg/day ascorbic acid",
+          "salts": "by their stated ascorbic acid content"
+        },
+        "omega_3": {
+          "unit": "mg/day EPA + DHA",
+          "unknown": "total oil or fish oil grams with no EPA + DHA content"
+        },
+        "magnesium": {
+          "unit": "mg/day elemental",
+          "conversion": "vocab/form.json salt conversion with hydrate bounds; unknown where the bounds straddle a threshold"
+        },
+        "unconvertible": "unknown (invariant 5)"
+      },
+      "status": "signed",
+      "source": "docs/DECISIONS.md O10 (founder 2026-12-21: 'Yes', signed as written), O10.3",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": {
+        "creatine": {
+          "unit": "g/day creatine",
+          "loading_phase": "the maintenance dose is the trial's dose",
+          "per_kg": "unknown unless the trial prints its mean body mass (then dose x that mass)"
+        },
+        "vitamin_d": {
+          "unit": "ug/day D3 or D2",
+          "iu_per_ug": 40,
+          "unknown": "a dose 'to reach' a blood level with no dose printed"
+        },
+        "vitamin_c": {
+          "unit": "mg/day ascorbic acid",
+          "salts": "by their stated ascorbic acid content"
+        },
+        "omega_3": {
+          "unit": "mg/day EPA + DHA",
+          "unknown": "total oil or fish oil grams with no EPA + DHA content"
+        },
+        "magnesium": {
+          "unit": "mg/day elemental",
+          "conversion": "vocab/form.json salt conversion with hydrate bounds; unknown where the bounds straddle a threshold"
+        },
+        "unconvertible": "unknown (invariant 5)"
+      }
+    },
+    "dose.intermittent": {
+      "value": "daily_average_marked",
+      "status": "signed",
+      "source": "docs/DECISIONS.md O10 (founder 2026-12-21: 'Yes', signed as written)",
+      "note": "O10.3: an intermittent dose (weekly, monthly, bolus) sets the range as its daily average and the trial is marked intermittent; bolus vs daily effects are a later, form-like rule",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": "daily_average_marked"
+    },
+    "dose.product_daily": {
+      "value": {
+        "daily": "per serving x servings per day, both as printed on the label and read by the label read",
+        "servings_per_day_not_printed": "dose unknown: generic grade with dose_generic (a structural gap, certainty.not_assessed_policy), not '?'"
+      },
+      "status": "signed",
+      "source": "docs/DECISIONS.md O10 (founder 2026-12-21: 'Yes', signed as written), O10.4",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": {
+        "daily": "per serving x servings per day, both as printed on the label and read by the label read",
+        "servings_per_day_not_printed": "dose unknown: generic grade with dose_generic (a structural gap, certainty.not_assessed_policy), not '?'"
+      }
+    },
+    "dose.above_max_flag": {
+      "value": "flag_no_penalty",
+      "status": "signed",
+      "source": "docs/DECISIONS.md O10 (founder 2026-12-21: 'Yes', signed as written)",
+      "note": "O10.5: with dose_above_max (no extra credit) and the safety lane not built, the grade shows a flag that the dose is above the highest trial dose and safety is not assessed; no penalty",
+      "signed_by": "founder (2026-12-21)",
+      "signed_on": "2026-12-21",
+      "signed_value": "flag_no_penalty"
+    },
     "certainty.indirectness.population_mismatch": {
       "value": -1,
       "status": "signed",

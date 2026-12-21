@@ -10,6 +10,11 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-21 — O10 doses signed
+
+Founder signed O10 as written: six `dose.*` items in `vocab/v3/rules.json`; ruleset
+`d9f4a9a51b17339f` → `5eb3872fb57fe7fe`, export re-stamped (grades unchanged). Next: dose gold set.
+
 ## 2026-12-21 — O10 doses drafted
 
 `docs/DECISIONS.md` O10: where trial doses come from (two readers, the index review's

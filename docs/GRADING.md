@@ -6,7 +6,7 @@ define. The rules themselves live in `vocab/v3/rules.json` (signed), the design 
 history in `docs/V3.md`, and the API fields in `docs/API.md`. When this file and those
 disagree, they win and this file is out of date.
 
-Snapshot: 2026-12-03, ruleset `d9f4a9a51b17339f` (2026-12-12/15: the disputed-population rule, magnesium, vitamin C and omega-3 setups, the age edge rule and the triglyceride MID changed; no live letter moved), runs pinned in `vocab/v3/display.json`
+Snapshot: 2026-12-03, ruleset `5eb3872fb57fe7fe` (2026-12-12/15: the disputed-population rule, magnesium, vitamin C and omega-3 setups, the age edge rule and the triglyceride MID changed; 2026-12-21: the dose rules signed, not yet applied; no live letter moved), runs pinned in `vocab/v3/display.json`
 (creatine `20261123_035741`, vitamin D `20261123_053157`; from 2026-12-15 vitamin C
 `20261212_203420` and omega-3 `20261214_234426`).
 
@@ -193,7 +193,7 @@ Roughly in order of how much they matter for trusting a letter:
    levels.) The wording lives in `v3/readiness.py`, `docs/API.md` and `lib/ui/strings/en.ts`;
    changing the flag text is a backend change, so it needs the founder's call.
 4. **The dose is ignored.** v3 does not yet extract the trials' doses, so a label's 1 g of
-   creatine gets the same letter as 5 g (`dose_generic` flag).
+   creatine gets the same letter as 5 g (`dose_generic` flag). How doses will be read and compared is signed (`docs/DECISIONS.md`, 2026-12-21); not built yet.
 5. **No safety lane, no EU-claim field.** A letter says nothing about whether a product is
    safe; the harm flag has nowhere to go yet (M6).
 6. **Some minimum important differences are ours, not published.** Lean mass 1 kg is "set
