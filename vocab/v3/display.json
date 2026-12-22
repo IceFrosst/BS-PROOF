@@ -32,14 +32,14 @@
     },
     "live.omega_3": {
       "value": {
-        "run": "reports/v3/20261214_234426_omega_3.json"
+        "run": "reports/v3/20261221_224503_omega_3.json"
       },
       "status": "signed",
-      "source": "Founder 2026-12-15 (\"add the new ones we've been grading\"). The founder's full omega-3 run, graded before O7 (ruleset f0627df85912a547): triglycerides are not gradable here; the O7 MID applies from the next run (a cache-only re-run missed the cache at review 117 of 200: a review's text changed).",
-      "signed_by": "founder (2026-12-15)",
-      "signed_on": "2026-12-15",
+      "source": "Founder 2026-12-22 (re-run under O7 and the umbrella refusal, asked 2026-12-21). The founder's full omega-3 run 20261221_224503 (ruleset 3889efc062e42e69): systolic blood pressure no longer comes from the umbrella review doi:10.3389/fnut.2022.985451 (D) but from doi:10.1016/j.clnesp.2025.01.022 (C, abstract only); triglycerides are graded under the O7 MID (? -> D). Previous pin: 20261214_234426 (founder 2026-12-15).",
+      "signed_by": "founder (2026-12-22)",
+      "signed_on": "2026-12-22",
       "signed_value": {
-        "run": "reports/v3/20261214_234426_omega_3.json"
+        "run": "reports/v3/20261221_224503_omega_3.json"
       }
     },
     "live.vitamin_d": {

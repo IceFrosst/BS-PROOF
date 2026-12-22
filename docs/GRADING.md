@@ -6,9 +6,9 @@ define. The rules themselves live in `vocab/v3/rules.json` (signed), the design 
 history in `docs/V3.md`, and the API fields in `docs/API.md`. When this file and those
 disagree, they win and this file is out of date.
 
-Snapshot: 2026-12-03, ruleset `3889efc062e42e69` (2026-12-12/15: the disputed-population rule, magnesium, vitamin C and omega-3 setups, the age edge rule and the triglyceride MID changed; 2026-12-21: the dose rules signed, not yet applied; no live letter moved), runs pinned in `vocab/v3/display.json`
+Snapshot: 2026-12-03, ruleset `3889efc062e42e69` (2026-12-12/15: the disputed-population rule, magnesium, vitamin C and omega-3 setups, the age edge rule and the triglyceride MID changed; 2026-12-21: the dose rules signed, not yet applied, and umbrella reviews refused), runs pinned in `vocab/v3/display.json`
 (creatine `20261123_035741`, vitamin D `20261123_053157`; from 2026-12-15 vitamin C
-`20261212_203420` and omega-3 `20261214_234426`).
+`20261212_203420`; omega-3 `20261221_224503` from 2026-12-22).
 
 ## 1. In one paragraph
 
@@ -42,8 +42,7 @@ photo / typed choice
   power, fractures, hip fracture, falls, mortality, respiratory infection, depressive
   symptoms, systolic blood pressure); from 2026-12-15 vitamin C (catching a cold, cold
   duration; adults, children) and omega-3 (cardiovascular events, mortality, systolic blood
-  pressure, depressive symptoms, triglycerides; triglycerides not gradable in the pinned run,
-  graded before the triglyceride MID). Magnesium waits for a run under its 2026-12-12 groups.
+  pressure, depressive symptoms, triglycerides). Magnesium waits for a run under its 2026-12-12 groups.
   Everything else is `not_graded`.
 - The dose on the label is **not used** yet (§9).
 

@@ -503,7 +503,7 @@
          "record_flags": [
           "incomplete: 1 domain(s) not assessed; not publishable"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 1,
           "half": 0.5,
@@ -682,7 +682,7 @@
          "record_flags": [
           "population: the review does not state sex, health, age; assumed to include this group (nodes.json unknown_axis)"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 1,
           "half": 0.5,
@@ -886,7 +886,7 @@
          "record_flags": [
           "incomplete: 1 domain(s) not assessed; not publishable"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 1,
           "half": 0.5,
@@ -1077,7 +1077,7 @@
           "a trial has several comparisons in the table; total N not summed",
           "I^2 3% computed from the review's per-trial table"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -1171,7 +1171,7 @@
          "record_flags": [
           "k 12 counted from the review's per-trial table"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -1259,7 +1259,7 @@
          "record_flags": [
           "k 12 counted from the review's per-trial table"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -1563,7 +1563,7 @@
          "record_flags": [
           "incomplete: 1 domain(s) not assessed; not publishable"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -1739,7 +1739,7 @@
          "record_flags": [
           "incomplete: 1 domain(s) not assessed; not publishable"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -1915,7 +1915,7 @@
          "record_flags": [
           "incomplete: 1 domain(s) not assessed; not publishable"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -2095,7 +2095,7 @@
          "record_flags": [
           "incomplete: 2 domain(s) not assessed; not publishable"
          ],
-         "ruleset": "d9f4a9a51b17339f",
+         "ruleset": "3889efc062e42e69",
          "scale": {
           "full": 0.5,
           "half": 0.2,
@@ -2551,7 +2551,7 @@
        "record_flags": [
         "incomplete: 1 domain(s) not assessed; not publishable"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 1,
         "half": 0.5,
@@ -2730,7 +2730,7 @@
        "record_flags": [
         "population: the review does not state sex, health, age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 1,
         "half": 0.5,
@@ -2934,7 +2934,7 @@
        "record_flags": [
         "incomplete: 1 domain(s) not assessed; not publishable"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 1,
         "half": 0.5,
@@ -3125,7 +3125,7 @@
         "a trial has several comparisons in the table; total N not summed",
         "I^2 3% computed from the review's per-trial table"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -3219,7 +3219,7 @@
        "record_flags": [
         "k 12 counted from the review's per-trial table"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -3307,7 +3307,7 @@
        "record_flags": [
         "k 12 counted from the review's per-trial table"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -3611,7 +3611,7 @@
        "record_flags": [
         "incomplete: 1 domain(s) not assessed; not publishable"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -3787,7 +3787,7 @@
        "record_flags": [
         "incomplete: 1 domain(s) not assessed; not publishable"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -3963,7 +3963,7 @@
        "record_flags": [
         "incomplete: 1 domain(s) not assessed; not publishable"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 0.5,
         "half": 0.2,
@@ -4143,7 +4143,7 @@
        "record_flags": [
         "incomplete: 2 domain(s) not assessed; not publishable"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": {
         "full": 0.5,
         "half": 0.2,

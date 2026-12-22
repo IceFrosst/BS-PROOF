@@ -14,18 +14,17 @@
          "rct assumed (designs not stated)"
         ],
         [
-         "inconsistency",
-         -1,
-         "I^2 89% > 60%"
-        ],
-        [
          "imprecision",
          -1,
          "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "low",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -33,6 +32,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -47,19 +50,10 @@
        ]
       },
       "ci": [
-       0.17,
-       5.26
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -6.02,
@@ -81,26 +75,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -5.26,
-        -0.17
+        -7.79,
+        -2.16
        ],
-       "estimate": -2.71,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 2.71,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -109,14 +98,15 @@
        "product_form": "algal_oil",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 4,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_hypertensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -130,7 +120,7 @@
       "status": "incomplete"
      },
      {
-      "category": "trivial",
+      "category": "small",
       "cautious_letter": "?",
       "certainty": {
        "changes": [
@@ -138,10 +128,19 @@
          "start",
          0,
          "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "high",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -149,6 +148,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -163,19 +166,10 @@
        ]
       },
       "ci": [
-       0.06,
-       1.51
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -3.57,
@@ -197,31 +191,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -1.51,
-        -0.06
+        -7.79,
+        -2.16
        ],
-       "estimate": -0.78,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 0.78,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
-       },
-       {
-        "code": "concordance_conflict",
-        "level": "warning",
-        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -230,14 +214,15 @@
        "product_form": "algal_oil",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 3,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_normotensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -324,6 +309,15 @@
        },
        {
         "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
          0.85,
          1.01
         ],
@@ -342,57 +336,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
-         0.72,
-         0.98
-        ],
-        "effect_type": "OR",
-        "estimate": 0.84,
-        "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
          0.86,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/s12872-019-1086-3"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
-       },
-       {
-        "ci": [
-         0.84,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.94,
-        "review": "pmid:34539977"
        },
        {
         "ci": [
@@ -405,12 +354,57 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -576,39 +570,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
          0.72,
          0.98
         ],
         "effect_type": "OR",
         "estimate": 0.84,
         "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
        },
        {
         "ci": [
@@ -621,12 +588,48 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -734,6 +737,15 @@
        0.07
       ],
       "concordance": [
+       {
+        "ci": [
+         -0.483,
+         0.323
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.08,
+        "review": "doi:10.3390/nu18234116"
+       },
        {
         "ci": [
          -0.41,
@@ -898,15 +910,6 @@
        },
        {
         "ci": [
-         0.83,
-         0.97
-        ],
-        "effect_type": "RR",
-        "estimate": 0.9,
-        "review": "doi:10.1016/j.numecd.2023.10.035"
-       },
-       {
-        "ci": [
          0.37,
          1.16
         ],
@@ -916,12 +919,12 @@
        },
        {
         "ci": [
-         0.94,
-         1.01
+         0.83,
+         0.97
         ],
         "effect_type": "RR",
-        "estimate": 0.97,
-        "review": "doi:10.3390/nu12103203"
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
        },
        {
         "ci": [
@@ -934,21 +937,21 @@
        },
        {
         "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.91,
          1
         ],
         "effect_type": "RR",
         "estimate": 0.96,
         "review": "pmid:34539977"
-       },
-       {
-        "ci": [
-         0.86,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1161/circoutcomes.112.966168"
        },
        {
         "ci": [
@@ -961,6 +964,15 @@
        },
        {
         "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
          0.91,
          1.02
         ],
@@ -970,21 +982,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -1015,21 +1027,21 @@
        },
        {
         "ci": [
-         0.73,
-         1.03
-        ],
-        "effect_type": "RR",
-        "estimate": 0.87,
-        "review": "doi:10.1136/bmj.38755.366331.2f"
-       },
-       {
-        "ci": [
          0.58,
          1.01
         ],
         "effect_type": "RR",
         "estimate": 0.77,
         "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
        },
        {
         "ci": [
@@ -1183,21 +1195,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -1259,62 +1271,355 @@
     ],
     "triglycerides": [
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.14,
+       0.27
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -0.8,
+         0.38
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.21,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -0.19,
+         -0.02
+        ],
+        "effect_type": "MD",
+        "estimate": -0.1,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
-      "n": null,
+      "effect_as_printed": {
+       "ci": [
+        -0.27,
+        -0.14
+       ],
+       "estimate": -0.2,
+       "outcome_text": "TG",
+       "quote": "The pooled estimate for the change in TG concentration was -0.20 mmol/L (95% CI: -0.27 to -0.14)",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.2,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "4 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3945/jn.111.148973",
+      "k": 11,
+      "label": null,
+      "letter": "D",
+      "n": 485,
       "node": "adult_healthy",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      },
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.02,
+       0.19
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -1.77,
+         -0.16
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.96,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -22.88,
+         -3.01
+        ],
+        "effect_type": "MD",
+        "estimate": -12.95,
+        "review": "doi:10.1186/s12937-022-00826-5"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -54.94,
+         -24.69
+        ],
+        "effect_type": "MD",
+        "estimate": -39.81,
+        "review": "doi:10.3389/fnut.2022.1039056"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -121.85,
+         -33.25
+        ],
+        "effect_type": "MD",
+        "estimate": -77.55,
+        "review": "doi:10.1590/1413-81232017228.21752015"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
+      "effect_as_printed": {
+       "ci": [
+        -0.19,
+        -0.02
+       ],
+       "estimate": -0.1,
+       "outcome_text": "triglycerides",
+       "quote": "TG [WMD: -0.10 mmol/L (95 % CI: -0.19 to -0.02)]",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.1,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "7 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "algal_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
+      "label": null,
+      "letter": "D",
       "n": null,
       "node": "adult_hypertriglyceridaemia",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      }
     ]
    },
@@ -1334,18 +1639,17 @@
          "rct assumed (designs not stated)"
         ],
         [
-         "inconsistency",
-         -1,
-         "I^2 89% > 60%"
-        ],
-        [
          "imprecision",
          -1,
          "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "low",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -1353,6 +1657,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -1367,19 +1675,10 @@
        ]
       },
       "ci": [
-       0.17,
-       5.26
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -6.02,
@@ -1401,26 +1700,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -5.26,
-        -0.17
+        -7.79,
+        -2.16
        ],
-       "estimate": -2.71,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 2.71,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -1429,14 +1723,15 @@
        "product_form": "fish_oil_ethyl_ester",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 4,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_hypertensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -1450,7 +1745,7 @@
       "status": "incomplete"
      },
      {
-      "category": "trivial",
+      "category": "small",
       "cautious_letter": "?",
       "certainty": {
        "changes": [
@@ -1458,10 +1753,19 @@
          "start",
          0,
          "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "high",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -1469,6 +1773,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -1483,19 +1791,10 @@
        ]
       },
       "ci": [
-       0.06,
-       1.51
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -3.57,
@@ -1517,31 +1816,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -1.51,
-        -0.06
+        -7.79,
+        -2.16
        ],
-       "estimate": -0.78,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 0.78,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
-       },
-       {
-        "code": "concordance_conflict",
-        "level": "warning",
-        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -1550,14 +1839,15 @@
        "product_form": "fish_oil_ethyl_ester",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 3,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_normotensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -1644,6 +1934,15 @@
        },
        {
         "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
          0.85,
          1.01
         ],
@@ -1662,57 +1961,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
-         0.72,
-         0.98
-        ],
-        "effect_type": "OR",
-        "estimate": 0.84,
-        "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
          0.86,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/s12872-019-1086-3"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
-       },
-       {
-        "ci": [
-         0.84,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.94,
-        "review": "pmid:34539977"
        },
        {
         "ci": [
@@ -1725,12 +1979,57 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -1896,39 +2195,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
          0.72,
          0.98
         ],
         "effect_type": "OR",
         "estimate": 0.84,
         "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
        },
        {
         "ci": [
@@ -1941,12 +2213,48 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -2054,6 +2362,15 @@
        0.07
       ],
       "concordance": [
+       {
+        "ci": [
+         -0.483,
+         0.323
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.08,
+        "review": "doi:10.3390/nu18234116"
+       },
        {
         "ci": [
          -0.41,
@@ -2218,15 +2535,6 @@
        },
        {
         "ci": [
-         0.83,
-         0.97
-        ],
-        "effect_type": "RR",
-        "estimate": 0.9,
-        "review": "doi:10.1016/j.numecd.2023.10.035"
-       },
-       {
-        "ci": [
          0.37,
          1.16
         ],
@@ -2236,12 +2544,12 @@
        },
        {
         "ci": [
-         0.94,
-         1.01
+         0.83,
+         0.97
         ],
         "effect_type": "RR",
-        "estimate": 0.97,
-        "review": "doi:10.3390/nu12103203"
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
        },
        {
         "ci": [
@@ -2254,21 +2562,21 @@
        },
        {
         "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.91,
          1
         ],
         "effect_type": "RR",
         "estimate": 0.96,
         "review": "pmid:34539977"
-       },
-       {
-        "ci": [
-         0.86,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1161/circoutcomes.112.966168"
        },
        {
         "ci": [
@@ -2281,6 +2589,15 @@
        },
        {
         "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
          0.91,
          1.02
         ],
@@ -2290,21 +2607,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -2335,21 +2652,21 @@
        },
        {
         "ci": [
-         0.73,
-         1.03
-        ],
-        "effect_type": "RR",
-        "estimate": 0.87,
-        "review": "doi:10.1136/bmj.38755.366331.2f"
-       },
-       {
-        "ci": [
          0.58,
          1.01
         ],
         "effect_type": "RR",
         "estimate": 0.77,
         "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
        },
        {
         "ci": [
@@ -2503,21 +2820,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -2579,62 +2896,355 @@
     ],
     "triglycerides": [
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.14,
+       0.27
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -0.8,
+         0.38
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.21,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -0.19,
+         -0.02
+        ],
+        "effect_type": "MD",
+        "estimate": -0.1,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
-      "n": null,
+      "effect_as_printed": {
+       "ci": [
+        -0.27,
+        -0.14
+       ],
+       "estimate": -0.2,
+       "outcome_text": "TG",
+       "quote": "The pooled estimate for the change in TG concentration was -0.20 mmol/L (95% CI: -0.27 to -0.14)",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.2,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "4 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3945/jn.111.148973",
+      "k": 11,
+      "label": null,
+      "letter": "D",
+      "n": 485,
       "node": "adult_healthy",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      },
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.02,
+       0.19
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -1.77,
+         -0.16
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.96,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -22.88,
+         -3.01
+        ],
+        "effect_type": "MD",
+        "estimate": -12.95,
+        "review": "doi:10.1186/s12937-022-00826-5"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -54.94,
+         -24.69
+        ],
+        "effect_type": "MD",
+        "estimate": -39.81,
+        "review": "doi:10.3389/fnut.2022.1039056"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -121.85,
+         -33.25
+        ],
+        "effect_type": "MD",
+        "estimate": -77.55,
+        "review": "doi:10.1590/1413-81232017228.21752015"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
+      "effect_as_printed": {
+       "ci": [
+        -0.19,
+        -0.02
+       ],
+       "estimate": -0.1,
+       "outcome_text": "triglycerides",
+       "quote": "TG [WMD: -0.10 mmol/L (95 % CI: -0.19 to -0.02)]",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.1,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "7 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_ethyl_ester",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
+      "label": null,
+      "letter": "D",
       "n": null,
       "node": "adult_hypertriglyceridaemia",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      }
     ]
    },
@@ -2654,18 +3264,17 @@
          "rct assumed (designs not stated)"
         ],
         [
-         "inconsistency",
-         -1,
-         "I^2 89% > 60%"
-        ],
-        [
          "imprecision",
          -1,
          "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "low",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -2673,6 +3282,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -2687,19 +3300,10 @@
        ]
       },
       "ci": [
-       0.17,
-       5.26
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -6.02,
@@ -2721,26 +3325,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -5.26,
-        -0.17
+        -7.79,
+        -2.16
        ],
-       "estimate": -2.71,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 2.71,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -2749,14 +3348,15 @@
        "product_form": "fish_oil_triglyceride",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 4,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_hypertensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -2770,7 +3370,7 @@
       "status": "incomplete"
      },
      {
-      "category": "trivial",
+      "category": "small",
       "cautious_letter": "?",
       "certainty": {
        "changes": [
@@ -2778,10 +3378,19 @@
          "start",
          0,
          "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "high",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -2789,6 +3398,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -2803,19 +3416,10 @@
        ]
       },
       "ci": [
-       0.06,
-       1.51
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -3.57,
@@ -2837,31 +3441,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -1.51,
-        -0.06
+        -7.79,
+        -2.16
        ],
-       "estimate": -0.78,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 0.78,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
-       },
-       {
-        "code": "concordance_conflict",
-        "level": "warning",
-        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -2870,14 +3464,15 @@
        "product_form": "fish_oil_triglyceride",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 3,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_normotensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -2964,6 +3559,15 @@
        },
        {
         "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
          0.85,
          1.01
         ],
@@ -2982,57 +3586,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
-         0.72,
-         0.98
-        ],
-        "effect_type": "OR",
-        "estimate": 0.84,
-        "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
          0.86,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/s12872-019-1086-3"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
-       },
-       {
-        "ci": [
-         0.84,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.94,
-        "review": "pmid:34539977"
        },
        {
         "ci": [
@@ -3045,12 +3604,57 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -3216,39 +3820,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
          0.72,
          0.98
         ],
         "effect_type": "OR",
         "estimate": 0.84,
         "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
        },
        {
         "ci": [
@@ -3261,12 +3838,48 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -3374,6 +3987,15 @@
        0.07
       ],
       "concordance": [
+       {
+        "ci": [
+         -0.483,
+         0.323
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.08,
+        "review": "doi:10.3390/nu18234116"
+       },
        {
         "ci": [
          -0.41,
@@ -3538,15 +4160,6 @@
        },
        {
         "ci": [
-         0.83,
-         0.97
-        ],
-        "effect_type": "RR",
-        "estimate": 0.9,
-        "review": "doi:10.1016/j.numecd.2023.10.035"
-       },
-       {
-        "ci": [
          0.37,
          1.16
         ],
@@ -3556,12 +4169,12 @@
        },
        {
         "ci": [
-         0.94,
-         1.01
+         0.83,
+         0.97
         ],
         "effect_type": "RR",
-        "estimate": 0.97,
-        "review": "doi:10.3390/nu12103203"
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
        },
        {
         "ci": [
@@ -3574,21 +4187,21 @@
        },
        {
         "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.91,
          1
         ],
         "effect_type": "RR",
         "estimate": 0.96,
         "review": "pmid:34539977"
-       },
-       {
-        "ci": [
-         0.86,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1161/circoutcomes.112.966168"
        },
        {
         "ci": [
@@ -3601,6 +4214,15 @@
        },
        {
         "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
          0.91,
          1.02
         ],
@@ -3610,21 +4232,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -3655,21 +4277,21 @@
        },
        {
         "ci": [
-         0.73,
-         1.03
-        ],
-        "effect_type": "RR",
-        "estimate": 0.87,
-        "review": "doi:10.1136/bmj.38755.366331.2f"
-       },
-       {
-        "ci": [
          0.58,
          1.01
         ],
         "effect_type": "RR",
         "estimate": 0.77,
         "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
        },
        {
         "ci": [
@@ -3823,21 +4445,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -3899,62 +4521,355 @@
     ],
     "triglycerides": [
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.14,
+       0.27
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -0.8,
+         0.38
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.21,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -0.19,
+         -0.02
+        ],
+        "effect_type": "MD",
+        "estimate": -0.1,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
-      "n": null,
+      "effect_as_printed": {
+       "ci": [
+        -0.27,
+        -0.14
+       ],
+       "estimate": -0.2,
+       "outcome_text": "TG",
+       "quote": "The pooled estimate for the change in TG concentration was -0.20 mmol/L (95% CI: -0.27 to -0.14)",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.2,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "4 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3945/jn.111.148973",
+      "k": 11,
+      "label": null,
+      "letter": "D",
+      "n": 485,
       "node": "adult_healthy",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      },
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.02,
+       0.19
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -1.77,
+         -0.16
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.96,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -22.88,
+         -3.01
+        ],
+        "effect_type": "MD",
+        "estimate": -12.95,
+        "review": "doi:10.1186/s12937-022-00826-5"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -54.94,
+         -24.69
+        ],
+        "effect_type": "MD",
+        "estimate": -39.81,
+        "review": "doi:10.3389/fnut.2022.1039056"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -121.85,
+         -33.25
+        ],
+        "effect_type": "MD",
+        "estimate": -77.55,
+        "review": "doi:10.1590/1413-81232017228.21752015"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
+      "effect_as_printed": {
+       "ci": [
+        -0.19,
+        -0.02
+       ],
+       "estimate": -0.1,
+       "outcome_text": "triglycerides",
+       "quote": "TG [WMD: -0.10 mmol/L (95 % CI: -0.19 to -0.02)]",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.1,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "7 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "fish_oil_triglyceride",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
+      "label": null,
+      "letter": "D",
       "n": null,
       "node": "adult_hypertriglyceridaemia",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      }
     ]
    },
@@ -3974,18 +4889,17 @@
          "rct assumed (designs not stated)"
         ],
         [
-         "inconsistency",
-         -1,
-         "I^2 89% > 60%"
-        ],
-        [
          "imprecision",
          -1,
          "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "low",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -3993,6 +4907,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -4007,19 +4925,10 @@
        ]
       },
       "ci": [
-       0.17,
-       5.26
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -6.02,
@@ -4041,26 +4950,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -5.26,
-        -0.17
+        -7.79,
+        -2.16
        ],
-       "estimate": -2.71,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 2.71,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -4069,14 +4973,15 @@
        "product_form": "krill_oil",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 4,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_hypertensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -4090,7 +4995,7 @@
       "status": "incomplete"
      },
      {
-      "category": "trivial",
+      "category": "small",
       "cautious_letter": "?",
       "certainty": {
        "changes": [
@@ -4098,10 +5003,19 @@
          "start",
          0,
          "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "high",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -4109,6 +5023,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -4123,19 +5041,10 @@
        ]
       },
       "ci": [
-       0.06,
-       1.51
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -3.57,
@@ -4157,31 +5066,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -1.51,
-        -0.06
+        -7.79,
+        -2.16
        ],
-       "estimate": -0.78,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 0.78,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
-       },
-       {
-        "code": "concordance_conflict",
-        "level": "warning",
-        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -4190,14 +5089,15 @@
        "product_form": "krill_oil",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 3,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_normotensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -4284,6 +5184,15 @@
        },
        {
         "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
          0.85,
          1.01
         ],
@@ -4302,57 +5211,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
-         0.72,
-         0.98
-        ],
-        "effect_type": "OR",
-        "estimate": 0.84,
-        "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
          0.86,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/s12872-019-1086-3"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
-       },
-       {
-        "ci": [
-         0.84,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.94,
-        "review": "pmid:34539977"
        },
        {
         "ci": [
@@ -4365,12 +5229,57 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -4536,39 +5445,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
          0.72,
          0.98
         ],
         "effect_type": "OR",
         "estimate": 0.84,
         "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
        },
        {
         "ci": [
@@ -4581,12 +5463,48 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -4694,6 +5612,15 @@
        0.07
       ],
       "concordance": [
+       {
+        "ci": [
+         -0.483,
+         0.323
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.08,
+        "review": "doi:10.3390/nu18234116"
+       },
        {
         "ci": [
          -0.41,
@@ -4858,15 +5785,6 @@
        },
        {
         "ci": [
-         0.83,
-         0.97
-        ],
-        "effect_type": "RR",
-        "estimate": 0.9,
-        "review": "doi:10.1016/j.numecd.2023.10.035"
-       },
-       {
-        "ci": [
          0.37,
          1.16
         ],
@@ -4876,12 +5794,12 @@
        },
        {
         "ci": [
-         0.94,
-         1.01
+         0.83,
+         0.97
         ],
         "effect_type": "RR",
-        "estimate": 0.97,
-        "review": "doi:10.3390/nu12103203"
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
        },
        {
         "ci": [
@@ -4894,21 +5812,21 @@
        },
        {
         "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.91,
          1
         ],
         "effect_type": "RR",
         "estimate": 0.96,
         "review": "pmid:34539977"
-       },
-       {
-        "ci": [
-         0.86,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1161/circoutcomes.112.966168"
        },
        {
         "ci": [
@@ -4921,6 +5839,15 @@
        },
        {
         "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
          0.91,
          1.02
         ],
@@ -4930,21 +5857,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -4975,21 +5902,21 @@
        },
        {
         "ci": [
-         0.73,
-         1.03
-        ],
-        "effect_type": "RR",
-        "estimate": 0.87,
-        "review": "doi:10.1136/bmj.38755.366331.2f"
-       },
-       {
-        "ci": [
          0.58,
          1.01
         ],
         "effect_type": "RR",
         "estimate": 0.77,
         "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
        },
        {
         "ci": [
@@ -5143,21 +6070,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -5219,62 +6146,355 @@
     ],
     "triglycerides": [
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.14,
+       0.27
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -0.8,
+         0.38
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.21,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -0.19,
+         -0.02
+        ],
+        "effect_type": "MD",
+        "estimate": -0.1,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
-      "n": null,
+      "effect_as_printed": {
+       "ci": [
+        -0.27,
+        -0.14
+       ],
+       "estimate": -0.2,
+       "outcome_text": "TG",
+       "quote": "The pooled estimate for the change in TG concentration was -0.20 mmol/L (95% CI: -0.27 to -0.14)",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.2,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "4 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3945/jn.111.148973",
+      "k": 11,
+      "label": null,
+      "letter": "D",
+      "n": 485,
       "node": "adult_healthy",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      },
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.02,
+       0.19
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -1.77,
+         -0.16
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.96,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -22.88,
+         -3.01
+        ],
+        "effect_type": "MD",
+        "estimate": -12.95,
+        "review": "doi:10.1186/s12937-022-00826-5"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -54.94,
+         -24.69
+        ],
+        "effect_type": "MD",
+        "estimate": -39.81,
+        "review": "doi:10.3389/fnut.2022.1039056"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -121.85,
+         -33.25
+        ],
+        "effect_type": "MD",
+        "estimate": -77.55,
+        "review": "doi:10.1590/1413-81232017228.21752015"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
+      "effect_as_printed": {
+       "ci": [
+        -0.19,
+        -0.02
+       ],
+       "estimate": -0.1,
+       "outcome_text": "triglycerides",
+       "quote": "TG [WMD: -0.10 mmol/L (95 % CI: -0.19 to -0.02)]",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.1,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "7 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "krill_oil",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
+      "label": null,
+      "letter": "D",
       "n": null,
       "node": "adult_hypertriglyceridaemia",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      }
     ]
    },
@@ -5294,18 +6514,17 @@
          "rct assumed (designs not stated)"
         ],
         [
-         "inconsistency",
-         -1,
-         "I^2 89% > 60%"
-        ],
-        [
          "imprecision",
          -1,
          "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "low",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -5313,6 +6532,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -5327,19 +6550,10 @@
        ]
       },
       "ci": [
-       0.17,
-       5.26
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -6.02,
@@ -5361,26 +6575,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -5.26,
-        -0.17
+        -7.79,
+        -2.16
        ],
-       "estimate": -2.71,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "HTN | 4 | −2.71 (−5.26, −0.17) | 0.037 | 88.9 | <0.001",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 2.71,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -5389,14 +6598,15 @@
        "product_form": "omega_3_unspecified",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 4,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_hypertensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -5410,7 +6620,7 @@
       "status": "incomplete"
      },
      {
-      "category": "trivial",
+      "category": "small",
       "cautious_letter": "?",
       "certainty": {
        "changes": [
@@ -5418,10 +6628,19 @@
          "start",
          0,
          "rct assumed (designs not stated)"
+        ],
+        [
+         "imprecision",
+         -1,
+         "CI crosses a magnitude boundary (0.5 M or M)"
         ]
        ],
-       "level": "high",
+       "level": "moderate",
        "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
         [
          "study design",
          "the review does not state that it pooled only randomised trials"
@@ -5429,6 +6648,10 @@
         [
          "risk of bias",
          "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
         ],
         [
          "imprecision: participants",
@@ -5443,19 +6666,10 @@
        ]
       },
       "ci": [
-       0.06,
-       1.51
+       2.16,
+       7.79
       ],
       "concordance": [
-       {
-        "ci": [
-         -7.79,
-         -2.16
-        ],
-        "effect_type": "MD",
-        "estimate": -4.09,
-        "review": "doi:10.1016/j.clnesp.2025.01.022"
-       },
        {
         "ci": [
          -3.57,
@@ -5477,31 +6691,21 @@
       ],
       "effect_as_printed": {
        "ci": [
-        -1.51,
-        -0.06
+        -7.79,
+        -2.16
        ],
-       "estimate": -0.78,
-       "outcome_text": "Systolic blood pressure",
-       "quote": "Healthy | 3 | −0.78 (−1.51, −0.06) | 0.035 | 0 | 0.737",
+       "estimate": -4.09,
+       "outcome_text": "SBP",
+       "quote": "SBP [WMD: -4.09 mmHg (95 % CI: -7.79 to -2.16), p = 0.03]",
        "type": "MD",
        "unit": "mmHg"
       },
-      "estimate": 0.78,
+      "estimate": 4.09,
       "flags": [
        {
         "code": "incomplete",
         "level": "caution",
-        "text": "Incomplete: could not assess study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
-       },
-       {
-        "code": "subgroup_index",
-        "level": "info",
-        "text": "The estimate is a subgroup of the source review, not its main result."
-       },
-       {
-        "code": "concordance_conflict",
-        "level": "warning",
-        "text": "2 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
        }
       ],
       "form": {
@@ -5510,14 +6714,15 @@
        "product_form": "omega_3_unspecified",
        "product_rule": "own"
       },
-      "index_review": "doi:10.3389/fnut.2022.985451",
-      "k": 3,
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
       "label": null,
-      "letter": "D",
+      "letter": "C",
       "n": null,
       "node": "adult_normotensive",
       "record_flags": [
-       "incomplete: 3 domain(s) not assessed; not publishable"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
       "ruleset": "3889efc062e42e69",
       "scale": {
@@ -5604,6 +6809,15 @@
        },
        {
         "ci": [
+         0.72,
+         0.98
+        ],
+        "effect_type": "OR",
+        "estimate": 0.84,
+        "review": "doi:10.1097/md.0000000000027253"
+       },
+       {
+        "ci": [
          0.85,
          1.01
         ],
@@ -5622,57 +6836,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
-         0.72,
-         0.98
-        ],
-        "effect_type": "OR",
-        "estimate": 0.84,
-        "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
          0.86,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/s12872-019-1086-3"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
-       },
-       {
-        "ci": [
-         0.84,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.94,
-        "review": "pmid:34539977"
        },
        {
         "ci": [
@@ -5685,12 +6854,57 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
+         0.84,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.94,
+        "review": "pmid:34539977"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -5856,39 +7070,12 @@
        },
        {
         "ci": [
-         0.88,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.937,
-        "review": "doi:10.1136/ejhpharm-2020-002207"
-       },
-       {
-        "ci": [
          0.72,
          0.98
         ],
         "effect_type": "OR",
         "estimate": 0.84,
         "review": "doi:10.1097/md.0000000000027253"
-       },
-       {
-        "ci": [
-         0.87,
-         0.98
-        ],
-        "effect_type": "RR",
-        "estimate": 0.92,
-        "review": "doi:10.3390/nu12103203"
-       },
-       {
-        "ci": [
-         0.9,
-         1
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1016/j.mayocp.2020.08.034"
        },
        {
         "ci": [
@@ -5901,12 +7088,48 @@
        },
        {
         "ci": [
+         0.88,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.937,
+        "review": "doi:10.1136/ejhpharm-2020-002207"
+       },
+       {
+        "ci": [
+         0.9,
+         1
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1016/j.mayocp.2020.08.034"
+       },
+       {
+        "ci": [
+         0.87,
+         0.98
+        ],
+        "effect_type": "RR",
+        "estimate": 0.92,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.85,
          1.05
         ],
         "effect_type": "RR",
         "estimate": 0.94,
         "review": "doi:10.1016/j.mayocp.2016.10.018"
+       },
+       {
+        "ci": [
+         0.83,
+         0.99
+        ],
+        "effect_type": "OR",
+        "estimate": 0.91,
+        "review": "doi:10.1007/s10557-021-07212-z"
        },
        {
         "ci": [
@@ -6014,6 +7237,15 @@
        0.07
       ],
       "concordance": [
+       {
+        "ci": [
+         -0.483,
+         0.323
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.08,
+        "review": "doi:10.3390/nu18234116"
+       },
        {
         "ci": [
          -0.41,
@@ -6178,15 +7410,6 @@
        },
        {
         "ci": [
-         0.83,
-         0.97
-        ],
-        "effect_type": "RR",
-        "estimate": 0.9,
-        "review": "doi:10.1016/j.numecd.2023.10.035"
-       },
-       {
-        "ci": [
          0.37,
          1.16
         ],
@@ -6196,12 +7419,12 @@
        },
        {
         "ci": [
-         0.94,
-         1.01
+         0.83,
+         0.97
         ],
         "effect_type": "RR",
-        "estimate": 0.97,
-        "review": "doi:10.3390/nu12103203"
+        "estimate": 0.9,
+        "review": "doi:10.1016/j.numecd.2023.10.035"
        },
        {
         "ci": [
@@ -6214,21 +7437,21 @@
        },
        {
         "ci": [
+         0.94,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.97,
+        "review": "doi:10.3390/nu12103203"
+       },
+       {
+        "ci": [
          0.91,
          1
         ],
         "effect_type": "RR",
         "estimate": 0.96,
         "review": "pmid:34539977"
-       },
-       {
-        "ci": [
-         0.86,
-         1.04
-        ],
-        "effect_type": "RR",
-        "estimate": 0.95,
-        "review": "doi:10.1161/circoutcomes.112.966168"
        },
        {
         "ci": [
@@ -6241,6 +7464,15 @@
        },
        {
         "ci": [
+         0.86,
+         1.04
+        ],
+        "effect_type": "RR",
+        "estimate": 0.95,
+        "review": "doi:10.1161/circoutcomes.112.966168"
+       },
+       {
+        "ci": [
          0.91,
          1.02
         ],
@@ -6250,21 +7482,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -6295,21 +7527,21 @@
        },
        {
         "ci": [
-         0.73,
-         1.03
-        ],
-        "effect_type": "RR",
-        "estimate": 0.87,
-        "review": "doi:10.1136/bmj.38755.366331.2f"
-       },
-       {
-        "ci": [
          0.58,
          1.01
         ],
         "effect_type": "RR",
         "estimate": 0.77,
         "review": "doi:10.1080/07853890802698834"
+       },
+       {
+        "ci": [
+         0.73,
+         1.03
+        ],
+        "effect_type": "RR",
+        "estimate": 0.87,
+        "review": "doi:10.1136/bmj.38755.366331.2f"
        },
        {
         "ci": [
@@ -6463,21 +7695,21 @@
        },
        {
         "ci": [
-         0.92,
-         1.01
-        ],
-        "effect_type": "RR",
-        "estimate": 0.96,
-        "review": "doi:10.1097/mjt.0000000000000048"
-       },
-       {
-        "ci": [
          0.88,
          1.03
         ],
         "effect_type": "RR",
         "estimate": 0.95,
         "review": "doi:10.1186/1471-2458-14-204"
+       },
+       {
+        "ci": [
+         0.92,
+         1.01
+        ],
+        "effect_type": "RR",
+        "estimate": 0.96,
+        "review": "doi:10.1097/mjt.0000000000000048"
        },
        {
         "ci": [
@@ -6539,62 +7771,355 @@
     ],
     "triglycerides": [
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.14,
+       0.27
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -0.8,
+         0.38
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.21,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -0.19,
+         -0.02
+        ],
+        "effect_type": "MD",
+        "estimate": -0.1,
+        "review": "doi:10.1016/j.clnesp.2025.01.022"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
-      "n": null,
+      "effect_as_printed": {
+       "ci": [
+        -0.27,
+        -0.14
+       ],
+       "estimate": -0.2,
+       "outcome_text": "TG",
+       "quote": "The pooled estimate for the change in TG concentration was -0.20 mmol/L (95% CI: -0.27 to -0.14)",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.2,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "4 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.3945/jn.111.148973",
+      "k": 11,
+      "label": null,
+      "letter": "D",
+      "n": 485,
       "node": "adult_healthy",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 3 domain(s) not assessed; not publishable",
+       "review search date not stated",
+       "population: the review does not state age; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      },
      {
-      "category": null,
-      "cautious_letter": null,
-      "certainty": null,
-      "ci": null,
-      "concordance": [],
-      "effect_as_printed": null,
-      "estimate": null,
-      "flags": [
+      "category": "trivial",
+      "cautious_letter": "?",
+      "certainty": {
+       "changes": [
+        [
+         "start",
+         0,
+         "rct assumed (designs not stated)"
+        ]
+       ],
+       "level": "high",
+       "not_assessed": [
+        [
+         "review quality (AMSTAR 2)",
+         "critical domains not assessed"
+        ],
+        [
+         "study design",
+         "the review does not state that it pooled only randomised trials"
+        ],
+        [
+         "risk of bias",
+         "per-trial RoB 2 not available"
+        ],
+        [
+         "inconsistency",
+         "I^2 / per-trial directions not reported"
+        ],
+        [
+         "imprecision: participants",
+         "total N not reported"
+        ]
+       ],
+       "notes": [
+        [
+         "indirectness: dose",
+         "no product dose given (generic grade)"
+        ]
+       ]
+      },
+      "ci": [
+       0.02,
+       0.19
+      ],
+      "concordance": [
        {
-        "code": "not_gradable",
-        "level": "info",
-        "text": "No usable systematic review for this group: not graded. This is not the same as 'does not work'."
+        "ci": [
+         -1.77,
+         -0.16
+        ],
+        "effect_type": "SMD",
+        "estimate": -0.96,
+        "review": "doi:10.3389/fnut.2025.1639906"
+       },
+       {
+        "ci": [
+         -22.88,
+         -3.01
+        ],
+        "effect_type": "MD",
+        "estimate": -12.95,
+        "review": "doi:10.1186/s12937-022-00826-5"
+       },
+       {
+        "ci": [
+         -34.51,
+         0.88
+        ],
+        "effect_type": "MD",
+        "estimate": -16.81,
+        "review": "doi:10.1186/s13643-023-02426-8"
+       },
+       {
+        "ci": [
+         -26,
+         -9.6
+        ],
+        "effect_type": "MD",
+        "estimate": -17.8,
+        "review": "doi:10.1016/j.clinthera.2022.12.009"
+       },
+       {
+        "ci": [
+         -45.82,
+         8.89
+        ],
+        "effect_type": "MD",
+        "estimate": -27.36,
+        "review": "doi:10.1161/jaha.123.029512"
+       },
+       {
+        "ci": [
+         -54.94,
+         -24.69
+        ],
+        "effect_type": "MD",
+        "estimate": -39.81,
+        "review": "doi:10.3389/fnut.2022.1039056"
+       },
+       {
+        "ci": [
+         -38.84,
+         -7.69
+        ],
+        "effect_type": "MD",
+        "estimate": -23.26,
+        "review": "doi:10.1093/nutrit/nuz102"
+       },
+       {
+        "ci": [
+         -21.38,
+         -6.67
+        ],
+        "effect_type": "MD",
+        "estimate": -14.03,
+        "review": "doi:10.1093/nutrit/nuw063"
+       },
+       {
+        "ci": [
+         -121.85,
+         -33.25
+        ],
+        "effect_type": "MD",
+        "estimate": -77.55,
+        "review": "doi:10.1590/1413-81232017228.21752015"
+       },
+       {
+        "ci": [
+         -33,
+         -20
+        ],
+        "effect_type": "MD",
+        "estimate": -27,
+        "review": "doi:10.1016/j.atherosclerosis.2006.02.012"
        }
       ],
-      "form": null,
-      "index_review": null,
-      "k": 0,
-      "label": "not_gradable",
-      "letter": "?",
+      "effect_as_printed": {
+       "ci": [
+        -0.19,
+        -0.02
+       ],
+       "estimate": -0.1,
+       "outcome_text": "triglycerides",
+       "quote": "TG [WMD: -0.10 mmol/L (95 % CI: -0.19 to -0.02)]",
+       "type": "MD",
+       "unit": "mmol/L"
+      },
+      "estimate": 0.1,
+      "flags": [
+       {
+        "code": "incomplete",
+        "level": "caution",
+        "text": "Incomplete: could not assess review quality (AMSTAR 2) (critical domains not assessed); study design (the review does not state that it pooled only randomised trials); risk of bias (per-trial RoB 2 not available); inconsistency (I^2 / per-trial directions not reported); imprecision: participants (total N not reported). Counting every missing part against it, the evidence would be too uncertain for a letter."
+       },
+       {
+        "code": "concordance_conflict",
+        "level": "warning",
+        "text": "7 other review(s) report a result whose confidence interval does not overlap this one; whether different populations, forms or methods explain it is not yet assessed."
+       }
+      ],
+      "form": {
+       "effective_rule": "own",
+       "evidence_rule": "own",
+       "product_form": "omega_3_unspecified",
+       "product_rule": "own"
+      },
+      "index_review": "doi:10.1016/j.clnesp.2025.01.022",
+      "k": null,
+      "label": null,
+      "letter": "D",
       "n": null,
       "node": "adult_hypertriglyceridaemia",
       "record_flags": [
-       "53 review(s) report this outcome; none gradable (reasons in 'refused')"
+       "incomplete: 5 domain(s) not assessed; not publishable",
+       "population: the review does not state health; assumed to include this group (nodes.json unknown_axis)"
       ],
-      "ruleset": "f0627df85912a547",
-      "scale": null,
-      "status": "complete"
+      "ruleset": "3889efc062e42e69",
+      "scale": {
+       "full": 0.6,
+       "half": 0.3,
+       "harm": 0.6,
+       "kind": "natural",
+       "source": "mids.json triglycerides",
+       "unit": "mmol/L"
+      },
+      "status": "incomplete"
      }
     ]
    },
@@ -6603,7 +8128,7 @@
  },
  "ingredient": "omega_3",
  "method": {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-21",
   "display": {
    "incomplete": "question_mark_with_cautious_letter",
    "mode": "draft_with_flags"
@@ -6636,9 +8161,9 @@
    }
   ],
   "name": "evidence method v3",
-  "ruleset": "f0627df85912a547",
-  "run_file": "reports/v3/20261214_234426_omega_3.json",
-  "run_id": "20261214_234426",
+  "ruleset": "3889efc062e42e69",
+  "run_file": "reports/v3/20261221_224503_omega_3.json",
+  "run_id": "20261221_224503",
   "status": "draft"
  },
  "nodes": {
@@ -6756,10 +8281,25 @@
    "text_tier": "abstract_only",
    "title": "Effects of omega-3 fatty acid for sudden cardiac death prevention in patients with cardiovascular disease: a contemporary meta-analysis of randomized, controlled trials."
   },
+  "doi:10.1007/s10557-021-07212-z": {
+   "search_date": null,
+   "text_tier": "full_text",
+   "title": "Dose-Dependent Risk Reduction for Myocardial Infarction with Eicosapentaenoic Acid: a Meta-analysis and Meta-regression Including the STRENGTH Trial."
+  },
   "doi:10.1007/s10557-022-07379-z": {
    "search_date": null,
    "text_tier": "abstract_only",
    "title": "Efficacy and Safety of Omega-3 Fatty Acids in the Prevention of Cardiovascular Disease: A Systematic Review and Meta-analysis."
+  },
+  "doi:10.1016/j.atherosclerosis.2006.02.012": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Effects of omega-3 fatty acids on serum markers of cardiovascular disease risk: a systematic review."
+  },
+  "doi:10.1016/j.clinthera.2022.12.009": {
+   "search_date": "2022-01-03",
+   "text_tier": "abstract_only",
+   "title": "Does Omega-3 Fatty Acid Supplementation Have Favorable Effects on the Lipid Profile in Postmenopausal Women? A Systematic Review and Dose-response Meta-analysis of Randomized Controlled Trials."
   },
   "doi:10.1016/j.clnesp.2025.01.022": {
    "search_date": "2023-04-05",
@@ -6836,6 +8376,16 @@
    "text_tier": "abstract_only",
    "title": "Prevention of sudden cardiac death with omega-3 fatty acids in patients with coronary heart disease: a meta-analysis of randomized controlled trials."
   },
+  "doi:10.1093/nutrit/nuw063": {
+   "search_date": "2016-03-25",
+   "text_tier": "abstract_only",
+   "title": "Lipid-modifying effects of krill oil in humans: systematic review and meta-analysis of randomized controlled trials."
+  },
+  "doi:10.1093/nutrit/nuz102": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "Lipid-modifying effects of krill oil vs fish oil: a network meta-analysis."
+  },
   "doi:10.1097/md.0000000000027253": {
    "search_date": "2020-01-31",
    "text_tier": "full_text",
@@ -6881,6 +8431,11 @@
    "text_tier": "full_text",
    "title": "Omega-3 Polyunsaturated Fatty Acids Intake and Blood Pressure: A Dose-Response Meta-Analysis of Randomized Controlled Trials."
   },
+  "doi:10.1161/jaha.123.029512": {
+   "search_date": "2022-06-30",
+   "text_tier": "full_text",
+   "title": "Association Between Omega-3 Fatty Acid Intake and Dyslipidemia: A Continuous Dose-Response Meta-Analysis of Randomized Controlled Trials."
+  },
   "doi:10.1186/1471-2261-10-24": {
    "search_date": "2008-09-30",
    "text_tier": "full_text",
@@ -6896,6 +8451,11 @@
    "text_tier": "full_text",
    "title": "Omega 3 fatty acid supplementation after myocardial infarction: a systematic review and meta-analysis."
   },
+  "doi:10.1186/s12937-022-00826-5": {
+   "search_date": "2021-03-31",
+   "text_tier": "full_text",
+   "title": "Effect of omega-3 supplementation on lipid profile in children and adolescents: a systematic review and meta-analysis of randomized clinical trials."
+  },
   "doi:10.1186/s12937-024-01051-y": {
    "search_date": "2023-09-30",
    "text_tier": "full_text",
@@ -6906,10 +8466,25 @@
    "text_tier": "full_text",
    "title": "Omega-3 fatty acids for the treatment of depressive disorders in children and adolescents: a meta-analysis of randomized placebo-controlled trials."
   },
-  "doi:10.3389/fnut.2022.985451": {
-   "search_date": "2022-05-31",
+  "doi:10.1186/s13643-023-02426-8": {
+   "search_date": "2022-12-30",
    "text_tier": "full_text",
-   "title": "The beneficial effects of omega-3 polyunsaturated fatty acids on controlling blood pressure: An umbrella meta-analysis."
+   "title": "Comparison of fish oil supplements and corn oil effects on serum lipid profile: a systematic review and meta-analysis of randomized controlled trials."
+  },
+  "doi:10.1590/1413-81232017228.21752015": {
+   "search_date": "2014-08-31",
+   "text_tier": "full_text",
+   "title": "Effectiveness of n-3 fatty acids in the treatment of hypertriglyceridemia in HIV/AIDS patients: a meta-analysis."
+  },
+  "doi:10.3389/fnut.2022.1039056": {
+   "search_date": "2022-05-15",
+   "text_tier": "full_text",
+   "title": "The effect of omega-3 fatty acids and its combination with statins on lipid profile in patients with hypertriglyceridemia: A systematic review and meta-analysis of randomized controlled trials."
+  },
+  "doi:10.3389/fnut.2025.1639906": {
+   "search_date": "2024-07-31",
+   "text_tier": "full_text",
+   "title": "The effect of omega-3 supplementation on metabolic, inflammatory and oxidative stress biomarkers in pregnant women: a systematic review and meta-analysis."
   },
   "doi:10.3389/fpsyt.2024.1368007": {
    "search_date": "2023-02-28",
@@ -6925,6 +8500,16 @@
    "search_date": null,
    "text_tier": "full_text",
    "title": "Effects of n-3 Polyunsaturated Fatty Acid Supplementation in the Prevention and Treatment of Depressive Disorders-A Systematic Review and Meta-Analysis."
+  },
+  "doi:10.3390/nu18234116": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "The Role of Omega-3 Fatty Acids in Depression: From Biological Mechanisms to Clinical Targets and Evidence in Randomized Controlled Studies."
+  },
+  "doi:10.3945/jn.111.148973": {
+   "search_date": null,
+   "text_tier": "abstract_only",
+   "title": "A meta-analysis shows that docosahexaenoic acid from algal oil reduces serum triglycerides and increases HDL-cholesterol and LDL-cholesterol in persons without coronary heart disease."
   },
   "pmid:34539977": {
    "search_date": null,

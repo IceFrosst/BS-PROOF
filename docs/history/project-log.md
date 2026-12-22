@@ -10,6 +10,17 @@ measurements here; keep `CLAUDE.md` to rules and a short current-state snapshot.
 
 ---
 
+## 2026-12-22 — Omega-3 re-pinned to the founder's run 20261221_224503
+
+The founder's full run under the umbrella refusal and the O7 MID: 828 reviews found (+5 retracted), 220
+screened in and read (105 full text), 516 results kept, 50 newer trials read, no failed calls. Exactly
+the offline re-grade's prediction: systolic blood pressure D → C incomplete (index
+doi:10.1016/j.clnesp.2025.01.022, abstract only, replacing the umbrella review), triglycerides ? → D;
+the other five grades unchanged. Pinned (`display.json live.omega_3`), exported, run committed with its
+pin. The API examples, stale since the 2026-12-21 ruleset changes (vitest had not been run), were
+regenerated: only their ruleset stamps changed. Python 317, vitest 354, typecheck, lint, knip, api:check
+pass.
+
 ## 2026-12-21 — Umbrella reviews refused; three dose cases signed
 
 Founder: "yes, accept them and make the umbrella fix". `v3.reviews.is_umbrella` refuses a review of

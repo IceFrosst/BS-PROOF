@@ -257,13 +257,12 @@ Without a model key the photo path returns 503 `analyzer_unavailable`; the typed
 
 ---
 
-## Current state (snapshot, 2026-12-20)
+## Current state (snapshot, 2026-12-22)
 
 - **Method:** evidence method v3 is the only method, shown in the app as a draft with
   flags. Live pins (`vocab/v3/display.json`): creatine `20261123_035741`, vitamin D
-  `20261123_053157`, vitamin C `20261212_203420`, omega-3 `20261214_234426`. Magnesium
-  waits for a re-run under its 2026-12-12 groups; omega-3's triglyceride grades wait for
-  a re-run under the 2026-12-15 MID. Open rules: `sleep_onset`, `common_cold_duration`
+  `20261123_053157`, vitamin C `20261212_203420`, omega-3 `20261221_224503`. Magnesium
+  waits for a re-run under its 2026-12-12 groups. Open rules: `sleep_onset`, `common_cold_duration`
   MIDs. What v3 lacks, in order: `docs/GRADING.md` §9.
 - **Branches:** `main` is the live line (since 2026-12-06; the old production `main` is
   tag `main-final-2026-10-06`, its features and their fate in

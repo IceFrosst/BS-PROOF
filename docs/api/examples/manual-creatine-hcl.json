@@ -462,7 +462,7 @@
        "record_flags": [
         "form rule (b): another molecule or prodrug, graded only on its own trials"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       },
@@ -621,7 +621,7 @@
         "form rule (b): another molecule or prodrug, graded only on its own trials",
         "population: the review does not state sex, health, age; assumed to include this group (nodes.json unknown_axis)"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       },
@@ -789,7 +789,7 @@
        "record_flags": [
         "form rule (b): another molecule or prodrug, graded only on its own trials"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       },
@@ -944,7 +944,7 @@
         "a trial has several comparisons in the table; total N not summed",
         "I^2 3% computed from the review's per-trial table"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       }
@@ -1005,7 +1005,7 @@
         "form rule (b): another molecule or prodrug, graded only on its own trials",
         "k 12 counted from the review's per-trial table"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       },
@@ -1060,7 +1060,7 @@
         "form rule (b): another molecule or prodrug, graded only on its own trials",
         "k 12 counted from the review's per-trial table"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       }
@@ -1319,7 +1319,7 @@
        "record_flags": [
         "form rule (b): another molecule or prodrug, graded only on its own trials"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       },
@@ -1450,7 +1450,7 @@
        "record_flags": [
         "form rule (b): another molecule or prodrug, graded only on its own trials"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       },
@@ -1581,7 +1581,7 @@
        "record_flags": [
         "form rule (b): another molecule or prodrug, graded only on its own trials"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       },
@@ -1712,7 +1712,7 @@
        "record_flags": [
         "form rule (b): another molecule or prodrug, graded only on its own trials"
        ],
-       "ruleset": "d9f4a9a51b17339f",
+       "ruleset": "3889efc062e42e69",
        "scale": null,
        "status": "complete"
       }

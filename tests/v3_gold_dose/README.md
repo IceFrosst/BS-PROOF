@@ -26,6 +26,10 @@ daily dose in the signed unit, entered by Claude from a draft parse read row by 
 | omega-3 | doi:10.3389/fpsyt.2024.1368007 | gold, 6 trials |
 | omega-3 | doi:10.3389/fnut.2022.985451 | an **umbrella** meta-analysis (10 meta-analyses, no trials): see docs/V3.md |
 
+From 2026-12-22 omega-3 pins run `20261221_224503`: the umbrella review is no longer an index review;
+doi:10.1016/j.clnesp.2025.01.022 (blood pressure, high triglycerides; abstract only) and
+doi:10.3945/jn.111.148973 (triglycerides, healthy) are, and are not yet in this set.
+
 ## Cases the signed rules leave open (230 rows)
 
 clear dose 145 · loading only 23 (one phase of 10-35 g/day for at most 10 days) · per kg body mass
